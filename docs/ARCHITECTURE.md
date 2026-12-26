@@ -52,4 +52,4 @@ Les enregistrements bruts (925 Mo) ne sont pas dans le dépôt. Les sons finis y
 
 1. Change le numéro de version dans les deux `manifest.json` : en-tête, modules et dépendances.
 2. Ajoute les nouveautés dans `CHANGELOG.md`.
-3. Envoie une étiquette, par exemple `v54`. GitHub contrôle le pack, crée le `.mcaddon` et prépare la version en brouillon.
+3. Sur GitHub, ouvre **Releases**, puis **Draft a new release**, crée l'étiquette (par exemple `v54`) et publie. GitHub contrôle le pack, crée le `.mcaddon` et le joint à la version en une minute environ.
