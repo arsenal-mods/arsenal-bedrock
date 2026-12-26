@@ -61,7 +61,7 @@ Les deux versions ne jouent pas ensemble : un joueur Bedrock ou console ne peut 
 ## À savoir avant de jouer
 
 - Le mod modifie l'entité du joueur. Un autre addon qui le fait aussi peut entrer en conflit avec lui.
-- Une bonne partie des textes en jeu n'existe qu'en français.
+- Une bonne partie des textes en jeu n'existe qu'en français. La traduction anglaise est en cours.
 - La casse des blocs est réelle : `/arsenal:destruction` la coupe.
 
 ## Modifier le mod
