@@ -1,0 +1,1 @@
+{"format_version":"1.21.100","minecraft:item":{"description":{"identifier":"arsenal:cle_antivirus","menu_category":{"category":"equipment"}},"components":{"minecraft:icon":"arsenal_cle_antivirus","minecraft:max_stack_size":8,"minecraft:display_name":{"value":"item.arsenal:cle_antivirus"},"minecraft:hand_equipped":true,"minecraft:can_destroy_in_creative":false}}}

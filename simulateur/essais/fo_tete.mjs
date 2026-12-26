@@ -1,0 +1,10 @@
+export let sd=11;Math.random=()=>{sd=(sd*1103515245+12345)%2147483648;return sd/2147483648};
+const T=await import('./tete.mjs');export const {world,system,S,Player,ItemStack,log,run,FO,BA,EQ,MI,PL}=T;export const im=n=>import('./src/'+n+'.js');export const MM=await im('main');
+export const P=['Alex','Sacha'].map((n,i)=>new Player(n,{x:.5,y:S.ground(0,i*8),z:i*8+.5}));export const [p,q]=P;p.commandPermissionLevel=2;P.forEach(x=>{x.mode='Survival';S.connect(x)});await run(80);
+export const dim=p.dimension,Y=S.ground(0,0)+14,inv=p.getComponent('minecraft:inventory').container;
+export const plat=(x0,x1,z0,z1,t='minecraft:stone')=>{for(let x=x0;x<=x1;x++)for(let z=z0;z<=z1;z++){dim.getBlock({x,y:Y,z})?.setType(t);for(let y=1;y<7;y++)dim.getBlock({x,y:Y+y,z})?.setType('minecraft:air')}};
+plat(-8,8,-6,60);export const vide=()=>{for(let i=0;i<36;i++)inv.setItem(i,undefined)};
+export const place=async(d=12)=>{plat(-8,8,-6,60);for(const x of P)if(x.dead||x.hp<=0)S.revive?.(x);await run(3);p.pos={x:.5,y:Y+1,z:.5};q.pos={x:.5,y:Y+1,z:d+.5};p.hp=q.hp=20;p.fx={};q.fx={};p.isSneaking=false;p.btn={};const s=MM.state(p);s.menu=0;s.next=0;p.menuOuvert=false;p.script=[];p.regarde({x:q.pos.x,y:q.pos.y+1,z:q.pos.z});await run(12)};
+export const R=[];export const v=(n,ok,t)=>{R.push([n,ok,t]);log((ok?'ok  ':'NON ')+n.padEnd(22)+t)};
+export const net=t=>String(t??'').replace(/§./g,'').replace(/\n/g,' ');export const mini=async(n,f=()=>{})=>{let m=20,m0=q.morts??0;for(let i=0;i<n;i++){f(i);await run(1);m=Math.min(m,q.hp)}return (q.morts??0)>m0?'mort':m.toFixed(1)};
+export const fin=()=>{for(const[k,c]of [...S.errs].sort((a,b)=>b[1]-a[1]).filter(e=>!/Unloaded|zone abs|InvalidEntity|not valid JSON|OutOfWorld/.test(e[0])).slice(0,8))log('E',c,k.slice(0,200));for(const[k,c]of S.bads)log('!',c,k.slice(0,200));log('BILAN',R.filter(r=>r[1]).length+'/'+R.length,'à voir :',R.filter(r=>!r[1]).map(r=>r[0]).join(' '));process.exit(0)};

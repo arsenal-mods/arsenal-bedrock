@@ -1,0 +1,46 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "arsenal:trappe",
+   "materials": {
+    "default": "entity_alphatest",
+    "eclat": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/entity/arsenal/vol_trappe_olive",
+    "t00": "textures/entity/arsenal/vol_trappe_olive",
+    "t01": "textures/entity/arsenal/vol_trappe_desert",
+    "t02": "textures/entity/arsenal/vol_trappe_arctique",
+    "t03": "textures/entity/arsenal/vol_trappe_nuit",
+    "t10": "textures/entity/arsenal/vol_trappe2_olive",
+    "t11": "textures/entity/arsenal/vol_trappe2_desert",
+    "t12": "textures/entity/arsenal/vol_trappe2_arctique",
+    "t13": "textures/entity/arsenal/vol_trappe2_nuit"
+   },
+   "geometry": {
+    "default": "geometry.arsenal.vol_trappe",
+    "deux": "geometry.arsenal.vol_trappe2"
+   },
+   "animations": {
+    "vie": "animation.arsenal.entite.trappe"
+   },
+   "scripts": {
+    "animate": [
+     "vie"
+    ],
+    "scale": "1",
+    "pre_animation": [
+     "v.o=math.clamp((v.o??q.property('arsenal:ouvert'))+(q.property('arsenal:ouvert')>0.5?1.15:-1.15)*q.delta_time,0.0,1.0);",
+     "v.b=math.min(1.0,v.o*5.0);",
+     "v.g=math.clamp((v.o-0.2)*1.25,0.0,1.0);",
+     "v.gl=v.g*v.g*(3.0-2.0*v.g);",
+     "v.m=math.clamp((v.m??q.property('arsenal:monte'))+(q.property('arsenal:monte')>0.5?1.0:-1.0)*math.max(5.8/q.property('arsenal:fond'),0.588)*q.delta_time,0.0,1.0);"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.arsenal.trappe"
+   ]
+  }
+ }
+}

@@ -1,0 +1,1 @@
+{"format_version":"1.21.0","minecraft:recipe_shaped":{"description":{"identifier":"arsenal:dossier_campagne"},"tags":["crafting_table"],"pattern":["BB","BP"],"key":{"B":{"item":"minecraft:paper"},"P":{"item":"arsenal:piece"}},"unlock":[{"item":"minecraft:gunpowder"},{"item":"minecraft:iron_ingot"}],"result":{"item":"arsenal:dossier_campagne","count":1}}}

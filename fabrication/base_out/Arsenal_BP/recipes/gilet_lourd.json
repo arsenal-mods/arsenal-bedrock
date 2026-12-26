@@ -1,0 +1,39 @@
+{
+ "format_version": "1.21.0",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "arsenal:gilet_lourd"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   "I I",
+   "IVI",
+   "IBI"
+  ],
+  "key": {
+   "I": {
+    "item": "minecraft:iron_ingot"
+   },
+   "V": {
+    "item": "arsenal:gilet"
+   },
+   "B": {
+    "item": "minecraft:iron_block"
+   }
+  },
+  "unlock": [
+   {
+    "item": "minecraft:gunpowder"
+   },
+   {
+    "item": "minecraft:iron_ingot"
+   }
+  ],
+  "result": {
+   "item": "arsenal:gilet_lourd",
+   "count": 1
+  }
+ }
+}

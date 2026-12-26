@@ -1,0 +1,2783 @@
+{
+ "format_version": "1.14.0",
+ "sound_definitions": {
+  "arsenal.pistolet": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/pistolet_0",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/pistolet_1",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/pistolet_2",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.smg": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/smg_0",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/smg_1",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/smg_2",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/smg_3",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.assaut": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/assaut_0",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/assaut_1",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/assaut_2",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/assaut_3",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/assaut_4",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.lourd": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/lourd_0",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/lourd_1",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/lourd_2",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/lourd_3",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.pompe": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/pompe_0",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/pompe_1",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/pompe_2",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.sniper": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/sniper_0",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/sniper_1",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/sniper_2",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.minigun": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/minigun_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.rotation": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/rotation_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.rotation_fin": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/rotation_fin_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.assaut_queue": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/assaut_queue_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.smg_queue": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/smg_queue_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.pistolet_queue": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/pistolet_queue_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.lourd_queue": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/lourd_queue_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.minigun_queue": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/minigun_queue_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.assaut_loin": {
+   "category": "player",
+   "max_distance": 340,
+   "min_distance": 8,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/assaut_loin_0",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/assaut_loin_1",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.smg_loin": {
+   "category": "player",
+   "max_distance": 340,
+   "min_distance": 8,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/smg_loin_0",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/smg_loin_1",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.pistolet_loin": {
+   "category": "player",
+   "max_distance": 340,
+   "min_distance": 8,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/pistolet_loin_0",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/pistolet_loin_1",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.lourd_loin": {
+   "category": "player",
+   "max_distance": 340,
+   "min_distance": 8,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/lourd_loin_0",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/lourd_loin_1",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.minigun_loin": {
+   "category": "player",
+   "max_distance": 340,
+   "min_distance": 8,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/minigun_loin_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.pompe_loin": {
+   "category": "player",
+   "max_distance": 340,
+   "min_distance": 8,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/pompe_loin_0",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/pompe_loin_1",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.sniper_loin": {
+   "category": "player",
+   "max_distance": 340,
+   "min_distance": 8,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/sniper_loin_0",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/sniper_loin_1",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.assaut_sorti": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/assaut_sorti_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.assaut_mis": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/assaut_mis_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.assaut_culasse": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/assaut_culasse_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.pistolet_sorti": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/pistolet_sorti_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.pistolet_mis": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/pistolet_mis_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.pistolet_culasse": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/pistolet_culasse_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.smg_sorti": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/smg_sorti_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.smg_mis": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/smg_mis_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.smg_culasse": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/smg_culasse_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.lourd_sorti": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/lourd_sorti_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.lourd_mis": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/lourd_mis_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.lourd_culasse": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/lourd_culasse_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.pompe_sorti": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/pompe_sorti_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.pompe_mis": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/pompe_mis_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.pompe_culasse": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/pompe_culasse_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.sniper_sorti": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/sniper_sorti_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.sniper_mis": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/sniper_mis_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.sniper_culasse": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/sniper_culasse_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.tube_mis": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/tube_mis_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.tube_verrou": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/tube_verrou_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.obus": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/obus_0",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/obus_1",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/obus_2",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.clic": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/clic_0",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/clic_1",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.remplir": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/remplir_0",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/remplir_1",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/remplir_2",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.roquette": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/roquette_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.roquette_loin": {
+   "category": "player",
+   "max_distance": 340,
+   "min_distance": 8,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/roquette_loin_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.lance_grenades": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/lance_grenades_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.lance_grenades_loin": {
+   "category": "player",
+   "max_distance": 340,
+   "min_distance": 8,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/lance_grenades_loin_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.vol_roquette": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/vol_roquette_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.explosion": {
+   "category": "player",
+   "max_distance": 340,
+   "min_distance": 8,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/explosion_0",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/explosion_1",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.explosion_grenade": {
+   "category": "player",
+   "max_distance": 340,
+   "min_distance": 8,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/explosion_grenade_0",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/explosion_grenade_1",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.explosion_loin": {
+   "category": "player",
+   "max_distance": 340,
+   "min_distance": 8,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/explosion_loin_0",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/explosion_loin_1",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.gravats": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/gravats_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.impact_pierre": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/impact_pierre_0",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/impact_pierre_1",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/impact_pierre_2",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/impact_pierre_3",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.impact_terre": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/impact_terre_0",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/impact_terre_1",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/impact_terre_2",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.impact_bois": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/impact_bois_0",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/impact_bois_1",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/impact_bois_2",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.impact_metal": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/impact_metal_0",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/impact_metal_1",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/impact_metal_2",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.impact_chair": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/impact_chair_0",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/impact_chair_1",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/impact_chair_2",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.ricochet": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/ricochet_0",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/ricochet_1",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/ricochet_2",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.sifflement": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/sifflement_0",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/sifflement_1",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/sifflement_2",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.douille": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/douille_0",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/douille_1",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/douille_2",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/douille_3",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.rebond": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/rebond_0",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/rebond_1",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.goupille": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/goupille_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.lancer": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/lancer_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.bip": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/bip_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.armer": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/armer_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.detonateur": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/detonateur_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.verrou": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/verrou_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.touche": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/touche_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.touche_tete": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/touche_tete_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.elimine": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/elimine_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.basse_leger": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/basse_leger_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.basse_lourd": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/basse_lourd_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.basse_enorme": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/basse_enorme_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.minigun_sourd": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/minigun_sourd_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.pistolet_sil": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/pistolet_sil_0",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/pistolet_sil_1",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/pistolet_sil_2",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.smg_sil": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/smg_sil_0",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/smg_sil_1",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/smg_sil_2",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.assaut_sil": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/assaut_sil_0",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/assaut_sil_1",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/assaut_sil_2",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.lourd_sil": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/lourd_sil_0",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/lourd_sil_1",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/lourd_sil_2",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.pompe_sil": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/pompe_sil_0",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/pompe_sil_1",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/pompe_sil_2",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.sniper_sil": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/sniper_sil_0",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/sniper_sil_1",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/sniper_sil_2",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.pistolet_sourd": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/pistolet_sourd_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.smg_sourd": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/smg_sourd_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.assaut_sourd": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/assaut_sourd_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.lourd_sourd": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/lourd_sourd_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.pompe_sourd": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/pompe_sourd_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.sniper_sourd": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/sniper_sourd_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.roquette_sourd": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/roquette_sourd_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.lance_grenades_sourd": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/lance_grenades_sourd_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.explosion_sourd": {
+   "category": "player",
+   "max_distance": 340,
+   "min_distance": 8,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/explosion_sourd_0",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/explosion_sourd_1",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.aveuglante": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/aveuglante_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.acouphene_court": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/acouphene_court_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.acouphene_moyen": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/acouphene_moyen_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.acouphene_long": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/acouphene_long_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.etabli_ouvrir": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/etabli_ouvrir_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.etabli_visser": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/etabli_visser_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.etabli_poser": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/etabli_poser_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.etabli_ameliorer": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/etabli_ameliorer_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.etabli_erreur": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/etabli_erreur_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.respiration": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/respiration_0",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/respiration_1",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.toux": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/toux_0",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/toux_1",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/toux_2",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.gaz": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/gaz_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.impact_gilet": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/impact_gilet_0",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/impact_gilet_1",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.equiper": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/equiper_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.zoom": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/zoom_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.sirene": {
+   "category": "player",
+   "max_distance": 340,
+   "min_distance": 8,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/sirene_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.missile_depart": {
+   "category": "player",
+   "max_distance": 340,
+   "min_distance": 8,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/missile_depart_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.missile_loin": {
+   "category": "player",
+   "max_distance": 340,
+   "min_distance": 8,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/missile_loin_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.missile_arrive": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/missile_arrive_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.dca_tir": {
+   "category": "player",
+   "max_distance": 340,
+   "min_distance": 8,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/dca_tir_0",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/dca_tir_1",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/dca_tir_2",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.nucleaire": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/nucleaire_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.iem": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/iem_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.geiger": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/geiger_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.radar_bip": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/radar_bip_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.radar_alerte": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/radar_alerte_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.jet": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/jet_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.jet_loin": {
+   "category": "player",
+   "max_distance": 340,
+   "min_distance": 8,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/jet_loin_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.avion_chute": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/avion_chute_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.helice": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/helice_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.gau_passe": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/gau_passe_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.gau_passe_loin": {
+   "category": "player",
+   "max_distance": 340,
+   "min_distance": 8,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/gau_passe_loin_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.bombe_chute": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/bombe_chute_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.tu95": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/tu95_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.tu95_loin": {
+   "category": "player",
+   "max_distance": 340,
+   "min_distance": 8,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/tu95_loin_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.bombe_lourde": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/bombe_lourde_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.servo": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/servo_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.deploiement": {
+   "category": "player",
+   "max_distance": 340,
+   "min_distance": 8,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/deploiement_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.leurre": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/leurre_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.pointe": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/pointe_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.klaxon": {
+   "category": "player",
+   "max_distance": 340,
+   "min_distance": 8,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/klaxon_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.vapeur": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/vapeur_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.radar_tour": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/radar_tour_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.recharge_dca": {
+   "category": "player",
+   "max_distance": 340,
+   "min_distance": 8,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/recharge_dca_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.deploiement_lm": {
+   "category": "player",
+   "max_distance": 340,
+   "min_distance": 8,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/deploiement_lm_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.deploiement_dca": {
+   "category": "player",
+   "max_distance": 340,
+   "min_distance": 8,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/deploiement_dca_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.deploiement_radar": {
+   "category": "player",
+   "max_distance": 340,
+   "min_distance": 8,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/deploiement_radar_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.chargement_missile": {
+   "category": "player",
+   "max_distance": 340,
+   "min_distance": 8,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/chargement_missile_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.mat_ouvert": {
+   "category": "player",
+   "max_distance": 340,
+   "min_distance": 8,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/mat_ouvert_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.degainer": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/degainer_0",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/degainer_1",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.degainer_lourd": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/degainer_lourd_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.dechirure": {
+   "category": "player",
+   "max_distance": 340,
+   "min_distance": 8,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/dechirure_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.raclage": {
+   "category": "player",
+   "max_distance": 340,
+   "min_distance": 8,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/raclage_0",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/raclage_1",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.crash": {
+   "category": "player",
+   "max_distance": 340,
+   "min_distance": 8,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/crash_0",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/crash_1",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.crash_loin": {
+   "category": "player",
+   "max_distance": 340,
+   "min_distance": 8,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/crash_loin_0",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/crash_loin_1",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.souffle": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/souffle_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.dmr": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/dmr_0",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/dmr_1",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/dmr_2",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/dmr_3",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.antimat": {
+   "category": "player",
+   "max_distance": 340,
+   "min_distance": 8,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/antimat_0",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/antimat_1",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/antimat_2",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.dmr_queue": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/dmr_queue_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.dmr_loin": {
+   "category": "player",
+   "max_distance": 340,
+   "min_distance": 8,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/dmr_loin_0",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/dmr_loin_1",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.dmr_sil": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/dmr_sil_0",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/dmr_sil_1",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/dmr_sil_2",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.dmr_sourd": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/dmr_sourd_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.antimat_loin": {
+   "category": "player",
+   "max_distance": 340,
+   "min_distance": 8,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/antimat_loin_0",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/antimat_loin_1",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.antimat_sil": {
+   "category": "player",
+   "max_distance": 340,
+   "min_distance": 8,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/antimat_sil_0",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/antimat_sil_1",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/antimat_sil_2",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.antimat_sourd": {
+   "category": "player",
+   "max_distance": 340,
+   "min_distance": 8,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/antimat_sourd_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.flammes": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/flammes_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.flammes_loin": {
+   "category": "player",
+   "max_distance": 340,
+   "min_distance": 8,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/flammes_loin_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.flammes_queue": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/flammes_queue_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.flammes_allume": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/flammes_allume_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.brouille": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/brouille_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.brouille_loin": {
+   "category": "player",
+   "max_distance": 340,
+   "min_distance": 8,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/brouille_loin_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.brouille_queue": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/brouille_queue_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.drone_brouille": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/drone_brouille_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.mortier": {
+   "category": "player",
+   "max_distance": 340,
+   "min_distance": 8,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/mortier_0",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/mortier_1",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.mortier_loin": {
+   "category": "player",
+   "max_distance": 340,
+   "min_distance": 8,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/mortier_loin_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.mortier_sourd": {
+   "category": "player",
+   "max_distance": 340,
+   "min_distance": 8,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/mortier_sourd_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.mortier_siffle": {
+   "category": "player",
+   "max_distance": 340,
+   "min_distance": 8,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/mortier_siffle_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.roquette_sol_arrive": {
+   "category": "player",
+   "max_distance": 340,
+   "min_distance": 8,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/roquette_sol_arrive_0",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/roquette_sol_arrive_1",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/roquette_sol_arrive_2",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.fpv_moteur": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/fpv_moteur_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.fpv_decollage": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/fpv_decollage_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.fpv_statique": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/fpv_statique_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.fpv_choc": {
+   "category": "player",
+   "max_distance": 340,
+   "min_distance": 8,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/fpv_choc_0",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/fpv_choc_1",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.thermite": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/thermite_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.ciws_tir": {
+   "category": "player",
+   "max_distance": 340,
+   "min_distance": 8,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/ciws_tir_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.ciws_tir_loin": {
+   "category": "player",
+   "max_distance": 340,
+   "min_distance": 8,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/ciws_tir_loin_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.ciws_fin": {
+   "category": "player",
+   "max_distance": 340,
+   "min_distance": 8,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/ciws_fin_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.eclat_air": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/eclat_air_0",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/eclat_air_1",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.lrm_tir": {
+   "category": "player",
+   "max_distance": 340,
+   "min_distance": 8,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/lrm_tir_0",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/lrm_tir_1",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/lrm_tir_2",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/lrm_tir_3",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.lrm_tir_loin": {
+   "category": "player",
+   "max_distance": 340,
+   "min_distance": 8,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/lrm_tir_loin_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.deploiement_ciws": {
+   "category": "player",
+   "max_distance": 340,
+   "min_distance": 8,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/deploiement_ciws_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.deploiement_lrm": {
+   "category": "player",
+   "max_distance": 340,
+   "min_distance": 8,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/deploiement_lrm_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.recharge_ciws": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/recharge_ciws_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.recharge_lrm": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/recharge_lrm_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.mine_arme": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/mine_arme_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.mine_declic": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/mine_declic_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.soin": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/soin_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.vision_on": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/vision_on_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.hypersonique": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/hypersonique_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.tele": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/tele_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.fin_alerte": {
+   "category": "player",
+   "max_distance": 340,
+   "min_distance": 8,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/fin_alerte_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.sirene_loin": {
+   "category": "player",
+   "max_distance": 340,
+   "min_distance": 8,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/sirene_loin_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.alarme_combat": {
+   "category": "player",
+   "max_distance": 340,
+   "min_distance": 8,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/alarme_combat_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.corne": {
+   "category": "player",
+   "max_distance": 340,
+   "min_distance": 8,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/corne_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.alerte_critique": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/alerte_critique_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.vol_missile": {
+   "category": "player",
+   "max_distance": 340,
+   "min_distance": 8,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/vol_missile_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.vol_fusee": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/vol_fusee_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.passage": {
+   "category": "player",
+   "max_distance": 340,
+   "min_distance": 8,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/passage_0",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/passage_1",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.interception": {
+   "category": "player",
+   "max_distance": 340,
+   "min_distance": 8,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/interception_0",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/interception_1",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.interception_loin": {
+   "category": "player",
+   "max_distance": 340,
+   "min_distance": 8,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/interception_loin_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.coquilles": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/coquilles_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.menu_ok": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/menu_ok_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.menu_onglet": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/menu_onglet_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.approche": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/approche_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.approche_fin": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/approche_fin_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.gant": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/gant_0",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/gant_1",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.tape": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/tape_0",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/arsenal/tape_1",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.inspecte": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/inspecte_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.hs_depart": {
+   "category": "player",
+   "max_distance": 340,
+   "min_distance": 8,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/hs_depart_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.hs_depart_loin": {
+   "category": "player",
+   "max_distance": 340,
+   "min_distance": 8,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/hs_depart_loin_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.hs_fouet": {
+   "category": "player",
+   "max_distance": 340,
+   "min_distance": 8,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/hs_fouet_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.hs_fouet_loin": {
+   "category": "player",
+   "max_distance": 340,
+   "min_distance": 8,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/hs_fouet_loin_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.hs_dague": {
+   "category": "player",
+   "max_distance": 340,
+   "min_distance": 8,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/hs_dague_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.hs_dague_loin": {
+   "category": "player",
+   "max_distance": 340,
+   "min_distance": 8,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/hs_dague_loin_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.hs_zircon": {
+   "category": "player",
+   "max_distance": 340,
+   "min_distance": 8,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/hs_zircon_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.hs_zircon_loin": {
+   "category": "player",
+   "max_distance": 340,
+   "min_distance": 8,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/hs_zircon_loin_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.hs_noisetier": {
+   "category": "player",
+   "max_distance": 340,
+   "min_distance": 8,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/hs_noisetier_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.hs_noisetier_loin": {
+   "category": "player",
+   "max_distance": 340,
+   "min_distance": 8,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/hs_noisetier_loin_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.trappe": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/trappe_0",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "arsenal.monte_charge": {
+   "category": "player",
+   "max_distance": 64,
+   "min_distance": 2,
+   "sounds": [
+    {
+     "name": "sounds/arsenal/monte_charge_0",
+     "load_on_low_memory": true
+    }
+   ]
+  }
+ }
+}

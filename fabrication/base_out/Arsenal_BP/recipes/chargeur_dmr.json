@@ -1,0 +1,32 @@
+{
+ "format_version": "1.21.0",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "arsenal:chargeur_dmr"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   "II",
+   "II"
+  ],
+  "key": {
+   "I": {
+    "item": "minecraft:iron_ingot"
+   }
+  },
+  "unlock": [
+   {
+    "item": "minecraft:gunpowder"
+   },
+   {
+    "item": "minecraft:iron_ingot"
+   }
+  ],
+  "result": {
+   "item": "arsenal:chargeur_dmr",
+   "count": 1
+  }
+ }
+}

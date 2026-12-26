@@ -1,0 +1,15 @@
+dist/
+pack.neuf/
+fabrication/out/
+fabrication/*.so
+fabrication/*.mcaddon
+fabrication/raw/
+fabrication/vanille/
+fabrication/ref/
+simulateur/reference/
+simulateur/essais/src/
+simulateur/essais/node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

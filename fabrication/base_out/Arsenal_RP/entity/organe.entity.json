@@ -1,0 +1,33 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "arsenal:organe",
+   "materials": {
+    "default": "entity_alphatest",
+    "eclat": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/entity/arsenal/vol_organe"
+   },
+   "geometry": {
+    "default": "geometry.arsenal.vol_organe"
+   },
+   "animations": {
+    "vie": "animation.arsenal.entite.organe"
+   },
+   "scripts": {
+    "animate": [
+     "vie"
+    ],
+    "scale": "2.2",
+    "pre_animation": [
+     "v.vt=220.0;"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.arsenal.organe"
+   ]
+  }
+ }
+}

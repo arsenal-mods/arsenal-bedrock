@@ -1,0 +1,77 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "arsenal:tourelle",
+   "materials": {
+    "default": "entity_alphatest",
+    "eclat": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/entity/arsenal/vol_tourelle_olive",
+    "t00": "textures/entity/arsenal/vol_tourelle_olive",
+    "t01": "textures/entity/arsenal/vol_tourelle_desert",
+    "t02": "textures/entity/arsenal/vol_tourelle_arctique",
+    "t03": "textures/entity/arsenal/vol_tourelle_nuit",
+    "t10": "textures/entity/arsenal/vol_tourelle2_olive",
+    "t11": "textures/entity/arsenal/vol_tourelle2_desert",
+    "t12": "textures/entity/arsenal/vol_tourelle2_arctique",
+    "t13": "textures/entity/arsenal/vol_tourelle2_nuit"
+   },
+   "geometry": {
+    "default": "geometry.arsenal.vol_tourelle",
+    "deux": "geometry.arsenal.vol_tourelle2"
+   },
+   "animations": {
+    "vie": "animation.arsenal.entite.tourelle"
+   },
+   "scripts": {
+    "animate": [
+     "vie"
+    ],
+    "scale": "2.2",
+    "pre_animation": [
+     "v.nf=q.property('arsenal:neuf');",
+     "v.hs=q.property('arsenal:hs');",
+     "v.t1=v.nf>0.5?math.clamp(q.life_time/1.7,0.0,1.0):1.0;",
+     "v.t2=v.nf>0.5?math.clamp((q.life_time-1.5)/1.5,0.0,1.0):1.0;",
+     "v.e1=v.t1*v.t1*(3.0-2.0*v.t1);",
+     "v.e2=v.t2*v.t2*(3.0-2.0*v.t2);",
+     "v.wb=((v.nf)>0.5&&q.life_time>(0.03)?math.exp(-(q.life_time-(0.03))*6.0)*math.sin((q.life_time-(0.03))*1650.0):0.0)*0.5+((v.nf)>0.5&&q.life_time>(1.6)?math.exp(-(q.life_time-(1.6))*6.0)*math.sin((q.life_time-(1.6))*1650.0):0.0)*0.8+((v.nf)>0.5&&q.life_time>(3.06)?math.exp(-(q.life_time-(3.06))*6.0)*math.sin((q.life_time-(3.06))*1650.0):0.0);",
+     "v.vb=(v.nf>0.5&&((q.life_time>0.15&&q.life_time<1.6)||(q.life_time>1.75&&q.life_time<3.0)))?math.sin(q.life_time*2700.0)*0.10+math.sin(q.life_time*1900.0)*0.07:0.0;",
+     "v.pd=v.nf>0.5?math.clamp(q.life_time/0.9,0.0,1.0):1.0;",
+     "v.pd=(1.0-v.pd)*(1.0-v.pd);",
+     "v.al=q.property('arsenal:alerte');",
+     "v.cb=q.property('arsenal:cap');",
+     "v.sb=q.property('arsenal:site');",
+     "v.y=v.y??v.cb;",
+     "v.y=v.y+(math.mod(v.cb-v.y+900.0,360.0)-180.0)*math.min(1.0,q.delta_time*11.0);",
+     "v.y=v.y>180.0?v.y-360.0:(v.y<-180.0?v.y+360.0:v.y);",
+     "v.x=v.x??v.sb;",
+     "v.x=v.x+(v.sb-v.x)*math.min(1.0,q.delta_time*11.0);",
+     "v.s=q.property('arsenal:tir');",
+     "v.s0=v.s0??v.s;",
+     "v.ts=(v.s!=v.s0)?q.life_time:(v.ts??-9.0);",
+     "v.s0=v.s;",
+     "v.k=((q.life_time-v.ts)<1.6?math.exp(-(q.life_time-v.ts)*4.6)*math.cos((q.life_time-v.ts)*520.0):0.0);",
+     "v.cq=q.property('arsenal:charge');",
+     "v.cg=math.clamp((v.cg??0.0)+(v.cq>0.5?1.25:-1.7)*q.delta_time,0.0,1.0);",
+     "v.rl=v.cg*v.cg*(3.0-2.0*v.cg);",
+     "v.cz=v.cz??v.cq;",
+     "v.tl=(v.cq<v.cz)?q.life_time:(v.tl??-9.0);",
+     "v.cz=v.cq;",
+     "v.q=q.property('arsenal:tubes');",
+     "v.q0=v.q0??v.q;",
+     "v.tr=(v.q>v.q0)?q.life_time:(v.tr??-9.0);",
+     "v.q0=v.q;",
+     "v.gl=math.clamp(1.0-(q.life_time-v.tr)*7.0,0.0,1.0);",
+     "v.wb=v.wb+((1.0)>0.5&&q.life_time>(v.tl)?math.exp(-(q.life_time-(v.tl))*6.0)*math.sin((q.life_time-(v.tl))*1650.0):0.0)*1.4+((1.0)>0.5&&q.life_time>(v.tr)?math.exp(-(q.life_time-(v.tr))*6.0)*math.sin((q.life_time-(v.tr))*1650.0):0.0)*0.35;",
+     "v.vb=v.vb+((v.cg>0.02&&v.cg<0.98)?math.sin(q.life_time*2700.0)*0.10+math.sin(q.life_time*1900.0)*0.07:0.0);"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.arsenal.tourelle"
+   ]
+  }
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "format_version": "1.21.0",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "arsenal:grenade_lacrymo"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   " I ",
+   "RPR",
+   " I "
+  ],
+  "key": {
+   "I": {
+    "item": "minecraft:iron_ingot"
+   },
+   "P": {
+    "item": "minecraft:gunpowder"
+   },
+   "R": {
+    "item": "minecraft:red_dye"
+   }
+  },
+  "unlock": [
+   {
+    "item": "minecraft:gunpowder"
+   },
+   {
+    "item": "minecraft:iron_ingot"
+   }
+  ],
+  "result": {
+   "item": "arsenal:grenade_lacrymo",
+   "count": 3
+  }
+ }
+}

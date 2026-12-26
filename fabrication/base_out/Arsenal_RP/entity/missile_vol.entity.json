@@ -1,0 +1,29 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "arsenal:missile_vol",
+   "materials": {
+    "default": "entity_alphatest"
+   },
+   "textures": {
+    "default": "textures/entity/arsenal/vol_missile"
+   },
+   "geometry": {
+    "default": "geometry.arsenal.vol_missile"
+   },
+   "animations": {
+    "vie": "animation.arsenal.entite.missile_vol"
+   },
+   "scripts": {
+    "animate": [
+     "vie"
+    ],
+    "scale": "1"
+   },
+   "render_controllers": [
+    "controller.render.arsenal.entite"
+   ]
+  }
+ }
+}

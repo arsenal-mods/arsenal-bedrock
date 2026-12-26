@@ -1,0 +1,29 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "arsenal:dague",
+   "materials": {
+    "default": "entity_alphatest"
+   },
+   "textures": {
+    "default": "textures/entity/arsenal/vol_dague"
+   },
+   "geometry": {
+    "default": "geometry.arsenal.vol_dague"
+   },
+   "animations": {
+    "vie": "animation.arsenal.entite.dague"
+   },
+   "scripts": {
+    "animate": [
+     "vie"
+    ],
+    "scale": "2.3"
+   },
+   "render_controllers": [
+    "controller.render.arsenal.entite"
+   ]
+  }
+ }
+}

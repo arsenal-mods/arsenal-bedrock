@@ -1,0 +1,44 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "arsenal:bouclier",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/entity/arsenal/bouclier_1",
+    "t0": "textures/entity/arsenal/bouclier_0",
+    "t1": "textures/entity/arsenal/bouclier_1",
+    "t2": "textures/entity/arsenal/bouclier_2",
+    "t3": "textures/entity/arsenal/bouclier_3",
+    "t4": "textures/entity/arsenal/bouclier_4"
+   },
+   "geometry": {
+    "default": "geometry.arsenal.bouclier"
+   },
+   "animations": {
+    "vie": "animation.arsenal.entite.bouclier"
+   },
+   "scripts": {
+    "animate": [
+     "vie"
+    ],
+    "scale": "1",
+    "pre_animation": [
+     "v.o=math.clamp((v.o??0.0)+(q.property('arsenal:on')>0.5?0.9:-1.4)*q.delta_time,0.0,1.0);",
+     "v.e=v.o*v.o*(3.0-2.0*v.o);",
+     "v.ry=q.property('arsenal:rayon')*(0.02+0.98*v.e)*(1.0+math.sin(q.life_time*90.0)*0.003);",
+     "v.cc=q.property('arsenal:choc');",
+     "v.c0=v.c0??v.cc;",
+     "v.tf=(v.cc!=v.c0)?q.life_time:(v.tf??-9.0);",
+     "v.c0=v.cc;",
+     "v.fl=math.clamp(1.0-(q.life_time-v.tf)*3.2,0.0,1.0);"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.arsenal.bouclier"
+   ]
+  }
+ }
+}

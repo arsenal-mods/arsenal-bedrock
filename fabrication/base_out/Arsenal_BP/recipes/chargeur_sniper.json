@@ -1,0 +1,32 @@
+{
+ "format_version": "1.21.0",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "arsenal:chargeur_sniper"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   "I I",
+   "III"
+  ],
+  "key": {
+   "I": {
+    "item": "minecraft:iron_ingot"
+   }
+  },
+  "unlock": [
+   {
+    "item": "minecraft:gunpowder"
+   },
+   {
+    "item": "minecraft:iron_ingot"
+   }
+  ],
+  "result": {
+   "item": "arsenal:chargeur_sniper",
+   "count": 1
+  }
+ }
+}

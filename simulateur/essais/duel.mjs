@@ -1,0 +1,10 @@
+// partie entière sans limite de temps, ordinateur contre joueur immobile : durée, virus, usure, vainqueur
+let sd=Number(process.argv[2]??1);Math.random=()=>{sd=(sd*1103515245+12345)%2147483648;return sd/2147483648};
+const {world,system,S,Player,log,run,FO,PL,MI,EQ,ItemStack}=await import('./tete.mjs');const OP=await import('./src/operateur.js'),MA=await import('./src/main.js'),ET=await import('./src/etages.js'),ZO=await import('./src/zones.js');
+const n=Number(process.argv[3]??2),ia=Number(process.argv[4]??1);const p=new Player('Alex',{x:.5,y:S.ground(0,0),z:.5});p.mode='Creative';p.commandPermissionLevel=2;S.connect(p);await run(80);
+p.script=[n===3?'1 contre 1 contre 1':'1 contre 1',{'Préparation (minutes)':1,'Distance entre les bases':1,'Régler les détails (durée, virus, usure, ordinateur...)':true},{"Niveau de l'ordinateur":ia},'LANCER'];OP.operateurMenu(p);await run(60);await run(3000,()=>EQ.jeu.b?.phase==='pose');
+const B=EQ.jeu.b;if(process.argv[5]==='ia'){OP; const BA=await import('./src/bataille.js');BA.ordinateur(B.eq[0]);p.mode='Creative'} // ordinateur contre ordinateur
+const vir={},t0=system.currentTick;let u=0;while(EQ.jeu.b===B&&B.phase!=='fin'&&(B.ecoule??0)<Number(process.argv[6]??5400)){await run(20);p.hp=20;u++;if((B.ecoule??0)>0&&(B.ecoule??0)%300===0){const l=B.eq.map(e=>{const F=FO.tousForts().find(f=>f.id===e.fort);return F?`${EQ.COUL[e.c].n} ${Math.round(ET.sante(F)*100)} % cœur ${Math.round(F.hp/10)} usure ${F.et?.slice(0,11).map(x=>x.u??0).join('')} pannes ${ET.enPanne(F)} virus ${Object.values(F.cy?.s??{}).map(x=>x.v).join('+')}`:'-'});log(Math.round((B.ecoule??0)/60)+' min',l.join('  |  '))}}
+const F=FO.tousForts();log('fin',B.phase,'après',Math.round((B.ecoule??0)/60),'min, éliminés',B.eq.map(e=>!!e.out).join(),p.msgs.filter(x=>/Victoire|détruit|rayée/.test(x)).slice(-2).map(x=>x.slice(0,140)));
+for(const f of F){const c={};for(const o of ZO.incidents(f))if(/irus|trusion|race/.test(o.x))c[o.x.replace(/ \(.*/,'')]=(c[o.x.replace(/ \(.*/,'')]??0)+(o.n??1);log(f.n,JSON.stringify(c).slice(0,500))}
+for(const[k,c]of S.bads)log('  ! '+c+' × '+k);process.exit(0);

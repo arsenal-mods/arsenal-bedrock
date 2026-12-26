@@ -1,0 +1,260 @@
+{
+ "resource_pack_name": "arsenal",
+ "texture_name": "atlas.terrain",
+ "padding": 8,
+ "num_mip_levels": 0,
+ "texture_data": {
+  "arsenal_c4_bloc": {
+   "textures": "textures/blocks/arsenal/c4_bloc"
+  },
+  "arsenal_etabli": {
+   "textures": "textures/blocks/arsenal/etabli"
+  },
+  "arsenal_lanceur": {
+   "textures": "textures/blocks/arsenal/lanceur"
+  },
+  "arsenal_dca": {
+   "textures": "textures/blocks/arsenal/dca"
+  },
+  "arsenal_radar": {
+   "textures": "textures/blocks/arsenal/radar"
+  },
+  "arsenal_ciws": {
+   "textures": "textures/blocks/arsenal/ciws"
+  },
+  "arsenal_lrm": {
+   "textures": "textures/blocks/arsenal/lrm"
+  },
+  "arsenal_centre": {
+   "textures": "textures/blocks/arsenal/centre"
+  },
+  "arsenal_silo": {
+   "textures": "textures/blocks/arsenal/silo"
+  },
+  "arsenal_camion_zircon": {
+   "textures": "textures/blocks/arsenal/camion_zircon"
+  },
+  "arsenal_camion_lourd": {
+   "textures": "textures/blocks/arsenal/camion_lourd"
+  },
+  "arsenal_filet": {
+   "textures": "textures/blocks/arsenal/filet"
+  },
+  "arsenal_borne": {
+   "textures": "textures/blocks/arsenal/borne"
+  },
+  "arsenal_calage": {
+   "textures": "textures/blocks/arsenal/calage"
+  },
+  "arsenal_panneau_0": {
+   "textures": "textures/blocks/arsenal/panneau_0"
+  },
+  "arsenal_lisere_0": {
+   "textures": "textures/blocks/arsenal/lisere_0"
+  },
+  "arsenal_lisere_a_0": {
+   "textures": "textures/blocks/arsenal/lisere_a_0"
+  },
+  "arsenal_lisere_r_0": {
+   "textures": "textures/blocks/arsenal/lisere_r_0"
+  },
+  "arsenal_soubassement_0": {
+   "textures": "textures/blocks/arsenal/soubassement_0"
+  },
+  "arsenal_dalle_0": {
+   "textures": "textures/blocks/arsenal/dalle_0"
+  },
+  "arsenal_dalle_lum_0": {
+   "textures": "textures/blocks/arsenal/dalle_lum_0"
+  },
+  "arsenal_plafond_0": {
+   "textures": "textures/blocks/arsenal/plafond_0"
+  },
+  "arsenal_plafond_lum_0": {
+   "textures": "textures/blocks/arsenal/plafond_lum_0"
+  },
+  "arsenal_plafond_rouge_0": {
+   "textures": "textures/blocks/arsenal/plafond_rouge_0"
+  },
+  "arsenal_plafond_ambre_0": {
+   "textures": "textures/blocks/arsenal/plafond_ambre_0"
+  },
+  "arsenal_porte_0": {
+   "textures": "textures/blocks/arsenal/porte_0"
+  },
+  "arsenal_panneau_1": {
+   "textures": "textures/blocks/arsenal/panneau_1"
+  },
+  "arsenal_lisere_1": {
+   "textures": "textures/blocks/arsenal/lisere_1"
+  },
+  "arsenal_lisere_a_1": {
+   "textures": "textures/blocks/arsenal/lisere_a_1"
+  },
+  "arsenal_lisere_r_1": {
+   "textures": "textures/blocks/arsenal/lisere_r_1"
+  },
+  "arsenal_soubassement_1": {
+   "textures": "textures/blocks/arsenal/soubassement_1"
+  },
+  "arsenal_dalle_1": {
+   "textures": "textures/blocks/arsenal/dalle_1"
+  },
+  "arsenal_dalle_lum_1": {
+   "textures": "textures/blocks/arsenal/dalle_lum_1"
+  },
+  "arsenal_plafond_1": {
+   "textures": "textures/blocks/arsenal/plafond_1"
+  },
+  "arsenal_plafond_lum_1": {
+   "textures": "textures/blocks/arsenal/plafond_lum_1"
+  },
+  "arsenal_plafond_rouge_1": {
+   "textures": "textures/blocks/arsenal/plafond_rouge_1"
+  },
+  "arsenal_plafond_ambre_1": {
+   "textures": "textures/blocks/arsenal/plafond_ambre_1"
+  },
+  "arsenal_porte_1": {
+   "textures": "textures/blocks/arsenal/porte_1"
+  },
+  "arsenal_panneau_2": {
+   "textures": "textures/blocks/arsenal/panneau_2"
+  },
+  "arsenal_lisere_2": {
+   "textures": "textures/blocks/arsenal/lisere_2"
+  },
+  "arsenal_lisere_a_2": {
+   "textures": "textures/blocks/arsenal/lisere_a_2"
+  },
+  "arsenal_lisere_r_2": {
+   "textures": "textures/blocks/arsenal/lisere_r_2"
+  },
+  "arsenal_soubassement_2": {
+   "textures": "textures/blocks/arsenal/soubassement_2"
+  },
+  "arsenal_dalle_2": {
+   "textures": "textures/blocks/arsenal/dalle_2"
+  },
+  "arsenal_dalle_lum_2": {
+   "textures": "textures/blocks/arsenal/dalle_lum_2"
+  },
+  "arsenal_plafond_2": {
+   "textures": "textures/blocks/arsenal/plafond_2"
+  },
+  "arsenal_plafond_lum_2": {
+   "textures": "textures/blocks/arsenal/plafond_lum_2"
+  },
+  "arsenal_plafond_rouge_2": {
+   "textures": "textures/blocks/arsenal/plafond_rouge_2"
+  },
+  "arsenal_plafond_ambre_2": {
+   "textures": "textures/blocks/arsenal/plafond_ambre_2"
+  },
+  "arsenal_porte_2": {
+   "textures": "textures/blocks/arsenal/porte_2"
+  },
+  "arsenal_panneau_3": {
+   "textures": "textures/blocks/arsenal/panneau_3"
+  },
+  "arsenal_lisere_3": {
+   "textures": "textures/blocks/arsenal/lisere_3"
+  },
+  "arsenal_lisere_a_3": {
+   "textures": "textures/blocks/arsenal/lisere_a_3"
+  },
+  "arsenal_lisere_r_3": {
+   "textures": "textures/blocks/arsenal/lisere_r_3"
+  },
+  "arsenal_soubassement_3": {
+   "textures": "textures/blocks/arsenal/soubassement_3"
+  },
+  "arsenal_dalle_3": {
+   "textures": "textures/blocks/arsenal/dalle_3"
+  },
+  "arsenal_dalle_lum_3": {
+   "textures": "textures/blocks/arsenal/dalle_lum_3"
+  },
+  "arsenal_plafond_3": {
+   "textures": "textures/blocks/arsenal/plafond_3"
+  },
+  "arsenal_plafond_lum_3": {
+   "textures": "textures/blocks/arsenal/plafond_lum_3"
+  },
+  "arsenal_plafond_rouge_3": {
+   "textures": "textures/blocks/arsenal/plafond_rouge_3"
+  },
+  "arsenal_plafond_ambre_3": {
+   "textures": "textures/blocks/arsenal/plafond_ambre_3"
+  },
+  "arsenal_porte_3": {
+   "textures": "textures/blocks/arsenal/porte_3"
+  },
+  "arsenal_vitre": {
+   "textures": "textures/blocks/arsenal/vitre"
+  },
+  "arsenal_grille": {
+   "textures": "textures/blocks/arsenal/grille"
+  },
+  "arsenal_baie_face": {
+   "textures": "textures/blocks/arsenal/baie_face"
+  },
+  "arsenal_baie_cote": {
+   "textures": "textures/blocks/arsenal/baie_cote"
+  },
+  "arsenal_caisse": {
+   "textures": "textures/blocks/arsenal/caisse"
+  },
+  "arsenal_casier": {
+   "textures": "textures/blocks/arsenal/casier"
+  },
+  "arsenal_metal": {
+   "textures": "textures/blocks/arsenal/metal"
+  },
+  "arsenal_sombre": {
+   "textures": "textures/blocks/arsenal/sombre"
+  },
+  "arsenal_perfo": {
+   "textures": "textures/blocks/arsenal/perfo"
+  },
+  "arsenal_poste_0": {
+   "textures": "textures/blocks/arsenal/poste_0"
+  },
+  "arsenal_poste_1": {
+   "textures": "textures/blocks/arsenal/poste_1"
+  },
+  "arsenal_poste_2": {
+   "textures": "textures/blocks/arsenal/poste_2"
+  },
+  "arsenal_poste_3": {
+   "textures": "textures/blocks/arsenal/poste_3"
+  },
+  "arsenal_poste_4": {
+   "textures": "textures/blocks/arsenal/poste_4"
+  },
+  "arsenal_poste_5": {
+   "textures": "textures/blocks/arsenal/poste_5"
+  },
+  "arsenal_poste_6": {
+   "textures": "textures/blocks/arsenal/poste_6"
+  },
+  "arsenal_poste_7": {
+   "textures": "textures/blocks/arsenal/poste_7"
+  },
+  "arsenal_clavier": {
+   "textures": "textures/blocks/arsenal/clavier"
+  },
+  "arsenal_garde": {
+   "textures": "textures/blocks/arsenal/garde"
+  },
+  "arsenal_camera_dome": {
+   "textures": "textures/blocks/arsenal/camera_dome"
+  },
+  "arsenal_conduit_rouge": {
+   "textures": "textures/blocks/arsenal/conduit_rouge"
+  },
+  "arsenal_temoin": {
+   "textures": "textures/blocks/arsenal/temoin"
+  }
+ }
+}

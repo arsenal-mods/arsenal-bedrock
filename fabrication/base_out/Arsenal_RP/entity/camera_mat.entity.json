@@ -1,0 +1,41 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "arsenal:camera_mat",
+   "materials": {
+    "default": "entity_alphatest",
+    "eclat": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/entity/arsenal/vol_cammat"
+   },
+   "geometry": {
+    "default": "geometry.arsenal.vol_cammat"
+   },
+   "animations": {
+    "vie": "animation.arsenal.entite.camera_mat"
+   },
+   "scripts": {
+    "animate": [
+     "vie"
+    ],
+    "scale": "2.2",
+    "pre_animation": [
+     "v.h=math.clamp((v.h??0.0)+(q.property('arsenal:haut')>0.5?0.75:-0.75)*q.delta_time,0.0,1.0);",
+     "v.h1=math.min(1.0,v.h*2.0);",
+     "v.h2=math.clamp(v.h*2.0-1.0,0.0,1.0);",
+     "v.cb=q.property('arsenal:cap');",
+     "v.y=v.y??v.cb;",
+     "v.y=v.y+(math.mod(v.cb-v.y+900.0,360.0)-180.0)*math.min(1.0,q.delta_time*6.0);",
+     "v.y=v.y>180.0?v.y-360.0:(v.y<-180.0?v.y+360.0:v.y);",
+     "v.x=v.x??0.0;",
+     "v.x=v.x+(q.property('arsenal:site')-v.x)*math.min(1.0,q.delta_time*6.0);"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.arsenal.camera_mat"
+   ]
+  }
+ }
+}

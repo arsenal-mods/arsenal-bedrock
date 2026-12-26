@@ -1,0 +1,1 @@
+{"format_version":"1.21.0","minecraft:recipe_shapeless":{"description":{"identifier":"arsenal:art_smerch"},"tags":["crafting_table"],"ingredients":[{"item":"arsenal:piece","count":6},{"item":"minecraft:iron_block","count":2}],"unlock":[{"item":"arsenal:piece"}],"result":{"item":"arsenal:art_smerch","count":1}}}

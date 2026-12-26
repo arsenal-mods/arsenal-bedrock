@@ -1,0 +1,36 @@
+{
+ "format_version": "1.21.0",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "arsenal:detonateur"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   "R",
+   "I",
+   "I"
+  ],
+  "key": {
+   "R": {
+    "item": "minecraft:redstone"
+   },
+   "I": {
+    "item": "minecraft:iron_ingot"
+   }
+  },
+  "unlock": [
+   {
+    "item": "minecraft:gunpowder"
+   },
+   {
+    "item": "minecraft:iron_ingot"
+   }
+  ],
+  "result": {
+   "item": "arsenal:detonateur",
+   "count": 1
+  }
+ }
+}

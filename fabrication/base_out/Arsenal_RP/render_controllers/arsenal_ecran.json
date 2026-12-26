@@ -1,0 +1,780 @@
+{
+ "format_version": "1.8.0",
+ "render_controllers": {
+  "controller.render.arsenal.ecran_radar": {
+   "geometry": "Geometry.default",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Texture.default"
+   ],
+   "part_visibility": [
+    {
+     "*": true
+    },
+    {
+     "s0*": "q.property('arsenal:c0')>=262144"
+    },
+    {
+     "s1*": "q.property('arsenal:c1')>=262144"
+    },
+    {
+     "s2*": "q.property('arsenal:c2')>=262144"
+    },
+    {
+     "s3*": "q.property('arsenal:c3')>=262144"
+    },
+    {
+     "s4*": "q.property('arsenal:c4')>=262144"
+    },
+    {
+     "s5*": "q.property('arsenal:c5')>=262144"
+    },
+    {
+     "s6*": "q.property('arsenal:c6')>=262144"
+    },
+    {
+     "s7*": "q.property('arsenal:c7')>=262144"
+    },
+    {
+     "s8*": "q.property('arsenal:c8')>=262144"
+    },
+    {
+     "s9*": "q.property('arsenal:c9')>=262144"
+    },
+    {
+     "s10*": "q.property('arsenal:c10')>=262144"
+    },
+    {
+     "s11*": "q.property('arsenal:c11')>=262144"
+    },
+    {
+     "s12*": "q.property('arsenal:c12')>=262144"
+    },
+    {
+     "s13*": "q.property('arsenal:c13')>=262144"
+    },
+    {
+     "s14*": "q.property('arsenal:c14')>=262144"
+    },
+    {
+     "s15*": "q.property('arsenal:c15')>=262144"
+    },
+    {
+     "s16*": "q.property('arsenal:c16')>=262144"
+    },
+    {
+     "s17*": "q.property('arsenal:c17')>=262144"
+    },
+    {
+     "s18*": "q.property('arsenal:c18')>=262144"
+    },
+    {
+     "s19*": "q.property('arsenal:c19')>=262144"
+    },
+    {
+     "s20*": "q.property('arsenal:c20')>=262144"
+    },
+    {
+     "s21*": "q.property('arsenal:c21')>=262144"
+    },
+    {
+     "s22*": "q.property('arsenal:c22')>=262144"
+    },
+    {
+     "s23*": "q.property('arsenal:c23')>=262144"
+    },
+    {
+     "s24*": "q.property('arsenal:c24')>=262144"
+    },
+    {
+     "s25*": "q.property('arsenal:c25')>=262144"
+    },
+    {
+     "s0n": "(math.floor(q.property('arsenal:c0')/262144)>0&&math.floor(q.property('arsenal:c0')/262144)<4)||math.floor(q.property('arsenal:c0')/262144)==5"
+    },
+    {
+     "s1n": "(math.floor(q.property('arsenal:c1')/262144)>0&&math.floor(q.property('arsenal:c1')/262144)<4)||math.floor(q.property('arsenal:c1')/262144)==5"
+    },
+    {
+     "s2n": "(math.floor(q.property('arsenal:c2')/262144)>0&&math.floor(q.property('arsenal:c2')/262144)<4)||math.floor(q.property('arsenal:c2')/262144)==5"
+    },
+    {
+     "s3n": "(math.floor(q.property('arsenal:c3')/262144)>0&&math.floor(q.property('arsenal:c3')/262144)<4)||math.floor(q.property('arsenal:c3')/262144)==5"
+    },
+    {
+     "s4n": "(math.floor(q.property('arsenal:c4')/262144)>0&&math.floor(q.property('arsenal:c4')/262144)<4)||math.floor(q.property('arsenal:c4')/262144)==5"
+    },
+    {
+     "s5n": "(math.floor(q.property('arsenal:c5')/262144)>0&&math.floor(q.property('arsenal:c5')/262144)<4)||math.floor(q.property('arsenal:c5')/262144)==5"
+    },
+    {
+     "s6n": "(math.floor(q.property('arsenal:c6')/262144)>0&&math.floor(q.property('arsenal:c6')/262144)<4)||math.floor(q.property('arsenal:c6')/262144)==5"
+    },
+    {
+     "s7n": "(math.floor(q.property('arsenal:c7')/262144)>0&&math.floor(q.property('arsenal:c7')/262144)<4)||math.floor(q.property('arsenal:c7')/262144)==5"
+    },
+    {
+     "s8n": "(math.floor(q.property('arsenal:c8')/262144)>0&&math.floor(q.property('arsenal:c8')/262144)<4)||math.floor(q.property('arsenal:c8')/262144)==5"
+    },
+    {
+     "s9n": "(math.floor(q.property('arsenal:c9')/262144)>0&&math.floor(q.property('arsenal:c9')/262144)<4)||math.floor(q.property('arsenal:c9')/262144)==5"
+    },
+    {
+     "s10n": "(math.floor(q.property('arsenal:c10')/262144)>0&&math.floor(q.property('arsenal:c10')/262144)<4)||math.floor(q.property('arsenal:c10')/262144)==5"
+    },
+    {
+     "s11n": "(math.floor(q.property('arsenal:c11')/262144)>0&&math.floor(q.property('arsenal:c11')/262144)<4)||math.floor(q.property('arsenal:c11')/262144)==5"
+    },
+    {
+     "s12n": "(math.floor(q.property('arsenal:c12')/262144)>0&&math.floor(q.property('arsenal:c12')/262144)<4)||math.floor(q.property('arsenal:c12')/262144)==5"
+    },
+    {
+     "s13n": "(math.floor(q.property('arsenal:c13')/262144)>0&&math.floor(q.property('arsenal:c13')/262144)<4)||math.floor(q.property('arsenal:c13')/262144)==5"
+    },
+    {
+     "s14n": "(math.floor(q.property('arsenal:c14')/262144)>0&&math.floor(q.property('arsenal:c14')/262144)<4)||math.floor(q.property('arsenal:c14')/262144)==5"
+    },
+    {
+     "s15n": "(math.floor(q.property('arsenal:c15')/262144)>0&&math.floor(q.property('arsenal:c15')/262144)<4)||math.floor(q.property('arsenal:c15')/262144)==5"
+    },
+    {
+     "s16n": "(math.floor(q.property('arsenal:c16')/262144)>0&&math.floor(q.property('arsenal:c16')/262144)<4)||math.floor(q.property('arsenal:c16')/262144)==5"
+    },
+    {
+     "s17n": "(math.floor(q.property('arsenal:c17')/262144)>0&&math.floor(q.property('arsenal:c17')/262144)<4)||math.floor(q.property('arsenal:c17')/262144)==5"
+    },
+    {
+     "s18n": "(math.floor(q.property('arsenal:c18')/262144)>0&&math.floor(q.property('arsenal:c18')/262144)<4)||math.floor(q.property('arsenal:c18')/262144)==5"
+    },
+    {
+     "s19n": "(math.floor(q.property('arsenal:c19')/262144)>0&&math.floor(q.property('arsenal:c19')/262144)<4)||math.floor(q.property('arsenal:c19')/262144)==5"
+    },
+    {
+     "s20n": "(math.floor(q.property('arsenal:c20')/262144)>0&&math.floor(q.property('arsenal:c20')/262144)<4)||math.floor(q.property('arsenal:c20')/262144)==5"
+    },
+    {
+     "s21n": "(math.floor(q.property('arsenal:c21')/262144)>0&&math.floor(q.property('arsenal:c21')/262144)<4)||math.floor(q.property('arsenal:c21')/262144)==5"
+    },
+    {
+     "s22n": "(math.floor(q.property('arsenal:c22')/262144)>0&&math.floor(q.property('arsenal:c22')/262144)<4)||math.floor(q.property('arsenal:c22')/262144)==5"
+    },
+    {
+     "s23n": "(math.floor(q.property('arsenal:c23')/262144)>0&&math.floor(q.property('arsenal:c23')/262144)<4)||math.floor(q.property('arsenal:c23')/262144)==5"
+    },
+    {
+     "s24n": "(math.floor(q.property('arsenal:c24')/262144)>0&&math.floor(q.property('arsenal:c24')/262144)<4)||math.floor(q.property('arsenal:c24')/262144)==5"
+    },
+    {
+     "s25n": "(math.floor(q.property('arsenal:c25')/262144)>0&&math.floor(q.property('arsenal:c25')/262144)<4)||math.floor(q.property('arsenal:c25')/262144)==5"
+    },
+    {
+     "s0t1": "math.floor(q.property('arsenal:c0')/262144)==1"
+    },
+    {
+     "s0t2": "math.floor(q.property('arsenal:c0')/262144)==2"
+    },
+    {
+     "s0t3": "math.floor(q.property('arsenal:c0')/262144)==3"
+    },
+    {
+     "s0t4": "math.floor(q.property('arsenal:c0')/262144)==4"
+    },
+    {
+     "s0t5": "math.floor(q.property('arsenal:c0')/262144)==5"
+    },
+    {
+     "s0t6": "math.floor(q.property('arsenal:c0')/262144)==6"
+    },
+    {
+     "s0t7": "math.floor(q.property('arsenal:c0')/262144)==7"
+    },
+    {
+     "s1t1": "math.floor(q.property('arsenal:c1')/262144)==1"
+    },
+    {
+     "s1t2": "math.floor(q.property('arsenal:c1')/262144)==2"
+    },
+    {
+     "s1t3": "math.floor(q.property('arsenal:c1')/262144)==3"
+    },
+    {
+     "s1t4": "math.floor(q.property('arsenal:c1')/262144)==4"
+    },
+    {
+     "s1t5": "math.floor(q.property('arsenal:c1')/262144)==5"
+    },
+    {
+     "s1t6": "math.floor(q.property('arsenal:c1')/262144)==6"
+    },
+    {
+     "s1t7": "math.floor(q.property('arsenal:c1')/262144)==7"
+    },
+    {
+     "s2t1": "math.floor(q.property('arsenal:c2')/262144)==1"
+    },
+    {
+     "s2t2": "math.floor(q.property('arsenal:c2')/262144)==2"
+    },
+    {
+     "s2t3": "math.floor(q.property('arsenal:c2')/262144)==3"
+    },
+    {
+     "s2t4": "math.floor(q.property('arsenal:c2')/262144)==4"
+    },
+    {
+     "s2t5": "math.floor(q.property('arsenal:c2')/262144)==5"
+    },
+    {
+     "s2t6": "math.floor(q.property('arsenal:c2')/262144)==6"
+    },
+    {
+     "s2t7": "math.floor(q.property('arsenal:c2')/262144)==7"
+    },
+    {
+     "s3t1": "math.floor(q.property('arsenal:c3')/262144)==1"
+    },
+    {
+     "s3t2": "math.floor(q.property('arsenal:c3')/262144)==2"
+    },
+    {
+     "s3t3": "math.floor(q.property('arsenal:c3')/262144)==3"
+    },
+    {
+     "s3t4": "math.floor(q.property('arsenal:c3')/262144)==4"
+    },
+    {
+     "s3t5": "math.floor(q.property('arsenal:c3')/262144)==5"
+    },
+    {
+     "s3t6": "math.floor(q.property('arsenal:c3')/262144)==6"
+    },
+    {
+     "s3t7": "math.floor(q.property('arsenal:c3')/262144)==7"
+    },
+    {
+     "s4t1": "math.floor(q.property('arsenal:c4')/262144)==1"
+    },
+    {
+     "s4t2": "math.floor(q.property('arsenal:c4')/262144)==2"
+    },
+    {
+     "s4t3": "math.floor(q.property('arsenal:c4')/262144)==3"
+    },
+    {
+     "s4t4": "math.floor(q.property('arsenal:c4')/262144)==4"
+    },
+    {
+     "s4t5": "math.floor(q.property('arsenal:c4')/262144)==5"
+    },
+    {
+     "s4t6": "math.floor(q.property('arsenal:c4')/262144)==6"
+    },
+    {
+     "s4t7": "math.floor(q.property('arsenal:c4')/262144)==7"
+    },
+    {
+     "s5t1": "math.floor(q.property('arsenal:c5')/262144)==1"
+    },
+    {
+     "s5t2": "math.floor(q.property('arsenal:c5')/262144)==2"
+    },
+    {
+     "s5t3": "math.floor(q.property('arsenal:c5')/262144)==3"
+    },
+    {
+     "s5t4": "math.floor(q.property('arsenal:c5')/262144)==4"
+    },
+    {
+     "s5t5": "math.floor(q.property('arsenal:c5')/262144)==5"
+    },
+    {
+     "s5t6": "math.floor(q.property('arsenal:c5')/262144)==6"
+    },
+    {
+     "s5t7": "math.floor(q.property('arsenal:c5')/262144)==7"
+    },
+    {
+     "s6t1": "math.floor(q.property('arsenal:c6')/262144)==1"
+    },
+    {
+     "s6t2": "math.floor(q.property('arsenal:c6')/262144)==2"
+    },
+    {
+     "s6t3": "math.floor(q.property('arsenal:c6')/262144)==3"
+    },
+    {
+     "s6t4": "math.floor(q.property('arsenal:c6')/262144)==4"
+    },
+    {
+     "s6t5": "math.floor(q.property('arsenal:c6')/262144)==5"
+    },
+    {
+     "s6t6": "math.floor(q.property('arsenal:c6')/262144)==6"
+    },
+    {
+     "s6t7": "math.floor(q.property('arsenal:c6')/262144)==7"
+    },
+    {
+     "s7t1": "math.floor(q.property('arsenal:c7')/262144)==1"
+    },
+    {
+     "s7t2": "math.floor(q.property('arsenal:c7')/262144)==2"
+    },
+    {
+     "s7t3": "math.floor(q.property('arsenal:c7')/262144)==3"
+    },
+    {
+     "s7t4": "math.floor(q.property('arsenal:c7')/262144)==4"
+    },
+    {
+     "s7t5": "math.floor(q.property('arsenal:c7')/262144)==5"
+    },
+    {
+     "s7t6": "math.floor(q.property('arsenal:c7')/262144)==6"
+    },
+    {
+     "s7t7": "math.floor(q.property('arsenal:c7')/262144)==7"
+    },
+    {
+     "s8t1": "math.floor(q.property('arsenal:c8')/262144)==1"
+    },
+    {
+     "s8t2": "math.floor(q.property('arsenal:c8')/262144)==2"
+    },
+    {
+     "s8t3": "math.floor(q.property('arsenal:c8')/262144)==3"
+    },
+    {
+     "s8t4": "math.floor(q.property('arsenal:c8')/262144)==4"
+    },
+    {
+     "s8t5": "math.floor(q.property('arsenal:c8')/262144)==5"
+    },
+    {
+     "s8t6": "math.floor(q.property('arsenal:c8')/262144)==6"
+    },
+    {
+     "s8t7": "math.floor(q.property('arsenal:c8')/262144)==7"
+    },
+    {
+     "s9t1": "math.floor(q.property('arsenal:c9')/262144)==1"
+    },
+    {
+     "s9t2": "math.floor(q.property('arsenal:c9')/262144)==2"
+    },
+    {
+     "s9t3": "math.floor(q.property('arsenal:c9')/262144)==3"
+    },
+    {
+     "s9t4": "math.floor(q.property('arsenal:c9')/262144)==4"
+    },
+    {
+     "s9t5": "math.floor(q.property('arsenal:c9')/262144)==5"
+    },
+    {
+     "s9t6": "math.floor(q.property('arsenal:c9')/262144)==6"
+    },
+    {
+     "s9t7": "math.floor(q.property('arsenal:c9')/262144)==7"
+    },
+    {
+     "s10t1": "math.floor(q.property('arsenal:c10')/262144)==1"
+    },
+    {
+     "s10t2": "math.floor(q.property('arsenal:c10')/262144)==2"
+    },
+    {
+     "s10t3": "math.floor(q.property('arsenal:c10')/262144)==3"
+    },
+    {
+     "s10t4": "math.floor(q.property('arsenal:c10')/262144)==4"
+    },
+    {
+     "s10t5": "math.floor(q.property('arsenal:c10')/262144)==5"
+    },
+    {
+     "s10t6": "math.floor(q.property('arsenal:c10')/262144)==6"
+    },
+    {
+     "s10t7": "math.floor(q.property('arsenal:c10')/262144)==7"
+    },
+    {
+     "s11t1": "math.floor(q.property('arsenal:c11')/262144)==1"
+    },
+    {
+     "s11t2": "math.floor(q.property('arsenal:c11')/262144)==2"
+    },
+    {
+     "s11t3": "math.floor(q.property('arsenal:c11')/262144)==3"
+    },
+    {
+     "s11t4": "math.floor(q.property('arsenal:c11')/262144)==4"
+    },
+    {
+     "s11t5": "math.floor(q.property('arsenal:c11')/262144)==5"
+    },
+    {
+     "s11t6": "math.floor(q.property('arsenal:c11')/262144)==6"
+    },
+    {
+     "s11t7": "math.floor(q.property('arsenal:c11')/262144)==7"
+    },
+    {
+     "s12t1": "math.floor(q.property('arsenal:c12')/262144)==1"
+    },
+    {
+     "s12t2": "math.floor(q.property('arsenal:c12')/262144)==2"
+    },
+    {
+     "s12t3": "math.floor(q.property('arsenal:c12')/262144)==3"
+    },
+    {
+     "s12t4": "math.floor(q.property('arsenal:c12')/262144)==4"
+    },
+    {
+     "s12t5": "math.floor(q.property('arsenal:c12')/262144)==5"
+    },
+    {
+     "s12t6": "math.floor(q.property('arsenal:c12')/262144)==6"
+    },
+    {
+     "s12t7": "math.floor(q.property('arsenal:c12')/262144)==7"
+    },
+    {
+     "s13t1": "math.floor(q.property('arsenal:c13')/262144)==1"
+    },
+    {
+     "s13t2": "math.floor(q.property('arsenal:c13')/262144)==2"
+    },
+    {
+     "s13t3": "math.floor(q.property('arsenal:c13')/262144)==3"
+    },
+    {
+     "s13t4": "math.floor(q.property('arsenal:c13')/262144)==4"
+    },
+    {
+     "s13t5": "math.floor(q.property('arsenal:c13')/262144)==5"
+    },
+    {
+     "s13t6": "math.floor(q.property('arsenal:c13')/262144)==6"
+    },
+    {
+     "s13t7": "math.floor(q.property('arsenal:c13')/262144)==7"
+    },
+    {
+     "s14t1": "math.floor(q.property('arsenal:c14')/262144)==1"
+    },
+    {
+     "s14t2": "math.floor(q.property('arsenal:c14')/262144)==2"
+    },
+    {
+     "s14t3": "math.floor(q.property('arsenal:c14')/262144)==3"
+    },
+    {
+     "s14t4": "math.floor(q.property('arsenal:c14')/262144)==4"
+    },
+    {
+     "s14t5": "math.floor(q.property('arsenal:c14')/262144)==5"
+    },
+    {
+     "s14t6": "math.floor(q.property('arsenal:c14')/262144)==6"
+    },
+    {
+     "s14t7": "math.floor(q.property('arsenal:c14')/262144)==7"
+    },
+    {
+     "s15t1": "math.floor(q.property('arsenal:c15')/262144)==1"
+    },
+    {
+     "s15t2": "math.floor(q.property('arsenal:c15')/262144)==2"
+    },
+    {
+     "s15t3": "math.floor(q.property('arsenal:c15')/262144)==3"
+    },
+    {
+     "s15t4": "math.floor(q.property('arsenal:c15')/262144)==4"
+    },
+    {
+     "s15t5": "math.floor(q.property('arsenal:c15')/262144)==5"
+    },
+    {
+     "s15t6": "math.floor(q.property('arsenal:c15')/262144)==6"
+    },
+    {
+     "s15t7": "math.floor(q.property('arsenal:c15')/262144)==7"
+    },
+    {
+     "s16t1": "math.floor(q.property('arsenal:c16')/262144)==1"
+    },
+    {
+     "s16t2": "math.floor(q.property('arsenal:c16')/262144)==2"
+    },
+    {
+     "s16t3": "math.floor(q.property('arsenal:c16')/262144)==3"
+    },
+    {
+     "s16t4": "math.floor(q.property('arsenal:c16')/262144)==4"
+    },
+    {
+     "s16t5": "math.floor(q.property('arsenal:c16')/262144)==5"
+    },
+    {
+     "s16t6": "math.floor(q.property('arsenal:c16')/262144)==6"
+    },
+    {
+     "s16t7": "math.floor(q.property('arsenal:c16')/262144)==7"
+    },
+    {
+     "s17t1": "math.floor(q.property('arsenal:c17')/262144)==1"
+    },
+    {
+     "s17t2": "math.floor(q.property('arsenal:c17')/262144)==2"
+    },
+    {
+     "s17t3": "math.floor(q.property('arsenal:c17')/262144)==3"
+    },
+    {
+     "s17t4": "math.floor(q.property('arsenal:c17')/262144)==4"
+    },
+    {
+     "s17t5": "math.floor(q.property('arsenal:c17')/262144)==5"
+    },
+    {
+     "s17t6": "math.floor(q.property('arsenal:c17')/262144)==6"
+    },
+    {
+     "s17t7": "math.floor(q.property('arsenal:c17')/262144)==7"
+    },
+    {
+     "s18t1": "math.floor(q.property('arsenal:c18')/262144)==1"
+    },
+    {
+     "s18t2": "math.floor(q.property('arsenal:c18')/262144)==2"
+    },
+    {
+     "s18t3": "math.floor(q.property('arsenal:c18')/262144)==3"
+    },
+    {
+     "s18t4": "math.floor(q.property('arsenal:c18')/262144)==4"
+    },
+    {
+     "s18t5": "math.floor(q.property('arsenal:c18')/262144)==5"
+    },
+    {
+     "s18t6": "math.floor(q.property('arsenal:c18')/262144)==6"
+    },
+    {
+     "s18t7": "math.floor(q.property('arsenal:c18')/262144)==7"
+    },
+    {
+     "s19t1": "math.floor(q.property('arsenal:c19')/262144)==1"
+    },
+    {
+     "s19t2": "math.floor(q.property('arsenal:c19')/262144)==2"
+    },
+    {
+     "s19t3": "math.floor(q.property('arsenal:c19')/262144)==3"
+    },
+    {
+     "s19t4": "math.floor(q.property('arsenal:c19')/262144)==4"
+    },
+    {
+     "s19t5": "math.floor(q.property('arsenal:c19')/262144)==5"
+    },
+    {
+     "s19t6": "math.floor(q.property('arsenal:c19')/262144)==6"
+    },
+    {
+     "s19t7": "math.floor(q.property('arsenal:c19')/262144)==7"
+    },
+    {
+     "s20t1": "math.floor(q.property('arsenal:c20')/262144)==1"
+    },
+    {
+     "s20t2": "math.floor(q.property('arsenal:c20')/262144)==2"
+    },
+    {
+     "s20t3": "math.floor(q.property('arsenal:c20')/262144)==3"
+    },
+    {
+     "s20t4": "math.floor(q.property('arsenal:c20')/262144)==4"
+    },
+    {
+     "s20t5": "math.floor(q.property('arsenal:c20')/262144)==5"
+    },
+    {
+     "s20t6": "math.floor(q.property('arsenal:c20')/262144)==6"
+    },
+    {
+     "s20t7": "math.floor(q.property('arsenal:c20')/262144)==7"
+    },
+    {
+     "s21t1": "math.floor(q.property('arsenal:c21')/262144)==1"
+    },
+    {
+     "s21t2": "math.floor(q.property('arsenal:c21')/262144)==2"
+    },
+    {
+     "s21t3": "math.floor(q.property('arsenal:c21')/262144)==3"
+    },
+    {
+     "s21t4": "math.floor(q.property('arsenal:c21')/262144)==4"
+    },
+    {
+     "s21t5": "math.floor(q.property('arsenal:c21')/262144)==5"
+    },
+    {
+     "s21t6": "math.floor(q.property('arsenal:c21')/262144)==6"
+    },
+    {
+     "s21t7": "math.floor(q.property('arsenal:c21')/262144)==7"
+    },
+    {
+     "s22t1": "math.floor(q.property('arsenal:c22')/262144)==1"
+    },
+    {
+     "s22t2": "math.floor(q.property('arsenal:c22')/262144)==2"
+    },
+    {
+     "s22t3": "math.floor(q.property('arsenal:c22')/262144)==3"
+    },
+    {
+     "s22t4": "math.floor(q.property('arsenal:c22')/262144)==4"
+    },
+    {
+     "s22t5": "math.floor(q.property('arsenal:c22')/262144)==5"
+    },
+    {
+     "s22t6": "math.floor(q.property('arsenal:c22')/262144)==6"
+    },
+    {
+     "s22t7": "math.floor(q.property('arsenal:c22')/262144)==7"
+    },
+    {
+     "s23t1": "math.floor(q.property('arsenal:c23')/262144)==1"
+    },
+    {
+     "s23t2": "math.floor(q.property('arsenal:c23')/262144)==2"
+    },
+    {
+     "s23t3": "math.floor(q.property('arsenal:c23')/262144)==3"
+    },
+    {
+     "s23t4": "math.floor(q.property('arsenal:c23')/262144)==4"
+    },
+    {
+     "s23t5": "math.floor(q.property('arsenal:c23')/262144)==5"
+    },
+    {
+     "s23t6": "math.floor(q.property('arsenal:c23')/262144)==6"
+    },
+    {
+     "s23t7": "math.floor(q.property('arsenal:c23')/262144)==7"
+    },
+    {
+     "s24t1": "math.floor(q.property('arsenal:c24')/262144)==1"
+    },
+    {
+     "s24t2": "math.floor(q.property('arsenal:c24')/262144)==2"
+    },
+    {
+     "s24t3": "math.floor(q.property('arsenal:c24')/262144)==3"
+    },
+    {
+     "s24t4": "math.floor(q.property('arsenal:c24')/262144)==4"
+    },
+    {
+     "s24t5": "math.floor(q.property('arsenal:c24')/262144)==5"
+    },
+    {
+     "s24t6": "math.floor(q.property('arsenal:c24')/262144)==6"
+    },
+    {
+     "s24t7": "math.floor(q.property('arsenal:c24')/262144)==7"
+    },
+    {
+     "s25t1": "math.floor(q.property('arsenal:c25')/262144)==1"
+    },
+    {
+     "s25t2": "math.floor(q.property('arsenal:c25')/262144)==2"
+    },
+    {
+     "s25t3": "math.floor(q.property('arsenal:c25')/262144)==3"
+    },
+    {
+     "s25t4": "math.floor(q.property('arsenal:c25')/262144)==4"
+    },
+    {
+     "s25t5": "math.floor(q.property('arsenal:c25')/262144)==5"
+    },
+    {
+     "s25t6": "math.floor(q.property('arsenal:c25')/262144)==6"
+    },
+    {
+     "s25t7": "math.floor(q.property('arsenal:c25')/262144)==7"
+    },
+    {
+     "p0": "math.mod(math.floor(q.property('arsenal:etat')/1),4)==0"
+    },
+    {
+     "p1": "math.mod(math.floor(q.property('arsenal:etat')/1),4)==1"
+    },
+    {
+     "p2": "math.mod(math.floor(q.property('arsenal:etat')/1),4)==2"
+    },
+    {
+     "p3": "math.mod(math.floor(q.property('arsenal:etat')/1),4)==3"
+    },
+    {
+     "m0": "math.mod(math.floor(q.property('arsenal:etat')/4),2)<1"
+    },
+    {
+     "m1": "math.mod(math.floor(q.property('arsenal:etat')/4),2)>0"
+    },
+    {
+     "h0": "math.mod(math.floor(q.property('arsenal:etat')/8),8)==1"
+    },
+    {
+     "h1": "math.mod(math.floor(q.property('arsenal:etat')/8),8)==2"
+    },
+    {
+     "h2": "math.mod(math.floor(q.property('arsenal:etat')/8),8)==3"
+    },
+    {
+     "h3": "math.mod(math.floor(q.property('arsenal:etat')/8),8)==4"
+    },
+    {
+     "h4": "math.mod(math.floor(q.property('arsenal:etat')/8),8)==5"
+    },
+    {
+     "h5": "math.mod(math.floor(q.property('arsenal:etat')/8),8)==6"
+    },
+    {
+     "h6": "math.mod(math.floor(q.property('arsenal:etat')/8),8)==7"
+    },
+    {
+     "al": "math.mod(math.floor(q.property('arsenal:etat')/64),2)>0"
+    },
+    {
+     "l0": "math.mod(math.floor(q.property('arsenal:etat')/128),4)==0"
+    },
+    {
+     "l1": "math.mod(math.floor(q.property('arsenal:etat')/128),4)==1"
+    },
+    {
+     "l2": "math.mod(math.floor(q.property('arsenal:etat')/128),4)==2"
+    },
+    {
+     "cur": "math.mod(math.floor(q.property('arsenal:etat')/512),2)<1"
+    },
+    {
+     "ver": "q.property('arsenal:verrou')>=16384"
+    }
+   ]
+  }
+ }
+}

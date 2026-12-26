@@ -1,0 +1,45 @@
+{
+ "format_version": "1.8.0",
+ "render_controllers": {
+  "controller.render.arsenal.canon_em": {
+   "geometry": "Geometry.default",
+   "materials": [
+    {
+     "*": "Material.default"
+    },
+    {
+     "lampe_*": "Material.eclat"
+    }
+   ],
+   "textures": [
+    "Texture.default"
+   ],
+   "part_visibility": [
+    {
+     "*": true
+    },
+    {
+     "lampe_c0": "(v.et>1.5&&v.ch>0.000&&(v.ch<0.98||math.mod(q.life_time,0.12)<0.08))||(v.et<1.5&&v.et>0.5&&0<1)"
+    },
+    {
+     "lampe_c1": "(v.et>1.5&&v.ch>0.167&&(v.ch<0.98||math.mod(q.life_time,0.12)<0.08))||(v.et<1.5&&v.et>0.5&&1<1)"
+    },
+    {
+     "lampe_c2": "(v.et>1.5&&v.ch>0.333&&(v.ch<0.98||math.mod(q.life_time,0.12)<0.08))||(v.et<1.5&&v.et>0.5&&2<1)"
+    },
+    {
+     "lampe_c3": "(v.et>1.5&&v.ch>0.500&&(v.ch<0.98||math.mod(q.life_time,0.12)<0.08))||(v.et<1.5&&v.et>0.5&&3<1)"
+    },
+    {
+     "lampe_c4": "(v.et>1.5&&v.ch>0.667&&(v.ch<0.98||math.mod(q.life_time,0.12)<0.08))||(v.et<1.5&&v.et>0.5&&4<1)"
+    },
+    {
+     "lampe_c5": "(v.et>1.5&&v.ch>0.833&&(v.ch<0.98||math.mod(q.life_time,0.12)<0.08))||(v.et<1.5&&v.et>0.5&&5<1)"
+    },
+    {
+     "lampe_f": "v.k>0.35"
+    }
+   ]
+  }
+ }
+}

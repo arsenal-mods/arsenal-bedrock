@@ -1,0 +1,1 @@
+{"format_version":"1.8.0","render_controllers":{"controller.render.arsenal.module_pose":{"geometry":"Geometry.default","materials":[{"*":"Material.default"},{"lampe":"Material.eclat"}],"textures":["Texture.default"],"part_visibility":[{"*":true}]}}}

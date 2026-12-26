@@ -1,0 +1,399 @@
+{
+ "format_version": "1.8.0",
+ "render_controllers": {
+  "controller.render.arsenal.relais": {
+   "geometry": "Geometry.default",
+   "materials": [
+    {
+     "*": "Material.default"
+    },
+    {
+     "lampe_*": "Material.eclat"
+    }
+   ],
+   "textures": [
+    "Texture.default"
+   ],
+   "part_visibility": [
+    {
+     "*": true
+    },
+    {
+     "lampe_e0": "q.property('arsenal:equipe')==0"
+    },
+    {
+     "lampe_e1": "q.property('arsenal:equipe')==1"
+    },
+    {
+     "lampe_e2": "q.property('arsenal:equipe')==2"
+    },
+    {
+     "lampe_e3": "q.property('arsenal:equipe')==3"
+    },
+    {
+     "lampe_e4": "q.property('arsenal:equipe')==4"
+    },
+    {
+     "lampe_s0c0": "(0<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==0"
+    },
+    {
+     "lampe_s0c1": "(0<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==1"
+    },
+    {
+     "lampe_s0c2": "(0<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==2"
+    },
+    {
+     "lampe_s0c3": "(0<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==3"
+    },
+    {
+     "lampe_s0c4": "(0<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==4"
+    },
+    {
+     "lampe_s1c0": "(1<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==0"
+    },
+    {
+     "lampe_s1c1": "(1<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==1"
+    },
+    {
+     "lampe_s1c2": "(1<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==2"
+    },
+    {
+     "lampe_s1c3": "(1<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==3"
+    },
+    {
+     "lampe_s1c4": "(1<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==4"
+    },
+    {
+     "lampe_s2c0": "(2<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==0"
+    },
+    {
+     "lampe_s2c1": "(2<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==1"
+    },
+    {
+     "lampe_s2c2": "(2<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==2"
+    },
+    {
+     "lampe_s2c3": "(2<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==3"
+    },
+    {
+     "lampe_s2c4": "(2<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==4"
+    },
+    {
+     "lampe_s3c0": "(3<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==0"
+    },
+    {
+     "lampe_s3c1": "(3<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==1"
+    },
+    {
+     "lampe_s3c2": "(3<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==2"
+    },
+    {
+     "lampe_s3c3": "(3<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==3"
+    },
+    {
+     "lampe_s3c4": "(3<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==4"
+    },
+    {
+     "lampe_s4c0": "(4<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==0"
+    },
+    {
+     "lampe_s4c1": "(4<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==1"
+    },
+    {
+     "lampe_s4c2": "(4<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==2"
+    },
+    {
+     "lampe_s4c3": "(4<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==3"
+    },
+    {
+     "lampe_s4c4": "(4<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==4"
+    },
+    {
+     "lampe_s5c0": "(5<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==0"
+    },
+    {
+     "lampe_s5c1": "(5<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==1"
+    },
+    {
+     "lampe_s5c2": "(5<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==2"
+    },
+    {
+     "lampe_s5c3": "(5<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==3"
+    },
+    {
+     "lampe_s5c4": "(5<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==4"
+    },
+    {
+     "lampe_s6c0": "(6<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==0"
+    },
+    {
+     "lampe_s6c1": "(6<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==1"
+    },
+    {
+     "lampe_s6c2": "(6<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==2"
+    },
+    {
+     "lampe_s6c3": "(6<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==3"
+    },
+    {
+     "lampe_s6c4": "(6<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==4"
+    },
+    {
+     "lampe_s7c0": "(7<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==0"
+    },
+    {
+     "lampe_s7c1": "(7<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==1"
+    },
+    {
+     "lampe_s7c2": "(7<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==2"
+    },
+    {
+     "lampe_s7c3": "(7<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==3"
+    },
+    {
+     "lampe_s7c4": "(7<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==4"
+    },
+    {
+     "lampe_s8c0": "(8<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==0"
+    },
+    {
+     "lampe_s8c1": "(8<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==1"
+    },
+    {
+     "lampe_s8c2": "(8<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==2"
+    },
+    {
+     "lampe_s8c3": "(8<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==3"
+    },
+    {
+     "lampe_s8c4": "(8<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==4"
+    },
+    {
+     "lampe_s9c0": "(9<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==0"
+    },
+    {
+     "lampe_s9c1": "(9<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==1"
+    },
+    {
+     "lampe_s9c2": "(9<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==2"
+    },
+    {
+     "lampe_s9c3": "(9<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==3"
+    },
+    {
+     "lampe_s9c4": "(9<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==4"
+    },
+    {
+     "lampe_s10c0": "(10<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==0"
+    },
+    {
+     "lampe_s10c1": "(10<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==1"
+    },
+    {
+     "lampe_s10c2": "(10<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==2"
+    },
+    {
+     "lampe_s10c3": "(10<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==3"
+    },
+    {
+     "lampe_s10c4": "(10<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==4"
+    },
+    {
+     "lampe_s11c0": "(11<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==0"
+    },
+    {
+     "lampe_s11c1": "(11<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==1"
+    },
+    {
+     "lampe_s11c2": "(11<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==2"
+    },
+    {
+     "lampe_s11c3": "(11<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==3"
+    },
+    {
+     "lampe_s11c4": "(11<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==4"
+    },
+    {
+     "lampe_s12c0": "(12<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==0"
+    },
+    {
+     "lampe_s12c1": "(12<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==1"
+    },
+    {
+     "lampe_s12c2": "(12<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==2"
+    },
+    {
+     "lampe_s12c3": "(12<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==3"
+    },
+    {
+     "lampe_s12c4": "(12<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==4"
+    },
+    {
+     "lampe_s13c0": "(13<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==0"
+    },
+    {
+     "lampe_s13c1": "(13<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==1"
+    },
+    {
+     "lampe_s13c2": "(13<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==2"
+    },
+    {
+     "lampe_s13c3": "(13<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==3"
+    },
+    {
+     "lampe_s13c4": "(13<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==4"
+    },
+    {
+     "lampe_s14c0": "(14<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==0"
+    },
+    {
+     "lampe_s14c1": "(14<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==1"
+    },
+    {
+     "lampe_s14c2": "(14<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==2"
+    },
+    {
+     "lampe_s14c3": "(14<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==3"
+    },
+    {
+     "lampe_s14c4": "(14<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==4"
+    },
+    {
+     "lampe_s15c0": "(15<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==0"
+    },
+    {
+     "lampe_s15c1": "(15<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==1"
+    },
+    {
+     "lampe_s15c2": "(15<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==2"
+    },
+    {
+     "lampe_s15c3": "(15<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==3"
+    },
+    {
+     "lampe_s15c4": "(15<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==4"
+    },
+    {
+     "lampe_s16c0": "(16<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==0"
+    },
+    {
+     "lampe_s16c1": "(16<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==1"
+    },
+    {
+     "lampe_s16c2": "(16<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==2"
+    },
+    {
+     "lampe_s16c3": "(16<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==3"
+    },
+    {
+     "lampe_s16c4": "(16<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==4"
+    },
+    {
+     "lampe_s17c0": "(17<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==0"
+    },
+    {
+     "lampe_s17c1": "(17<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==1"
+    },
+    {
+     "lampe_s17c2": "(17<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==2"
+    },
+    {
+     "lampe_s17c3": "(17<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==3"
+    },
+    {
+     "lampe_s17c4": "(17<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==4"
+    },
+    {
+     "lampe_s18c0": "(18<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==0"
+    },
+    {
+     "lampe_s18c1": "(18<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==1"
+    },
+    {
+     "lampe_s18c2": "(18<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==2"
+    },
+    {
+     "lampe_s18c3": "(18<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==3"
+    },
+    {
+     "lampe_s18c4": "(18<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==4"
+    },
+    {
+     "lampe_s19c0": "(19<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==0"
+    },
+    {
+     "lampe_s19c1": "(19<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==1"
+    },
+    {
+     "lampe_s19c2": "(19<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==2"
+    },
+    {
+     "lampe_s19c3": "(19<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==3"
+    },
+    {
+     "lampe_s19c4": "(19<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==4"
+    },
+    {
+     "lampe_s20c0": "(20<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==0"
+    },
+    {
+     "lampe_s20c1": "(20<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==1"
+    },
+    {
+     "lampe_s20c2": "(20<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==2"
+    },
+    {
+     "lampe_s20c3": "(20<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==3"
+    },
+    {
+     "lampe_s20c4": "(20<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==4"
+    },
+    {
+     "lampe_s21c0": "(21<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==0"
+    },
+    {
+     "lampe_s21c1": "(21<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==1"
+    },
+    {
+     "lampe_s21c2": "(21<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==2"
+    },
+    {
+     "lampe_s21c3": "(21<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==3"
+    },
+    {
+     "lampe_s21c4": "(21<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==4"
+    },
+    {
+     "lampe_s22c0": "(22<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==0"
+    },
+    {
+     "lampe_s22c1": "(22<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==1"
+    },
+    {
+     "lampe_s22c2": "(22<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==2"
+    },
+    {
+     "lampe_s22c3": "(22<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==3"
+    },
+    {
+     "lampe_s22c4": "(22<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==4"
+    },
+    {
+     "lampe_s23c0": "(23<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==0"
+    },
+    {
+     "lampe_s23c1": "(23<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==1"
+    },
+    {
+     "lampe_s23c2": "(23<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==2"
+    },
+    {
+     "lampe_s23c3": "(23<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==3"
+    },
+    {
+     "lampe_s23c4": "(23<q.property('arsenal:jauge')?q.property('arsenal:prise'):q.property('arsenal:equipe'))==4"
+    }
+   ]
+  }
+ }
+}

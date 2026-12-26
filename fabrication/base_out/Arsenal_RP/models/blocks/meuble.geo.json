@@ -1,0 +1,361 @@
+{
+ "format_version": "1.21.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.arsenal.meuble",
+    "texture_width": 64,
+    "texture_height": 64,
+    "visible_bounds_width": 4,
+    "visible_bounds_height": 4,
+    "visible_bounds_offset": [
+     0,
+     0.75,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "n",
+     "pivot": [
+      0,
+      0,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -8,
+        0,
+        -3
+       ],
+       "size": [
+        16,
+        10,
+        10
+       ],
+       "uv": {
+        "north": {
+         "uv": [
+          0,
+          0
+         ],
+         "uv_size": [
+          32,
+          20
+         ],
+         "material_instance": "metal"
+        },
+        "south": {
+         "uv": [
+          0,
+          0
+         ],
+         "uv_size": [
+          32,
+          20
+         ],
+         "material_instance": "metal"
+        },
+        "east": {
+         "uv": [
+          0,
+          0
+         ],
+         "uv_size": [
+          20,
+          20
+         ],
+         "material_instance": "metal"
+        },
+        "west": {
+         "uv": [
+          0,
+          0
+         ],
+         "uv_size": [
+          20,
+          20
+         ],
+         "material_instance": "metal"
+        },
+        "up": {
+         "uv": [
+          0,
+          0
+         ],
+         "uv_size": [
+          32,
+          20
+         ],
+         "material_instance": "metal"
+        },
+        "down": {
+         "uv": [
+          0,
+          0
+         ],
+         "uv_size": [
+          32,
+          20
+         ],
+         "material_instance": "metal"
+        }
+       }
+      },
+      {
+       "origin": [
+        -8,
+        0,
+        -4
+       ],
+       "size": [
+        16,
+        2,
+        1
+       ],
+       "uv": {
+        "north": {
+         "uv": [
+          0,
+          0
+         ],
+         "uv_size": [
+          32,
+          4
+         ],
+         "material_instance": "sombre"
+        },
+        "south": {
+         "uv": [
+          0,
+          0
+         ],
+         "uv_size": [
+          32,
+          4
+         ],
+         "material_instance": "sombre"
+        },
+        "east": {
+         "uv": [
+          0,
+          0
+         ],
+         "uv_size": [
+          2,
+          4
+         ],
+         "material_instance": "sombre"
+        },
+        "west": {
+         "uv": [
+          0,
+          0
+         ],
+         "uv_size": [
+          2,
+          4
+         ],
+         "material_instance": "sombre"
+        },
+        "up": {
+         "uv": [
+          0,
+          0
+         ],
+         "uv_size": [
+          32,
+          2
+         ],
+         "material_instance": "sombre"
+        },
+        "down": {
+         "uv": [
+          0,
+          0
+         ],
+         "uv_size": [
+          32,
+          2
+         ],
+         "material_instance": "sombre"
+        }
+       }
+      },
+      {
+       "origin": [
+        -8,
+        9.6,
+        -8
+       ],
+       "size": [
+        16,
+        1.4,
+        9
+       ],
+       "uv": {
+        "up": {
+         "uv": [
+          0,
+          0
+         ],
+         "uv_size": [
+          46,
+          32
+         ],
+         "material_instance": "clavier"
+        },
+        "north": {
+         "uv": [
+          0,
+          0
+         ],
+         "uv_size": [
+          16,
+          4
+         ],
+         "material_instance": "sombre"
+        },
+        "south": {
+         "uv": [
+          0,
+          0
+         ],
+         "uv_size": [
+          16,
+          4
+         ],
+         "material_instance": "sombre"
+        },
+        "east": {
+         "uv": [
+          0,
+          0
+         ],
+         "uv_size": [
+          16,
+          4
+         ],
+         "material_instance": "sombre"
+        },
+        "west": {
+         "uv": [
+          0,
+          0
+         ],
+         "uv_size": [
+          16,
+          4
+         ],
+         "material_instance": "sombre"
+        },
+        "down": {
+         "uv": [
+          0,
+          0
+         ],
+         "uv_size": [
+          16,
+          4
+         ],
+         "material_instance": "sombre"
+        }
+       },
+       "pivot": [
+        0,
+        10,
+        0
+       ],
+       "rotation": [
+        10,
+        0,
+        0
+       ]
+      },
+      {
+       "origin": [
+        -8,
+        10,
+        3
+       ],
+       "size": [
+        16,
+        2,
+        3
+       ],
+       "uv": {
+        "north": {
+         "uv": [
+          0,
+          0
+         ],
+         "uv_size": [
+          32,
+          4
+         ],
+         "material_instance": "metal"
+        },
+        "south": {
+         "uv": [
+          0,
+          0
+         ],
+         "uv_size": [
+          32,
+          4
+         ],
+         "material_instance": "metal"
+        },
+        "east": {
+         "uv": [
+          0,
+          0
+         ],
+         "uv_size": [
+          6,
+          4
+         ],
+         "material_instance": "metal"
+        },
+        "west": {
+         "uv": [
+          0,
+          0
+         ],
+         "uv_size": [
+          6,
+          4
+         ],
+         "material_instance": "metal"
+        },
+        "up": {
+         "uv": [
+          0,
+          0
+         ],
+         "uv_size": [
+          32,
+          6
+         ],
+         "material_instance": "metal"
+        },
+        "down": {
+         "uv": [
+          0,
+          0
+         ],
+         "uv_size": [
+          32,
+          6
+         ],
+         "material_instance": "metal"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

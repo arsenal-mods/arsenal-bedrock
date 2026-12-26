@@ -1,0 +1,42 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "arsenal:reacteur",
+   "materials": {
+    "default": "entity_alphatest",
+    "eclat": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/entity/arsenal/vol_reacteur"
+   },
+   "geometry": {
+    "default": "geometry.arsenal.vol_reacteur"
+   },
+   "animations": {
+    "vie": "animation.arsenal.entite.reacteur"
+   },
+   "scripts": {
+    "animate": [
+     "vie"
+    ],
+    "scale": "2.2",
+    "pre_animation": [
+     "v.et=q.property('arsenal:etat');",
+     "v.vie=v.et>2.5?0.0:1.0;",
+     "v.vt=v.et>1.5?900.0:(v.et>0.5?420.0:190.0);",
+     "v.an=math.mod((v.an??0.0)+q.delta_time*(v.et>2.5?6.0:(v.et>1.5?520.0:(v.et>0.5?230.0:110.0))),3600.0);",
+     "v.cc=q.property('arsenal:choc');",
+     "v.c0=v.c0??v.cc;",
+     "v.tf=(v.cc!=v.c0)?q.life_time:(v.tf??-9.0);",
+     "v.c0=v.cc;",
+     "v.fl=math.clamp(1.0-(q.life_time-v.tf)*2.0,0.0,1.0);",
+     "v.co=(v.et>1.5&&math.mod(q.life_time,0.8)<0.4)?3.0:((v.fl>0.4)?4.0:q.property('arsenal:theme'));"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.arsenal.reacteur"
+   ]
+  }
+ }
+}

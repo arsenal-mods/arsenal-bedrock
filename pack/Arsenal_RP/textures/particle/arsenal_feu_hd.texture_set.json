@@ -1,0 +1,11 @@
+{
+ "format_version": "1.16.100",
+ "minecraft:texture_set": {
+  "color": "arsenal_feu_hd",
+  "metalness_emissive_roughness": [
+   0,
+   230,
+   255
+  ]
+ }
+}

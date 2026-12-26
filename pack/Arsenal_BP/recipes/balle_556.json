@@ -1,0 +1,1 @@
+{"format_version":"1.21.0","minecraft:recipe_shaped":{"description":{"identifier":"arsenal:balle_556"},"tags":["crafting_table"],"pattern":["C","P","C"],"key":{"C":{"item":"minecraft:copper_ingot"},"P":{"item":"minecraft:gunpowder"}},"unlock":[{"item":"minecraft:gunpowder"},{"item":"minecraft:iron_ingot"}],"result":{"item":"arsenal:balle_556","count":32}}}

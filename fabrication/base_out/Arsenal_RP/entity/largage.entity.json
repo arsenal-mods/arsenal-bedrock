@@ -1,0 +1,33 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "arsenal:largage",
+   "materials": {
+    "default": "entity_alphatest",
+    "eclat": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/entity/arsenal/vol_largage"
+   },
+   "geometry": {
+    "default": "geometry.arsenal.vol_largage"
+   },
+   "animations": {
+    "vie": "animation.arsenal.entite.largage"
+   },
+   "scripts": {
+    "animate": [
+     "vie"
+    ],
+    "scale": "2.2",
+    "pre_animation": [
+     "v.to=math.clamp((v.to??0.2)+(q.property('arsenal:chute')>0.5?1.4:-1.6)*q.delta_time,0.0,1.0);"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.arsenal.largage"
+   ]
+  }
+ }
+}

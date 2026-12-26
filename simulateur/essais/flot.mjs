@@ -1,0 +1,8 @@
+// écoulement simplifié de Bedrock : une case toutes les 5 ticks, 7 cases de portée, deux sources voisines en recréent une
+export function eau(S,world){const {gi,si,AIR,PAL}=S.raw;const L=new Map();let file=new Set();const K=(x,y,z)=>x+','+y+','+z,V=[[1,0,0],[-1,0,0],[0,0,1],[0,0,-1]];let W;const wid=()=>W??=(()=>{const b=PAL.findIndex(p=>p.typeId==='minecraft:water');return b})();
+const estEau=i=>PAL[i]?.typeId==='minecraft:water',vide=i=>i===AIR.i||/short_grass|tall_grass|fern|light_block|snow_layer/.test(PAL[i]?.typeId??'');let moi=false;
+const reveil=(x,y,z)=>{file.add(K(x,y,z));for(const v of V)file.add(K(x+v[0],y,z+v[2]));file.add(K(x,y-1,z));file.add(K(x,y+1,z))};
+globalThis.EC=(x,y,z,i)=>{if(!moi){const k=K(x,y,z);if(estEau(i))L.set(k,0);else L.delete(k)}reveil(x,y,z)};
+const niv=(x,y,z)=>{const i=gi(x,y,z);return estEau(i)?(L.get(K(x,y,z))??0):-1};let n=0;
+return{pas(){if(++n%5)return 0;const f=[...file];file=new Set();const ch=[];for(const k of f){const [x,y,z]=k.split(',').map(Number);const i=gi(x,y,z),e=estEau(i);if(!e&&!vide(i))continue;const l=e?niv(x,y,z):-1;if(l===0)continue;let but=99,src=0;const h=niv(x,y+1,z);if(h>=0)but=1;for(const v of V){const m=niv(x+v[0],y,z+v[2]);if(m<0)continue;if(m===0)src++;const b=gi(x+v[0],y-1,z+v[2]);const appui=!vide(b)&&!(estEau(b)&&niv(x+v[0],y-1,z+v[2])>0);if(appui||m===0)but=Math.min(but,m+1)}const sous=gi(x,y-1,z);if(src>=2&&(!vide(sous)&&!(estEau(sous)&&niv(x,y-1,z)>0)))but=0;if(but>7)but=-1;if(but!==l)ch.push([x,y,z,k,but])}
+moi=true;for(const [x,y,z,k,b] of ch){if(b<0){L.delete(k);si(x,y,z,AIR.i)}else{L.set(k,b);const avant=estEau(gi(x,y,z));if(!avant)si(x,y,z,wid());else reveil(x,y,z)}}moi=false;return ch.length},niv,taille:()=>L.size}}

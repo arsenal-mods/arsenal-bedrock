@@ -1,0 +1,22 @@
+{
+ "format_version": "1.21.100",
+ "minecraft:item": {
+  "description": {
+   "identifier": "arsenal:dca",
+   "menu_category": {
+    "category": "equipment"
+   }
+  },
+  "components": {
+   "minecraft:icon": "arsenal_dca",
+   "minecraft:max_stack_size": 16,
+   "minecraft:display_name": {
+    "value": "item.arsenal:dca"
+   },
+   "minecraft:block_placer": {
+    "block": "arsenal:dca",
+    "replace_block_item": true
+   }
+  }
+ }
+}

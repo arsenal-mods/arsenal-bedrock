@@ -1,0 +1,127 @@
+{
+ "arsenal:silo": {
+  "sound": "metal"
+ },
+ "arsenal:camion_zircon": {
+  "sound": "metal"
+ },
+ "arsenal:camion_lourd": {
+  "sound": "metal"
+ },
+ "arsenal:borne": {
+  "sound": "metal"
+ },
+ "arsenal:calage": {
+  "sound": "metal"
+ },
+ "arsenal:filet": {
+  "sound": "cloth"
+ },
+ "arsenal:centre": {
+  "sound": "metal"
+ },
+ "arsenal:radar": {
+  "sound": "metal"
+ },
+ "arsenal:ciws": {
+  "sound": "metal"
+ },
+ "arsenal:lrm": {
+  "sound": "metal"
+ },
+ "arsenal:lanceur": {
+  "sound": "metal"
+ },
+ "arsenal:dca": {
+  "sound": "metal"
+ },
+ "format_version": [
+  1,
+  1,
+  0
+ ],
+ "arsenal:c4_bloc": {
+  "sound": "cloth"
+ },
+ "arsenal:etabli": {
+  "sound": "metal"
+ },
+ "arsenal:panneau": {
+  "sound": "metal"
+ },
+ "arsenal:lisere": {
+  "sound": "metal"
+ },
+ "arsenal:lisere_a": {
+  "sound": "metal"
+ },
+ "arsenal:lisere_r": {
+  "sound": "metal"
+ },
+ "arsenal:soubassement": {
+  "sound": "metal"
+ },
+ "arsenal:dalle": {
+  "sound": "metal"
+ },
+ "arsenal:dalle_lum": {
+  "sound": "metal"
+ },
+ "arsenal:plafond": {
+  "sound": "metal"
+ },
+ "arsenal:plafond_lum": {
+  "sound": "metal"
+ },
+ "arsenal:plafond_rouge": {
+  "sound": "metal"
+ },
+ "arsenal:plafond_ambre": {
+  "sound": "metal"
+ },
+ "arsenal:porte": {
+  "sound": "metal"
+ },
+ "arsenal:vitre": {
+  "sound": "glass"
+ },
+ "arsenal:grille": {
+  "sound": "metal"
+ },
+ "arsenal:caisse": {
+  "sound": "metal"
+ },
+ "arsenal:baie": {
+  "sound": "metal"
+ },
+ "arsenal:casier": {
+  "sound": "metal"
+ },
+ "arsenal:pupitre": {
+  "sound": "metal"
+ },
+ "arsenal:meuble": {
+  "sound": "metal"
+ },
+ "arsenal:garde": {
+  "sound": "glass"
+ },
+ "arsenal:ratelier": {
+  "sound": "metal"
+ },
+ "arsenal:conduite": {
+  "sound": "metal"
+ },
+ "arsenal:camera": {
+  "sound": "metal"
+ },
+ "arsenal:table_holo": {
+  "sound": "metal"
+ },
+ "arsenal:reacteur": {
+  "sound": "metal"
+ },
+ "arsenal:organe": {
+  "sound": "metal"
+ }
+}

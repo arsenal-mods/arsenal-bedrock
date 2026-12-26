@@ -1,0 +1,39 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "arsenal:cable_pose",
+   "materials": {
+    "default": "entity_alphatest",
+    "eclat": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/entity/arsenal/cable_pose"
+   },
+   "geometry": {
+    "default": "geometry.arsenal.cable_pose"
+   },
+   "animations": {
+    "vie": "animation.arsenal.entite.cable_pose"
+   },
+   "scripts": {
+    "animate": [
+     "vie"
+    ],
+    "scale": "1",
+    "pre_animation": [
+     "v.dx=q.property('arsenal:dx');",
+     "v.dy=q.property('arsenal:dy');",
+     "v.dz=q.property('arsenal:dz');",
+     "v.D=math.max(0.1,math.sqrt(v.dx*v.dx+v.dz*v.dz));",
+     "v.sg=math.min(2.6,v.D*0.06);",
+     "v.yw=math.atan2(-v.dx,v.dz);",
+     "v.hs_=v.D/12.0;"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.arsenal.cable_pose"
+   ]
+  }
+ }
+}

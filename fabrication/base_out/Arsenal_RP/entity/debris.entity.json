@@ -1,0 +1,36 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "arsenal:debris",
+   "materials": {
+    "default": "entity_alphatest"
+   },
+   "textures": {
+    "default": "textures/entity/arsenal/vol_debris"
+   },
+   "geometry": {
+    "default": "geometry.arsenal.vol_debris"
+   },
+   "animations": {
+    "vie": "animation.arsenal.entite.debris"
+   },
+   "scripts": {
+    "animate": [
+     "vie"
+    ],
+    "scale": "1",
+    "pre_animation": [
+     "v.p=q.property('arsenal:sol');",
+     "v.r1=v.r1??math.random(0.0,360.0);",
+     "v.r2=v.r2??math.random(-16.0,16.0);",
+     "v.r3=v.r3??math.random(280.0,620.0);",
+     "v.g=math.clamp((v.g??1.0)+(v.p>1.5?-1.0:1.0)*q.delta_time*0.8,0.0,1.0)*(0.7+1.0*q.property('arsenal:grand'));"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.arsenal.debris"
+   ]
+  }
+ }
+}

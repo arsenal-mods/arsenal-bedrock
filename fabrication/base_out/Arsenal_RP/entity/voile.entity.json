@@ -1,0 +1,33 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "arsenal:voile",
+   "materials": {
+    "default": "entity_alphatest",
+    "eclat": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/entity/arsenal/vol_voile"
+   },
+   "geometry": {
+    "default": "geometry.arsenal.vol_voile"
+   },
+   "animations": {
+    "vie": "animation.arsenal.entite.voile"
+   },
+   "scripts": {
+    "animate": [
+     "vie"
+    ],
+    "scale": "2.2",
+    "pre_animation": [
+     "v.to=math.min(1.0,q.life_time*1.6);"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.arsenal.voile"
+   ]
+  }
+ }
+}

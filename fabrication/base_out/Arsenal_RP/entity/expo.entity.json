@@ -1,0 +1,86 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "arsenal:expo",
+   "materials": {
+    "default": "entity_alphatest",
+    "eclat": "entity_emissive_alpha"
+   },
+   "textures": {
+    "pistolet": "textures/entity/arsenal/pistolet",
+    "smg": "textures/entity/arsenal/smg",
+    "fusil_assaut": "textures/entity/arsenal/fusil_assaut",
+    "mitrailleuse": "textures/entity/arsenal/mitrailleuse",
+    "minigun": "textures/entity/arsenal/minigun",
+    "pompe_auto": "textures/entity/arsenal/pompe_auto",
+    "sniper": "textures/entity/arsenal/sniper",
+    "lance_roquettes": "textures/entity/arsenal/lance_roquettes",
+    "lance_missiles": "textures/entity/arsenal/lance_missiles",
+    "lance_grenades": "textures/entity/arsenal/lance_grenades",
+    "dmr": "textures/entity/arsenal/dmr",
+    "antimateriel": "textures/entity/arsenal/antimateriel",
+    "lance_flammes": "textures/entity/arsenal/lance_flammes",
+    "antidrone": "textures/entity/arsenal/antidrone",
+    "mortier": "textures/entity/arsenal/mortier"
+   },
+   "geometry": {
+    "pistolet": "geometry.arsenal.expo_pistolet",
+    "smg": "geometry.arsenal.expo_smg",
+    "fusil_assaut": "geometry.arsenal.expo_fusil_assaut",
+    "mitrailleuse": "geometry.arsenal.expo_mitrailleuse",
+    "minigun": "geometry.arsenal.expo_minigun",
+    "pompe_auto": "geometry.arsenal.expo_pompe_auto",
+    "sniper": "geometry.arsenal.expo_sniper",
+    "lance_roquettes": "geometry.arsenal.expo_lance_roquettes",
+    "lance_missiles": "geometry.arsenal.expo_lance_missiles",
+    "lance_grenades": "geometry.arsenal.expo_lance_grenades",
+    "dmr": "geometry.arsenal.expo_dmr",
+    "antimateriel": "geometry.arsenal.expo_antimateriel",
+    "lance_flammes": "geometry.arsenal.expo_lance_flammes",
+    "antidrone": "geometry.arsenal.expo_antidrone",
+    "mortier": "geometry.arsenal.expo_mortier"
+   },
+   "animations": {
+    "vie": "animation.arsenal.entite.expo"
+   },
+   "scripts": {
+    "pre_animation": [
+     "v.xo=q.property('arsenal:opt');",
+     "v.yo=v.yo??v.xo;",
+     "v.zo=(v.xo!=v.yo)?q.life_time:(v.zo??-9.0);",
+     "v.yo=v.xo;",
+     "v.eo=math.pow(1.0-math.clamp((q.life_time-v.zo)*1.15,0.0,1.0),3.0);",
+     "v.xc=q.property('arsenal:can');",
+     "v.yc=v.yc??v.xc;",
+     "v.zc=(v.xc!=v.yc)?q.life_time:(v.zc??-9.0);",
+     "v.yc=v.xc;",
+     "v.ec=math.pow(1.0-math.clamp((q.life_time-v.zc)*1.15,0.0,1.0),3.0);",
+     "v.xa=q.property('arsenal:acc');",
+     "v.ya=v.ya??v.xa;",
+     "v.za=(v.xa!=v.ya)?q.life_time:(v.za??-9.0);",
+     "v.ya=v.xa;",
+     "v.ea=math.pow(1.0-math.clamp((q.life_time-v.za)*1.15,0.0,1.0),3.0);",
+     "v.xm=q.property('arsenal:cha');",
+     "v.ym=v.ym??v.xm;",
+     "v.zm=(v.xm!=v.ym)?q.life_time:(v.zm??-9.0);",
+     "v.ym=v.xm;",
+     "v.em=math.pow(1.0-math.clamp((q.life_time-v.zm)*1.15,0.0,1.0),3.0);",
+     "v.xr=q.property('arsenal:rar');",
+     "v.yr=v.yr??v.xr;",
+     "v.zr=(v.xr!=v.yr)?q.life_time:(v.zr??-9.0);",
+     "v.yr=v.xr;",
+     "v.er=math.pow(1.0-math.clamp((q.life_time-v.zr)*1.15,0.0,1.0),3.0);",
+     "v.app=math.clamp(q.life_time*3.0,0.0,1.0);"
+    ],
+    "animate": [
+     "vie"
+    ],
+    "scale": "0.62"
+   },
+   "render_controllers": [
+    "controller.render.arsenal.expo"
+   ]
+  }
+ }
+}

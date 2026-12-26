@@ -1,0 +1,29 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "arsenal:noisetier",
+   "materials": {
+    "default": "entity_alphatest"
+   },
+   "textures": {
+    "default": "textures/entity/arsenal/vol_noisetier"
+   },
+   "geometry": {
+    "default": "geometry.arsenal.vol_noisetier"
+   },
+   "animations": {
+    "vie": "animation.arsenal.entite.noisetier"
+   },
+   "scripts": {
+    "animate": [
+     "vie"
+    ],
+    "scale": "2.3"
+   },
+   "render_controllers": [
+    "controller.render.arsenal.noisetier"
+   ]
+  }
+ }
+}

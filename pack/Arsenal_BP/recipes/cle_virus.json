@@ -1,0 +1,1 @@
+{"format_version":"1.21.0","minecraft:recipe_shapeless":{"description":{"identifier":"arsenal:cle_virus"},"tags":["crafting_table"],"ingredients":[{"item":"minecraft:iron_ingot","count":2},{"item":"minecraft:redstone","count":4},{"item":"minecraft:spider_eye","count":1}],"unlock":[{"item":"minecraft:iron_ingot"}],"result":{"item":"arsenal:cle_virus","count":1}}}

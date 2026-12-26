@@ -1,0 +1,1 @@
+{"format_version":"1.21.100","minecraft:item":{"description":{"identifier":"arsenal:roquette","menu_category":{"category":"equipment"}},"components":{"minecraft:icon":"arsenal_roquette","minecraft:max_stack_size":16,"minecraft:display_name":{"value":"item.arsenal:roquette"}}}}

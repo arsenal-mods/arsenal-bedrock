@@ -1,0 +1,22 @@
+{
+ "format_version": "1.21.100",
+ "minecraft:item": {
+  "description": {
+   "identifier": "arsenal:centre",
+   "menu_category": {
+    "category": "equipment"
+   }
+  },
+  "components": {
+   "minecraft:icon": "arsenal_centre",
+   "minecraft:max_stack_size": 16,
+   "minecraft:display_name": {
+    "value": "item.arsenal:centre"
+   },
+   "minecraft:block_placer": {
+    "block": "arsenal:centre",
+    "replace_block_item": true
+   }
+  }
+ }
+}

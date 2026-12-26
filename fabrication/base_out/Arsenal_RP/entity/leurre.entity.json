@@ -1,0 +1,33 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "arsenal:leurre",
+   "materials": {
+    "default": "entity_alphatest"
+   },
+   "textures": {
+    "default": "textures/entity/arsenal/vol_rampe_olive"
+   },
+   "geometry": {
+    "default": "geometry.arsenal.vol_rampe"
+   },
+   "animations": {
+    "vie": "animation.arsenal.entite.leurre"
+   },
+   "scripts": {
+    "animate": [
+     "vie"
+    ],
+    "scale": "2.2",
+    "pre_animation": [
+     "v.h=math.clamp((v.h??0.0)+(q.property('arsenal:haut')>0.5?0.8:-1.2)*q.delta_time,0.0,1.0);",
+     "v.w=math.sin(q.life_time*400.0)*(1.0-v.h)*8.0;"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.arsenal.leurre"
+   ]
+  }
+ }
+}

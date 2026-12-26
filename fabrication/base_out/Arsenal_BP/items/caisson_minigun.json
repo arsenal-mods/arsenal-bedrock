@@ -1,0 +1,18 @@
+{
+ "format_version": "1.21.100",
+ "minecraft:item": {
+  "description": {
+   "identifier": "arsenal:caisson_minigun",
+   "menu_category": {
+    "category": "equipment"
+   }
+  },
+  "components": {
+   "minecraft:icon": "arsenal_caisson_minigun",
+   "minecraft:max_stack_size": 1,
+   "minecraft:display_name": {
+    "value": "item.arsenal:caisson_minigun"
+   }
+  }
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "format_version": "1.21.0",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "arsenal:ciws"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   "IDI",
+   "PRP",
+   "BIB"
+  ],
+  "key": {
+   "I": {
+    "item": "minecraft:iron_ingot"
+   },
+   "D": {
+    "item": "arsenal:minigun"
+   },
+   "P": {
+    "item": "arsenal:piece"
+   },
+   "R": {
+    "item": "minecraft:redstone"
+   },
+   "B": {
+    "item": "minecraft:iron_block"
+   }
+  },
+  "unlock": [
+   {
+    "item": "minecraft:gunpowder"
+   },
+   {
+    "item": "minecraft:iron_ingot"
+   }
+  ],
+  "result": {
+   "item": "arsenal:ciws",
+   "count": 1
+  }
+ }
+}

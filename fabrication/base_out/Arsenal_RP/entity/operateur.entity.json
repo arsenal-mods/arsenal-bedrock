@@ -1,0 +1,30 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "arsenal:operateur",
+   "materials": {
+    "default": "entity_alphatest",
+    "eclat": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/entity/arsenal/vol_operateur"
+   },
+   "geometry": {
+    "default": "geometry.arsenal.vol_operateur"
+   },
+   "animations": {
+    "vie": "animation.arsenal.entite.operateur"
+   },
+   "scripts": {
+    "animate": [
+     "vie"
+    ],
+    "scale": "2.2"
+   },
+   "render_controllers": [
+    "controller.render.arsenal.operateur"
+   ]
+  }
+ }
+}

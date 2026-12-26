@@ -1,0 +1,69 @@
+{
+ "format_version": "1.8.0",
+ "render_controllers": {
+  "controller.render.arsenal.reacteur": {
+   "geometry": "Geometry.default",
+   "materials": [
+    {
+     "*": "Material.default"
+    },
+    {
+     "lampe_*": "Material.eclat"
+    }
+   ],
+   "textures": [
+    "Texture.default"
+   ],
+   "part_visibility": [
+    {
+     "*": true
+    },
+    {
+     "lampe_k0": "v.co==0"
+    },
+    {
+     "lampe_k1": "v.co==1"
+    },
+    {
+     "lampe_k2": "v.co==2"
+    },
+    {
+     "lampe_k3": "v.co==3"
+    },
+    {
+     "lampe_k4": "v.co==4"
+    },
+    {
+     "lampe_j0": "v.co==0"
+    },
+    {
+     "lampe_j1": "v.co==1"
+    },
+    {
+     "lampe_j2": "v.co==2"
+    },
+    {
+     "lampe_j3": "v.co==3"
+    },
+    {
+     "lampe_j4": "v.co==4"
+    },
+    {
+     "lampe_b0": "v.co==0"
+    },
+    {
+     "lampe_b1": "v.co==1"
+    },
+    {
+     "lampe_b2": "v.co==2"
+    },
+    {
+     "lampe_b3": "v.co==3"
+    },
+    {
+     "lampe_b4": "v.co==4"
+    }
+   ]
+  }
+ }
+}

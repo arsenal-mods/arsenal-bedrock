@@ -1,0 +1,36 @@
+{
+ "format_version": "1.21.0",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "arsenal:pistolet"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   "III",
+   "RI ",
+   " I "
+  ],
+  "key": {
+   "I": {
+    "item": "minecraft:iron_ingot"
+   },
+   "R": {
+    "item": "minecraft:redstone"
+   }
+  },
+  "unlock": [
+   {
+    "item": "minecraft:gunpowder"
+   },
+   {
+    "item": "minecraft:iron_ingot"
+   }
+  ],
+  "result": {
+   "item": "arsenal:pistolet",
+   "count": 1
+  }
+ }
+}

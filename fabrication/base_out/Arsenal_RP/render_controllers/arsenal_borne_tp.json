@@ -1,0 +1,33 @@
+{
+ "format_version": "1.8.0",
+ "render_controllers": {
+  "controller.render.arsenal.borne_tp": {
+   "geometry": "Geometry.default",
+   "materials": [
+    {
+     "*": "Material.default"
+    },
+    {
+     "lampe_*": "Material.eclat"
+    }
+   ],
+   "textures": [
+    "Texture.default"
+   ],
+   "part_visibility": [
+    {
+     "*": true
+    },
+    {
+     "lampe_v": "q.property('arsenal:etat')<1"
+    },
+    {
+     "lampe_x": "q.property('arsenal:etat')>0&&math.mod(q.life_time,1.6)<0.8"
+    },
+    {
+     "lampe_a": "v.pa>0.03&&math.mod(q.life_time,0.1)<0.06"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "format_version": "1.10.0",
+ "particle_effect": {
+  "description": {
+   "identifier": "arsenal:trainee",
+   "basic_render_parameters": {
+    "material": "particles_blend",
+    "texture": "textures/particle/arsenal_fumee"
+   }
+  },
+  "components": {
+   "minecraft:emitter_rate_instant": {
+    "num_particles": "variable.n"
+   },
+   "minecraft:emitter_lifetime_once": {
+    "active_time": 0.05
+   },
+   "minecraft:emitter_shape_point": {
+    "offset": [
+     "variable.seg.x*math.mod(variable.particle_random_1*7.0+variable.particle_random_3,1.0)+(variable.particle_random_2-0.5)*0.52",
+     "variable.seg.y*math.mod(variable.particle_random_1*7.0+variable.particle_random_3,1.0)+(variable.particle_random_3-0.5)*0.52",
+     "variable.seg.z*math.mod(variable.particle_random_1*7.0+variable.particle_random_3,1.0)+(variable.particle_random_4-0.5)*0.52"
+    ],
+    "direction": [
+     0,
+     1,
+     0
+    ]
+   },
+   "minecraft:particle_initial_speed": 0,
+   "minecraft:particle_lifetime_expression": {
+    "max_lifetime": "variable.duree*(0.86+variable.particle_random_2*0.2)"
+   },
+   "minecraft:particle_motion_dynamic": {
+    "linear_acceleration": [
+     "variable.vent.x*0.02",
+     0.004,
+     "variable.vent.z*0.02"
+    ],
+    "linear_drag_coefficient": 0.12
+   },
+   "minecraft:particle_initial_spin": {
+    "rotation": "math.random(0,360)",
+    "rotation_rate": "(variable.particle_random_3-0.5)*7.0"
+   },
+   "minecraft:particle_appearance_billboard": {
+    "size": [
+     "((0.95+variable.particle_random_1*0.28)+math.sqrt(variable.particle_age/variable.particle_lifetime)*2.5)*variable.gros",
+     "((0.95+variable.particle_random_1*0.28)+math.sqrt(variable.particle_age/variable.particle_lifetime)*2.5)*variable.gros"
+    ],
+    "facing_camera_mode": "rotate_xyz",
+    "uv": {
+     "texture_width": 512,
+     "texture_height": 64,
+     "flipbook": {
+      "base_UV": [
+       64,
+       0
+      ],
+      "size_UV": [
+       64,
+       64
+      ],
+      "step_UV": [
+       64,
+       0
+      ],
+      "frames_per_second": 1,
+      "max_frame": 3,
+      "stretch_to_lifetime": true,
+      "loop": false
+     }
+    }
+   },
+   "minecraft:particle_appearance_tinting": {
+    "color": [
+     0.95,
+     0.95,
+     0.94,
+     "0.62*math.min(1.0,variable.particle_age*4.0)*math.clamp((1.0-variable.particle_age/variable.particle_lifetime)*2.2,0.0,1.0)"
+    ]
+   },
+   "minecraft:particle_appearance_lighting": {}
+  }
+ }
+}

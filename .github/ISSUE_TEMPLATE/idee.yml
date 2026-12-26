@@ -1,0 +1,11 @@
+name: Proposer une idée
+description: Une arme, un mode de jeu, une amélioration
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idee
+    attributes: { label: Ton idée }
+    validations: { required: true }
+  - type: textarea
+    id: pourquoi
+    attributes: { label: "Qu'est-ce que ça changerait en jeu ?" }

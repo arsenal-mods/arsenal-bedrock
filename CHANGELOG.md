@@ -1,0 +1,58 @@
+# Historique
+
+Les versions de test d'avant la v40 ne sont pas détaillées.
+
+## v53
+- Le bunker de surface et son sas se construisent même si le joueur s'éloigne pendant le chantier.
+- La couleur violette du cœur du réacteur est corrigée.
+- L'intérieur des bases ennemies est meublé, éclairé et gardé, avec un commandant à éliminer.
+
+## v52
+- Lunette du fusil de précision réglable de x4 à x24.
+- Les grenades rebondissent, roulent et s'arrêtent au lieu de glisser.
+- Le silo de lancement devient un objet, ce qui rend utilisables les quatre plus gros missiles hors d'une base.
+- Chaque avion ouvre directement sa propre préparation.
+
+## v51
+- Nouveau mode : la prise d'une base ennemie.
+- Les tubes et canons ne sont plus trop penchés.
+- Pack allégé de 21 Mo.
+
+## v50
+- Campagne plus lisible : une seule consigne à l'écran et un repère qui conduit sur place.
+- Beaucoup moins d'alarmes et de messages.
+
+## v49
+- Campagne solo de douze missions.
+
+## v48
+- Audit complet : objets, machines et modes de jeu essayés un par un, problèmes corrigés.
+- Le bruit des tirs lointains arrive en retard, comme en vrai.
+
+## v47
+- Meilleure fluidité, sans changement visible.
+
+## v46
+- Nouvelle tablette d'opérateur avec 27 scénarios prêts à jouer.
+- Traînée de missile de 15 secondes.
+- Câbles, gaines et tuyaux cassables et réparables.
+
+## v45
+- Filets anti-drones efficaces, y compris sur les côtés.
+- Correction des animations d'objets figées.
+
+## v44
+- Artillerie : 17 modèles, obus et roquettes.
+
+## v43
+- Les objets posés restent droits.
+- Nouvelles animations des camions.
+
+## v42
+- Un missile qui ne rencontre rien continue sa chute au lieu d'exploser en l'air.
+
+## v41
+- Textures et animations de la base refaites.
+
+## v40
+- Camions lanceurs à taille réelle et douze missiles redessinés.

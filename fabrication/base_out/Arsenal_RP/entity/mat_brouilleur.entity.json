@@ -1,0 +1,34 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "arsenal:mat_brouilleur",
+   "materials": {
+    "default": "entity_alphatest"
+   },
+   "textures": {
+    "default": "textures/entity/arsenal/vol_mat"
+   },
+   "geometry": {
+    "default": "geometry.arsenal.vol_mat"
+   },
+   "animations": {
+    "vie": "animation.arsenal.entite.mat_brouilleur"
+   },
+   "scripts": {
+    "animate": [
+     "vie"
+    ],
+    "scale": "2.2",
+    "pre_animation": [
+     "v.h=math.clamp((v.h??0.0)+(q.property('arsenal:haut')>0.5?0.7:-0.7)*q.delta_time,0.0,1.0);",
+     "v.h1=math.min(1.0,v.h*2.0);",
+     "v.h2=math.clamp(v.h*2.0-1.0,0.0,1.0);"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.arsenal.entite"
+   ]
+  }
+ }
+}

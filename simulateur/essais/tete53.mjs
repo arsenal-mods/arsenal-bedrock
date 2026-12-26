@@ -1,0 +1,5 @@
+// monde existant : le bunker manque sans avoir été attaqué
+import {world,system,S,log,run,p,q,dim,im} from './fo_tete.mjs';const FO=await im('forts');p.mode='Creative';const X=0,Z=40;p.pos={x:-30.5,y:S.ground(-30,10),z:10.5};q.pos={...p.pos};await run(40);
+FO.begin(p,{t:'tour',th:0,r:0,d:'minecraft:overworld',x:X,y:S.ground(X,Z)-1,z:Z},undefined,true);let t=0;while(!FO.fortsOf(p)[0]?.ok&&t++<4000)await run(1);await run(100);const F=FO.fortsOf(p)[0],H=FO.plansDe('tour').filter(q=>q[1]>0&&q[3]!=='A'&&q[3]!=='D').map(q=>FO.at(F,q[0],q[1],q[2]));const n=()=>H.filter(l=>S.get(l.x,l.y,l.z)==='minecraft:air').length;
+log('bâti, manque',n());for(const l of H)dim.getBlock(l).setType('minecraft:air');log('effacé, manque',n());for(let k=0;k<8;k++){await run(100);log((k+1)*5+' s, manque',n())}
+FO.abimer(F);for(const l of H.slice(0,20))dim.getBlock(l).setType('minecraft:air');await run(300);log('après une vraie attaque, 15 s : manque',n(),'(réparation normale, lente)');for(const[k,c]of S.errs)log('E',c,k.slice(0,160));process.exit(0)

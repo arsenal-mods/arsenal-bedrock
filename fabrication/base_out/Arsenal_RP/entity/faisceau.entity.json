@@ -1,0 +1,32 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "arsenal:faisceau",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/entity/arsenal/faisceau"
+   },
+   "geometry": {
+    "default": "geometry.arsenal.faisceau"
+   },
+   "animations": {
+    "vie": "animation.arsenal.entite.faisceau"
+   },
+   "scripts": {
+    "animate": [
+     "vie"
+    ],
+    "scale": "1",
+    "pre_animation": [
+     "v.f=q.property('arsenal:fin')>0.5?math.clamp((v.f??1.0)-q.delta_time*3.0,0.0,1.0):1.0;"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.arsenal.faisceau"
+   ]
+  }
+ }
+}

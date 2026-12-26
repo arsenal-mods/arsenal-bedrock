@@ -1,0 +1,216 @@
+{
+ "format_version": "1.8.0",
+ "render_controllers": {
+  "controller.render.arsenal.ecran_cadre": {
+   "geometry": "Geometry.default",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Texture.default"
+   ],
+   "part_visibility": [
+    {
+     "*": true
+    },
+    {
+     "t0_0": "math.mod(math.floor(q.property('arsenal:c0')/8192),4)==1&&q.property('arsenal:etat')<1"
+    },
+    {
+     "t0_1": "math.mod(math.floor(q.property('arsenal:c0')/8192),4)==2&&q.property('arsenal:etat')<1"
+    },
+    {
+     "t0_2": "math.mod(math.floor(q.property('arsenal:c0')/8192),4)==3&&q.property('arsenal:etat')<1"
+    },
+    {
+     "t1_0": "math.mod(math.floor(q.property('arsenal:c1')/8192),4)==1&&q.property('arsenal:etat')<1"
+    },
+    {
+     "t1_1": "math.mod(math.floor(q.property('arsenal:c1')/8192),4)==2&&q.property('arsenal:etat')<1"
+    },
+    {
+     "t1_2": "math.mod(math.floor(q.property('arsenal:c1')/8192),4)==3&&q.property('arsenal:etat')<1"
+    },
+    {
+     "t2_0": "math.mod(math.floor(q.property('arsenal:c2')/8192),4)==1&&q.property('arsenal:etat')<1"
+    },
+    {
+     "t2_1": "math.mod(math.floor(q.property('arsenal:c2')/8192),4)==2&&q.property('arsenal:etat')<1"
+    },
+    {
+     "t2_2": "math.mod(math.floor(q.property('arsenal:c2')/8192),4)==3&&q.property('arsenal:etat')<1"
+    },
+    {
+     "t3_0": "math.mod(math.floor(q.property('arsenal:c3')/8192),4)==1&&q.property('arsenal:etat')<1"
+    },
+    {
+     "t3_1": "math.mod(math.floor(q.property('arsenal:c3')/8192),4)==2&&q.property('arsenal:etat')<1"
+    },
+    {
+     "t3_2": "math.mod(math.floor(q.property('arsenal:c3')/8192),4)==3&&q.property('arsenal:etat')<1"
+    },
+    {
+     "t4_0": "math.mod(math.floor(q.property('arsenal:c4')/8192),4)==1&&q.property('arsenal:etat')<1"
+    },
+    {
+     "t4_1": "math.mod(math.floor(q.property('arsenal:c4')/8192),4)==2&&q.property('arsenal:etat')<1"
+    },
+    {
+     "t4_2": "math.mod(math.floor(q.property('arsenal:c4')/8192),4)==3&&q.property('arsenal:etat')<1"
+    },
+    {
+     "t5_0": "math.mod(math.floor(q.property('arsenal:c5')/8192),4)==1&&q.property('arsenal:etat')<1"
+    },
+    {
+     "t5_1": "math.mod(math.floor(q.property('arsenal:c5')/8192),4)==2&&q.property('arsenal:etat')<1"
+    },
+    {
+     "t5_2": "math.mod(math.floor(q.property('arsenal:c5')/8192),4)==3&&q.property('arsenal:etat')<1"
+    },
+    {
+     "t6_0": "math.mod(math.floor(q.property('arsenal:c6')/8192),4)==1&&q.property('arsenal:etat')<1"
+    },
+    {
+     "t6_1": "math.mod(math.floor(q.property('arsenal:c6')/8192),4)==2&&q.property('arsenal:etat')<1"
+    },
+    {
+     "t6_2": "math.mod(math.floor(q.property('arsenal:c6')/8192),4)==3&&q.property('arsenal:etat')<1"
+    },
+    {
+     "t7_0": "math.mod(math.floor(q.property('arsenal:c7')/8192),4)==1&&q.property('arsenal:etat')<1"
+    },
+    {
+     "t7_1": "math.mod(math.floor(q.property('arsenal:c7')/8192),4)==2&&q.property('arsenal:etat')<1"
+    },
+    {
+     "t7_2": "math.mod(math.floor(q.property('arsenal:c7')/8192),4)==3&&q.property('arsenal:etat')<1"
+    },
+    {
+     "t8_0": "math.mod(math.floor(q.property('arsenal:c8')/8192),4)==1&&q.property('arsenal:etat')<1"
+    },
+    {
+     "t8_1": "math.mod(math.floor(q.property('arsenal:c8')/8192),4)==2&&q.property('arsenal:etat')<1"
+    },
+    {
+     "t8_2": "math.mod(math.floor(q.property('arsenal:c8')/8192),4)==3&&q.property('arsenal:etat')<1"
+    },
+    {
+     "t9_0": "math.mod(math.floor(q.property('arsenal:c9')/8192),4)==1&&q.property('arsenal:etat')<1"
+    },
+    {
+     "t9_1": "math.mod(math.floor(q.property('arsenal:c9')/8192),4)==2&&q.property('arsenal:etat')<1"
+    },
+    {
+     "t9_2": "math.mod(math.floor(q.property('arsenal:c9')/8192),4)==3&&q.property('arsenal:etat')<1"
+    },
+    {
+     "actif": "q.property('arsenal:actif')>0"
+    },
+    {
+     "mvt": "q.property('arsenal:mvt')>0&&q.property('arsenal:etat')<1"
+    },
+    {
+     "off": "q.property('arsenal:etat')==1"
+    },
+    {
+     "eteint": "q.property('arsenal:etat')==2"
+    },
+    {
+     "viseur": "q.property('arsenal:etat')<1"
+    },
+    {
+     "rec": "q.property('arsenal:etat')<1"
+    },
+    {
+     "cam": "q.property('arsenal:etat')<2"
+    },
+    {
+     "a0": "math.floor(q.property('arsenal:num')/10)==0&&q.property('arsenal:etat')<2"
+    },
+    {
+     "a1": "math.floor(q.property('arsenal:num')/10)==1&&q.property('arsenal:etat')<2"
+    },
+    {
+     "a2": "math.floor(q.property('arsenal:num')/10)==2&&q.property('arsenal:etat')<2"
+    },
+    {
+     "a3": "math.floor(q.property('arsenal:num')/10)==3&&q.property('arsenal:etat')<2"
+    },
+    {
+     "a4": "math.floor(q.property('arsenal:num')/10)==4&&q.property('arsenal:etat')<2"
+    },
+    {
+     "a5": "math.floor(q.property('arsenal:num')/10)==5&&q.property('arsenal:etat')<2"
+    },
+    {
+     "a6": "math.floor(q.property('arsenal:num')/10)==6&&q.property('arsenal:etat')<2"
+    },
+    {
+     "a7": "math.floor(q.property('arsenal:num')/10)==7&&q.property('arsenal:etat')<2"
+    },
+    {
+     "a8": "math.floor(q.property('arsenal:num')/10)==8&&q.property('arsenal:etat')<2"
+    },
+    {
+     "a9": "math.floor(q.property('arsenal:num')/10)==9&&q.property('arsenal:etat')<2"
+    },
+    {
+     "b0": "math.mod(q.property('arsenal:num'),10)==0&&q.property('arsenal:etat')<2"
+    },
+    {
+     "b1": "math.mod(q.property('arsenal:num'),10)==1&&q.property('arsenal:etat')<2"
+    },
+    {
+     "b2": "math.mod(q.property('arsenal:num'),10)==2&&q.property('arsenal:etat')<2"
+    },
+    {
+     "b3": "math.mod(q.property('arsenal:num'),10)==3&&q.property('arsenal:etat')<2"
+    },
+    {
+     "b4": "math.mod(q.property('arsenal:num'),10)==4&&q.property('arsenal:etat')<2"
+    },
+    {
+     "b5": "math.mod(q.property('arsenal:num'),10)==5&&q.property('arsenal:etat')<2"
+    },
+    {
+     "b6": "math.mod(q.property('arsenal:num'),10)==6&&q.property('arsenal:etat')<2"
+    },
+    {
+     "b7": "math.mod(q.property('arsenal:num'),10)==7&&q.property('arsenal:etat')<2"
+    },
+    {
+     "b8": "math.mod(q.property('arsenal:num'),10)==8&&q.property('arsenal:etat')<2"
+    },
+    {
+     "b9": "math.mod(q.property('arsenal:num'),10)==9&&q.property('arsenal:etat')<2"
+    },
+    {
+     "k0": "q.property('arsenal:cap')==0&&q.property('arsenal:etat')<1"
+    },
+    {
+     "k1": "q.property('arsenal:cap')==1&&q.property('arsenal:etat')<1"
+    },
+    {
+     "k2": "q.property('arsenal:cap')==2&&q.property('arsenal:etat')<1"
+    },
+    {
+     "k3": "q.property('arsenal:cap')==3&&q.property('arsenal:etat')<1"
+    },
+    {
+     "k4": "q.property('arsenal:cap')==4&&q.property('arsenal:etat')<1"
+    },
+    {
+     "k5": "q.property('arsenal:cap')==5&&q.property('arsenal:etat')<1"
+    },
+    {
+     "k6": "q.property('arsenal:cap')==6&&q.property('arsenal:etat')<1"
+    },
+    {
+     "k7": "q.property('arsenal:cap')==7&&q.property('arsenal:etat')<1"
+    }
+   ]
+  }
+ }
+}

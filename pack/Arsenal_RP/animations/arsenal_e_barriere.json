@@ -1,0 +1,1 @@
+{"format_version":"1.8.0","animations":{"animation.arsenal.entite.barriere":{"loop":true,"bones":{"racine":{"rotation":["0.0","q.property('arsenal:face')*90.0+90.0","0.0"]},"lampe_f":{"position":["0.0","math.sin(q.life_time*300.0)*0.05","0.0"]},"droit":{"rotation":["0.0","-q.body_y_rotation","0.0"]}}}}}

@@ -1,0 +1,1 @@
+{"format_version":"1.8.0","animations":{"animation.arsenal.entite.roquette_vol":{"loop":true,"bones":{"racine":{"rotation":["q.property('arsenal:pitch')","0.0","0.0"]},"corps":{"rotation":["0.0","0.0","q.life_time*540.0"]}}}}}

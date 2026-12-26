@@ -1,0 +1,41 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "arsenal:drone",
+   "materials": {
+    "default": "entity_alphatest"
+   },
+   "textures": {
+    "default": "textures/entity/arsenal/vol_drone"
+   },
+   "geometry": {
+    "default": "geometry.arsenal.vol_drone"
+   },
+   "animations": {
+    "vie": "animation.arsenal.entite.drone"
+   },
+   "scripts": {
+    "animate": [
+     "vie"
+    ],
+    "scale": "2.6",
+    "pre_animation": [
+     "v.e=q.property('arsenal:etat');",
+     "v.pen=35.0;",
+     "v.so=math.clamp((v.so??0.0)+((v.e>0.5&&v.e<1.5)?1.0:-1.0)*q.delta_time*1.6,0.0,1.0);",
+     "v.ii=math.clamp((v.ii??0.0)+((v.e>1.5&&v.e<2.5)?1.0:-1.0)*q.delta_time*1.1,0.0,1.0);",
+     "v.inc=v.ii*v.ii*(3.0-2.0*v.ii);",
+     "v.ch=(v.e>2.5&&v.e<3.5)?1.0:0.0;",
+     "v.gr=math.clamp((v.gr??0.05)+((v.e>3.5&&v.e<4.5)?-1.0:1.0)*q.delta_time*0.75,0.02,1.0);",
+     "v.tc=v.ch>0.5?(v.tc??q.life_time):q.life_time;",
+     "v.gl=v.e>4.5?1.0:0.0;",
+     "v.tg=v.gl>0.5?(v.tg??q.life_time):q.life_time;"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.arsenal.entite"
+   ]
+  }
+ }
+}

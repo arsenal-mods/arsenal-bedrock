@@ -1,0 +1,25 @@
+name: Signaler un bug
+description: Quelque chose ne marche pas ou s'affiche mal
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes: { label: Version du mod, placeholder: v53 }
+    validations: { required: true }
+  - type: dropdown
+    id: plateforme
+    attributes:
+      label: Plateforme
+      options: [PC Windows, PlayStation, Xbox, Switch, Téléphone ou tablette, Serveur]
+    validations: { required: true }
+  - type: textarea
+    id: probleme
+    attributes: { label: "Que se passe-t-il ?", description: "Et qu'est-ce qui aurait dû se passer ?" }
+    validations: { required: true }
+  - type: textarea
+    id: etapes
+    attributes: { label: "Que faisais-tu juste avant ?" }
+    validations: { required: true }
+  - type: textarea
+    id: autres
+    attributes: { label: "Autres addons installés, captures ou vidéo" }

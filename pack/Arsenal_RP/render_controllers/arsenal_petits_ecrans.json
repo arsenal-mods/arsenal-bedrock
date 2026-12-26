@@ -1,0 +1,1 @@
+{"format_version":"1.8.0","render_controllers":{"controller.render.arsenal.petits_ecrans":{"geometry":"Geometry.default","materials":[{"*":"Material.eclat"}],"textures":["Texture.default"],"part_visibility":[{"*":true}]}}}

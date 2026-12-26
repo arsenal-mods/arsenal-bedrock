@@ -1,0 +1,151 @@
+{
+ "format_version": "1.21.100",
+ "minecraft:block": {
+  "description": {
+   "identifier": "arsenal:camera",
+   "menu_category": {
+    "category": "none"
+   },
+   "traits": {
+    "minecraft:placement_position": {
+     "enabled_states": [
+      "minecraft:block_face"
+     ]
+    }
+   }
+  },
+  "components": {
+   "minecraft:geometry": "geometry.arsenal.camera",
+   "minecraft:material_instances": {
+    "*": {
+     "texture": "arsenal_metal",
+     "render_method": "opaque",
+     "ambient_occlusion": true,
+     "face_dimming": true
+    },
+    "metal": {
+     "texture": "arsenal_metal",
+     "render_method": "opaque",
+     "ambient_occlusion": true,
+     "face_dimming": true
+    },
+    "sombre": {
+     "texture": "arsenal_sombre",
+     "render_method": "opaque",
+     "ambient_occlusion": true,
+     "face_dimming": true
+    },
+    "dome": {
+     "texture": "arsenal_camera_dome",
+     "render_method": "opaque",
+     "ambient_occlusion": true,
+     "face_dimming": false
+    },
+    "temoin": {
+     "texture": "arsenal_temoin",
+     "render_method": "opaque",
+     "ambient_occlusion": false,
+     "face_dimming": false
+    }
+   },
+   "minecraft:display_name": "tile.arsenal:camera.name",
+   "arsenal:camera": {},
+   "minecraft:collision_box": false,
+   "minecraft:selection_box": {
+    "origin": [
+     -4,
+     4,
+     3
+    ],
+    "size": [
+     8,
+     8,
+     5
+    ]
+   },
+   "minecraft:destructible_by_mining": {
+    "seconds_to_destroy": 0.6
+   },
+   "minecraft:destructible_by_explosion": {
+    "explosion_resistance": 1
+   },
+   "minecraft:light_emission": 2,
+   "minecraft:light_dampening": 0,
+   "minecraft:map_color": "#303236"
+  },
+  "permutations": [
+   {
+    "condition": "q.block_state('minecraft:block_face') == 'down'",
+    "components": {
+     "minecraft:transformation": {
+      "rotation": [
+       -90,
+       0,
+       0
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('minecraft:block_face') == 'up'",
+    "components": {
+     "minecraft:transformation": {
+      "rotation": [
+       90,
+       0,
+       0
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('minecraft:block_face') == 'north'",
+    "components": {
+     "minecraft:transformation": {
+      "rotation": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('minecraft:block_face') == 'west'",
+    "components": {
+     "minecraft:transformation": {
+      "rotation": [
+       0,
+       90,
+       0
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('minecraft:block_face') == 'south'",
+    "components": {
+     "minecraft:transformation": {
+      "rotation": [
+       0,
+       180,
+       0
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('minecraft:block_face') == 'east'",
+    "components": {
+     "minecraft:transformation": {
+      "rotation": [
+       0,
+       -90,
+       0
+      ]
+     }
+    }
+   }
+  ]
+ }
+}

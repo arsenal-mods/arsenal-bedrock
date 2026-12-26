@@ -1,0 +1,1 @@
+{"format_version":"1.21.0","minecraft:recipe_shaped":{"description":{"identifier":"arsenal:vision"},"tags":["crafting_table"],"pattern":["LLL","GRG"],"key":{"L":{"item":"minecraft:leather"},"G":{"item":"minecraft:glass_pane"},"R":{"item":"arsenal:piece"}},"unlock":[{"item":"minecraft:gunpowder"},{"item":"minecraft:iron_ingot"}],"result":{"item":"arsenal:vision","count":1}}}

@@ -1,0 +1,29 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "arsenal:toxique_vol",
+   "materials": {
+    "default": "entity_alphatest"
+   },
+   "textures": {
+    "default": "textures/entity/arsenal/grenade_toxique"
+   },
+   "geometry": {
+    "default": "geometry.arsenal.toxique_vol"
+   },
+   "animations": {
+    "vie": "animation.arsenal.entite.toxique_vol"
+   },
+   "scripts": {
+    "animate": [
+     "vie"
+    ],
+    "scale": "0.6"
+   },
+   "render_controllers": [
+    "controller.render.arsenal.entite"
+   ]
+  }
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "format_version": "1.8.0",
+ "render_controllers": {
+  "controller.render.arsenal.satellite": {
+   "geometry": "Geometry.default",
+   "materials": [
+    {
+     "*": "Material.default"
+    },
+    {
+     "lampe_*": "Material.eclat"
+    }
+   ],
+   "textures": [
+    "Texture.default"
+   ],
+   "part_visibility": [
+    {
+     "*": true
+    },
+    {
+     "marteau": "q.property('arsenal:marteau')>0||v.md<0.98"
+    },
+    {
+     "lampe_r": "math.mod(q.life_time,1.0)<0.12"
+    },
+    {
+     "lampe_t": "q.property('arsenal:pousse')>0"
+    },
+    {
+     "lampe_b": "v.o2>0.9"
+    }
+   ]
+  }
+ }
+}

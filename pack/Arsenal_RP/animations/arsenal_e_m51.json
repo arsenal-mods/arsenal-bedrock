@@ -1,0 +1,1 @@
+{"format_version":"1.8.0","animations":{"animation.arsenal.entite.m51":{"loop":true,"bones":{"racine":{"rotation":["q.property('arsenal:pitch')*(1.0-q.property('arsenal:chute'))+q.property('arsenal:chute')*q.life_time*240.0","q.property('arsenal:chute')*q.life_time*70.0","0.0"]}}}}}

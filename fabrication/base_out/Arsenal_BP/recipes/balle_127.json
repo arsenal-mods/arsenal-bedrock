@@ -1,0 +1,36 @@
+{
+ "format_version": "1.21.0",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "arsenal:balle_127"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   "I",
+   "P",
+   "I"
+  ],
+  "key": {
+   "I": {
+    "item": "minecraft:iron_ingot"
+   },
+   "P": {
+    "item": "minecraft:gunpowder"
+   }
+  },
+  "unlock": [
+   {
+    "item": "minecraft:gunpowder"
+   },
+   {
+    "item": "minecraft:iron_ingot"
+   }
+  ],
+  "result": {
+   "item": "arsenal:balle_127",
+   "count": 6
+  }
+ }
+}

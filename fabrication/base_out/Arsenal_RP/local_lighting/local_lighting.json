@@ -1,0 +1,33 @@
+{
+ "format_version": "1.21.120",
+ "minecraft:local_light_settings": {
+  "arsenal:plafond_lum": {
+   "light_color": "#EAF2FF",
+   "light_type": "static_light"
+  },
+  "arsenal:plafond_rouge": {
+   "light_color": "#FF3A26",
+   "light_type": "static_light"
+  },
+  "arsenal:plafond_ambre": {
+   "light_color": "#FFB04A",
+   "light_type": "static_light"
+  },
+  "arsenal:reacteur": {
+   "light_color": "#4FD2FF",
+   "light_type": "static_light"
+  },
+  "arsenal:table_holo": {
+   "light_color": "#4FD2FF",
+   "light_type": "static_light"
+  },
+  "arsenal:pupitre": {
+   "light_color": "#A9E8FF",
+   "light_type": "static_light"
+  },
+  "arsenal:dalle_lum": {
+   "light_color": "#DCEBFF",
+   "light_type": "static_light"
+  }
+ }
+}

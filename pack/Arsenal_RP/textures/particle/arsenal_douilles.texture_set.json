@@ -1,0 +1,11 @@
+{
+ "format_version": "1.16.100",
+ "minecraft:texture_set": {
+  "color": "arsenal_douilles",
+  "metalness_emissive_roughness": [
+   235,
+   0,
+   80
+  ]
+ }
+}

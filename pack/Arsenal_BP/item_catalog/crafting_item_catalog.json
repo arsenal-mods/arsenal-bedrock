@@ -1,0 +1,213 @@
+{
+ "format_version": "1.21.60",
+ "minecraft:crafting_items_catalog": {
+  "categories": [
+   {
+    "category_name": "equipment",
+    "groups": [
+     {
+      "group_identifier": {
+       "icon": "arsenal:fusil_assaut",
+       "name": "arsenal:itemGroup.name.armes"
+      },
+      "items": [
+       "arsenal:pistolet",
+       "arsenal:smg",
+       "arsenal:fusil_assaut",
+       "arsenal:mitrailleuse",
+       "arsenal:minigun",
+       "arsenal:pompe_auto",
+       "arsenal:sniper",
+       "arsenal:lance_roquettes",
+       "arsenal:lance_missiles",
+       "arsenal:lance_grenades",
+       "arsenal:dmr",
+       "arsenal:antimateriel",
+       "arsenal:lance_flammes",
+       "arsenal:antidrone",
+       "arsenal:mortier"
+      ]
+     },
+     {
+      "group_identifier": {
+       "icon": "arsenal:balle_556",
+       "name": "arsenal:itemGroup.name.munitions"
+      },
+      "items": [
+       "arsenal:balle_9mm",
+       "arsenal:balle_556",
+       "arsenal:balle_lourde",
+       "arsenal:cartouche",
+       "arsenal:balle_sniper",
+       "arsenal:balle_127",
+       "arsenal:roquette",
+       "arsenal:missile",
+       "arsenal:grenade_40mm",
+       "arsenal:obus_mortier",
+       "arsenal:carburant",
+       "arsenal:chargeur_dmr",
+       "arsenal:chargeur_antimateriel",
+       "arsenal:reservoir",
+       "arsenal:batterie",
+       "arsenal:chargeur_pistolet",
+       "arsenal:chargeur_smg",
+       "arsenal:chargeur_assaut",
+       "arsenal:caisson_mitrailleuse",
+       "arsenal:caisson_minigun",
+       "arsenal:chargeur_pompe",
+       "arsenal:chargeur_sniper"
+      ]
+     },
+     {
+      "group_identifier": {
+       "icon": "arsenal:grenade",
+       "name": "arsenal:itemGroup.name.equipement"
+      },
+      "items": [
+       "arsenal:piece",
+       "arsenal:manuel",
+       "arsenal:dossier_campagne",
+       "arsenal:trousse",
+       "arsenal:gilet",
+       "arsenal:gilet_lourd",
+       "arsenal:masque",
+       "arsenal:vision",
+       "arsenal:jumelles",
+       "arsenal:grenade",
+       "arsenal:grenade_flash",
+       "arsenal:grenade_fumigene",
+       "arsenal:grenade_incendiaire",
+       "arsenal:grenade_lacrymo",
+       "arsenal:grenade_toxique",
+       "arsenal:mine",
+       "arsenal:c4",
+       "arsenal:detonateur"
+      ]
+     },
+     {
+      "group_identifier": {
+       "icon": "arsenal:module_ultime",
+       "name": "arsenal:itemGroup.name.bases"
+      },
+      "items": [
+       "arsenal:console_operateur",
+       "arsenal:module_tour",
+       "arsenal:module_ultime",
+       "arsenal:module_mixte",
+       "arsenal:module_defense",
+       "arsenal:module_attaque",
+       "arsenal:centre",
+       "arsenal:cable",
+       "arsenal:outil",
+       "arsenal:extincteur",
+       "arsenal:cartouche_filtre",
+       "arsenal:cle_virus",
+       "arsenal:cle_antivirus"
+      ]
+     },
+     {
+      "group_identifier": {
+       "icon": "arsenal:dca",
+       "name": "arsenal:itemGroup.name.batteries"
+      },
+      "items": [
+       "arsenal:guidage",
+       "arsenal:radar",
+       "arsenal:lanceur",
+       "arsenal:camion_zircon",
+       "arsenal:camion_lourd",
+       "arsenal:silo",
+       "arsenal:dca",
+       "arsenal:ciws",
+       "arsenal:lrm",
+       "arsenal:etabli"
+      ]
+     },
+     {
+      "group_identifier": {
+       "icon": "arsenal:art_caesar",
+       "name": "arsenal:itemGroup.name.artillerie"
+      },
+      "items": [
+       "arsenal:obus_artillerie",
+       "arsenal:art_caesar",
+       "arsenal:art_archer",
+       "arsenal:art_pzh2000",
+       "arsenal:art_m109",
+       "arsenal:art_msta",
+       "arsenal:art_k9",
+       "arsenal:art_pion",
+       "arsenal:art_m777",
+       "arsenal:art_d30",
+       "arsenal:art_canon75",
+       "arsenal:art_bertha",
+       "arsenal:art_himars",
+       "arsenal:art_m270",
+       "arsenal:art_grad",
+       "arsenal:art_smerch",
+       "arsenal:art_tos1",
+       "arsenal:art_katioucha"
+      ]
+     },
+     {
+      "group_identifier": {
+       "icon": "arsenal:m_explosif",
+       "name": "arsenal:itemGroup.name.missiles"
+      },
+      "items": [
+       "arsenal:m_explosif",
+       "arsenal:m_incendiaire",
+       "arsenal:m_gaz",
+       "arsenal:m_fragment",
+       "arsenal:m_bunker",
+       "arsenal:m_iem",
+       "arsenal:m_lourd",
+       "arsenal:m_hypersonique",
+       "arsenal:m_multiple",
+       "arsenal:m_dague",
+       "arsenal:m_zircon",
+       "arsenal:m_noisetier",
+       "arsenal:m_nucleaire",
+       "arsenal:intercepteur",
+       "arsenal:roquette_sol",
+       "arsenal:m_scalp",
+       "arsenal:m_iskander",
+       "arsenal:m_avangard",
+       "arsenal:m_sarmat",
+       "arsenal:b_mop",
+       "arsenal:m_brahmos",
+       "arsenal:m_dark_eagle",
+       "arsenal:m_m51"
+      ]
+     },
+     {
+      "group_identifier": {
+       "icon": "arsenal:avion_attaque",
+       "name": "arsenal:itemGroup.name.air"
+      },
+      "items": [
+       "arsenal:tablette",
+       "arsenal:emetteur",
+       "arsenal:designateur",
+       "arsenal:telecommande_orbitale",
+       "arsenal:camera",
+       "arsenal:fusee_camera",
+       "arsenal:drone_camera",
+       "arsenal:drone_recon",
+       "arsenal:drone_kamikaze",
+       "arsenal:nuee_drones",
+       "arsenal:drone_fpv",
+       "arsenal:avion_attaque",
+       "arsenal:avion_bombardier",
+       "arsenal:avion_porteur",
+       "arsenal:avion_furtif",
+       "arsenal:brouilleur",
+       "arsenal:leurres",
+       "arsenal:enregistreur"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

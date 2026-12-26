@@ -1,0 +1,708 @@
+{
+ "format_version": "1.8.0",
+ "render_controllers": {
+  "controller.render.arsenal.ecran_etat": {
+   "geometry": "Geometry.default",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Texture.default"
+   ],
+   "part_visibility": [
+    {
+     "*": true
+    },
+    {
+     "b0r": "q.property('arsenal:b0')<=30&&math.mod(q.life_time,0.8)<0.5"
+    },
+    {
+     "e01": "math.mod(math.floor(q.property('arsenal:ec')/1),8)==1"
+    },
+    {
+     "f01": "math.mod(math.floor(q.property('arsenal:ec')/1),8)==1"
+    },
+    {
+     "e02": "math.mod(math.floor(q.property('arsenal:ec')/1),8)==2"
+    },
+    {
+     "f02": "math.mod(math.floor(q.property('arsenal:ec')/1),8)==2"
+    },
+    {
+     "e03": "math.mod(math.floor(q.property('arsenal:ec')/1),8)==3"
+    },
+    {
+     "f03": "math.mod(math.floor(q.property('arsenal:ec')/1),8)==3"
+    },
+    {
+     "e04": "math.mod(math.floor(q.property('arsenal:ec')/1),8)==4"
+    },
+    {
+     "f04": "math.mod(math.floor(q.property('arsenal:ec')/1),8)==4"
+    },
+    {
+     "e11": "math.mod(math.floor(q.property('arsenal:ec')/8),8)==1"
+    },
+    {
+     "f11": "math.mod(math.floor(q.property('arsenal:ec')/8),8)==1"
+    },
+    {
+     "e12": "math.mod(math.floor(q.property('arsenal:ec')/8),8)==2"
+    },
+    {
+     "f12": "math.mod(math.floor(q.property('arsenal:ec')/8),8)==2"
+    },
+    {
+     "e13": "math.mod(math.floor(q.property('arsenal:ec')/8),8)==3"
+    },
+    {
+     "f13": "math.mod(math.floor(q.property('arsenal:ec')/8),8)==3"
+    },
+    {
+     "e14": "math.mod(math.floor(q.property('arsenal:ec')/8),8)==4"
+    },
+    {
+     "f14": "math.mod(math.floor(q.property('arsenal:ec')/8),8)==4"
+    },
+    {
+     "e21": "math.mod(math.floor(q.property('arsenal:ec')/64),8)==1"
+    },
+    {
+     "f21": "math.mod(math.floor(q.property('arsenal:ec')/64),8)==1"
+    },
+    {
+     "e22": "math.mod(math.floor(q.property('arsenal:ec')/64),8)==2"
+    },
+    {
+     "f22": "math.mod(math.floor(q.property('arsenal:ec')/64),8)==2"
+    },
+    {
+     "e23": "math.mod(math.floor(q.property('arsenal:ec')/64),8)==3"
+    },
+    {
+     "f23": "math.mod(math.floor(q.property('arsenal:ec')/64),8)==3"
+    },
+    {
+     "e24": "math.mod(math.floor(q.property('arsenal:ec')/64),8)==4"
+    },
+    {
+     "f24": "math.mod(math.floor(q.property('arsenal:ec')/64),8)==4"
+    },
+    {
+     "p001": "math.mod(math.floor(q.property('arsenal:p0')/1),4)==1"
+    },
+    {
+     "p002": "math.mod(math.floor(q.property('arsenal:p0')/1),4)==2"
+    },
+    {
+     "p003": "math.mod(math.floor(q.property('arsenal:p0')/1),4)==3"
+    },
+    {
+     "p011": "math.mod(math.floor(q.property('arsenal:p0')/4),4)==1"
+    },
+    {
+     "p012": "math.mod(math.floor(q.property('arsenal:p0')/4),4)==2"
+    },
+    {
+     "p013": "math.mod(math.floor(q.property('arsenal:p0')/4),4)==3"
+    },
+    {
+     "p021": "math.mod(math.floor(q.property('arsenal:p0')/16),4)==1"
+    },
+    {
+     "p022": "math.mod(math.floor(q.property('arsenal:p0')/16),4)==2"
+    },
+    {
+     "p023": "math.mod(math.floor(q.property('arsenal:p0')/16),4)==3"
+    },
+    {
+     "p031": "math.mod(math.floor(q.property('arsenal:p0')/64),4)==1"
+    },
+    {
+     "p032": "math.mod(math.floor(q.property('arsenal:p0')/64),4)==2"
+    },
+    {
+     "p033": "math.mod(math.floor(q.property('arsenal:p0')/64),4)==3"
+    },
+    {
+     "p041": "math.mod(math.floor(q.property('arsenal:p0')/256),4)==1"
+    },
+    {
+     "p042": "math.mod(math.floor(q.property('arsenal:p0')/256),4)==2"
+    },
+    {
+     "p043": "math.mod(math.floor(q.property('arsenal:p0')/256),4)==3"
+    },
+    {
+     "p051": "math.mod(math.floor(q.property('arsenal:p0')/1024),4)==1"
+    },
+    {
+     "p052": "math.mod(math.floor(q.property('arsenal:p0')/1024),4)==2"
+    },
+    {
+     "p053": "math.mod(math.floor(q.property('arsenal:p0')/1024),4)==3"
+    },
+    {
+     "p061": "math.mod(math.floor(q.property('arsenal:p0')/4096),4)==1"
+    },
+    {
+     "p062": "math.mod(math.floor(q.property('arsenal:p0')/4096),4)==2"
+    },
+    {
+     "p063": "math.mod(math.floor(q.property('arsenal:p0')/4096),4)==3"
+    },
+    {
+     "p071": "math.mod(math.floor(q.property('arsenal:p0')/16384),4)==1"
+    },
+    {
+     "p072": "math.mod(math.floor(q.property('arsenal:p0')/16384),4)==2"
+    },
+    {
+     "p073": "math.mod(math.floor(q.property('arsenal:p0')/16384),4)==3"
+    },
+    {
+     "p101": "math.mod(math.floor(q.property('arsenal:p1')/1),4)==1"
+    },
+    {
+     "p102": "math.mod(math.floor(q.property('arsenal:p1')/1),4)==2"
+    },
+    {
+     "p103": "math.mod(math.floor(q.property('arsenal:p1')/1),4)==3"
+    },
+    {
+     "p111": "math.mod(math.floor(q.property('arsenal:p1')/4),4)==1"
+    },
+    {
+     "p112": "math.mod(math.floor(q.property('arsenal:p1')/4),4)==2"
+    },
+    {
+     "p113": "math.mod(math.floor(q.property('arsenal:p1')/4),4)==3"
+    },
+    {
+     "p121": "math.mod(math.floor(q.property('arsenal:p1')/16),4)==1"
+    },
+    {
+     "p122": "math.mod(math.floor(q.property('arsenal:p1')/16),4)==2"
+    },
+    {
+     "p123": "math.mod(math.floor(q.property('arsenal:p1')/16),4)==3"
+    },
+    {
+     "p131": "math.mod(math.floor(q.property('arsenal:p1')/64),4)==1"
+    },
+    {
+     "p132": "math.mod(math.floor(q.property('arsenal:p1')/64),4)==2"
+    },
+    {
+     "p133": "math.mod(math.floor(q.property('arsenal:p1')/64),4)==3"
+    },
+    {
+     "p141": "math.mod(math.floor(q.property('arsenal:p1')/256),4)==1"
+    },
+    {
+     "p142": "math.mod(math.floor(q.property('arsenal:p1')/256),4)==2"
+    },
+    {
+     "p143": "math.mod(math.floor(q.property('arsenal:p1')/256),4)==3"
+    },
+    {
+     "p151": "math.mod(math.floor(q.property('arsenal:p1')/1024),4)==1"
+    },
+    {
+     "p152": "math.mod(math.floor(q.property('arsenal:p1')/1024),4)==2"
+    },
+    {
+     "p153": "math.mod(math.floor(q.property('arsenal:p1')/1024),4)==3"
+    },
+    {
+     "p161": "math.mod(math.floor(q.property('arsenal:p1')/4096),4)==1"
+    },
+    {
+     "p162": "math.mod(math.floor(q.property('arsenal:p1')/4096),4)==2"
+    },
+    {
+     "p163": "math.mod(math.floor(q.property('arsenal:p1')/4096),4)==3"
+    },
+    {
+     "p171": "math.mod(math.floor(q.property('arsenal:p1')/16384),4)==1"
+    },
+    {
+     "p172": "math.mod(math.floor(q.property('arsenal:p1')/16384),4)==2"
+    },
+    {
+     "p173": "math.mod(math.floor(q.property('arsenal:p1')/16384),4)==3"
+    },
+    {
+     "p201": "math.mod(math.floor(q.property('arsenal:p2')/1),4)==1"
+    },
+    {
+     "p202": "math.mod(math.floor(q.property('arsenal:p2')/1),4)==2"
+    },
+    {
+     "p203": "math.mod(math.floor(q.property('arsenal:p2')/1),4)==3"
+    },
+    {
+     "p211": "math.mod(math.floor(q.property('arsenal:p2')/4),4)==1"
+    },
+    {
+     "p212": "math.mod(math.floor(q.property('arsenal:p2')/4),4)==2"
+    },
+    {
+     "p213": "math.mod(math.floor(q.property('arsenal:p2')/4),4)==3"
+    },
+    {
+     "p221": "math.mod(math.floor(q.property('arsenal:p2')/16),4)==1"
+    },
+    {
+     "p222": "math.mod(math.floor(q.property('arsenal:p2')/16),4)==2"
+    },
+    {
+     "p223": "math.mod(math.floor(q.property('arsenal:p2')/16),4)==3"
+    },
+    {
+     "p231": "math.mod(math.floor(q.property('arsenal:p2')/64),4)==1"
+    },
+    {
+     "p232": "math.mod(math.floor(q.property('arsenal:p2')/64),4)==2"
+    },
+    {
+     "p233": "math.mod(math.floor(q.property('arsenal:p2')/64),4)==3"
+    },
+    {
+     "p241": "math.mod(math.floor(q.property('arsenal:p2')/256),4)==1"
+    },
+    {
+     "p242": "math.mod(math.floor(q.property('arsenal:p2')/256),4)==2"
+    },
+    {
+     "p243": "math.mod(math.floor(q.property('arsenal:p2')/256),4)==3"
+    },
+    {
+     "p251": "math.mod(math.floor(q.property('arsenal:p2')/1024),4)==1"
+    },
+    {
+     "p252": "math.mod(math.floor(q.property('arsenal:p2')/1024),4)==2"
+    },
+    {
+     "p253": "math.mod(math.floor(q.property('arsenal:p2')/1024),4)==3"
+    },
+    {
+     "p261": "math.mod(math.floor(q.property('arsenal:p2')/4096),4)==1"
+    },
+    {
+     "p262": "math.mod(math.floor(q.property('arsenal:p2')/4096),4)==2"
+    },
+    {
+     "p263": "math.mod(math.floor(q.property('arsenal:p2')/4096),4)==3"
+    },
+    {
+     "p271": "math.mod(math.floor(q.property('arsenal:p2')/16384),4)==1"
+    },
+    {
+     "p272": "math.mod(math.floor(q.property('arsenal:p2')/16384),4)==2"
+    },
+    {
+     "p273": "math.mod(math.floor(q.property('arsenal:p2')/16384),4)==3"
+    },
+    {
+     "p301": "math.mod(math.floor(q.property('arsenal:p3')/1),4)==1"
+    },
+    {
+     "p302": "math.mod(math.floor(q.property('arsenal:p3')/1),4)==2"
+    },
+    {
+     "p303": "math.mod(math.floor(q.property('arsenal:p3')/1),4)==3"
+    },
+    {
+     "p311": "math.mod(math.floor(q.property('arsenal:p3')/4),4)==1"
+    },
+    {
+     "p312": "math.mod(math.floor(q.property('arsenal:p3')/4),4)==2"
+    },
+    {
+     "p313": "math.mod(math.floor(q.property('arsenal:p3')/4),4)==3"
+    },
+    {
+     "p321": "math.mod(math.floor(q.property('arsenal:p3')/16),4)==1"
+    },
+    {
+     "p322": "math.mod(math.floor(q.property('arsenal:p3')/16),4)==2"
+    },
+    {
+     "p323": "math.mod(math.floor(q.property('arsenal:p3')/16),4)==3"
+    },
+    {
+     "p331": "math.mod(math.floor(q.property('arsenal:p3')/64),4)==1"
+    },
+    {
+     "p332": "math.mod(math.floor(q.property('arsenal:p3')/64),4)==2"
+    },
+    {
+     "p333": "math.mod(math.floor(q.property('arsenal:p3')/64),4)==3"
+    },
+    {
+     "p341": "math.mod(math.floor(q.property('arsenal:p3')/256),4)==1"
+    },
+    {
+     "p342": "math.mod(math.floor(q.property('arsenal:p3')/256),4)==2"
+    },
+    {
+     "p343": "math.mod(math.floor(q.property('arsenal:p3')/256),4)==3"
+    },
+    {
+     "p351": "math.mod(math.floor(q.property('arsenal:p3')/1024),4)==1"
+    },
+    {
+     "p352": "math.mod(math.floor(q.property('arsenal:p3')/1024),4)==2"
+    },
+    {
+     "p353": "math.mod(math.floor(q.property('arsenal:p3')/1024),4)==3"
+    },
+    {
+     "p361": "math.mod(math.floor(q.property('arsenal:p3')/4096),4)==1"
+    },
+    {
+     "p362": "math.mod(math.floor(q.property('arsenal:p3')/4096),4)==2"
+    },
+    {
+     "p363": "math.mod(math.floor(q.property('arsenal:p3')/4096),4)==3"
+    },
+    {
+     "p371": "math.mod(math.floor(q.property('arsenal:p3')/16384),4)==1"
+    },
+    {
+     "p372": "math.mod(math.floor(q.property('arsenal:p3')/16384),4)==2"
+    },
+    {
+     "p373": "math.mod(math.floor(q.property('arsenal:p3')/16384),4)==3"
+    },
+    {
+     "p401": "math.mod(math.floor(q.property('arsenal:p4')/1),4)==1"
+    },
+    {
+     "p402": "math.mod(math.floor(q.property('arsenal:p4')/1),4)==2"
+    },
+    {
+     "p403": "math.mod(math.floor(q.property('arsenal:p4')/1),4)==3"
+    },
+    {
+     "p411": "math.mod(math.floor(q.property('arsenal:p4')/4),4)==1"
+    },
+    {
+     "p412": "math.mod(math.floor(q.property('arsenal:p4')/4),4)==2"
+    },
+    {
+     "p413": "math.mod(math.floor(q.property('arsenal:p4')/4),4)==3"
+    },
+    {
+     "p421": "math.mod(math.floor(q.property('arsenal:p4')/16),4)==1"
+    },
+    {
+     "p422": "math.mod(math.floor(q.property('arsenal:p4')/16),4)==2"
+    },
+    {
+     "p423": "math.mod(math.floor(q.property('arsenal:p4')/16),4)==3"
+    },
+    {
+     "p431": "math.mod(math.floor(q.property('arsenal:p4')/64),4)==1"
+    },
+    {
+     "p432": "math.mod(math.floor(q.property('arsenal:p4')/64),4)==2"
+    },
+    {
+     "p433": "math.mod(math.floor(q.property('arsenal:p4')/64),4)==3"
+    },
+    {
+     "p441": "math.mod(math.floor(q.property('arsenal:p4')/256),4)==1"
+    },
+    {
+     "p442": "math.mod(math.floor(q.property('arsenal:p4')/256),4)==2"
+    },
+    {
+     "p443": "math.mod(math.floor(q.property('arsenal:p4')/256),4)==3"
+    },
+    {
+     "p451": "math.mod(math.floor(q.property('arsenal:p4')/1024),4)==1"
+    },
+    {
+     "p452": "math.mod(math.floor(q.property('arsenal:p4')/1024),4)==2"
+    },
+    {
+     "p453": "math.mod(math.floor(q.property('arsenal:p4')/1024),4)==3"
+    },
+    {
+     "p461": "math.mod(math.floor(q.property('arsenal:p4')/4096),4)==1"
+    },
+    {
+     "p462": "math.mod(math.floor(q.property('arsenal:p4')/4096),4)==2"
+    },
+    {
+     "p463": "math.mod(math.floor(q.property('arsenal:p4')/4096),4)==3"
+    },
+    {
+     "p471": "math.mod(math.floor(q.property('arsenal:p4')/16384),4)==1"
+    },
+    {
+     "p472": "math.mod(math.floor(q.property('arsenal:p4')/16384),4)==2"
+    },
+    {
+     "p473": "math.mod(math.floor(q.property('arsenal:p4')/16384),4)==3"
+    },
+    {
+     "t0_0": "math.mod(math.floor(q.property('arsenal:temps')/600),10)==0"
+    },
+    {
+     "t0_1": "math.mod(math.floor(q.property('arsenal:temps')/600),10)==1"
+    },
+    {
+     "t0_2": "math.mod(math.floor(q.property('arsenal:temps')/600),10)==2"
+    },
+    {
+     "t0_3": "math.mod(math.floor(q.property('arsenal:temps')/600),10)==3"
+    },
+    {
+     "t0_4": "math.mod(math.floor(q.property('arsenal:temps')/600),10)==4"
+    },
+    {
+     "t0_5": "math.mod(math.floor(q.property('arsenal:temps')/600),10)==5"
+    },
+    {
+     "t0_6": "math.mod(math.floor(q.property('arsenal:temps')/600),10)==6"
+    },
+    {
+     "t0_7": "math.mod(math.floor(q.property('arsenal:temps')/600),10)==7"
+    },
+    {
+     "t0_8": "math.mod(math.floor(q.property('arsenal:temps')/600),10)==8"
+    },
+    {
+     "t0_9": "math.mod(math.floor(q.property('arsenal:temps')/600),10)==9"
+    },
+    {
+     "t1_0": "math.mod(math.floor(q.property('arsenal:temps')/60),10)==0"
+    },
+    {
+     "t1_1": "math.mod(math.floor(q.property('arsenal:temps')/60),10)==1"
+    },
+    {
+     "t1_2": "math.mod(math.floor(q.property('arsenal:temps')/60),10)==2"
+    },
+    {
+     "t1_3": "math.mod(math.floor(q.property('arsenal:temps')/60),10)==3"
+    },
+    {
+     "t1_4": "math.mod(math.floor(q.property('arsenal:temps')/60),10)==4"
+    },
+    {
+     "t1_5": "math.mod(math.floor(q.property('arsenal:temps')/60),10)==5"
+    },
+    {
+     "t1_6": "math.mod(math.floor(q.property('arsenal:temps')/60),10)==6"
+    },
+    {
+     "t1_7": "math.mod(math.floor(q.property('arsenal:temps')/60),10)==7"
+    },
+    {
+     "t1_8": "math.mod(math.floor(q.property('arsenal:temps')/60),10)==8"
+    },
+    {
+     "t1_9": "math.mod(math.floor(q.property('arsenal:temps')/60),10)==9"
+    },
+    {
+     "t2_0": "math.mod(math.floor(q.property('arsenal:temps')/10),6)==0"
+    },
+    {
+     "t2_1": "math.mod(math.floor(q.property('arsenal:temps')/10),6)==1"
+    },
+    {
+     "t2_2": "math.mod(math.floor(q.property('arsenal:temps')/10),6)==2"
+    },
+    {
+     "t2_3": "math.mod(math.floor(q.property('arsenal:temps')/10),6)==3"
+    },
+    {
+     "t2_4": "math.mod(math.floor(q.property('arsenal:temps')/10),6)==4"
+    },
+    {
+     "t2_5": "math.mod(math.floor(q.property('arsenal:temps')/10),6)==5"
+    },
+    {
+     "t2_6": "math.mod(math.floor(q.property('arsenal:temps')/10),6)==6"
+    },
+    {
+     "t2_7": "math.mod(math.floor(q.property('arsenal:temps')/10),6)==7"
+    },
+    {
+     "t2_8": "math.mod(math.floor(q.property('arsenal:temps')/10),6)==8"
+    },
+    {
+     "t2_9": "math.mod(math.floor(q.property('arsenal:temps')/10),6)==9"
+    },
+    {
+     "t3_0": "math.mod(math.floor(q.property('arsenal:temps')/1),10)==0"
+    },
+    {
+     "t3_1": "math.mod(math.floor(q.property('arsenal:temps')/1),10)==1"
+    },
+    {
+     "t3_2": "math.mod(math.floor(q.property('arsenal:temps')/1),10)==2"
+    },
+    {
+     "t3_3": "math.mod(math.floor(q.property('arsenal:temps')/1),10)==3"
+    },
+    {
+     "t3_4": "math.mod(math.floor(q.property('arsenal:temps')/1),10)==4"
+    },
+    {
+     "t3_5": "math.mod(math.floor(q.property('arsenal:temps')/1),10)==5"
+    },
+    {
+     "t3_6": "math.mod(math.floor(q.property('arsenal:temps')/1),10)==6"
+    },
+    {
+     "t3_7": "math.mod(math.floor(q.property('arsenal:temps')/1),10)==7"
+    },
+    {
+     "t3_8": "math.mod(math.floor(q.property('arsenal:temps')/1),10)==8"
+    },
+    {
+     "t3_9": "math.mod(math.floor(q.property('arsenal:temps')/1),10)==9"
+    },
+    {
+     "c0_0": "math.mod(math.floor(q.property('arsenal:cred')/1000),10)==0"
+    },
+    {
+     "c0_1": "math.mod(math.floor(q.property('arsenal:cred')/1000),10)==1"
+    },
+    {
+     "c0_2": "math.mod(math.floor(q.property('arsenal:cred')/1000),10)==2"
+    },
+    {
+     "c0_3": "math.mod(math.floor(q.property('arsenal:cred')/1000),10)==3"
+    },
+    {
+     "c0_4": "math.mod(math.floor(q.property('arsenal:cred')/1000),10)==4"
+    },
+    {
+     "c0_5": "math.mod(math.floor(q.property('arsenal:cred')/1000),10)==5"
+    },
+    {
+     "c0_6": "math.mod(math.floor(q.property('arsenal:cred')/1000),10)==6"
+    },
+    {
+     "c0_7": "math.mod(math.floor(q.property('arsenal:cred')/1000),10)==7"
+    },
+    {
+     "c0_8": "math.mod(math.floor(q.property('arsenal:cred')/1000),10)==8"
+    },
+    {
+     "c0_9": "math.mod(math.floor(q.property('arsenal:cred')/1000),10)==9"
+    },
+    {
+     "c1_0": "math.mod(math.floor(q.property('arsenal:cred')/100),10)==0"
+    },
+    {
+     "c1_1": "math.mod(math.floor(q.property('arsenal:cred')/100),10)==1"
+    },
+    {
+     "c1_2": "math.mod(math.floor(q.property('arsenal:cred')/100),10)==2"
+    },
+    {
+     "c1_3": "math.mod(math.floor(q.property('arsenal:cred')/100),10)==3"
+    },
+    {
+     "c1_4": "math.mod(math.floor(q.property('arsenal:cred')/100),10)==4"
+    },
+    {
+     "c1_5": "math.mod(math.floor(q.property('arsenal:cred')/100),10)==5"
+    },
+    {
+     "c1_6": "math.mod(math.floor(q.property('arsenal:cred')/100),10)==6"
+    },
+    {
+     "c1_7": "math.mod(math.floor(q.property('arsenal:cred')/100),10)==7"
+    },
+    {
+     "c1_8": "math.mod(math.floor(q.property('arsenal:cred')/100),10)==8"
+    },
+    {
+     "c1_9": "math.mod(math.floor(q.property('arsenal:cred')/100),10)==9"
+    },
+    {
+     "c2_0": "math.mod(math.floor(q.property('arsenal:cred')/10),10)==0"
+    },
+    {
+     "c2_1": "math.mod(math.floor(q.property('arsenal:cred')/10),10)==1"
+    },
+    {
+     "c2_2": "math.mod(math.floor(q.property('arsenal:cred')/10),10)==2"
+    },
+    {
+     "c2_3": "math.mod(math.floor(q.property('arsenal:cred')/10),10)==3"
+    },
+    {
+     "c2_4": "math.mod(math.floor(q.property('arsenal:cred')/10),10)==4"
+    },
+    {
+     "c2_5": "math.mod(math.floor(q.property('arsenal:cred')/10),10)==5"
+    },
+    {
+     "c2_6": "math.mod(math.floor(q.property('arsenal:cred')/10),10)==6"
+    },
+    {
+     "c2_7": "math.mod(math.floor(q.property('arsenal:cred')/10),10)==7"
+    },
+    {
+     "c2_8": "math.mod(math.floor(q.property('arsenal:cred')/10),10)==8"
+    },
+    {
+     "c2_9": "math.mod(math.floor(q.property('arsenal:cred')/10),10)==9"
+    },
+    {
+     "c3_0": "math.mod(math.floor(q.property('arsenal:cred')/1),10)==0"
+    },
+    {
+     "c3_1": "math.mod(math.floor(q.property('arsenal:cred')/1),10)==1"
+    },
+    {
+     "c3_2": "math.mod(math.floor(q.property('arsenal:cred')/1),10)==2"
+    },
+    {
+     "c3_3": "math.mod(math.floor(q.property('arsenal:cred')/1),10)==3"
+    },
+    {
+     "c3_4": "math.mod(math.floor(q.property('arsenal:cred')/1),10)==4"
+    },
+    {
+     "c3_5": "math.mod(math.floor(q.property('arsenal:cred')/1),10)==5"
+    },
+    {
+     "c3_6": "math.mod(math.floor(q.property('arsenal:cred')/1),10)==6"
+    },
+    {
+     "c3_7": "math.mod(math.floor(q.property('arsenal:cred')/1),10)==7"
+    },
+    {
+     "c3_8": "math.mod(math.floor(q.property('arsenal:cred')/1),10)==8"
+    },
+    {
+     "c3_9": "math.mod(math.floor(q.property('arsenal:cred')/1),10)==9"
+    },
+    {
+     "s0": "q.property('arsenal:etat')==0"
+    },
+    {
+     "s1": "q.property('arsenal:etat')==1"
+    },
+    {
+     "s2": "q.property('arsenal:etat')==2&&math.mod(q.life_time,0.7)<0.5"
+    },
+    {
+     "s3": "q.property('arsenal:etat')==3"
+    }
+   ]
+  }
+ }
+}

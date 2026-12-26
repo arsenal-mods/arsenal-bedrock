@@ -1,0 +1,33 @@
+{
+ "format_version": "1.21.0",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "arsenal:caisson_mitrailleuse"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   "III",
+   "I I",
+   "III"
+  ],
+  "key": {
+   "I": {
+    "item": "minecraft:iron_ingot"
+   }
+  },
+  "unlock": [
+   {
+    "item": "minecraft:gunpowder"
+   },
+   {
+    "item": "minecraft:iron_ingot"
+   }
+  ],
+  "result": {
+   "item": "arsenal:caisson_mitrailleuse",
+   "count": 1
+  }
+ }
+}

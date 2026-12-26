@@ -1,0 +1,1 @@
+{"format_version":"1.21.0","minecraft:recipe_shapeless":{"description":{"identifier":"arsenal:obus_artillerie"},"tags":["crafting_table"],"ingredients":[{"item":"minecraft:iron_ingot","count":4},{"item":"minecraft:gunpowder","count":4}],"unlock":[{"item":"minecraft:iron_ingot"}],"result":{"item":"arsenal:obus_artillerie","count":8}}}

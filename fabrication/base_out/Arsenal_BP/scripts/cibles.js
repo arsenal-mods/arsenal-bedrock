@@ -1,0 +1,56 @@
+import { system } from "@minecraft/server";
+import { ActionFormData, ModalFormData } from "@minecraft/server-ui";
+import { quiet, own, hud, state, creative, ask } from "./main.js";
+import { icon, flat } from "./missiles.js";
+
+// ===================== CARNET DE CIBLES =====================
+const MAX = 12, RECENT = 4, bad = (v) => !Number.isFinite(v) || Math.abs(v) > 3e7;
+const load = (p, k) => { const v = quiet(() => JSON.parse(String(p.getDynamicProperty("arsenal:" + k) ?? "[]"))); return Array.isArray(v) ? v : []; };
+const store = (p, k, v) => quiet(() => p.setDynamicProperty("arsenal:" + k, JSON.stringify(v)));
+export const saved = (p) => load(p, "reperes");
+export const recent = (p) => load(p, "recentes");
+/** Retient la cible choisie, la plus récente en tête */
+export function remember(p, t) { store(p, "recentes", [{ d: p.dimension.id, x: t.cx, y: t.cy, z: t.cz }, ...recent(p).filter((o) => o.x !== t.cx || o.z !== t.cz)].slice(0, RECENT)); }
+/** « 120 », « ~ » (ma position) ou « ~-50 » */
+export function parse(text, here) {
+  const t = String(text ?? "").trim().replace(",", ".");
+  if (!t) return undefined;
+  return Math.floor(t[0] === "~" ? here + (t.length > 1 ? Number(t.slice(1)) : 0) : Number(t));
+}
+/** Saisie d'un point ; un nom l'ajoute au carnet */
+export async function askCoords(p, cur = /** @type {any} */ ({})) {
+  const l = p.location, v = (n) => ({ defaultValue: n === undefined ? "" : String(n) }), s = state(p);
+  const form = new ModalFormData().title("Coordonnées de la cible").textField("X  §8(~ = ma position, ~50 = 50 blocs plus loin)", String(Math.floor(l.x)), v(cur.x)).textField("Y  §8(vide = surface du sol)", "surface", v(cur.y)).textField("Z", String(Math.floor(l.z)), v(cur.z)).textField("Nom  §8(facultatif : garde la cible dans ton carnet)", "Avant-poste", v(cur.n)).submitButton("Valider");
+  s.menu = system.currentTick + 100000;
+  const r = await form.show(p).catch(() => undefined);
+  s.menu = system.currentTick + 8;
+  if (!r || r.canceled || !r.formValues) return undefined;
+  const [a, b, c, name] = r.formValues, x = parse(a, l.x), y = parse(b, l.y), z = parse(c, l.z), n = String(name ?? "").trim().slice(0, 20);
+  if (x === undefined || z === undefined || bad(x) || bad(z) || (y !== undefined && bad(y))) { own(p, "etabli_erreur"); hud(p, "§cCoordonnées invalides", 40); return undefined; }
+  if (n) keep(p, { n, d: cur.d ?? p.dimension.id, x, y, z }, cur.n);
+  return { cx: x, cy: y, cz: z, typed: true, exact: true };
+}
+function keep(p, t, old) {
+  const list = saved(p).filter((o) => o.n !== t.n && o.n !== old);
+  if (list.length >= MAX) { hud(p, `§6Carnet plein §8(${MAX} cibles)`, 50); return; }
+  store(p, "reperes", [...list, t]);
+}
+/** Gestion du carnet */
+export async function targets(p) {
+  const list = saved(p), form = new ActionFormData().title("Mes cibles").body(list.length ? "§7Choisis une cible pour la modifier ou la supprimer." : "§7Carnet vide. Une cible gardée ici apparaît dans tous les menus de tir.");
+  form.button("Ajouter une cible", icon("arsenal:designateur"));
+  for (const t of list) form.button(`${t.n}\n§8${t.x} ${t.y ?? "sol"} ${t.z}${t.d === p.dimension.id ? ` - ${Math.round(flat(t, p.location))} blocs` : " - autre dimension"}`, icon("arsenal:m_explosif"));
+  form.button("Retour", "textures/ui/arrow_left");
+  const i = await ask(p, form);
+  if (i === undefined || i > list.length) return;
+  if (i === 0) { await askCoords(p, { n: `Cible ${list.length + 1}` }); return targets(p); }
+  const t = list[i - 1], k = await ask(p, new ActionFormData().title(t.n).body(`§7Position : §f${t.x} ${t.y ?? "sol"} ${t.z}`).button("Modifier").button("§4Supprimer").button("Retour"));
+  if (k === 0) await askCoords(p, t); else if (k === 1) { store(p, "reperes", list.filter((o) => o !== t)); own(p, "menu_ok"); }
+  return targets(p);
+}
+/** Point regardé, en créatif seulement : en survie, c'est le rôle du désignateur */
+export function looked(p) {
+  if (!creative(p)) return undefined;
+  const h = quiet(() => p.dimension.getBlockFromRay(p.getHeadLocation(), p.getViewDirection(), { maxDistance: 300, includePassableBlocks: false }));
+  return h && { cx: h.block.location.x, cy: h.block.location.y + 1, cz: h.block.location.z, exact: true };
+}

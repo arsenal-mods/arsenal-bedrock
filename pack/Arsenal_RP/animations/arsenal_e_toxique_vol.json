@@ -1,0 +1,1 @@
+{"format_version":"1.8.0","animations":{"animation.arsenal.entite.toxique_vol":{"loop":true,"bones":{"corps":{"rotation":["q.property('arsenal:vol')>0?q.life_time*700.0:90.0","0.0","q.property('arsenal:vol')>0?q.life_time*230.0:0.0"]}}}}}

@@ -1,0 +1,47 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "arsenal:canon_em",
+   "materials": {
+    "default": "entity_alphatest",
+    "eclat": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/entity/arsenal/vol_canon"
+   },
+   "geometry": {
+    "default": "geometry.arsenal.vol_canon"
+   },
+   "animations": {
+    "vie": "animation.arsenal.entite.canon_em"
+   },
+   "scripts": {
+    "animate": [
+     "vie"
+    ],
+    "scale": "2.2",
+    "pre_animation": [
+     "v.et=q.property('arsenal:etat');",
+     "v.cb=q.property('arsenal:cap');",
+     "v.y=v.y??v.cb;",
+     "v.y=v.y+(math.mod(v.cb-v.y+900.0,360.0)-180.0)*math.min(1.0,q.delta_time*2.2);",
+     "v.y=v.y>180.0?v.y-360.0:(v.y<-180.0?v.y+360.0:v.y);",
+     "v.sb=v.et<0.5?90.0:q.property('arsenal:site');",
+     "v.x=v.x??90.0;",
+     "v.x=v.x+(v.sb-v.x)*math.min(1.0,q.delta_time*2.0);",
+     "v.ch=math.clamp((v.ch??0.0)+(v.et>1.5?0.32:-2.0)*q.delta_time,0.0,1.0);",
+     "v.e0=v.e0??v.et;",
+     "v.tt=(v.et>2.5&&v.e0<2.5)?q.life_time:(v.tt??-9.0);",
+     "v.e0=v.et;",
+     "v.k=math.clamp(1.0-(q.life_time-v.tt)*1.6,0.0,1.0);",
+     "v.k=v.k*v.k;",
+     "v.vb=(v.ch>0.05&&v.ch<0.99)?math.sin(q.life_time*3100.0)*v.ch*0.6:0.0;"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.arsenal.canon_em"
+   ]
+  }
+ }
+}

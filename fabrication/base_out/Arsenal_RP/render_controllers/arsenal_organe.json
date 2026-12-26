@@ -1,0 +1,123 @@
+{
+ "format_version": "1.8.0",
+ "render_controllers": {
+  "controller.render.arsenal.organe": {
+   "geometry": "Geometry.default",
+   "materials": [
+    {
+     "*": "Material.default"
+    },
+    {
+     "lampe_*": "Material.eclat"
+    }
+   ],
+   "textures": [
+    "Texture.default"
+   ],
+   "part_visibility": [
+    {
+     "*": true
+    },
+    {
+     "o0": "q.property('arsenal:type')==0"
+    },
+    {
+     "o1": "q.property('arsenal:type')==1"
+    },
+    {
+     "o2": "q.property('arsenal:type')==2"
+    },
+    {
+     "o3": "q.property('arsenal:type')==3"
+    },
+    {
+     "o4": "q.property('arsenal:type')==4"
+    },
+    {
+     "o5": "q.property('arsenal:type')==5"
+    },
+    {
+     "o6": "q.property('arsenal:type')==6"
+    },
+    {
+     "o7": "q.property('arsenal:type')==7"
+    },
+    {
+     "o8": "q.property('arsenal:type')==8"
+    },
+    {
+     "o9": "q.property('arsenal:type')==9"
+    },
+    {
+     "o10": "q.property('arsenal:type')==10"
+    },
+    {
+     "lampe_v0": "q.property('arsenal:type')==0&&q.property('arsenal:etat')<1&&(math.mod(q.life_time+0.0,7.0)>0.12)"
+    },
+    {
+     "lampe_v1": "q.property('arsenal:type')==1&&q.property('arsenal:etat')<1&&(math.mod(q.life_time+0.7,7.0)>0.12)"
+    },
+    {
+     "lampe_v2": "q.property('arsenal:type')==2&&q.property('arsenal:etat')<1&&(math.mod(q.life_time+1.4,7.0)>0.12)"
+    },
+    {
+     "lampe_v3": "q.property('arsenal:type')==3&&q.property('arsenal:etat')<1&&(math.mod(q.life_time+2.1,7.0)>0.12)"
+    },
+    {
+     "lampe_v4": "q.property('arsenal:type')==4&&q.property('arsenal:etat')<1&&(math.mod(q.life_time+2.8,7.0)>0.12)"
+    },
+    {
+     "lampe_v5": "q.property('arsenal:type')==5&&q.property('arsenal:etat')<1&&(math.mod(q.life_time+3.5,7.0)>0.12)"
+    },
+    {
+     "lampe_v6": "q.property('arsenal:type')==6&&q.property('arsenal:etat')<1&&(math.mod(q.life_time+4.2,7.0)>0.12)"
+    },
+    {
+     "lampe_v7": "q.property('arsenal:type')==7&&q.property('arsenal:etat')<1&&(math.mod(q.life_time+4.9,7.0)>0.12)"
+    },
+    {
+     "lampe_v8": "q.property('arsenal:type')==8&&q.property('arsenal:etat')<1&&(math.mod(q.life_time+5.6,7.0)>0.12)"
+    },
+    {
+     "lampe_v9": "q.property('arsenal:type')==9&&q.property('arsenal:etat')<1&&(math.mod(q.life_time+6.3,7.0)>0.12)"
+    },
+    {
+     "lampe_v10": "q.property('arsenal:type')==10&&q.property('arsenal:etat')<1&&(math.mod(q.life_time+7.0,7.0)>0.12)"
+    },
+    {
+     "lampe_x0": "q.property('arsenal:type')==0&&q.property('arsenal:etat')>0&&math.mod(q.life_time,0.9)<0.45"
+    },
+    {
+     "lampe_x1": "q.property('arsenal:type')==1&&q.property('arsenal:etat')>0&&math.mod(q.life_time,0.9)<0.45"
+    },
+    {
+     "lampe_x2": "q.property('arsenal:type')==2&&q.property('arsenal:etat')>0&&math.mod(q.life_time,0.9)<0.45"
+    },
+    {
+     "lampe_x3": "q.property('arsenal:type')==3&&q.property('arsenal:etat')>0&&math.mod(q.life_time,0.9)<0.45"
+    },
+    {
+     "lampe_x4": "q.property('arsenal:type')==4&&q.property('arsenal:etat')>0&&math.mod(q.life_time,0.9)<0.45"
+    },
+    {
+     "lampe_x5": "q.property('arsenal:type')==5&&q.property('arsenal:etat')>0&&math.mod(q.life_time,0.9)<0.45"
+    },
+    {
+     "lampe_x6": "q.property('arsenal:type')==6&&q.property('arsenal:etat')>0&&math.mod(q.life_time,0.9)<0.45"
+    },
+    {
+     "lampe_x7": "q.property('arsenal:type')==7&&q.property('arsenal:etat')>0&&math.mod(q.life_time,0.9)<0.45"
+    },
+    {
+     "lampe_x8": "q.property('arsenal:type')==8&&q.property('arsenal:etat')>0&&math.mod(q.life_time,0.9)<0.45"
+    },
+    {
+     "lampe_x9": "q.property('arsenal:type')==9&&q.property('arsenal:etat')>0&&math.mod(q.life_time,0.9)<0.45"
+    },
+    {
+     "lampe_x10": "q.property('arsenal:type')==10&&q.property('arsenal:etat')>0&&math.mod(q.life_time,0.9)<0.45"
+    }
+   ]
+  }
+ }
+}

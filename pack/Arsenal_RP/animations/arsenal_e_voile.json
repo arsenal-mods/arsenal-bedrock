@@ -1,0 +1,1 @@
+{"format_version":"1.8.0","animations":{"animation.arsenal.entite.voile":{"loop":true,"bones":{"toile":{"scale":"v.to","rotation":["math.sin(q.life_time*90.0)*4.0","0.0","math.cos(q.life_time*80.0)*4.0"]}}}}}

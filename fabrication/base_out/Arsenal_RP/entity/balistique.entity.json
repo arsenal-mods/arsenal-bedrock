@@ -1,0 +1,34 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "arsenal:balistique",
+   "materials": {
+    "default": "entity_alphatest"
+   },
+   "textures": {
+    "default": "textures/entity/arsenal/vol_balistique"
+   },
+   "geometry": {
+    "default": "geometry.arsenal.vol_balistique"
+   },
+   "animations": {
+    "vie": "animation.arsenal.entite.balistique"
+   },
+   "scripts": {
+    "animate": [
+     "vie"
+    ],
+    "scale": "math.clamp(2.2+q.life_time*0.3,2.2,2.8)",
+    "pre_animation": [
+     "v.dr=q.property('arsenal:droit');",
+     "v.ch=q.property('arsenal:chute');",
+     "v.tc=v.ch>0.5?(v.tc??q.life_time):q.life_time;"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.arsenal.balistique"
+   ]
+  }
+ }
+}

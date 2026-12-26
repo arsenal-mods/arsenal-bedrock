@@ -1,0 +1,1 @@
+{"format_version":"1.21.0","minecraft:recipe_shapeless":{"description":{"identifier":"arsenal:cartouche_filtre"},"tags":["crafting_table"],"ingredients":[{"item":"minecraft:charcoal","count":2},{"item":"minecraft:paper","count":4},{"item":"minecraft:iron_ingot","count":1}],"unlock":[{"item":"minecraft:charcoal"}],"result":{"item":"arsenal:cartouche_filtre","count":2}}}

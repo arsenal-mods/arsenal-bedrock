@@ -1,0 +1,55 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "arsenal:porte_lourd",
+   "materials": {
+    "default": "entity_alphatest",
+    "eclat": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/entity/arsenal/vol_camion_lourd_olive",
+    "t00": "textures/entity/arsenal/vol_camion_lourd_olive",
+    "t01": "textures/entity/arsenal/vol_camion_lourd_desert",
+    "t02": "textures/entity/arsenal/vol_camion_lourd_arctique",
+    "t03": "textures/entity/arsenal/vol_camion_lourd_nuit",
+    "t10": "textures/entity/arsenal/vol_camion_lourd2_olive",
+    "t11": "textures/entity/arsenal/vol_camion_lourd2_desert",
+    "t12": "textures/entity/arsenal/vol_camion_lourd2_arctique",
+    "t13": "textures/entity/arsenal/vol_camion_lourd2_nuit"
+   },
+   "geometry": {
+    "default": "geometry.arsenal.vol_camion_lourd",
+    "deux": "geometry.arsenal.vol_camion_lourd2"
+   },
+   "animations": {
+    "vie": "animation.arsenal.entite.camion_lourd"
+   },
+   "scripts": {
+    "animate": [
+     "vie"
+    ],
+    "scale": "2.2",
+    "pre_animation": [
+     "v.nf=q.property('arsenal:neuf');",
+     "v.hs=q.property('arsenal:hs');",
+     "v.t1=v.nf>0.5?math.clamp(q.life_time/1.7,0.0,1.0):1.0;",
+     "v.t2=v.nf>0.5?math.clamp((q.life_time-1.5)/1.5,0.0,1.0):1.0;",
+     "v.e1=v.t1*v.t1*(3.0-2.0*v.t1);",
+     "v.e2=v.t2*v.t2*(3.0-2.0*v.t2);",
+     "v.wb=((v.nf)>0.5&&q.life_time>(0.03)?math.exp(-(q.life_time-(0.03))*6.0)*math.sin((q.life_time-(0.03))*1650.0):0.0)*0.5+((v.nf)>0.5&&q.life_time>(1.6)?math.exp(-(q.life_time-(1.6))*6.0)*math.sin((q.life_time-(1.6))*1650.0):0.0)*0.8+((v.nf)>0.5&&q.life_time>(3.06)?math.exp(-(q.life_time-(3.06))*6.0)*math.sin((q.life_time-(3.06))*1650.0):0.0);",
+     "v.vb=(v.nf>0.5&&((q.life_time>0.15&&q.life_time<1.6)||(q.life_time>1.75&&q.life_time<3.0)))?math.sin(q.life_time*2700.0)*0.10+math.sin(q.life_time*1900.0)*0.07:0.0;",
+     "v.pd=v.nf>0.5?math.clamp(q.life_time/0.9,0.0,1.0):1.0;",
+     "v.pd=(1.0-v.pd)*(1.0-v.pd);",
+     "v.al=q.property('arsenal:alerte');",
+     "v.lv=math.clamp((v.lv??0.0)+(q.property('arsenal:etat')>0.5?0.62:-0.4)*q.delta_time,0.0,1.0);",
+     "v.le=v.lv*v.lv*(3.0-2.0*v.lv);",
+     "v.vb=v.vb+((v.lv>0.01&&v.lv<0.99)?math.sin(q.life_time*2700.0)*0.10+math.sin(q.life_time*1900.0)*0.07*0.8:0.0);"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.arsenal.camion_lourd"
+   ]
+  }
+ }
+}

@@ -1,0 +1,1 @@
+{"format_version":"1.8.0","animations":{"animation.arsenal.entite.planete":{"loop":true,"bones":{"racine":{"rotation":["-q.property('arsenal:site')*0.1","q.property('arsenal:cap')*0.1","0.0"]},"disque":{"rotation":["0.0","0.0","q.life_time*0.9"]}}}}}

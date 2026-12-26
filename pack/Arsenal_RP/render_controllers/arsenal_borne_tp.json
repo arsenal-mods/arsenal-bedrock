@@ -1,0 +1,1 @@
+{"format_version":"1.8.0","render_controllers":{"controller.render.arsenal.borne_tp":{"geometry":"Geometry.default","materials":[{"*":"Material.default"},{"lampe_*":"Material.eclat"}],"textures":["Texture.default"],"part_visibility":[{"*":true},{"lampe_v":"v.on>0.5"},{"lampe_x":"v.on<0.5&&math.mod(q.life_time,1.6)<0.8"},{"lampe_a":"q.property('arsenal:p_pa')>0.03"}]}}}

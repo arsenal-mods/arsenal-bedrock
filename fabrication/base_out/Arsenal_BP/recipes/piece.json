@@ -1,0 +1,38 @@
+{
+ "format_version": "1.21.0",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "arsenal:piece"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   "ICI",
+   " R "
+  ],
+  "key": {
+   "I": {
+    "item": "minecraft:iron_ingot"
+   },
+   "C": {
+    "item": "minecraft:copper_ingot"
+   },
+   "R": {
+    "item": "minecraft:redstone"
+   }
+  },
+  "unlock": [
+   {
+    "item": "minecraft:gunpowder"
+   },
+   {
+    "item": "minecraft:iron_ingot"
+   }
+  ],
+  "result": {
+   "item": "arsenal:piece",
+   "count": 4
+  }
+ }
+}

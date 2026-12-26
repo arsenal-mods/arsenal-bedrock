@@ -1,0 +1,29 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "arsenal:ogive",
+   "materials": {
+    "default": "entity_alphatest"
+   },
+   "textures": {
+    "default": "textures/entity/arsenal/vol_ogive"
+   },
+   "geometry": {
+    "default": "geometry.arsenal.vol_ogive"
+   },
+   "animations": {
+    "vie": "animation.arsenal.entite.ogive"
+   },
+   "scripts": {
+    "animate": [
+     "vie"
+    ],
+    "scale": "2.6"
+   },
+   "render_controllers": [
+    "controller.render.arsenal.entite"
+   ]
+  }
+ }
+}

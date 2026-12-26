@@ -1,0 +1,40 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "arsenal:satellite",
+   "materials": {
+    "default": "entity_alphatest",
+    "eclat": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/entity/arsenal/vol_satellite"
+   },
+   "geometry": {
+    "default": "geometry.arsenal.vol_satellite"
+   },
+   "animations": {
+    "vie": "animation.arsenal.entite.satellite"
+   },
+   "scripts": {
+    "animate": [
+     "vie"
+    ],
+    "scale": "4.0",
+    "pre_animation": [
+     "v.o=math.clamp((v.o??0.0)+(q.property('arsenal:ouvert')>0.5?0.55:-0.55)*q.delta_time,0.0,1.0);",
+     "v.o1=math.clamp(v.o*1.8,0.0,1.0);",
+     "v.o1=v.o1*v.o1*(3.0-2.0*v.o1);",
+     "v.o2=math.clamp(v.o*2.0-1.0,0.0,1.0);",
+     "v.o2=v.o2*v.o2*(3.0-2.0*v.o2);",
+     "v.mv=(v.mv??0.0)+(q.property('arsenal:marteau')>0.5?-1.0:1.0)*q.delta_time;",
+     "v.mv=math.clamp(v.mv,0.0,3.0);",
+     "v.md=math.min(1.0,v.mv*v.mv*0.42);"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.arsenal.satellite"
+   ]
+  }
+ }
+}

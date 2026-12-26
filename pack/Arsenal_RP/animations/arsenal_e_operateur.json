@@ -1,0 +1,1 @@
+{"format_version":"1.8.0","animations":{"animation.arsenal.entite.operateur":{"loop":true,"bones":{"racine":{"scale":["1.0","1.0+math.sin(q.life_time*110.0)*0.006","1.0"]},"tete":{"rotation":["6.0+math.sin(q.life_time*50.0)*3.0","math.sin(q.life_time*37.0)*8.0","0.0"]}}}}}

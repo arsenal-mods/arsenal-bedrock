@@ -1,0 +1,29 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "arsenal:zircon",
+   "materials": {
+    "default": "entity_alphatest"
+   },
+   "textures": {
+    "default": "textures/entity/arsenal/vol_zircon"
+   },
+   "geometry": {
+    "default": "geometry.arsenal.vol_zircon"
+   },
+   "animations": {
+    "vie": "animation.arsenal.entite.zircon"
+   },
+   "scripts": {
+    "animate": [
+     "vie"
+    ],
+    "scale": "2.3"
+   },
+   "render_controllers": [
+    "controller.render.arsenal.zircon"
+   ]
+  }
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "format_version": "1.21.0",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "arsenal:obus_mortier"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   " I ",
+   "IPI",
+   " P "
+  ],
+  "key": {
+   "I": {
+    "item": "minecraft:iron_ingot"
+   },
+   "P": {
+    "item": "minecraft:gunpowder"
+   }
+  },
+  "unlock": [
+   {
+    "item": "minecraft:gunpowder"
+   },
+   {
+    "item": "minecraft:iron_ingot"
+   }
+  ],
+  "result": {
+   "item": "arsenal:obus_mortier",
+   "count": 3
+  }
+ }
+}

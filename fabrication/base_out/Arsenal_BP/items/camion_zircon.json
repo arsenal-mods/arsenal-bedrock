@@ -1,0 +1,22 @@
+{
+ "format_version": "1.21.100",
+ "minecraft:item": {
+  "description": {
+   "identifier": "arsenal:camion_zircon",
+   "menu_category": {
+    "category": "equipment"
+   }
+  },
+  "components": {
+   "minecraft:icon": "arsenal_camion_zircon",
+   "minecraft:max_stack_size": 16,
+   "minecraft:display_name": {
+    "value": "item.arsenal:camion_zircon"
+   },
+   "minecraft:block_placer": {
+    "block": "arsenal:camion_zircon",
+    "replace_block_item": true
+   }
+  }
+ }
+}

@@ -1,0 +1,205 @@
+{
+ "namespace": "hud",
+ "arsenal_lunette_sniper": {
+  "type": "image",
+  "texture": "textures/ui/arsenal/lunette_sniper",
+  "size": [
+   "300%y",
+   "100%"
+  ],
+  "anchor_from": "center",
+  "anchor_to": "center",
+  "layer": 1,
+  "bindings": [
+   {
+    "binding_name": "#hud_title_text_string"
+   },
+   {
+    "binding_type": "view",
+    "source_property_name": "(not ((#hud_title_text_string - '') = #hud_title_text_string))",
+    "target_property_name": "#visible"
+   }
+  ]
+ },
+ "arsenal_lunette_x4": {
+  "type": "image",
+  "texture": "textures/ui/arsenal/lunette_x4",
+  "size": [
+   "300%y",
+   "100%"
+  ],
+  "anchor_from": "center",
+  "anchor_to": "center",
+  "layer": 1,
+  "bindings": [
+   {
+    "binding_name": "#hud_title_text_string"
+   },
+   {
+    "binding_type": "view",
+    "source_property_name": "(not ((#hud_title_text_string - '') = #hud_title_text_string))",
+    "target_property_name": "#visible"
+   }
+  ]
+ },
+ "arsenal_masque": {
+  "type": "image",
+  "texture": "textures/ui/arsenal/masque",
+  "size": [
+   "300%y",
+   "100%"
+  ],
+  "anchor_from": "center",
+  "anchor_to": "center",
+  "layer": 1,
+  "bindings": [
+   {
+    "binding_name": "#hud_title_text_string"
+   },
+   {
+    "binding_type": "view",
+    "source_property_name": "(not ((#hud_title_text_string - '') = #hud_title_text_string))",
+    "target_property_name": "#visible"
+   }
+  ]
+ },
+ "arsenal_jumelles": {
+  "type": "image",
+  "texture": "textures/ui/arsenal/jumelles",
+  "size": [
+   "300%y",
+   "100%"
+  ],
+  "anchor_from": "center",
+  "anchor_to": "center",
+  "layer": 1,
+  "bindings": [
+   {
+    "binding_name": "#hud_title_text_string"
+   },
+   {
+    "binding_type": "view",
+    "source_property_name": "(not ((#hud_title_text_string - '') = #hud_title_text_string))",
+    "target_property_name": "#visible"
+   }
+  ]
+ },
+ "arsenal_fpv": {
+  "type": "image",
+  "texture": "textures/ui/arsenal/fpv",
+  "size": [
+   "300%y",
+   "100%"
+  ],
+  "anchor_from": "center",
+  "anchor_to": "center",
+  "layer": 1,
+  "bindings": [
+   {
+    "binding_name": "#hud_title_text_string"
+   },
+   {
+    "binding_type": "view",
+    "source_property_name": "(not ((#hud_title_text_string - '') = #hud_title_text_string))",
+    "target_property_name": "#visible"
+   }
+  ]
+ },
+ "arsenal_vision": {
+  "type": "image",
+  "texture": "textures/ui/arsenal/vision",
+  "size": [
+   "300%y",
+   "100%"
+  ],
+  "anchor_from": "center",
+  "anchor_to": "center",
+  "layer": 1,
+  "bindings": [
+   {
+    "binding_name": "#hud_title_text_string"
+   },
+   {
+    "binding_type": "view",
+    "source_property_name": "(not ((#hud_title_text_string - '') = #hud_title_text_string))",
+    "target_property_name": "#visible"
+   }
+  ]
+ },
+ "arsenal_camera": {
+  "type": "image",
+  "texture": "textures/ui/arsenal/camera",
+  "size": [
+   "300%y",
+   "100%"
+  ],
+  "anchor_from": "center",
+  "anchor_to": "center",
+  "layer": 1,
+  "bindings": [
+   {
+    "binding_name": "#hud_title_text_string"
+   },
+   {
+    "binding_type": "view",
+    "source_property_name": "(not ((#hud_title_text_string - '') = #hud_title_text_string))",
+    "target_property_name": "#visible"
+   }
+  ]
+ },
+ "arsenal_tourelle": {
+  "type": "image",
+  "texture": "textures/ui/arsenal/tourelle",
+  "size": [
+   "300%y",
+   "100%"
+  ],
+  "anchor_from": "center",
+  "anchor_to": "center",
+  "layer": 1,
+  "bindings": [
+   {
+    "binding_name": "#hud_title_text_string"
+   },
+   {
+    "binding_type": "view",
+    "source_property_name": "(not ((#hud_title_text_string - '') = #hud_title_text_string))",
+    "target_property_name": "#visible"
+   }
+  ]
+ },
+ "root_panel": {
+  "modifications": [
+   {
+    "array_name": "controls",
+    "operation": "insert_front",
+    "value": [
+     {
+      "arsenal_lunette_sniper@hud.arsenal_lunette_sniper": {}
+     },
+     {
+      "arsenal_lunette_x4@hud.arsenal_lunette_x4": {}
+     },
+     {
+      "arsenal_masque@hud.arsenal_masque": {}
+     },
+     {
+      "arsenal_jumelles@hud.arsenal_jumelles": {}
+     },
+     {
+      "arsenal_fpv@hud.arsenal_fpv": {}
+     },
+     {
+      "arsenal_vision@hud.arsenal_vision": {}
+     },
+     {
+      "arsenal_camera@hud.arsenal_camera": {}
+     },
+     {
+      "arsenal_tourelle@hud.arsenal_tourelle": {}
+     }
+    ]
+   }
+  ]
+ }
+}

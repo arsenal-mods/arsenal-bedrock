@@ -1,0 +1,39 @@
+{
+ "format_version": "1.21.0",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "arsenal:cartouche"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   "S",
+   "P",
+   "C"
+  ],
+  "key": {
+   "S": {
+    "item": "minecraft:sand"
+   },
+   "P": {
+    "item": "minecraft:gunpowder"
+   },
+   "C": {
+    "item": "minecraft:copper_ingot"
+   }
+  },
+  "unlock": [
+   {
+    "item": "minecraft:gunpowder"
+   },
+   {
+    "item": "minecraft:iron_ingot"
+   }
+  ],
+  "result": {
+   "item": "arsenal:cartouche",
+   "count": 16
+  }
+ }
+}

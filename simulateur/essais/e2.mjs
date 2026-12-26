@@ -1,0 +1,24 @@
+let sd=Number(process.argv[2]??7);Math.random=()=>{sd=(sd*1103515245+12345)%2147483648;return sd/2147483648};
+const {world,system,S,Player,log,run,vus,fin,EQ,FO,PL,MI,RE,SO,M,MA}=await import('./tete.mjs');const {partie}=await import('./lance.mjs');const imp=n=>import('./src/'+n+'.js');const AS=await imp('assaut'),CN=await imp('canon'),TE=await imp('terrain'),EG=await imp('equipage'),ETA=await imp('etat'),CF=await imp('confort'),JO=await imp('journal'),ET=await imp('etages'),OR=await imp('orbite'),CA=await imp('cartes');
+const {P,p,Fs,B}=await partie(['Alex','Sacha'],{'Distance entre les bases':0},{});const [A,C]=Fs,L=P[1];await run(2000,()=>B.phase==='prep');await run(60);B.opts.ev=false;B.opts.cartes=false;
+const o=world.scoreboard.getObjective('arsenal_bat');const lu={},old=Object.getPrototypeOf(o).setScore;o.setScore=function(a,v){lu[String(a).replace(/§./g,'')]=v;return old?.call(this,a,v)};await run(25);log('6. score',JSON.stringify(lu));
+const l=MI.bases.filter(b=>b.lot===A.id&&b.k==='lm'),pret=()=>l.forEach((b,i)=>{b.m=1;b.faux=i===3?1:0;b.busy=false});
+pret();A.ogive=1;log('10. salve 1 vrai + leurres',AS.lancerAssaut(p,A,C,{etage:0,tra:0,n:1,roq:false}),'ogive restante',A.ogive);await run(110);log('   en vol',MI.flying.filter(m=>m.oid===p.id&&!m.plane).map(m=>(m.faux?'leurre':'vrai')+(m.og?' avec ogive':'')).join(', '));MI.stopAll();
+pret();log('   sans leurres',AS.lancerAssaut(p,A,C,{etage:0,tra:0,n:2,leurres:false,roq:false}));await run(30);MI.stopAll();await run(120);MI.stopAll();
+A.q={i:180,m:40,l:30};const e0=B.ecoule;B.ecoule=598;await run(80);log('11. réserves 180/40/30 →',JSON.stringify(A.q));
+const x0=B.c.x,z0=B.c.z,y0=S.ground(x0,z0);for(let y=y0;y<y0+8;y++)S.set(x0,y,z0,y<y0+6?'minecraft:oak_log':'minecraft:oak_leaves');TE.poserOgive(B);log('12. ogive : sol',y0,JSON.stringify(TE.reperes().filter(r=>r.k==='ogive')));TE.nettoyer();
+const mesure=async(m)=>{A.eqp.forEach(x=>{x.m=m;x.mort=0});A.q={i:96,m:24,l:24};for(const b of l){b.m=0;b.faux=0;b.vide=0;b.busy=false}const t=system.currentTick;await run(2000,()=>l.some(b=>!b.m));return((system.currentTick-t)/20).toFixed(0)};
+log('13. recharge : 3 hommes aux rampes',await mesure(0),'s, aucun',await mesure(1),'s');
+const dim=world.getDimension(A.d),mk=(f,v=1)=>{const m=CF.missile(dim,{cx:A.x+5,cz:A.z,exact:true},{x:1,y:0,z:0},f,v,L.id,'Sacha');if(f)m.faux=true;return m};
+A.eqp.forEach(x=>{x.m=2});MI.bases.filter(b=>b.lot===A.id).forEach(b=>{if(b.k==='dca')b.hold=true});let rec=0;for(let k=0;k<20;k++){const m=mk(true);await run(45);if(m.ignore?.has(A.id))rec++;MI.stopAll()}log('14. leurres reconnus par 3 hommes au radar',rec,'/ 20');
+{const v=mk(false),f=mk(true);f.net_=true;await run(30);log('16. vrai',ETA.vise(p.id,v),'| leurre',ETA.vise(p.id,f));MI.stopAll()}
+for(const[n,f,v]of[['leurre',true,1],['Dague',false,11],['explosif',false,1]]){const m=mk(f,v);await run(12);const c0=A.cr;p.huds.length=0;JO.killed(m,'ciws');log('17.',n,'réel +',(A.cr-c0).toFixed(1),'affiché',p.huds.filter(h=>/interception/.test(h)).pop()?.replace(/§./g,''));MI.stopAll()}log('   interceptions comptées',B.eq[0].inter);
+{const e=ET.etages(A)[3];e.p=1;e.h=0;const w=FO.at(A,1,-25,10),b=dim.getBlock(w);log('15. caisse',b.typeId,'annulée ?',(()=>{const ev={player:p,block:b,isFirstEvent:true,cancel:false};world.beforeEvents.playerInteractWithBlock.emit(ev);return ev.cancel})());e.p=0;e.h=100;}
+MI.bases.filter(b=>b.lot===A.id).forEach(b=>{b.hold=false});
+{const w=RE.coeur(C);let n=0;for(;n<16;n++)M.explode(dim,{x:w.x+1.6,y:w.y-2.7,z:w.z},'c4',p);await run(3);log('18. 16 C4 au réacteur : reste',Math.round(C.hp),p.huds.slice(-1)[0]?.replace(/§./g,''));await run(2420);for(let k=0;k<16;k++)M.explode(dim,{x:w.x+1.6,y:w.y-2.7,z:w.z},'c4',p);await run(3);log('   deuxième raid, 2 min après :',Math.round(C.hp),'antenne',B.final?.ph)}
+{const u={x:(A.x-C.x)/181,z:(A.z-C.z)/181};for(const r of [139,90,68]){const x=C.x+u.x*r,z=C.z+u.z*r;p.pos={x,y:S.ground(Math.floor(x),Math.floor(z))+.05,z};p.regarde({x:x+.6,y:p.pos.y-1,z:z+.6});p.utilise('arsenal:guidage');await run(6);log('19. antenne à',r,'blocs :',B.final?.ph?'posée':'refusée')}}
+{const t=[...S.ents.values()].find(e=>e.typeId==='arsenal:guidage');for(let k=0;k<6;k++){t?.applyDamage(50,{cause:'entityAttack',damagingEntity:L});await run(3)}await run(20);log('   antenne détruite : hp',C.hp,'final',B.final)}
+// 8 départ et retour
+S.quitte(L);await run(1300);log('8. Sacha partie 65 s : ordinateur',B.eq[1].ia,B.eq[1].releve);B.eq[1].next=0;await run(1200);log('   tirs de sa base',MI.flying.filter(m=>m.oid===C.o).length>0||'(rien en vol)');S.ents.set(L.id,L);S.connect(L);await run(80);log('   Sacha revenue : ordinateur',!!B.eq[1].ia,'mode',L.mode);
+L.script=['Quitter la bataille','rentrer'];L.tient('arsenal:emetteur');L.utilise();await run(60);log('   Sacha quitte : équipe',B.eq[1].noms,B.eq[1].ia,'propriétaire',C.o,'mode',L.mode);
+fin();process.exit(0);

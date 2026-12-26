@@ -1,0 +1,39 @@
+{
+ "format_version": "1.21.0",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "arsenal:grenade_fumigene"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   " I ",
+   "QPQ",
+   " I "
+  ],
+  "key": {
+   "I": {
+    "item": "minecraft:iron_ingot"
+   },
+   "P": {
+    "item": "minecraft:gunpowder"
+   },
+   "Q": {
+    "item": "minecraft:quartz"
+   }
+  },
+  "unlock": [
+   {
+    "item": "minecraft:gunpowder"
+   },
+   {
+    "item": "minecraft:iron_ingot"
+   }
+  ],
+  "result": {
+   "item": "arsenal:grenade_fumigene",
+   "count": 4
+  }
+ }
+}

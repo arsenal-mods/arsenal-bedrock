@@ -1,0 +1,1 @@
+{"format_version":"1.21.100","minecraft:item":{"description":{"identifier":"arsenal:art_bertha","menu_category":{"category":"equipment"}},"components":{"minecraft:icon":"arsenal_art_bertha","minecraft:max_stack_size":16,"minecraft:display_name":{"value":"item.arsenal:art_bertha"},"minecraft:block_placer":{"block":"arsenal:art_bertha","replace_block_item":true}}}}

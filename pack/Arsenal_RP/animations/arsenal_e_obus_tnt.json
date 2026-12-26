@@ -1,0 +1,1 @@
+{"format_version":"1.8.0","animations":{"animation.arsenal.entite.obus_tnt":{"loop":true,"bones":{"sangles":{"rotation":["q.life_time*310.0","q.life_time*140.0","0.0"]},"l_meche":{"scale":"1.0+math.sin(q.life_time*2600.0)*0.5"}}}}}

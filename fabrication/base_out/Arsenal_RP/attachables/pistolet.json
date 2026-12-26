@@ -1,0 +1,115 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:attachable": {
+  "description": {
+   "identifier": "arsenal:pistolet",
+   "materials": {
+    "default": "entity_alphatest",
+    "eclat": "entity_emissive_alpha",
+    "enchanted": "entity_alphatest_glint"
+   },
+   "textures": {
+    "default": "textures/entity/arsenal/pistolet",
+    "enchanted": "textures/misc/enchanted_item_glint"
+   },
+   "geometry": {
+    "default": "geometry.arsenal.pistolet"
+   },
+   "animations": {
+    "hanche": "animation.arsenal.pistolet.hanche",
+    "visee": "animation.arsenal.pistolet.visee",
+    "tp": "animation.arsenal.pistolet.tp",
+    "taille": "animation.arsenal.pistolet.taille",
+    "souffle": "animation.arsenal.pistolet.souffle",
+    "course": "animation.arsenal.pistolet.course",
+    "sortie": "animation.arsenal.pistolet.sortie",
+    "inspecte": "animation.arsenal.pistolet.inspecte",
+    "hauteur": "animation.arsenal.pistolet.hauteur",
+    "recharge": "animation.arsenal.pistolet.recharge",
+    "cycle": "animation.arsenal.pistolet.cycle",
+    "eclat": "animation.arsenal.pistolet.eclat",
+    "recul": "animation.arsenal.pistolet.recul",
+    "marche": "animation.arsenal.pistolet.marche"
+   },
+   "scripts": {
+    "parent_setup": "variable.mainhand_map_or_photo = 0.0; variable.offhand_map_or_photo = 0.0; variable.two_handed_map = 0.0;",
+    "pre_animation": [
+     "v.vise=math.clamp((v.vise??0.0)+(q.is_sneaking?1.0:-1.0)*q.delta_time*7.0,0.0,1.0);",
+     "v.va=v.vise*v.vise*(3.0-2.0*v.vise);",
+     "v.course=math.clamp((v.course??0.0)+(q.is_sprinting?1.0:-1.0)*q.delta_time*6.0,0.0,1.0);",
+     "v.pas=math.clamp((v.pas??0.0)+(q.modified_move_speed>0.08?1.0:-1.0)*q.delta_time*5.0,0.0,1.0);",
+     "v.portee=0.0;",
+     "v.r=q.property('arsenal:recharge');",
+     "v.r0=v.r0??v.r;",
+     "v.rd=(v.r!=v.r0&&v.r>0.0)?q.life_time:((v.r<=0.0)?-99.0:(v.rd??-99.0));",
+     "v.r0=v.r;",
+     "v.rt=math.min((q.life_time-v.rd)*(v.r>1.5?1.4286:1.0),2.0);",
+     "v.s=q.property('arsenal:tir');",
+     "v.s0=v.s0??v.s;",
+     "v.t0=(v.s!=v.s0)?q.life_time:(v.t0??-99.0);",
+     "v.roulis=(v.s!=v.s0)?math.random(0.0,360.0):(v.roulis??0.0);",
+     "v.s0=v.s;",
+     "v.tt=q.life_time-v.t0;",
+     "v.repos=v.rt>=2.0?1.0:0.0;",
+     "v.mo=q.property('arsenal:opt');",
+     "v.mc=q.property('arsenal:can');",
+     "v.ma=q.property('arsenal:acc');",
+     "v.mm=q.property('arsenal:cha');",
+     "v.mr=q.property('arsenal:rar');",
+     "v.dh=(v.mo>2.5?0.830:(v.mo>1.5?0.780:(v.mo>0.5?0.505:0.0)));",
+     "v.portee=(c.is_first_person&&v.vise>0.9&&v.repos>0.5&&v.mo>2.5)?1.0:0.0;",
+     "v.nt=(q.life_time-(v.lt??-9.0)>0.2)?q.life_time:(v.nt??-99.0);",
+     "v.lt=q.life_time;",
+     "v.dg=math.min(q.life_time-v.nt,0.62);",
+     "v.gs=q.property('arsenal:geste');",
+     "v.g0=v.g0??v.gs;",
+     "v.gd=(v.gs!=v.g0&&v.gs>0.0)?q.life_time:(v.gd??-99.0);",
+     "v.g0=v.gs;",
+     "v.ig=math.min(q.life_time-v.gd,2.6);",
+     "v.iw=math.clamp((v.iw??0.0)+((v.ig<2.6&&v.tt>v.ig&&v.repos>0.5&&!q.is_sneaking&&!q.is_sprinting)?1.0:-1.0)*q.delta_time*9.0,0.0,1.0);"
+    ],
+    "animate": [
+     {
+      "tp": "!c.is_first_person"
+     },
+     {
+      "taille": "c.is_first_person"
+     },
+     {
+      "hanche": "c.is_first_person ? 1.0 - v.va : 0.0"
+     },
+     {
+      "visee": "c.is_first_person ? v.va : 0.0"
+     },
+     {
+      "souffle": "c.is_first_person ? 1.0 - v.va * 0.85 : 0.0"
+     },
+     {
+      "sortie": "c.is_first_person"
+     },
+     {
+      "inspecte": "c.is_first_person ? v.iw : 0.0"
+     },
+     {
+      "hauteur": "c.is_first_person"
+     },
+     "recharge",
+     {
+      "course": "c.is_first_person ? v.course * (1.0 - v.va) * v.repos : 0.0"
+     },
+     "cycle",
+     "eclat",
+     {
+      "recul": "c.is_first_person ? 1.0 - v.va * 0.45 : 0.3"
+     },
+     {
+      "marche": "c.is_first_person ? v.pas * (1.0 - v.course) * (1.0 - v.va * 0.8) : 0.0"
+     }
+    ]
+   },
+   "render_controllers": [
+    "controller.render.arsenal.arme"
+   ]
+  }
+ }
+}

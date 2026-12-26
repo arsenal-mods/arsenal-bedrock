@@ -1,0 +1,1 @@
+{"format_version":"1.8.0","animations":{"animation.arsenal.entite.obus_art":{"loop":true,"bones":{"racine":{"rotation":["q.property('arsenal:pitch')","0.0","0.0"]},"corps":{"rotation":["0.0","0.0","q.life_time*1500.0"]}}}}}

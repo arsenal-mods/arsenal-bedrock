@@ -1,0 +1,1 @@
+{"format_version":"1.8.0","render_controllers":{"controller.render.arsenal.mat_brouilleur":{"geometry":"Geometry.default","materials":[{"*":"Material.default"}],"textures":["Texture.default"],"part_visibility":[{"*":"q.property('arsenal:p_h')>0.004"}]}}}

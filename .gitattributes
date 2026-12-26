@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.png binary
+*.tga binary
+*.jpg binary
+*.ogg binary
+*.wav binary
+pack/Arsenal_BP/scripts/plans.js linguist-generated
+fabrication/base_out/** linguist-generated
+pack/** -text
+fabrication/base_out/** -text linguist-generated

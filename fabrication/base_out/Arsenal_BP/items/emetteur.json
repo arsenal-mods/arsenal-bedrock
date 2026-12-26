@@ -1,0 +1,20 @@
+{
+ "format_version": "1.21.100",
+ "minecraft:item": {
+  "description": {
+   "identifier": "arsenal:emetteur",
+   "menu_category": {
+    "category": "equipment"
+   }
+  },
+  "components": {
+   "minecraft:icon": "arsenal_emetteur",
+   "minecraft:max_stack_size": 1,
+   "minecraft:display_name": {
+    "value": "item.arsenal:emetteur"
+   },
+   "minecraft:hand_equipped": true,
+   "minecraft:can_destroy_in_creative": false
+  }
+ }
+}

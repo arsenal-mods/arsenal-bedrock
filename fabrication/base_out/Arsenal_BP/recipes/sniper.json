@@ -1,0 +1,42 @@
+{
+ "format_version": "1.21.0",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "arsenal:sniper"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   " G ",
+   "IDI",
+   "WW "
+  ],
+  "key": {
+   "G": {
+    "item": "minecraft:glass_pane"
+   },
+   "I": {
+    "item": "minecraft:iron_ingot"
+   },
+   "D": {
+    "item": "minecraft:diamond"
+   },
+   "W": {
+    "item": "minecraft:oak_planks"
+   }
+  },
+  "unlock": [
+   {
+    "item": "minecraft:gunpowder"
+   },
+   {
+    "item": "minecraft:iron_ingot"
+   }
+  ],
+  "result": {
+   "item": "arsenal:sniper",
+   "count": 1
+  }
+ }
+}

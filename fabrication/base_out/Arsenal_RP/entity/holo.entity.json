@@ -1,0 +1,29 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "arsenal:holo",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/entity/arsenal/holo"
+   },
+   "geometry": {
+    "default": "geometry.arsenal.holo"
+   },
+   "animations": {
+    "vie": "animation.arsenal.entite.holo"
+   },
+   "scripts": {
+    "animate": [
+     "vie"
+    ],
+    "scale": "1"
+   },
+   "render_controllers": [
+    "controller.render.arsenal.entite"
+   ]
+  }
+ }
+}

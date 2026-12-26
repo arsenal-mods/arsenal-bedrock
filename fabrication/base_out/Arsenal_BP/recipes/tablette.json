@@ -1,0 +1,42 @@
+{
+ "format_version": "1.21.0",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "arsenal:tablette"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   "IGI",
+   "IRI",
+   " P "
+  ],
+  "key": {
+   "I": {
+    "item": "minecraft:iron_ingot"
+   },
+   "R": {
+    "item": "minecraft:redstone"
+   },
+   "G": {
+    "item": "minecraft:glass_pane"
+   },
+   "P": {
+    "item": "arsenal:piece"
+   }
+  },
+  "unlock": [
+   {
+    "item": "minecraft:gunpowder"
+   },
+   {
+    "item": "minecraft:iron_ingot"
+   }
+  ],
+  "result": {
+   "item": "arsenal:tablette",
+   "count": 1
+  }
+ }
+}

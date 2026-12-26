@@ -1,0 +1,39 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "arsenal:radar_mural",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/entity/arsenal/ecran_radar"
+   },
+   "geometry": {
+    "default": "geometry.arsenal.radar_mural"
+   },
+   "animations": {
+    "vie": "animation.arsenal.entite.radar_mural"
+   },
+   "scripts": {
+    "animate": [
+     "vie"
+    ],
+    "scale": "1.36",
+    "pre_animation": [
+     "v.tx=math.mod(q.property('arsenal:cur'),1024)*0.0625-32.0;",
+     "v.ty=math.floor(q.property('arsenal:cur')/1024)*0.0625-18.0;",
+     "v.cx=(v.cx??v.tx)+(v.tx-(v.cx??v.tx))*math.min(1.0,q.delta_time*26.0);",
+     "v.cy=(v.cy??v.ty)+(v.ty-(v.cy??v.ty))*math.min(1.0,q.delta_time*26.0);",
+     "v.ux=(math.mod(q.property('arsenal:verrou'),128)-64.0)*0.25625-10.5;",
+     "v.uy=(math.mod(math.floor(q.property('arsenal:verrou')/128),128)-64.0)*0.25625;",
+     "v.lx=(v.lx??v.ux)+(v.ux-(v.lx??v.ux))*math.min(1.0,q.delta_time*14.0);",
+     "v.ly=(v.ly??v.uy)+(v.uy-(v.ly??v.uy))*math.min(1.0,q.delta_time*14.0);"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.arsenal.ecran_radar"
+   ]
+  }
+ }
+}

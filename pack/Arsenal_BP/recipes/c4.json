@@ -1,0 +1,1 @@
+{"format_version":"1.21.0","minecraft:recipe_shaped":{"description":{"identifier":"arsenal:c4"},"tags":["crafting_table"],"pattern":["CPC","PRP","CPC"],"key":{"C":{"item":"minecraft:clay_ball"},"P":{"item":"minecraft:gunpowder"},"R":{"item":"minecraft:redstone"}},"unlock":[{"item":"minecraft:gunpowder"},{"item":"minecraft:iron_ingot"}],"result":{"item":"arsenal:c4","count":4}}}

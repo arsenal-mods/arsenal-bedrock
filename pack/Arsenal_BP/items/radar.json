@@ -1,0 +1,1 @@
+{"format_version":"1.21.100","minecraft:item":{"description":{"identifier":"arsenal:radar","menu_category":{"category":"equipment"}},"components":{"minecraft:icon":"arsenal_radar","minecraft:max_stack_size":16,"minecraft:display_name":{"value":"item.arsenal:radar"},"minecraft:block_placer":{"block":"arsenal:radar","replace_block_item":true}}}}

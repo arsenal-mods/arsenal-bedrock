@@ -1,0 +1,51 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "arsenal:reacteur",
+   "materials": {
+    "default": "entity_alphatest",
+    "eclat": "entity_emissive_alpha",
+    "voile": "entity_alphablend"
+   },
+   "textures": {
+    "default": "textures/entity/arsenal/coeur32",
+    "c0": "textures/entity/arsenal/coeur32_0",
+    "c1": "textures/entity/arsenal/coeur32_1",
+    "c2": "textures/entity/arsenal/coeur32_2",
+    "c3": "textures/entity/arsenal/coeur32_3",
+    "c4": "textures/entity/arsenal/coeur32_4",
+    "c5": "textures/entity/arsenal/coeur32_5",
+    "c6": "textures/entity/arsenal/coeur32_6"
+   },
+   "geometry": {
+    "default": "geometry.arsenal.coeur32"
+   },
+   "animations": {
+    "vie": "animation.arsenal.entite.reacteur"
+   },
+   "scripts": {
+    "animate": [
+     "vie"
+    ],
+    "scale": "1",
+    "pre_animation": [
+     "v.et=q.property('arsenal:etat');",
+     "v.fu=q.property('arsenal:fus');",
+     "v.ru=v.fu>100?1.0:0.0;",
+     "v.co=v.ru>0.5?5.0:(v.fu>0.0?(math.sin(q.life_time*1100.0)>0.0?6.0:3.0):(v.et>2.5?4.0:(v.et>1.5?3.0:q.property('arsenal:theme'))));"
+    ],
+    "should_update_bones_and_effects_offscreen": "1.0"
+   },
+   "render_controllers": [
+    "controller.render.arsenal.reacteur",
+    {
+     "controller.render.arsenal.reacteur_lum": "q.property('arsenal:p_nu')>0.5||v.et>2.5"
+    },
+    {
+     "controller.render.arsenal.reacteur_voile": "q.property('arsenal:p_nu')>0.5&&v.ru<0.5"
+    }
+   ]
+  }
+ }
+}

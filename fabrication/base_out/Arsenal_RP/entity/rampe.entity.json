@@ -1,0 +1,67 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "arsenal:rampe",
+   "materials": {
+    "default": "entity_alphatest",
+    "eclat": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/entity/arsenal/vol_rampe_olive",
+    "t00": "textures/entity/arsenal/vol_rampe_olive",
+    "t01": "textures/entity/arsenal/vol_rampe_desert",
+    "t02": "textures/entity/arsenal/vol_rampe_arctique",
+    "t03": "textures/entity/arsenal/vol_rampe_nuit",
+    "t10": "textures/entity/arsenal/vol_rampe2_olive",
+    "t11": "textures/entity/arsenal/vol_rampe2_desert",
+    "t12": "textures/entity/arsenal/vol_rampe2_arctique",
+    "t13": "textures/entity/arsenal/vol_rampe2_nuit"
+   },
+   "geometry": {
+    "default": "geometry.arsenal.vol_rampe",
+    "deux": "geometry.arsenal.vol_rampe2"
+   },
+   "animations": {
+    "vie": "animation.arsenal.entite.rampe"
+   },
+   "scripts": {
+    "animate": [
+     "vie"
+    ],
+    "scale": "2.2",
+    "pre_animation": [
+     "v.nf=q.property('arsenal:neuf');",
+     "v.hs=q.property('arsenal:hs');",
+     "v.t1=v.nf>0.5?math.clamp(q.life_time/1.7,0.0,1.0):1.0;",
+     "v.t2=v.nf>0.5?math.clamp((q.life_time-1.5)/1.5,0.0,1.0):1.0;",
+     "v.e1=v.t1*v.t1*(3.0-2.0*v.t1);",
+     "v.e2=v.t2*v.t2*(3.0-2.0*v.t2);",
+     "v.wb=((v.nf)>0.5&&q.life_time>(0.03)?math.exp(-(q.life_time-(0.03))*6.0)*math.sin((q.life_time-(0.03))*1650.0):0.0)*0.5+((v.nf)>0.5&&q.life_time>(1.6)?math.exp(-(q.life_time-(1.6))*6.0)*math.sin((q.life_time-(1.6))*1650.0):0.0)*0.8+((v.nf)>0.5&&q.life_time>(3.06)?math.exp(-(q.life_time-(3.06))*6.0)*math.sin((q.life_time-(3.06))*1650.0):0.0);",
+     "v.vb=(v.nf>0.5&&((q.life_time>0.15&&q.life_time<1.6)||(q.life_time>1.75&&q.life_time<3.0)))?math.sin(q.life_time*2700.0)*0.10+math.sin(q.life_time*1900.0)*0.07:0.0;",
+     "v.pd=v.nf>0.5?math.clamp(q.life_time/0.9,0.0,1.0):1.0;",
+     "v.pd=(1.0-v.pd)*(1.0-v.pd);",
+     "v.al=q.property('arsenal:alerte');",
+     "v.m=q.property('arsenal:missile');",
+     "v.m0=v.m0??v.m;",
+     "v.tm=(v.m>0.5&&v.m!=v.m0)?q.life_time:(v.tm??-9.0);",
+     "v.m0=v.m;",
+     "v.c=math.clamp((q.life_time-v.tm-0.1)/1.95,0.0,1.0);",
+     "v.vb=v.vb+((v.c>0.0&&v.c<1.0)?math.sin(q.life_time*2700.0)*0.10+math.sin(q.life_time*1900.0)*0.07:0.0);",
+     "v.leve=1.0-math.min(v.e1,v.c*v.c*(3.0-2.0*v.c));",
+     "v.ouv=math.clamp((v.ouv??0.0)+(q.property('arsenal:etat')>0.5?1.0:-0.35)*q.delta_time*1.5,0.0,1.0);",
+     "v.br=q.property('arsenal:etat')>1.5?1.0:0.0;",
+     "v.ov=v.ouv*v.ouv*(3.0-2.0*v.ouv);",
+     "v.ea=q.property('arsenal:etat');",
+     "v.e0=v.e0??v.ea;",
+     "v.to=(v.ea>0.5&&v.e0<0.5)?q.life_time:(v.to??-9.0);",
+     "v.e0=v.ea;",
+     "v.wb=v.wb+((1.0)>0.5&&q.life_time>(v.tm+2.05)?math.exp(-(q.life_time-(v.tm+2.05))*6.0)*math.sin((q.life_time-(v.tm+2.05))*1650.0):0.0)*1.4+((1.0)>0.5&&q.life_time>(v.tm+2.5)?math.exp(-(q.life_time-(v.tm+2.5))*6.0)*math.sin((q.life_time-(v.tm+2.5))*1650.0):0.0)*0.6+((1.0)>0.5&&q.life_time>(v.tm+2.85)?math.exp(-(q.life_time-(v.tm+2.85))*6.0)*math.sin((q.life_time-(v.tm+2.85))*1650.0):0.0)*0.5+((1.0)>0.5&&q.life_time>(v.to+0.66)?math.exp(-(q.life_time-(v.to+0.66))*6.0)*math.sin((q.life_time-(v.to+0.66))*1650.0):0.0)*0.6;"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.arsenal.rampe"
+   ]
+  }
+ }
+}

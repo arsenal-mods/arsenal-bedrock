@@ -1,0 +1,35 @@
+{
+ "format_version": "1.21.100",
+ "minecraft:block": {
+  "description": {
+   "identifier": "arsenal:vitre",
+   "menu_category": {
+    "category": "construction"
+   }
+  },
+  "components": {
+   "minecraft:geometry": "minecraft:geometry.full_block",
+   "minecraft:material_instances": {
+    "*": {
+     "texture": "arsenal_vitre",
+     "render_method": "blend",
+     "ambient_occlusion": false,
+     "face_dimming": true
+    }
+   },
+   "minecraft:display_name": "tile.arsenal:vitre.name",
+   "minecraft:collision_box": true,
+   "minecraft:selection_box": true,
+   "minecraft:destructible_by_mining": {
+    "seconds_to_destroy": 6
+   },
+   "minecraft:destructible_by_explosion": {
+    "explosion_resistance": 90
+   },
+   "minecraft:map_color": "#50565E",
+   "minecraft:light_emission": 0,
+   "minecraft:light_dampening": 0
+  },
+  "permutations": []
+ }
+}

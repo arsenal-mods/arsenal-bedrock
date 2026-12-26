@@ -1,0 +1,33 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "arsenal:sonde",
+   "materials": {
+    "default": "entity_alphatest",
+    "eclat": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/entity/arsenal/vol_sonde"
+   },
+   "geometry": {
+    "default": "geometry.arsenal.vol_sonde"
+   },
+   "animations": {
+    "vie": "animation.arsenal.entite.sonde"
+   },
+   "scripts": {
+    "animate": [
+     "vie"
+    ],
+    "scale": "2.2",
+    "pre_animation": [
+     "v.to=math.clamp((v.to??0.0)+(q.property('arsenal:chute')>0.5?1.2:-1.6)*q.delta_time,0.0,1.0);"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.arsenal.sonde"
+   ]
+  }
+ }
+}

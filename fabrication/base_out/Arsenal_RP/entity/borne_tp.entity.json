@@ -1,0 +1,33 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "arsenal:borne_tp",
+   "materials": {
+    "default": "entity_alphatest",
+    "eclat": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/entity/arsenal/vol_borne"
+   },
+   "geometry": {
+    "default": "geometry.arsenal.vol_borne"
+   },
+   "animations": {
+    "vie": "animation.arsenal.entite.borne_tp"
+   },
+   "scripts": {
+    "animate": [
+     "vie"
+    ],
+    "scale": "2.2",
+    "pre_animation": [
+     "v.pa=math.clamp((v.pa??0.0)+(q.property('arsenal:passe')>0.5?3.0:-3.0)*q.delta_time,0.0,1.0);"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.arsenal.borne_tp"
+   ]
+  }
+ }
+}

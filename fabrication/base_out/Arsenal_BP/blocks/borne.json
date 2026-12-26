@@ -1,0 +1,57 @@
+{
+ "format_version": "1.21.100",
+ "minecraft:block": {
+  "description": {
+   "identifier": "arsenal:borne",
+   "menu_category": {
+    "category": "none"
+   }
+  },
+  "components": {
+   "minecraft:geometry": "geometry.arsenal.borne",
+   "minecraft:material_instances": {
+    "*": {
+     "texture": "arsenal_borne",
+     "render_method": "alpha_test",
+     "ambient_occlusion": false,
+     "face_dimming": true
+    }
+   },
+   "minecraft:display_name": "tile.arsenal:borne.name",
+   "minecraft:collision_box": {
+    "origin": [
+     -4,
+     0,
+     -4
+    ],
+    "size": [
+     8,
+     16,
+     8
+    ]
+   },
+   "minecraft:selection_box": {
+    "origin": [
+     -4,
+     0,
+     -4
+    ],
+    "size": [
+     8,
+     16,
+     8
+    ]
+   },
+   "minecraft:destructible_by_mining": {
+    "seconds_to_destroy": 8.0
+   },
+   "minecraft:destructible_by_explosion": {
+    "explosion_resistance": 400
+   },
+   "minecraft:light_dampening": 0,
+   "minecraft:loot": "loot_tables/arsenal/rien.json",
+   "minecraft:map_color": "#5A6240"
+  },
+  "permutations": []
+ }
+}

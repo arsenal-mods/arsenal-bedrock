@@ -1,0 +1,45 @@
+{
+ "format_version": "1.21.0",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "arsenal:radar"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   "GGG",
+   "IRI",
+   "BPB"
+  ],
+  "key": {
+   "I": {
+    "item": "minecraft:iron_ingot"
+   },
+   "R": {
+    "item": "minecraft:redstone"
+   },
+   "B": {
+    "item": "minecraft:iron_block"
+   },
+   "G": {
+    "item": "minecraft:glass_pane"
+   },
+   "P": {
+    "item": "arsenal:piece"
+   }
+  },
+  "unlock": [
+   {
+    "item": "minecraft:gunpowder"
+   },
+   {
+    "item": "minecraft:iron_ingot"
+   }
+  ],
+  "result": {
+   "item": "arsenal:radar",
+   "count": 1
+  }
+ }
+}

@@ -1,0 +1,7 @@
+import {world,system,S,ItemStack,log,run,MI,MM,p,q,dim,im} from './fo_tete.mjs';const FO=await im('forts');p.mode='Creative';
+const X=Number(process.argv[3]??0),Z=Number(process.argv[4]??40),T=process.argv[2]??'tour';p.pos={x:X-30.5,y:S.ground(X-30,Z-30),z:Z-30.5};q.pos={...p.pos};await run(40);
+FO.begin(p,{t:T,th:0,r:Number(process.argv[5]??0),d:'minecraft:overworld',x:X,y:S.ground(X,Z)-1,z:Z},undefined,true);let t=0;while(!FO.fortsOf(p)[0]?.ok&&t++<4000){await run(1);if(process.env.PART&&t===Number(process.env.PART)){p.pos={x:X-Number(process.env.LOIN??900)-.5,y:90,z:Z+.5};p.mode='Spectator';q.pos={...p.pos};q.mode='Spectator'}}await run(100);
+const F=FO.fortsOf(p)[0];const dif=()=>{let nb=0;const bad={},hau={};for(const[x,y,z,c]of FO.plansDe(T)){const l=FO.at(F,x,y,z),t=S.get(l.x,l.y,l.z);let w;try{w=c==='A'?'minecraft:air':FO.permDe(F,c)?.type?.id}catch(e){w='ERR '+e.message}if(t!==w){nb++;const k=c+' '+w+'→'+t;bad[k]=(bad[k]??0)+1;if(y>0)hau[y]=(hau[y]??0)+1}}return[nb,JSON.stringify(Object.entries(bad).sort((a,b)=>b[1]-a[1]).slice(0,14)),'au-dessus du sol',JSON.stringify(hau)]};
+log('fini en',t,'ok',F?.ok,...dif());await run(600);log('+30s',...dif(),'réparation',!!F.fix,'touche',FO.vie(F)?.abime);
+const n={};for(const[x,y,z,c]of FO.plansDe(T))if(y>=1&&c!=='A'){const id=(()=>{try{return FO.permDe(F,c).type.id}catch{return '?'+c}})();n[id]=(n[id]??0)+1}log('blocs du plan en surface',JSON.stringify(Object.entries(n).sort((a,b)=>b[1]-a[1])));
+for(const[k,c]of S.errs)log('E',c,k.slice(0,200));process.exit(0)

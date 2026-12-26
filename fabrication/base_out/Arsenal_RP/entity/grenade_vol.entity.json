@@ -1,0 +1,29 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "arsenal:grenade_vol",
+   "materials": {
+    "default": "entity_alphatest"
+   },
+   "textures": {
+    "default": "textures/entity/arsenal/grenade"
+   },
+   "geometry": {
+    "default": "geometry.arsenal.grenade_vol"
+   },
+   "animations": {
+    "vie": "animation.arsenal.entite.grenade_vol"
+   },
+   "scripts": {
+    "animate": [
+     "vie"
+    ],
+    "scale": "0.55"
+   },
+   "render_controllers": [
+    "controller.render.arsenal.entite"
+   ]
+  }
+ }
+}

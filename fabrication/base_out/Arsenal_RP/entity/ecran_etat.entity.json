@@ -1,0 +1,29 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "arsenal:ecran_etat",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/entity/arsenal/ecran_etat"
+   },
+   "geometry": {
+    "default": "geometry.arsenal.ecran_etat"
+   },
+   "animations": {
+    "vie": "animation.arsenal.entite.ecran_etat"
+   },
+   "scripts": {
+    "animate": [
+     "vie"
+    ],
+    "scale": "1"
+   },
+   "render_controllers": [
+    "controller.render.arsenal.ecran_etat"
+   ]
+  }
+ }
+}
