@@ -6,7 +6,7 @@
 
 Arsenal is a Minecraft Bedrock add-on that is mainly about modern warfare: missile warfare and base defence. It also adds firearms, artillery and twelve-floor underground bases. You can fight with two or three bases, play TNT Wars, raid an enemy base or go through the solo campaign (twelve missions).
 
-The Bedrock version is fully playable in English. The Java version is still in French.
+Both the Bedrock and the Java versions can be played in English.
 
 ## Beta
 

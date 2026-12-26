@@ -6,28 +6,34 @@
 
 Arsenal est un mod de guerre moderne : on creuse une base de douze étages, on l'équipe de missiles et de défenses, et on essaie de faire sauter le réacteur de celle d'en face. Autour de ça, il y a des armes à feu, de l'artillerie, des drones et une campagne solo.
 
-C'est au départ un [addon Bedrock](../README.md). Cette page concerne sa copie pour Java Edition, qui reprend la version 53.
+C'est au départ un [addon Bedrock](../README.md). Cette page concerne sa copie pour Java Edition, qui reprend la version 54.1.
 
 > **C'est une bêta, avec des bugs dedans.** Faites une copie de votre monde avant d'installer le mod. Des mises à jour vont suivre, et chaque [bug signalé](../../../issues/new/choose) aide.
 
 | | |
 |---|---|
-| Version | bêta 1, contenu d'Arsenal 53 |
+| Version | bêta 1 de la version 54, contenu d'Arsenal 54.1 |
 | Minecraft | Java Edition 1.21.1 uniquement |
 | Chargeur | Fabric 0.16 ou plus récent |
-| Fichier | [`Arsenal_Java_v53_beta1.jar`](../../../releases), environ 59 Mo |
-| Langue | français ; en anglais, seuls une partie des noms et des textes sont traduits |
+| Fichier | [`Arsenal_Java_v54_beta1.jar`](../../../releases), environ 59 Mo |
+| Langue | français et anglais, dans le même fichier |
 
 [Installation](#installation) · [Premiers pas](#premiers-pas) · [Les armes](#les-armes) · [Missiles et artillerie](#missiles-et-artillerie) · [La défense](#la-défense) · [La base](#la-base) · [Les modes de jeu](#les-modes-de-jeu) · [Commandes](#commandes) · [État de la bêta](#état-de-la-bêta) · [En cas de problème](#en-cas-de-problème) · [Pour les développeurs](#pour-les-développeurs)
 
 ## Installation
 
 1. Installez [Fabric](https://fabricmc.net/use/installer/) en choisissant Minecraft 1.21.1.
-2. Téléchargez `Arsenal_Java_v53_beta1.jar` dans les [versions publiées](../../../releases).
+2. Téléchargez `Arsenal_Java_v54_beta1.jar` dans les [versions publiées](../../../releases).
 3. Déposez-le dans le dossier `mods` de Minecraft. Sous Windows : touche Windows + R, puis `%appdata%\.minecraft\mods`. S'il n'existe pas, créez-le.
 4. Dans le lanceur, choisissez le profil Fabric et jouez.
 
 Fabric API et le reste sont déjà dans le fichier. Sur un serveur, le mod doit être installé côté serveur et chez chaque joueur.
+
+La première fois que vous ouvrez un monde avec Arsenal, le jeu demande la langue à utiliser, français ou anglais. Elle vaut pour tous les joueurs de ce monde et se change ensuite avec `/arsenal:langue`, en dehors d'une partie. Les noms des objets suivent la langue du Minecraft de chacun.
+
+### Passer à une nouvelle version
+
+Fermez Minecraft, remplacez l'ancien `.jar` par le nouveau dans le dossier `mods`, puis rouvrez votre monde. Les bases, les batteries et la campagne sont reprises, et un message dans le chat confirme la mise à jour. Si vous oubliez d'enlever l'ancien fichier, Fabric prend le plus récent des deux.
 
 La première ouverture d'un monde est un peu plus longue que d'habitude (quelques secondes) : le mod charge ses scripts à ce moment-là.
 
@@ -133,6 +139,7 @@ Le feu se propage d'une pièce à l'autre, une conduite crevée inonde l'étage,
 | Commande | Effet |
 |---|---|
 | `/arsenal:menu` | aide, options, cibles, et catalogue en créatif |
+| `/arsenal:langue` | français ou anglais, pour tout le monde |
 | `/arsenal:quitter` | sort de force d'une caméra, du radar ou d'une tourelle |
 | `/arsenal:munition` | change la munition de l'arme en main |
 | `/arsenal:kit` | toutes les armes et leurs munitions |
@@ -194,11 +201,11 @@ python3 convertir/prepare.py ../pack
 ./gradlew build
 ```
 
-Le fichier sort dans `build/libs`. Cette version suit le pack 53 (`pack_version` dans `gradle.properties`), et `prepare.py` refuse un pack plus récent. Pour repartir du bon :
+Le fichier sort dans `build/libs`. Cette version suit le pack 54.1 (`pack_version` dans `gradle.properties`), et `prepare.py` refuse un pack plus récent. Pour repartir du bon :
 
 ```bash
-mkdir -p build/v53 && git -C .. archive v53 pack | tar -x -C build/v53
-python3 convertir/prepare.py build/v53/pack
+mkdir -p build/v54 && git -C .. archive v54.1 pack | tar -x -C build/v54
+python3 convertir/prepare.py build/v54/pack
 ```
 
 ## Crédits et licence

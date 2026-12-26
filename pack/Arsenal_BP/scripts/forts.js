@@ -1,4 +1,4 @@
-import { EN, bilingue } from "./langue.js";
+import { EN, bilingue, renommer } from "./langue.js";
 import { FULL } from "./appui.js";
 import { congedier, equipageMenu } from "./equipage.js";
 import { world, system, BlockTypes, EasingType, ItemStack, BlockPermutation, BlockVolume, StructureSaveMode } from "@minecraft/server";
@@ -634,12 +634,16 @@ world.afterEvents.itemUse.subscribe(({ source: p, itemStack }) => {
   const t = itemStack.typeId.startsWith("arsenal:module_") ? itemStack.typeId.slice(15) : "";
   if (TELL[t] && !jeu.b) deployMenu(p, t, itemStack).catch(() => {});
 });
+/** Le nom d'une base est enregistré avec elle : il suit la langue du monde */
+const nommer = () => { let n = 0; for (const F of forts) { const t = PLANS[F.t]?.n; if (typeof t === "string" && F.n !== t) { F.n = t; n++; } } if (n) save(); };
+renommer(nommer);
 system.runTimeout(() => {
   forts = quiet(relire) ?? [];
   for (const F of forts) if (!F.v) { F.t = "v20_" + F.t; F.v = 2; }
   for (const F of forts) if (F.v === 2) { if (!old(F)) F.t = "v22_" + F.t; F.v = 3; }
   if (!world.getDynamicProperty("arsenal:v25")) { for (const F of forts) if (F.ok && neuf(F)) F.fix = true; quiet(() => world.setDynamicProperty("arsenal:v25", true)); } // batteries perdues parce que la défense dormait : elles reviennent une fois
   for (const F of forts) if (!F.ok) { F.ok = true; F.fix = true; if (F.chantier) F.creuser = true; F.chantier = undefined; } // chantier coupé par la fermeture du monde : la réparation le termine
+  nommer();
 }, 3);
 
 

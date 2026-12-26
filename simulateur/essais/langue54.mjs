@@ -1,6 +1,6 @@
 // choix de la langue, changement en cours de monde, et passage d'un monde d'une ancienne version à la nouvelle
 import fs from 'fs';import {world,system,S,Player,log,run,FO,MI,BA,EQ,CF} from './tete.mjs';
-let mal=0;const v=(t,ok,d='')=>{log(ok?'ok ':'NON',t,d);if(!ok)mal++};const net=s=>String(s).replace(/§./g,'');
+const im_=n=>import('./src/'+n+'.js');let mal=0;const v=(t,ok,d='')=>{log(ok?'ok ':'NON',t,d);if(!ok)mal++};const net=s=>String(s).replace(/§./g,'');
 const L=await import('./src/langue.js').catch(()=>null);const [quoi]=process.argv.slice(2);
 const p=new Player('Tom',{x:.5,y:S.ground(0,0),z:.5});p.mode='Creative';p.commandPermissionLevel=2;const jeuEn=(j,l)=>Object.defineProperty(j,'clientSystemInfo',{value:{...j.clientSystemInfo,locale:l}});jeuEn(p,process.env.LOCALE??'fr_FR');
 if(quoi==='sauve'){ // joué avec les scripts de l'ancienne version : une base et une batterie, puis on enregistre le monde
@@ -15,6 +15,7 @@ v('version notée',world.getDynamicProperty('arsenal:mod')===L.VERSION);const ma
 // un écran, puis on change de langue
 const e=S.dim.spawnEntity('arsenal:etat_vif',{x:5,y:S.ground(5,5),z:5});await run(5);v('écran dans la bonne langue',e.getProperty('arsenal:lg')===(en?1:0));
 const nom=MI.MISSILES[1].n;S.cmds['arsenal:langue']({sourceEntity:p});p.script=[en?'Français':'English'];await run(60);v('changement',L.EN===!en&&MI.MISSILES[1].n!==nom,nom+' -> '+MI.MISSILES[1].n);v('écran changé',e.getProperty('arsenal:lg')===(en?0:1));
+const base=await im_('forts');base.tousForts().push({id:'x',t:'tour',n:'?',d:'minecraft:overworld',x:9000,y:60,z:0,o:'z'});L.parler(!L.EN);L.parler(!L.EN);{const F=base.tousForts().find(f=>f.id==='x');v('nom de base traduit',F?.n===(L.EN?'Twelve-floor base':'Base de douze étages'),F?.n);if(F)base.tousForts().splice(base.tousForts().indexOf(F),1)}
 // refusé pendant une partie
 EQ.jeu.b={fausse:true,eq:[]};const av=L.EN;S.cmds['arsenal:langue']({sourceEntity:p});await run(10);v('refusé pendant une partie',L.EN===av&&/match|partie/.test(p.hud??''),net(p.hud??''));EQ.jeu.b=undefined;
 // deuxième joueur : aucune question

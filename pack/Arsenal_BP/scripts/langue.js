@@ -19,12 +19,17 @@ function passer(ici, avant, apres, vus) {
   for (const k of Object.keys(apres)) { const v = passer(ici[k], avant[k], apres[k], vus); if (v !== ici[k]) ici[k] = v; }
   return ici;
 }
+/** Ce qui porte un nom enregistré se renomme ici après un changement de langue */
+/** @type {(() => void)[]} */
+const apresChoix = [];
+export const renommer = (f) => { apresChoix.push(f); };
 /** @param {boolean} en */
 export function parler(en) {
   if (en === EN) return;
   const avant = tables.map((t) => t[0]()); EN = en;
   const vus = new Set();
   tables.forEach(([calcul, lire, ecrire], i) => { const a = lire(), b = passer(a, avant[i], calcul(), vus); if (b !== a) ecrire(b); });
+  for (const f of apresChoix) f();
   for (const d of ["overworld", "nether", "the_end"]) try { for (const e of world.getDimension(d).getEntities({ families: ["arsenal"] })) regler(e); } catch { /* dimension pas encore chargée */ }
 }
 

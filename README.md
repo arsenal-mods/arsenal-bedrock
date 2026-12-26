@@ -75,7 +75,6 @@ Les deux versions ne jouent pas ensemble : un joueur Bedrock ou console ne peut 
 
 - Le mod modifie l'entité du joueur. Un autre addon qui le fait aussi peut entrer en conflit avec lui.
 - Les commandes gardent leur nom français dans les deux langues.
-- La version Java reste pour l'instant sur la v53, en français.
 - La casse des blocs est réelle : `/arsenal:destruction` la coupe.
 
 ## Modifier le mod

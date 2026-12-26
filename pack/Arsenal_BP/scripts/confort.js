@@ -254,7 +254,7 @@ world.afterEvents.playerSpawn.subscribe(({ player: p, initialSpawn }) => {
   system.runTimeout(() => (async () => {
     if (!p.isValid) return;
     // personne n'a encore choisi : la langue de son Minecraft, puis la question à l'hôte, une seule fois
-    if (choisie() === undefined && !demande && hote(p)) { demande = true; if (!jeu.b && !jeu.t) { parler(parle(p)); await langueMenu(p); } if (choisie() === undefined) choisir(EN); }
+    if (choisie() === undefined && !demande && !jeu.b && !jeu.t && hote(p)) { demande = true; parler(parle(p)); await langueMenu(p); if (choisie() === undefined) choisir(EN); }
     else if (choisie() === undefined && !demande && !jeu.b && !jeu.t) parler(parle(p)); // serveur sans opérateur connecté : on suit le premier joueur
     if (!p.isValid) return;
     if (!annonce && venait !== undefined && venait !== VERSION) {

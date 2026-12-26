@@ -2,7 +2,10 @@
 
 Les versions de test d'avant la v40 ne sont pas détaillées.
 
-## v54
+## Java v54, bêta 1
+- Même contenu que la v54.1 de Bedrock : français et anglais dans le même fichier, au choix avec `/arsenal:langue`.
+
+## v54.1
 - Français et anglais dans le même fichier. La langue est demandée à la première ouverture du monde, puis se change avec `/arsenal:langue`.
 - Les écrans de la salle de contrôle existent dans les deux langues, et tous les objets ont un nom anglais.
 - Un message confirme la mise à jour quand un monde vient d'une version plus ancienne, et prévient s'il vient d'une version plus récente.

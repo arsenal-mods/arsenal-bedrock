@@ -2,11 +2,11 @@
  "format_version": 2,
  "header": {
   "name": "Arsenal (bêta)",
-  "description": "v54 - Français / English - Armes, missiles et bases / Weapons, missiles and bases",
+  "description": "v54.1 - Français / English - Armes, missiles et bases / Weapons, missiles and bases",
   "uuid": "9aa02069-68f5-5b4f-b8a4-d2420386e700",
   "version": [
    54,
-   0,
+   1,
    0
   ],
   "min_engine_version": [
@@ -21,7 +21,7 @@
    "uuid": "8b8cbacd-ec4b-522b-ad75-65136d715395",
    "version": [
     54,
-    0,
+    1,
     0
    ]
   },
@@ -32,7 +32,7 @@
    "uuid": "af197d20-0ed2-5c77-bb96-830ab28d3c39",
    "version": [
     54,
-    0,
+    1,
     0
    ]
   }
@@ -42,7 +42,7 @@
    "uuid": "57c14c30-a382-52a8-b738-b60accb231ae",
    "version": [
     54,
-    0,
+    1,
     0
    ]
   },

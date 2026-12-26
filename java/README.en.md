@@ -6,22 +6,26 @@
 
 Arsenal is a modern warfare mod. You dig a twelve-floor base, fill it with missiles and defences, and try to blow up the reactor of the one across the map. Around that, there are firearms, artillery, drones and a solo campaign.
 
-It started as a [Bedrock add-on](../README.en.md). This page is about its Java Edition copy, which matches version 53.
+It started as a [Bedrock add-on](../README.en.md). This page is about its Java Edition copy, which matches version 54.1.
 
 > **This is a beta, and it has bugs.** Back up your world before installing it. Updates are on the way, and every [bug report](../../../issues/new/choose) helps.
 
-Most of the in-game text is still in French.
+English and French are in the same file. The first time you open a world, the game asks which one to use. The choice applies to everyone in that world, and `/arsenal:langue` changes it later, outside a match. Item names follow each player's own Minecraft language.
 
 ## Install
 
 You need Minecraft Java 1.21.1 and Fabric 0.16 or later.
 
 1. Install [Fabric](https://fabricmc.net/use/installer/) for Minecraft 1.21.1.
-2. Download `Arsenal_Java_v53_beta1.jar` from the [releases](../../../releases).
+2. Download `Arsenal_Java_v54_beta1.jar` from the [releases](../../../releases).
 3. Put it in your `mods` folder (`%appdata%\.minecraft\mods` on Windows).
 4. Start the Fabric profile.
 
 Fabric API is already inside the file. On a server, the mod has to be installed on the server and by every player.
+
+### Updating
+
+Close Minecraft, replace the old `.jar` with the new one in `mods`, then open your world again. Bases, batteries and the campaign are kept, and a chat message confirms the update. If you forget to remove the old file, Fabric uses the newer one.
 
 ## First steps
 
@@ -36,7 +40,7 @@ Start in a creative world with `/arsenal:kit` (guns), `/arsenal:kit_equipement` 
 | Left click with the radar tablet | open the radar console |
 | Sneak or walk backwards | leave a camera, a turret or the radar |
 
-For a first match, run `/arsenal:operateur` and pick « Première partie guidée ». It teaches four moves, then starts a real battle against the computer.
+For a first match, run `/arsenal:operateur` and pick "First guided match". It teaches four moves, then starts a real battle against the computer.
 
 ## What's in it
 
