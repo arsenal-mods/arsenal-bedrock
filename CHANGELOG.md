@@ -2,6 +2,14 @@
 
 Les versions de test d'avant la v40 ne sont pas détaillées.
 
+## Java v54, bêta 2
+- Le mod s'appelle maintenant Arsenal Java dans la liste des mods.
+- La touche F1 cache aussi la barre de repères.
+
+## v54.2
+- L'addon s'appelle maintenant Arsenal Bedrock dans les réglages du monde, et le fichier `Arsenal_Bedrock_v54.2.mcaddon`.
+- Rien ne change dans le jeu.
+
 ## Java v54, bêta 1
 - Même contenu que la v54.1 de Bedrock : français et anglais dans le même fichier, au choix avec `/arsenal:langue`.
 

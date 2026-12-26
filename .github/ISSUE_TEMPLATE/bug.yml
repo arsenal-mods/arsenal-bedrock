@@ -4,7 +4,7 @@ labels: [bug]
 body:
   - type: input
     id: version
-    attributes: { label: Version du mod, placeholder: "v54.1, ou Java bêta 1" }
+    attributes: { label: Version du mod, placeholder: "Bedrock v54.2, ou Java v54 bêta 2" }
     validations: { required: true }
   - type: dropdown
     id: plateforme

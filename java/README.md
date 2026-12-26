@@ -1,21 +1,21 @@
-<p align="center"><img src="../docs/images/java-depart.jpg" alt="Une salve de missiles quitte une base, à travers son filet anti-drones" width="100%"></p>
+<p align="center"><img src="../docs/images/banniere-java.jpg" alt="Arsenal Java : un camion lance un missile au coucher du soleil" width="100%"></p>
 
 <p align="center"><b>Français</b> · <a href="README.en.md">English</a></p>
 
-# Arsenal pour Minecraft Java (bêta)
+# Arsenal Java (bêta)
 
 Arsenal est un mod de guerre moderne : on creuse une base de douze étages, on l'équipe de missiles et de défenses, et on essaie de faire sauter le réacteur de celle d'en face. Autour de ça, il y a des armes à feu, de l'artillerie, des drones et une campagne solo.
 
-C'est au départ un [addon Bedrock](../README.md). Cette page concerne sa copie pour Java Edition, qui reprend la version 54.1.
+Cette page concerne la version pour Minecraft Java. Elle recopie [Arsenal Bedrock](../README.md) 54.2, l'addon d'origine.
 
 > **C'est une bêta, avec des bugs dedans.** Faites une copie de votre monde avant d'installer le mod. Des mises à jour vont suivre, et chaque [bug signalé](../../../issues/new/choose) aide.
 
 | | |
 |---|---|
-| Version | bêta 1 de la version 54, contenu d'Arsenal 54.1 |
+| Version | bêta 2 de la version 54, contenu d'Arsenal Bedrock 54.2 |
 | Minecraft | Java Edition 1.21.1 uniquement |
 | Chargeur | Fabric 0.16 ou plus récent |
-| Fichier | [`Arsenal_Java_v54_beta1.jar`](../../../releases), environ 59 Mo |
+| Fichier | [`Arsenal_Java_v54_beta2.jar`](../../../releases), environ 59 Mo |
 | Langue | français et anglais, dans le même fichier |
 
 [Installation](#installation) · [Premiers pas](#premiers-pas) · [Les armes](#les-armes) · [Missiles et artillerie](#missiles-et-artillerie) · [La défense](#la-défense) · [La base](#la-base) · [Les modes de jeu](#les-modes-de-jeu) · [Commandes](#commandes) · [État de la bêta](#état-de-la-bêta) · [En cas de problème](#en-cas-de-problème) · [Pour les développeurs](#pour-les-développeurs)
@@ -23,7 +23,7 @@ C'est au départ un [addon Bedrock](../README.md). Cette page concerne sa copie 
 ## Installation
 
 1. Installez [Fabric](https://fabricmc.net/use/installer/) en choisissant Minecraft 1.21.1.
-2. Téléchargez `Arsenal_Java_v54_beta1.jar` dans les [versions publiées](../../../releases).
+2. Téléchargez `Arsenal_Java_v54_beta2.jar` dans les [versions publiées](../../../releases).
 3. Déposez-le dans le dossier `mods` de Minecraft. Sous Windows : touche Windows + R, puis `%appdata%\.minecraft\mods`. S'il n'existe pas, créez-le.
 4. Dans le lanceur, choisissez le profil Fabric et jouez.
 
@@ -58,7 +58,7 @@ En survie, tout se fabrique. L'établi d'armurier demande du fer, des planches e
 
 ## Les armes
 
-![Le fusil de précision en main](../docs/images/java-fusil.jpg)
+![Un fusil d'assaut qui tire](../docs/images/arme.jpg)
 
 - Armes à feu : pistolet, pistolet-mitrailleur, fusil d'assaut, fusil à pompe, mitrailleuse, minigun, fusil semi-automatique 7,62, fusil de précision et fusil antimatériel 12,7.
 - Armes lourdes : lance-roquettes, lance-missiles à verrouillage, lance-grenades, lance-flammes, mortier portable, fusil anti-drone.
@@ -71,7 +71,7 @@ Chaque arme a son chargeur, son recul et sa portée. Le fusil de précision zoom
 
 ## Missiles et artillerie
 
-![Le camion géant et le camion à deux tubes](../docs/images/java-camions.jpg)
+![Une salve quitte la base](../docs/images/salve.jpg)
 
 Le mod compte une vingtaine de missiles, et ils ne servent pas à la même chose. Quelques exemples :
 
@@ -89,7 +89,7 @@ Le mod compte une vingtaine de missiles, et ils ne servent pas à la même chose
 
 Seul contre une base en bon état, un missile passe rarement. Il faut d'abord aveugler l'adversaire, puis tirer en salve.
 
-![Quelques-unes des dix-sept pièces d'artillerie](../docs/images/java-artillerie.jpg)
+![Artillerie au coucher du soleil](../docs/images/artillerie.jpg)
 
 L'artillerie compte dix-sept pièces, de la Grosse Bertha au HIMARS, en passant par le CAESAR, le PzH 2000 et le Grad. Un tir de réglage améliore la précision des suivants. Attention : au troisième coup, un radar ennemi peut retrouver la pièce.
 
@@ -107,22 +107,19 @@ Un radar qui se trouve au sol ne voit pas ce qui vole très bas. Posez-le en hau
 
 ## La base
 
-![La salle de contrôle d'une base](../docs/images/java-controle.jpg)
+![La base vue en coupe, avec le rôle de chaque étage](../docs/images/base-en-coupe.jpg)
 
-La base se déploie avec un objet, le module, et se creuse toute seule sous vos pieds. La plus grande a douze étages, chacun avec un rôle :
-
-| Étage | Contenu | Étage | Contenu |
-|---|---|---|---|
-| 1 | tourelles Gatling | 7 | centrale électrique |
-| 2 | rampes et DCA | 8 | atelier, air et dortoir |
-| 3 | radar et caméras | 9 | bouclier |
-| 4 | hangar et armurerie | 10 | serveurs |
-| 5 | salle de contrôle | 11 | canon électromagnétique |
-| 6 | munitions | 12 | réacteur |
+La base se déploie avec un objet, le module, et se creuse toute seule sous vos pieds. La plus grande a douze étages, chacun avec un rôle.
 
 Quand un étage tombe en panne, on perd ce qu'il fait marcher. Sans le 3, plus d'écrans radar ; sans le 7, la base coupe ses équipements un par un. Les câbles, les gaines d'air et les tuyaux courent au plafond et se cassent vraiment. On répare avec l'outil, ou on laisse l'équipage souder.
 
 Le feu se propage d'une pièce à l'autre, une conduite crevée inonde l'étage, et un gaz devant les prises d'air finit par entrer si les filtres sont percés. Les ordinateurs peuvent être piratés. Et si le cœur du réacteur cède, les cuves tentent de le noyer. Si elles sont vides, il vous reste une minute.
+
+![La salle de contrôle, avec la maquette de la base en hologramme](../docs/images/salle-de-controle.jpg)
+
+![Le réacteur et ses cuves de refroidissement](../docs/images/reacteur.jpg)
+
+Pour la vue en coupe, le terrain a été enlevé devant la base. Le reste est pris tel quel dans le jeu.
 
 ## Les modes de jeu
 
@@ -201,10 +198,10 @@ python3 convertir/prepare.py ../pack
 ./gradlew build
 ```
 
-Le fichier sort dans `build/libs`. Cette version suit le pack 54.1 (`pack_version` dans `gradle.properties`), et `prepare.py` refuse un pack plus récent. Pour repartir du bon :
+Le fichier sort dans `build/libs`. Cette version suit le pack 54.2 (`pack_version` dans `gradle.properties`), et `prepare.py` refuse un pack plus récent. Pour repartir du bon :
 
 ```bash
-mkdir -p build/v54 && git -C .. archive v54.1 pack | tar -x -C build/v54
+mkdir -p build/v54 && git -C .. archive v54.2 pack | tar -x -C build/v54
 python3 convertir/prepare.py build/v54/pack
 ```
 

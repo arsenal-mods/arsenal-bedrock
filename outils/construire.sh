@@ -8,7 +8,7 @@ if [ "$(readlink -f /opt/arsenal 2>/dev/null || true)" != "$RACINE" ]; then
 fi
 cd /opt/arsenal/fabrication
 for c in cuire rast; do gcc -O3 -march=native -ffast-math -shared -fPIC -o "$c.so" "$c.c" -lm; done
-rm -rf out Arsenal_v*.mcaddon
+rm -rf out Arsenal_*v*.mcaddon
 python3 neuf34.py
 rm -rf ../pack.neuf && cp -a out ../pack.neuf
 rm -rf ../pack && mv ../pack.neuf ../pack

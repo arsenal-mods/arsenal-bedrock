@@ -1,34 +1,72 @@
-<p align="center"><img src="docs/images/banniere.jpg" alt="Arsenal, weapons, missiles and underground bases for Minecraft Bedrock" width="100%"></p>
+<p align="center"><img src="docs/images/banniere-bedrock-en.jpg" alt="Arsenal Bedrock: a base fires a missile salvo at sunset" width="100%"></p>
 
 <p align="center"><a href="README.md">Français</a> · <b>English</b></p>
 
-# Arsenal
+# Arsenal Bedrock
 
-Arsenal is a Minecraft Bedrock add-on that is mainly about modern warfare: missile warfare and base defence. It also adds firearms, artillery and twelve-floor underground bases. You can fight with two or three bases, play TNT Wars, raid an enemy base or go through the solo campaign (twelve missions).
+Arsenal is a Minecraft Bedrock add-on about missile warfare and base defence. You dig a twelve-floor base, equip it, and try to blow up the reactor of the one across the map. There are also firearms, artillery, drones and a solo campaign.
 
-Both the Bedrock and the Java versions can be played in English.
+| | Arsenal Bedrock (this page) | [Arsenal Java](java/README.en.md) |
+|---|---|---|
+| Minecraft | Bedrock 1.26.30 or later | Java 1.21.1 with Fabric |
+| File to get | `Arsenal_Bedrock_vXX.mcaddon` | `Arsenal_Java_vXX.jar` |
+| Languages | English and French | English and French |
+
+Both are on the [releases](../../releases) page. They don't play together: Bedrock and console players cannot join a Java world.
 
 ## Beta
 
-Arsenal is only a beta for now. There are bugs left, so back up your world before installing it. Updates are on the way. There is also a [Java version](java/README.en.md), in beta too, and a Rust version is coming soon.
+Arsenal is only a beta for now. There are bugs left, so back up your world before installing it. Updates are on the way, and a Rust version is coming soon.
 
 Found a problem? Please don't hesitate to [report it](../../issues/new/choose).
 
-## The short version
+## A twelve-floor base
 
-The guns have magazines and recoil, and there is a sniper rifle with x4 to x24 zoom, grenades, C4 and rocket launchers.
+![Cutaway of the base, with the job of each floor](docs/images/base-en-coupe-en.jpg)
 
-For long range, cruise, ballistic and hypersonic missiles each fly their own way, along with launcher trucks, artillery, planes and drones. To stop them you get radar, anti-air batteries, lasers, anti-drone nets and decoys.
+You place it with a single item and it digs itself under your feet. Every floor keeps something running. Lose the third and the radar screens go dark. Lose the seventh and the power goes, one system after another.
 
-Your base has a control room, a reactor, power, water and ventilation. Any of it can break, burn, flood or get hacked, and all of it can be repaired.
+Cables, air ducts and pipes can really be cut. Fire moves from room to room, water rises, computers get hacked. All of it can be repaired, with the tool or by the crew.
 
-![Launcher trucks](docs/images/camions.jpg)
+![The control room, with a hologram of the base](docs/images/salle-de-controle.jpg)
 
-These images are rendered from the mod's models. They are not in-game screenshots.
+The control room screens show the real state of the base: radar, cameras, power, alert level. You can leave everything on automatic or take a station yourself.
+
+![The reactor and its cooling tanks](docs/images/reacteur.jpg)
+
+The reactor is at the very bottom. That is what the other side is after.
+
+## Missiles and artillery
+
+![A launcher truck with its tube raised, firing](docs/images/camion.jpg)
+
+There are about twenty missiles: cruise, ballistic and hypersonic. Some dig, some cut the power, some blind the defences before the real salvo. They leave from a silo, a launcher or a truck.
+
+![Artillery at sunset](docs/images/artillerie.jpg)
+
+You also get seventeen artillery pieces, planes, drone swarms and an FPV drone you fly yourself. On the other side: radar, anti-air batteries, Gatling turrets, lasers, anti-drone nets and decoys.
+
+## Weapons
+
+![An assault rifle firing](docs/images/arme.jpg)
+
+From the pistol to the minigun, each gun has its own magazine, recoil and range. The sniper rifle zooms from x4 to x24. There are also rocket launchers, C4, mines and grenades, and a bench to add scopes and silencers.
+
+## Ways to play
+
+- Battles between bases, with two, three or four teams. The computer can fill the empty seats.
+- Base raid: weaken a base from afar, get in, and plant the charges at the bottom.
+- A twelve-mission solo campaign against commanders who each fight their own way.
+- TNT Wars, between fortresses floating in the sky.
+- The operator console has ready-made matches and lets you change the rules while playing.
+
+![A TNT Wars fortress](docs/images/java-tnt-wars.jpg)
+
+The pictures on this page were taken in the Java version, which uses the same models and textures. Lighting and effects look a little different on Bedrock. For the cutaway, the ground in front of the base was removed.
 
 ## Install on Bedrock
 
-1. Download `Arsenal_vXX.mcaddon` from the [releases](../../releases).
+1. Download `Arsenal_Bedrock_vXX.mcaddon` from the [releases](../../releases).
 2. Open the file. Minecraft imports both packs.
 3. In the world settings, turn on Arsenal under behavior packs and also under resource packs.
 4. In game, type `/arsenal:kit` to get the weapons, or `/arsenal:menu` for help.

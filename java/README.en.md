@@ -1,12 +1,12 @@
-<p align="center"><img src="../docs/images/java-depart.jpg" alt="A missile salvo leaving a base through its anti-drone net" width="100%"></p>
+<p align="center"><img src="../docs/images/banniere-java-en.jpg" alt="Arsenal Java: a truck launches a missile at sunset" width="100%"></p>
 
 <p align="center"><a href="README.md">Français</a> · <b>English</b></p>
 
-# Arsenal for Minecraft Java (beta)
+# Arsenal Java (beta)
 
 Arsenal is a modern warfare mod. You dig a twelve-floor base, fill it with missiles and defences, and try to blow up the reactor of the one across the map. Around that, there are firearms, artillery, drones and a solo campaign.
 
-It started as a [Bedrock add-on](../README.en.md). This page is about its Java Edition copy, which matches version 54.1.
+This page is about the Minecraft Java version. It is a copy of [Arsenal Bedrock](../README.en.md) 54.2, the original add-on.
 
 > **This is a beta, and it has bugs.** Back up your world before installing it. Updates are on the way, and every [bug report](../../../issues/new/choose) helps.
 
@@ -17,7 +17,7 @@ English and French are in the same file. The first time you open a world, the ga
 You need Minecraft Java 1.21.1 and Fabric 0.16 or later.
 
 1. Install [Fabric](https://fabricmc.net/use/installer/) for Minecraft 1.21.1.
-2. Download `Arsenal_Java_v54_beta1.jar` from the [releases](../../../releases).
+2. Download `Arsenal_Java_v54_beta2.jar` from the [releases](../../../releases).
 3. Put it in your `mods` folder (`%appdata%\.minecraft\mods` on Windows).
 4. Start the Fabric profile.
 
@@ -44,11 +44,11 @@ For a first match, run `/arsenal:operateur` and pick "First guided match". It te
 
 ## What's in it
 
-![The sniper rifle](../docs/images/java-fusil.jpg)
+![An assault rifle firing](../docs/images/arme.jpg)
 
 The guns go from the pistol to the 12.7 anti-materiel rifle, each with its own magazine, recoil and range. The sniper rifle zooms from x4 to x24. There are also rocket and missile launchers, a flamethrower, a portable mortar, C4, mines and six kinds of grenades.
 
-![The two launcher trucks](../docs/images/java-camions.jpg)
+![A salvo leaving the base](../docs/images/salve.jpg)
 
 About twenty missiles, all with a different job: some dig, some cut the power, some only blind the defences so that the next salvo gets through. The seventeen artillery pieces include the CAESAR, PzH 2000, HIMARS and Grad. You can also send planes and drone swarms, or fly an FPV drone yourself.
 
@@ -56,7 +56,11 @@ About twenty missiles, all with a different job: some dig, some cut the power, s
 
 To stop all that, you layer radar, anti-air batteries, Gatling turrets, lasers and anti-drone nets. They work on their own, but a player on the radar console does better.
 
-![The control room](../docs/images/java-controle.jpg)
+![Cutaway of the base, with the job of each floor](../docs/images/base-en-coupe-en.jpg)
+
+![The control room](../docs/images/salle-de-controle.jpg)
+
+![The reactor](../docs/images/reacteur.jpg)
 
 The largest base has twelve floors, each with a job. Lose the third and your radar screens go blank. Lose the seventh and the power goes, one system after another. Cables, air ducts and pipes can really be cut, fire spreads from room to room, and computers can be hacked.
 
