@@ -1,8 +1,10 @@
-<p align="center"><img src="../docs/images/banniere-java.jpg" alt="Arsenal Java : un camion lance un missile au coucher du soleil" width="100%"></p>
+<p align="center"><img src="../docs/images/accueil-java.webp" alt="Arsenal Java : un camion lance un missile au coucher du soleil" width="100%"></p>
 
 <p align="center"><b>Français</b> · <a href="README.en.md">English</a></p>
 
 # Arsenal Java (bêta)
+
+**Creusez une base de douze étages, armez-la, et faites sauter celle d'en face.**
 
 Arsenal est un mod de guerre moderne : on creuse une base de douze étages, on l'équipe de missiles et de défenses, et on essaie de faire sauter le réacteur de celle d'en face. Autour de ça, il y a des armes à feu, de l'artillerie, des drones et une campagne solo.
 
@@ -19,6 +21,14 @@ Cette page concerne la version pour Minecraft Java. Elle recopie [Arsenal Bedroc
 | Langue | français et anglais, dans le même fichier |
 
 [Installation](#installation) · [Premiers pas](#premiers-pas) · [Les armes](#les-armes) · [Missiles et artillerie](#missiles-et-artillerie) · [La défense](#la-défense) · [La base](#la-base) · [Les modes de jeu](#les-modes-de-jeu) · [Commandes](#commandes) · [État de la bêta](#état-de-la-bêta) · [En cas de problème](#en-cas-de-problème) · [Pour les développeurs](#pour-les-développeurs)
+
+![Le sol s'ouvre et les douze étages se montent](../docs/images/construction.webp)
+
+![Le réacteur s'allume dans le noir](../docs/images/reacteur-allumage.webp)
+
+![Une frappe orbitale traverse toute la base](../docs/images/frappe-orbitale.webp)
+
+Les animations viennent du jeu, accélérées ou raccourcies.
 
 ## Installation
 
@@ -97,6 +107,8 @@ On peut aussi envoyer des avions, des nuées de drones ou un drone FPV que l'on 
 
 ## La défense
 
+![La défense tire sur un missile, de nuit](../docs/images/defense-de-nuit.webp)
+
 ![Batterie de missiles, DCA, Gatling, lance-roquettes multiple et radar](../docs/images/java-defenses.jpg)
 
 Une bonne défense a plusieurs couches. Le radar donne l'alerte, la DCA s'occupe des avions et des missiles, la Gatling tire de près sur ce qui est passé, et le filet anti-drones arrête les nuées. Un missile hypersonique traverse souvent l'une d'elles, d'où l'intérêt d'en avoir plusieurs.
@@ -116,8 +128,6 @@ Quand un étage tombe en panne, on perd ce qu'il fait marcher. Sans le 3, plus d
 Le feu se propage d'une pièce à l'autre, une conduite crevée inonde l'étage, et un gaz devant les prises d'air finit par entrer si les filtres sont percés. Les ordinateurs peuvent être piratés. Et si le cœur du réacteur cède, les cuves tentent de le noyer. Si elles sont vides, il vous reste une minute.
 
 ![La salle de contrôle, avec la maquette de la base en hologramme](../docs/images/salle-de-controle.jpg)
-
-![Le réacteur et ses cuves de refroidissement](../docs/images/reacteur.jpg)
 
 Pour la vue en coupe, le terrain a été enlevé devant la base. Le reste est pris tel quel dans le jeu.
 

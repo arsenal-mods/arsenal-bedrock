@@ -1,10 +1,75 @@
-<p align="center"><img src="docs/images/banniere-bedrock.jpg" alt="Arsenal Bedrock : une base tire une salve de missiles au coucher du soleil" width="100%"></p>
+<p align="center"><img src="docs/images/accueil-bedrock.webp" alt="Arsenal Bedrock : un camion lève son tube et tire un missile hypersonique au coucher du soleil" width="100%"></p>
 
 <p align="center"><b>Français</b> · <a href="README.en.md">English</a></p>
 
 # Arsenal Bedrock
 
-Arsenal est un addon pour Minecraft Bedrock consacré à la guerre de missiles et à la défense de base. On creuse une base de douze étages, on l'équipe, et on essaie de faire sauter le réacteur de celle d'en face. Il y a aussi des armes à feu, de l'artillerie, des drones et une campagne solo.
+**Creusez une base de douze étages, armez-la, et faites sauter celle d'en face.**
+
+Arsenal est un addon de guerre de missiles pour Minecraft Bedrock, à jouer seul contre l'ordinateur ou entre amis.
+
+<p align="center"><a href="../../releases"><b>Télécharger pour Bedrock</b></a> &nbsp;·&nbsp; <a href="java/README.md"><b>Version Java</b></a> &nbsp;·&nbsp; <a href="#installer-et-jouer">Installer</a></p>
+
+> **C'est une bêta.** Il reste des bugs : faites une copie de votre monde avant de l'installer, et [signalez](../../issues/new/choose) ce qui cloche. Des mises à jour vont suivre, et une version Rust arrivera bientôt.
+
+## Posez un module, le sol s'ouvre
+
+![Le sol s'ouvre, une plateforme descend et les douze étages se montent](docs/images/construction.webp)
+
+Un seul objet suffit. Les charges ouvrent le terrain, une plateforme descend, et les étages se montent derrière elle. Quand tout est en place, les tourelles sortent et l'herbe se referme.
+
+## Au fond, le réacteur démarre
+
+![Le réacteur s'allume dans le noir, puis la lumière revient](docs/images/reacteur-allumage.webp)
+
+Il alimente toute la base. S'il lâche, la partie est perdue, et c'est lui que l'adversaire vient chercher.
+
+## Et si ça tourne mal, ça vient de l'espace
+
+![Un satellite se déploie, lâche un projectile, et le puits traverse toute la base](docs/images/frappe-orbitale.webp)
+
+La frappe orbitale est l'arme de fin de partie. Le satellite se déploie, le projectile tombe, et il ne reste qu'un puits qui traverse les douze étages.
+
+## Une attaque en quatre temps
+
+<table>
+<tr><td width="50%" valign="top"><img src="docs/images/salve.jpg" alt="1. La salve part" width="100%"><br><b>1. La salve part</b><br>Six missiles quittent les silos. Chacun a sa trajectoire et son rôle.</td><td width="50%" valign="top"><img src="docs/images/defense-de-nuit.webp" alt="2. La défense ouvre le feu" width="100%"><br><b>2. La défense ouvre le feu</b><br>Le radar donne l’alerte, les Gatling et la DCA cherchent la cible.</td></tr>
+<tr><td width="50%" valign="top"><img src="docs/images/impact.jpg" alt="3. Un missile passe" width="100%"><br><b>3. Un missile passe</b><br>L’étage touché tombe en panne, avec tout ce qu’il faisait marcher.</td><td width="50%" valign="top"><img src="docs/images/puits.jpg" alt="4. La base est ouverte" width="100%"><br><b>4. La base est ouverte</b><br>Il reste à descendre finir le travail à pied, ou à frapper encore.</td></tr>
+</table>
+
+## Douze étages, douze points faibles
+
+![La base vue en coupe, avec le rôle de chaque étage](docs/images/base-en-coupe.jpg)
+
+Sans l'étage 3, les écrans radar s'éteignent. Sans le 7, le courant part, un équipement après l'autre. Les câbles, les gaines d'air et les tuyaux se coupent vraiment, le feu passe d'une pièce à l'autre, l'eau monte, les ordinateurs se font pirater. Tout se répare, à l'outil ou par l'équipage.
+
+![La salle de contrôle, avec la maquette de la base en hologramme](docs/images/salle-de-controle.jpg)
+
+Tout se dirige depuis la salle de contrôle. Les écrans montrent l'état réel de la base, et chaque pupitre a son poste.
+
+## L'arsenal
+
+![Artillerie au coucher du soleil](docs/images/artillerie.jpg)
+
+<table>
+<tr><td width="50%" valign="top"><img src="docs/images/camion.jpg" alt="Une vingtaine de missiles" width="100%"><br><b>Une vingtaine de missiles</b><br>De croisière, balistiques ou hypersoniques, depuis un silo, une rampe ou un camion.</td><td width="50%" valign="top"><img src="docs/images/arme.jpg" alt="Des armes qui ont du recul" width="100%"><br><b>Des armes qui ont du recul</b><br>Du pistolet au minigun, avec chargeurs, établi et lunette de x4 à x24.</td></tr>
+</table>
+
+Il y a aussi dix-sept pièces d'artillerie, des avions, des nuées de drones et un drone FPV que l'on pilote soi-même. Pour s'en protéger : radar, DCA, lasers, filets anti-drones et leurres.
+
+## Comment on y joue
+
+- **Bataille entre bases**, à deux, trois ou quatre équipes. L'ordinateur tient les places vides.
+- **Prise de la base** : on l'affaiblit de loin, on y entre, et on pose les charges au fond.
+- **Campagne solo** de douze missions, contre des commandants qui ont chacun leur façon de se battre.
+- **TNT Wars**, entre des forteresses qui flottent dans le ciel.
+- **Console d'opérateur** : des parties toutes prêtes, et des règles qu'on change en cours de jeu.
+
+![Une forteresse de TNT Wars](docs/images/java-tnt-wars.jpg)
+
+Les images ont été prises dans la version Java, qui a les mêmes modèles et les mêmes textures. Sur Bedrock, la lumière et les effets sont un peu différents. Pour la vue en coupe, le terrain a été enlevé devant la base, et les animations sont accélérées ou raccourcies.
+
+## Installer et jouer
 
 | | Arsenal Bedrock (cette page) | [Arsenal Java](java/README.md) |
 |---|---|---|
@@ -14,58 +79,6 @@ Arsenal est un addon pour Minecraft Bedrock consacré à la guerre de missiles e
 
 Les deux se téléchargent dans les [versions publiées](../../releases). Elles ne jouent pas ensemble : un joueur Bedrock ou console ne peut pas rejoindre un monde Java.
 
-## Bêta
-
-Arsenal n'est pour l'instant qu'une bêta. Il reste des bugs, donc faites une copie de votre monde avant de l'installer. Des mises à jour vont suivre, et une version Rust arrivera bientôt.
-
-Un problème ? N'hésitez pas à le [signaler](../../issues/new/choose).
-
-## Une base de douze étages
-
-![La base vue en coupe, avec le rôle de chaque étage](docs/images/base-en-coupe.jpg)
-
-Elle se pose avec un seul objet et se creuse sous vos pieds. Chaque étage fait marcher quelque chose. Si le troisième tombe, les écrans radar s'éteignent. Si le septième tombe, le courant part, un équipement après l'autre.
-
-Les câbles, les gaines d'air et les tuyaux se coupent vraiment. Le feu passe d'une pièce à l'autre, l'eau monte, les ordinateurs se font pirater. Tout se répare, à l'outil ou par l'équipage.
-
-![La salle de contrôle, avec la maquette de la base en hologramme](docs/images/salle-de-controle.jpg)
-
-En salle de contrôle, les écrans montrent l'état réel de la base : le radar, les caméras, l'énergie, le niveau d'alerte. On peut tout laisser en automatique ou prendre un poste.
-
-![Le réacteur et ses cuves de refroidissement](docs/images/reacteur.jpg)
-
-Le réacteur est tout en bas. C'est lui que l'adversaire cherche à atteindre.
-
-## Missiles et artillerie
-
-![Un camion lance-missiles, tube levé, au moment du tir](docs/images/camion.jpg)
-
-Le mod compte une vingtaine de missiles, de croisière, balistiques et hypersoniques. Certains creusent, d'autres coupent le courant ou aveuglent les défenses avant la vraie salve. Ils partent d'un silo, d'une rampe ou d'un camion.
-
-![Artillerie au coucher du soleil](docs/images/artillerie.jpg)
-
-S'y ajoutent dix-sept pièces d'artillerie, des avions, des nuées de drones et un drone FPV que l'on pilote soi-même. En face, on trouve le radar, les batteries antiaériennes, les Gatling, les lasers, les filets anti-drones et les leurres.
-
-## Armes
-
-![Un fusil d'assaut qui tire](docs/images/arme.jpg)
-
-Du pistolet au minigun, chaque arme a son chargeur, son recul et sa portée. Le fusil de précision zoome de x4 à x24. Il y a aussi des lance-roquettes, du C4, des mines et des grenades, et un établi pour ajouter viseurs et silencieux.
-
-## Façons de jouer
-
-- Bataille entre bases, à deux, trois ou quatre équipes. L'ordinateur peut tenir les places vides.
-- Prise de la base : on affaiblit une base de loin, on y entre, et on pose les charges au fond.
-- Campagne solo de douze missions, contre des commandants qui ont chacun leur façon de se battre.
-- TNT Wars, entre des forteresses qui flottent dans le ciel.
-- La console d'opérateur propose des parties toutes prêtes et permet de changer les règles en cours de jeu.
-
-![Une forteresse de TNT Wars](docs/images/java-tnt-wars.jpg)
-
-Les images de cette page ont été prises dans la version Java, qui utilise les mêmes modèles et les mêmes textures. Sur Bedrock, la lumière et les effets sont un peu différents. Pour la vue en coupe, le terrain a été enlevé devant la base.
-
-## Installer sur Bedrock
-
 1. Téléchargez `Arsenal_Bedrock_vXX.mcaddon` dans les [versions publiées](../../releases).
 2. Ouvrez le fichier : Minecraft importe les deux packs.
 3. Dans les réglages du monde, activez Arsenal dans les packs de comportements et aussi dans les packs de ressources.
@@ -73,11 +86,17 @@ Les images de cette page ont été prises dans la version Java, qui utilise les 
 
 Il faut Minecraft Bedrock 1.26.30 ou plus récent.
 
-### Choisir la langue
+Sur console, on ne peut pas ouvrir un fichier `.mcaddon`. Le monde doit être hébergé sur un PC, et les joueurs sur console le rejoignent : les packs leur sont envoyés à la connexion.
+
+<details>
+<summary><b>Choisir la langue</b></summary>
 
 Tout est dans le même fichier, en français et en anglais. La première fois que vous ouvrez un monde avec Arsenal, le jeu vous demande laquelle utiliser. Le choix vaut pour tous les joueurs du monde et se change ensuite avec `/arsenal:langue`, en dehors d'une partie. Seuls les noms des objets suivent la langue réglée dans le Minecraft de chacun.
 
-### Passer à une nouvelle version
+</details>
+
+<details>
+<summary><b>Passer à une nouvelle version</b></summary>
 
 Fermez le monde, puis ouvrez le nouveau fichier `.mcaddon`. Minecraft remplace l'ancienne version par la nouvelle, et vos mondes la reprennent à leur prochaine ouverture avec leurs bases, leurs batteries et la campagne. Un message dans le chat confirme la mise à jour. Si vous ouvrez deux fois la même version, ou une version plus ancienne, Minecraft la refuse ou l'ignore.
 
@@ -85,13 +104,10 @@ Si l'ancienne version reste affichée, supprimez-la dans Paramètres > Stockage.
 
 Sur un serveur dédié, il faut aussi mettre le nouveau numéro dans `world_behavior_packs.json` et `world_resource_packs.json`.
 
-Sur console, on ne peut pas ouvrir un fichier `.mcaddon`. Le monde doit être hébergé sur un PC, et les joueurs sur console le rejoignent : les packs leur sont envoyés à la connexion.
+</details>
 
-## Installer sur Java (bêta)
-
-La version Java demande Minecraft Java 1.21.1 et Fabric. Les étapes et ce qui n'a pas encore été vérifié sont dans [java/README.md](java/README.md).
-
-## Commandes utiles
+<details>
+<summary><b>Commandes</b></summary>
 
 | Commande | Effet |
 |---|---|
@@ -104,13 +120,19 @@ La version Java demande Minecraft Java 1.21.1 et Fabric. Les étapes et ce qui n
 | `/arsenal:destruction` | Autorise ou non la casse des blocs |
 | `/arsenal:quitter` | Sort de force d'une caméra, du radar ou d'une tourelle |
 
-## À savoir avant de jouer
+</details>
+
+<details>
+<summary><b>À savoir avant de jouer</b></summary>
 
 - Le mod modifie l'entité du joueur. Un autre addon qui le fait aussi peut entrer en conflit avec lui.
 - Les commandes gardent leur nom français dans les deux langues.
 - La casse des blocs est réelle : `/arsenal:destruction` la coupe.
 
-## Modifier le mod
+</details>
+
+<details>
+<summary><b>Modifier le mod</b></summary>
 
 ```
 pack/         le mod, tel qu'il est installé dans le jeu
@@ -130,6 +152,8 @@ python3 outils/empaqueter.py      # crée dist/Arsenal_Bedrock_vXX.mcaddon
 ```
 
 Le détail est dans [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+</details>
 
 ## Signaler un bug
 

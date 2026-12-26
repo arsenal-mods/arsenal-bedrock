@@ -1,8 +1,10 @@
-<p align="center"><img src="../docs/images/banniere-java-en.jpg" alt="Arsenal Java: a truck launches a missile at sunset" width="100%"></p>
+<p align="center"><img src="../docs/images/accueil-java.webp" alt="Arsenal Java: a truck launches a missile at sunset" width="100%"></p>
 
 <p align="center"><a href="README.md">Français</a> · <b>English</b></p>
 
 # Arsenal Java (beta)
+
+**Dig a twelve-floor base, arm it, and blow up the one across the map.**
 
 Arsenal is a modern warfare mod. You dig a twelve-floor base, fill it with missiles and defences, and try to blow up the reactor of the one across the map. Around that, there are firearms, artillery, drones and a solo campaign.
 
@@ -11,6 +13,14 @@ This page is about the Minecraft Java version. It is a copy of [Arsenal Bedrock]
 > **This is a beta, and it has bugs.** Back up your world before installing it. Updates are on the way, and every [bug report](../../../issues/new/choose) helps.
 
 English and French are in the same file. The first time you open a world, the game asks which one to use. The choice applies to everyone in that world, and `/arsenal:langue` changes it later, outside a match. Item names follow each player's own Minecraft language.
+
+![The ground opens and the twelve floors are built](../docs/images/construction.webp)
+
+![The reactor lights up in the dark](../docs/images/reacteur-allumage.webp)
+
+![An orbital strike goes through the whole base](../docs/images/frappe-orbitale.webp)
+
+The animations come from the game, sped up or shortened.
 
 ## Install
 
@@ -60,7 +70,6 @@ To stop all that, you layer radar, anti-air batteries, Gatling turrets, lasers a
 
 ![The control room](../docs/images/salle-de-controle.jpg)
 
-![The reactor](../docs/images/reacteur.jpg)
 
 The largest base has twelve floors, each with a job. Lose the third and your radar screens go blank. Lose the seventh and the power goes, one system after another. Cables, air ducts and pipes can really be cut, fire spreads from room to room, and computers can be hacked.
 
