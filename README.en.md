@@ -4,7 +4,7 @@
 
 # Arsenal
 
-Arsenal is a Minecraft Bedrock add-on with firearms, missiles, artillery and twelve-floor underground bases. You can fight with two or three bases, play TNT Wars, raid an enemy base or go through the solo campaign (twelve missions).
+Arsenal is a Minecraft Bedrock add-on that is mainly about modern warfare: missile warfare and base defence. It also adds firearms, artillery and twelve-floor underground bases. You can fight with two or three bases, play TNT Wars, raid an enemy base or go through the solo campaign (twelve missions).
 
 Most of the in-game text is in French for now.
 
