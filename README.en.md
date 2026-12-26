@@ -4,42 +4,40 @@
 
 # Arsenal
 
-An add-on for **Minecraft Bedrock**: realistic firearms, missiles and artillery, twelve-floor underground bases, player battles and a solo campaign.
+Arsenal is a Minecraft Bedrock add-on with firearms, missiles, artillery and twelve-floor underground bases. You can fight with two or three bases, play TNT Wars, raid an enemy base or go through the solo campaign (twelve missions).
 
-> **Test version.** The mod changes quickly and still has bugs. Back up your world before installing it.
->
-> **Most in-game text is in French for now.**
+It is still a test version with bugs left in it, so back up your world first. Most of the in-game text is in French for now.
 
-## What you can do
+## The short version
 
-- **Fight with firearms.** Modular guns, magazines, recoil, a sniper scope from x4 to x24, grenades, C4, rocket launchers.
-- **Strike from far away.** Cruise, ballistic and hypersonic missiles, each with its own flight path, launcher trucks, artillery, planes, drones and swarms.
-- **Defend yourself.** Radar, anti-air batteries, lasers, anti-drone nets and decoys.
-- **Run a base.** Twelve floors underground: control room, reactor, power, water, ventilation. Everything can fail, burn, flood or be hacked, and everything can be repaired.
-- **Play a match.** Battles with two or three bases, TNT Wars, a raid on an enemy base, and a twelve-mission solo campaign.
+The guns have magazines and recoil, and there is a sniper rifle with x4 to x24 zoom, grenades, C4 and rocket launchers.
+
+For long range, cruise, ballistic and hypersonic missiles each fly their own way, along with launcher trucks, artillery, planes and drones. To stop them you get radar, anti-air batteries, lasers, anti-drone nets and decoys.
+
+Your base has a control room, a reactor, power, water and ventilation. Any of it can break, burn, flood or get hacked, and all of it can be repaired.
 
 ![Launcher trucks](docs/images/camions.jpg)
 
-*Images are rendered from the mod's own models and textures. They are not in-game screenshots.*
+These images are rendered from the mod's models. They are not in-game screenshots.
 
 ## Install
 
 1. Download `Arsenal_vXX.mcaddon` from the [releases](../../releases).
 2. Open the file. Minecraft imports both packs.
-3. In the world settings, turn on **Arsenal** under behavior packs **and** resource packs.
+3. In the world settings, turn on Arsenal under behavior packs and also under resource packs.
 4. In game, type `/arsenal:kit` to get the weapons, or `/arsenal:menu` for help.
 
-You need **Minecraft Bedrock 1.26.30 or later**.
+You need Minecraft Bedrock 1.26.30 or later.
 
-**Consoles** cannot open a `.mcaddon` file. Host the world on a PC and let console players join it: they receive the packs when they connect.
+Consoles cannot open a `.mcaddon` file. Host the world on a PC and let console players join it: they receive the packs when they connect.
 
-## Good to know
+## Before you play
 
 - The mod changes the player entity, so it can conflict with other add-ons that do the same.
 - Explosions really break blocks. `/arsenal:destruction` turns this off.
 
 ## Credits
 
-Some sounds come from free recordings, all listed in [CREDITS.md](CREDITS.md). Code, models and textures were made with the help of an AI (Claude, by Anthropic).
+Some sounds come from free recordings, all listed in [CREDITS.md](CREDITS.md).
 
 NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.

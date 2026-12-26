@@ -19,7 +19,7 @@ Le son du missile Zircon et ceux de l'artillerie sont fabriqués par calcul. Pou
 
 ## Reste du mod
 
-Mixage, modèles, textures et code : originaux, créés avec l'aide d'une IA (Claude, d'Anthropic).
+Le mixage, les modèles, les textures et le code sont originaux.
 
 ## Minecraft
 

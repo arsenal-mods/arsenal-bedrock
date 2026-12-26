@@ -34,7 +34,7 @@ node simulateur/tout.mjs                            # les essais lancés à chaq
 
 Au premier lancement, il télécharge trois listes depuis `Mojang/bedrock-samples`.
 
-**Ce qu'il ne vérifie pas :** l'affichage, le son et la fluidité réelle. Un essai réussi ne remplace pas une partie dans le jeu.
+Attention, il ne vérifie ni l’affichage, ni le son, ni la fluidité réelle. Un essai réussi ne remplace pas une partie dans le jeu.
 
 ## La fabrication (`fabrication`)
 

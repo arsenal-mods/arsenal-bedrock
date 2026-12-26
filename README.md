@@ -4,39 +4,37 @@
 
 # Arsenal
 
-Un addon pour **Minecraft Bedrock** : armes à feu réalistes, missiles et artillerie, bases souterraines de douze étages, batailles entre joueurs et campagne solo.
+Arsenal est un addon pour Minecraft Bedrock avec des armes à feu, des missiles, de l'artillerie et des bases souterraines de douze étages. On peut s'affronter à deux ou trois bases, faire un TNT Wars, attaquer une base ennemie ou jouer la campagne solo (douze missions).
 
-> **Version de test.** Le mod évolue vite et contient encore des bugs. Fais une copie de ton monde avant de l'installer.
+C'est encore une version de test : il reste des bugs, donc faites une copie de votre monde avant de l'installer.
 
-## Ce qu'on y fait
+## En gros
 
-- **Se battre à l'arme à feu.** Armes modulaires, chargeurs, recul, sniper avec zoom de x4 à x24, grenades, C4, lance-roquettes.
-- **Frapper de loin.** Missiles de croisière, balistiques et hypersoniques, chacun avec sa trajectoire, camions lanceurs, artillerie, avions, drones et nuées.
-- **Se défendre.** Radar, batteries antiaériennes, lasers, filets anti-drones et leurres.
-- **Tenir une base.** Douze étages sous terre : salle de contrôle, réacteur, courant, eau, ventilation. Tout peut tomber en panne, brûler, être inondé ou piraté, et tout se répare.
-- **Jouer une partie.** Bataille à deux ou trois bases, TNT Wars, prise d'une base ennemie, campagne solo de douze missions.
+Côté armes, il y a des chargeurs, du recul, un sniper avec un zoom de x4 à x24, des grenades, du C4 et des lance-roquettes.
 
-| | |
-|---|---|
-| ![Camions lance-missiles](docs/images/camions.jpg) | ![Salle de contrôle](docs/images/salle-de-controle.jpg) |
-| Camions lanceurs et batteries | Salle de contrôle |
-| ![Forteresses de TNT Wars](docs/images/tnt-wars.jpg) | ![Réacteur](docs/images/reacteur.jpg) |
-| Forteresses de TNT Wars | Cœur du réacteur, deux couleurs d'équipe |
-| ![Train blindé](docs/images/train.jpg) | ![Intérieur d'une base](docs/images/infiltration.jpg) |
-| Train blindé | Intérieur d'une base ennemie |
+Pour frapper de loin, les missiles de croisière, balistiques et hypersoniques ont chacun leur trajectoire. S'y ajoutent les camions lanceurs, l'artillerie, les avions et les drones. En face : radar, batteries antiaériennes, lasers, filets anti-drones et leurres.
 
-*Images calculées à partir des modèles et des textures du mod, pas des captures du jeu.*
+La base a sa salle de contrôle, son réacteur, son courant, son eau et sa ventilation. Tout peut tomber en panne, brûler, être inondé ou piraté, et tout se répare.
+
+![Camions lance-missiles](docs/images/camions.jpg)
+![Salle de contrôle](docs/images/salle-de-controle.jpg)
+![Forteresses de TNT Wars](docs/images/tnt-wars.jpg)
+![Cœur du réacteur](docs/images/reacteur.jpg)
+![Train blindé](docs/images/train.jpg)
+![Intérieur d'une base ennemie](docs/images/infiltration.jpg)
+
+Ces images sont des rendus faits à partir des modèles du mod, pas des captures du jeu.
 
 ## Installer
 
-1. Télécharge `Arsenal_vXX.mcaddon` dans les [versions publiées](../../releases).
-2. Ouvre le fichier : Minecraft importe les deux packs.
-3. Dans les réglages du monde, active **Arsenal** dans les packs de comportements **et** dans les packs de ressources.
-4. En jeu, tape `/arsenal:kit` pour recevoir les armes, ou `/arsenal:menu` pour l'aide et le catalogue.
+1. Téléchargez `Arsenal_vXX.mcaddon` dans les [versions publiées](../../releases).
+2. Ouvrez le fichier : Minecraft importe les deux packs.
+3. Dans les réglages du monde, activez Arsenal dans les packs de comportements et aussi dans les packs de ressources.
+4. En jeu, tapez `/arsenal:kit` pour recevoir les armes, ou `/arsenal:menu` pour l'aide et le catalogue.
 
-Il faut **Minecraft Bedrock 1.26.30 ou plus récent**.
+Il faut Minecraft Bedrock 1.26.30 ou plus récent.
 
-**Sur console**, on ne peut pas ouvrir un fichier `.mcaddon`. Le monde doit être hébergé sur un PC, et les joueurs sur console le rejoignent : les packs leur sont envoyés à la connexion.
+Sur console, on ne peut pas ouvrir un fichier `.mcaddon`. Le monde doit être hébergé sur un PC, et les joueurs sur console le rejoignent : les packs leur sont envoyés à la connexion.
 
 ## Commandes utiles
 
@@ -66,7 +64,7 @@ outils/       contrôle du pack et création du .mcaddon
 docs/         explications techniques et images
 ```
 
-Pour changer le comportement, modifie `pack/Arsenal_BP/scripts`, puis :
+Pour changer le comportement, modifiez `pack/Arsenal_BP/scripts`, puis lancez :
 
 ```bash
 python3 outils/verifier.py        # contrôle le pack
@@ -78,10 +76,10 @@ Le détail est dans [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Signaler un bug
 
-Ouvre un [signalement](../../issues/new/choose) avec la version du mod, ta plateforme et ce que tu faisais juste avant. Une capture ou une vidéo aide beaucoup.
+Ouvrez un [signalement](../../issues/new/choose) en indiquant la version du mod, votre plateforme et ce que vous faisiez juste avant. Une capture ou une vidéo aide beaucoup.
 
 ## Crédits
 
-Les sons viennent en partie d'enregistrements libres, tous cités dans [CREDITS.md](CREDITS.md). Le code, les modèles et les textures ont été créés avec l'aide d'une IA (Claude, d'Anthropic).
+Une partie des sons vient d'enregistrements libres, listés dans [CREDITS.md](CREDITS.md).
 
 Arsenal n'est pas un produit officiel Minecraft. Il n'est ni approuvé par Mojang ou Microsoft, ni associé à eux.
