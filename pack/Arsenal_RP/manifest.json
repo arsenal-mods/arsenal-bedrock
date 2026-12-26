@@ -1,11 +1,11 @@
 {
  "format_version": 2,
  "header": {
-  "name": "Arsenal (ressources)",
-  "description": "Modèles, textures, sons et effets - v53",
+  "name": "Arsenal (bêta, ressources)",
+  "description": "v54 - Modèles, textures et sons / Models, textures and sounds",
   "uuid": "57c14c30-a382-52a8-b738-b60accb231ae",
   "version": [
-   53,
+   54,
    0,
    0
   ],
@@ -20,7 +20,7 @@
    "type": "resources",
    "uuid": "6dbd1a58-6a4e-5fef-bf20-c1ca3d19fd1d",
    "version": [
-    53,
+    54,
     0,
     0
    ]
@@ -30,7 +30,7 @@
   {
    "uuid": "9aa02069-68f5-5b4f-b8a4-d2420386e700",
    "version": [
-    53,
+    54,
     0,
     0
    ]

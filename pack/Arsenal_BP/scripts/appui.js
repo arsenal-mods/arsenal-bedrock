@@ -1,3 +1,4 @@
+import { EN, bilingue } from "./langue.js";
 import { artMenu } from "./artillerie.js";
 import { fortOf } from "./forts.js";
 import { illimite, monde } from "./main.js";
@@ -35,7 +36,7 @@ export function breach(dim, block, shooter) {
   const l = block.location, b = bases.find((o) => o.d === dim.id && o.x === l.x && o.y === l.y && o.z === l.z);
   if (!b || (shooter && b.o !== shooter.id && friend(shooter.id, b.o))) return;
   const down = wreck(b);
-  if (shooter?.isValid) hud(shooter, down ? "§aInstallation détruite !" : `§6Installation touchée §8(${b.wear} / 4)`, 40);
+  if (shooter?.isValid) hud(shooter, down ? (EN ? "§aInstallation destroyed!" : "§aInstallation détruite !") : (EN ? `§6Installation hit §8(${b.wear} / 4)` : `§6Installation touchée §8(${b.wear} / 4)`), 40);
 }
 
 /** Le modèle est plus large que son bloc : toucher la tourelle ou la rampe compte aussi */
@@ -113,19 +114,24 @@ function tendCiws(b, now) {
     fx(dim, "etincelles", m.pos, { direction: mul(u, -1) });
     if (m.hp > 0) return;
     shoot(m, "ciws"); b.kills = (b.kills ?? 0) + 1; g.m = undefined; g.lag = now + [3, 14, 22][level()]; // le temps de reprendre une piste
-    tell(dim, from, 130, (o) => { if (!m.mute) hud(o, `§a${m.plane ? m.M.n : m.obus ? "Obus" : "Missile"} abattu par la Gatling !`, 50); own(o, "touche_tete", 0.7); });
+    tell(dim, from, 130, (o) => { if (!m.mute) hud(o, (EN ? `§a${m.plane ? m.M.n : m.obus ? "Shell" : "Missile"} shot down by the Gatling!` : `§a${m.plane ? m.M.n : m.obus ? "Obus" : "Missile"} abattu par la Gatling !`), 50); own(o, "touche_tete", 0.7); });
   } else if (g.mob && now % 2 === 0) { fx(dim, "sang", at, { direction: mul(u, -1) }); if (g.mob.typeId === "minecraft:player") { // un joueur a le temps de réagir : la tourelle le prévient, et le manque souvent
-      if (now > (g.vu ?? 0)) { const q = /** @type {any} */ (g.mob); own(q, "verrou", 0.8, 0.7); hud(q, "§c§lREPÉRÉ §r§7une Gatling te vise : fumigène, ou à couvert", 50); } g.vu = now + 60;
+      if (now > (g.vu ?? 0)) { const q = /** @type {any} */ (g.mob); own(q, "verrou", 0.8, 0.7); hud(q, (EN ? "§c§lSPOTTED §r§7a Gatling is aiming at you: smoke, or take cover" : "§c§lREPÉRÉ §r§7une Gatling te vise : fumigène, ou à couvert"), 50); } g.vu = now + 60;
       if (Math.random() < (b.lot && enGuerre() ? 0.34 : 0.7) - d / 90) hurt(g.mob, 2.4, undefined, false);
     } else hurt(g.mob, 3.2, undefined, false); if (now % 6 === 0) sound(dim, "impact_chair", at, 1.5); }
 }
 async function ciwsMenu(p, b) {
   const have = illimite(p) ? DRUM : countAmmo(p, SHELL), room = DRUM - b.n;
-  const form = new ActionFormData().title(b.name || "Tourelle Gatling").body(`§7Munitions : ${b.n ? "§a" : "§c"}${b.n} §8/ ${DRUM}\n§7Portée : §f${cfg(b, "portee")} blocs en l'air, ${cfg(b, "sol")} au sol\n§7Destructions : §f${b.kills ?? 0}\n§7Radar : ${linked(b) ? "§areliée §8(plus précise)" : "§8non reliée"}${jammed(b) ? "\n\n§bBrouillée par une IEM" : b.hold ? "\n\n§cTir bloqué" : b.n ? "\n\n§aEn veille, tir automatique" : "\n\n§cÀ recharger"}`);
+  const form = new ActionFormData().title(b.name || (EN ? "Gatling Turret" : "Tourelle Gatling")).body((EN ? `§7Ammo: ${b.n ? "§a" : "§c"}${b.n} §8/ ${DRUM}
+§7Range: §f${cfg(b, "portee")} blocks in the air, ${cfg(b, "sol")} on the ground
+§7Kills: §f${b.kills ?? 0}
+§7Radar: ${linked(b) ? "§alinked §8(more accurate)" : "§8not linked"}${jammed(b) ? "\n\n§bJammed by an EMP" : b.hold ? "\n\n§cFire blocked" : b.n ? "\n\n§aOn standby, automatic fire" : "\n\n§cNeeds reloading"}` : `§7Munitions : ${b.n ? "§a" : "§c"}${b.n} §8/ ${DRUM}\n§7Portée : §f${cfg(b, "portee")} blocs en l'air, ${cfg(b, "sol")} au sol\n§7Destructions : §f${b.kills ?? 0}\n§7Radar : ${linked(b) ? "§areliée §8(plus précise)" : "§8non reliée"}${jammed(b) ? "\n\n§bBrouillée par une IEM" : b.hold ? "\n\n§cTir bloqué" : b.n ? "\n\n§aEn veille, tir automatique" : "\n\n§cÀ recharger"}`));
   const acts = [], put_ = (t, i, f) => { form.button(t, icon(i)); acts.push(f); };
-  put_(`Recharger\n§8${illimite(p) ? "infini" : have} munitions lourdes`, SHELL, () => { const n = Math.min(room, have); if (n > 0) { if (!illimite(p)) takeAmmo(p, SHELL, n); b.n += n; charge(b, b.n - n); } else own(p, "etabli_erreur"); save(); return ciwsMenu(p, b); });
-  put_(`Tir : ${b.hold ? "§4bloqué" : "§2automatique"}`, CIWS, () => { b.hold = !b.hold; save(); own(p, "menu_onglet"); return ciwsMenu(p, b); });
-  put_(`Entraînement : ${b.all ? "§2oui" : "§4non"}\n§8tire aussi sur tes engins qui passent, même s'ils visent ailleurs`, "arsenal:drone_kamikaze", () => { b.all = !b.all; save(); own(p, "menu_onglet"); return ciwsMenu(p, b); });
+  put_((EN ? `Reload
+§8${illimite(p) ? "unlimited" : have} heavy rounds` : `Recharger\n§8${illimite(p) ? "infini" : have} munitions lourdes`), SHELL, () => { const n = Math.min(room, have); if (n > 0) { if (!illimite(p)) takeAmmo(p, SHELL, n); b.n += n; charge(b, b.n - n); } else own(p, "etabli_erreur"); save(); return ciwsMenu(p, b); });
+  put_((EN ? `Fire: ${b.hold ? "§4blocked" : "§2automatic"}` : `Tir : ${b.hold ? "§4bloqué" : "§2automatique"}`), CIWS, () => { b.hold = !b.hold; save(); own(p, "menu_onglet"); return ciwsMenu(p, b); });
+  put_((EN ? `Training: ${b.all ? "§2yes" : "§4no"}
+§8also shoots at your own craft passing by, even if they are aimed elsewhere` : `Entraînement : ${b.all ? "§2oui" : "§4non"}\n§8tire aussi sur tes engins qui passent, même s'ils visent ailleurs`), "arsenal:drone_kamikaze", () => { b.all = !b.all; save(); own(p, "menu_onglet"); return ciwsMenu(p, b); });
   extras(p, b, put_, () => ciwsMenu(p, b));
   const i = await ask(p, form);
   if (i !== undefined) return acts[i]();
@@ -133,14 +139,20 @@ async function ciwsMenu(p, b) {
 
 // ===================== LANCE-ROQUETTES MULTIPLE =====================
 const TUBES = FULL.lrm, NEAR = 35, FAR = 900;
-const SOL = { id: ROCKET, n: "Roquettes", c: "§6", t: 1, range: FAR, gap: 0, dca: 0.55 };
+const SOL$ = () => ({ id: ROCKET, n: (EN ? "Rockets" : "Roquettes"), c: "§6", t: 1, range: FAR, gap: 0, dca: 0.55 });
+let SOL = SOL$(); bilingue(SOL$, () => SOL, (v) => { SOL = v; });
 async function lrmMenu(p, b) {
   const have = illimite(p) ? TUBES : countAmmo(p, ROCKET), room = TUBES - b.n, d = b.cx === undefined ? 0 : Math.round(flat({ x: b.cx, z: b.cz }, b)), ok = b.n > 0 && d >= NEAR && d <= FAR && !b.busy && !jammed(b), n = Math.min(b.n, cfg(b, "nb"));
-  const form = new ActionFormData().title(b.name || "Lance-roquettes multiple").body(`§7Roquettes : ${b.n ? "§a" : "§c"}${b.n} §8/ ${TUBES}\n§7Cible : ${b.cx === undefined ? "§8aucune" : `§f${b.cx} ${b.cz} §8(${d} blocs${d < NEAR ? ", §ctrop près" : d > FAR ? ", §ctrop loin" : ""}§8)`}\n§7Portée : §f${NEAR} à ${FAR} blocs\n§7Motif : §f${FORMES[cfg(b, "forme")]}, ${cfg(b, "rayon")} blocs §8- §f${OGIVES[cfg(b, "ogive")].toLowerCase()}${jammed(b) ? "\n\n§bBrouillé par une IEM" : ""}`);
+  const form = new ActionFormData().title(b.name || (EN ? "Rocket Artillery" : "Lance-roquettes multiple")).body((EN ? `§7Rockets: ${b.n ? "§a" : "§c"}${b.n} §8/ ${TUBES}
+§7Target: ${b.cx === undefined ? "§8none" : `§f${b.cx} ${b.cz} §8(${d} blocks${d < NEAR ? ", §ctoo close" : d > FAR ? ", §ctoo far" : ""}§8)`}
+§7Range: §f${NEAR} to ${FAR} blocks
+§7Pattern: §f${FORMES[cfg(b, "forme")]}, ${cfg(b, "rayon")} blocks §8- §f${OGIVES[cfg(b, "ogive")].toLowerCase()}${jammed(b) ? "\n\n§bJammed by an EMP" : ""}` : `§7Roquettes : ${b.n ? "§a" : "§c"}${b.n} §8/ ${TUBES}\n§7Cible : ${b.cx === undefined ? "§8aucune" : `§f${b.cx} ${b.cz} §8(${d} blocs${d < NEAR ? ", §ctrop près" : d > FAR ? ", §ctrop loin" : ""}§8)`}\n§7Portée : §f${NEAR} à ${FAR} blocs\n§7Motif : §f${FORMES[cfg(b, "forme")]}, ${cfg(b, "rayon")} blocs §8- §f${OGIVES[cfg(b, "ogive")].toLowerCase()}${jammed(b) ? "\n\n§bBrouillé par une IEM" : ""}`));
   const acts = [], put_ = (t, i, f) => { form.button(t, icon(i)); acts.push(f); };
-  if (ok) { put_(`§4§lTIRER§r\n§8salve de ${n}`, ROCKET, () => { b.left = cfg(b, "auto") ? cfg(b, "serie") - 1 : 0; volley(p, b, n); }); if (n > 1) put_("§4Une seule roquette\n§8pour régler le tir", ROCKET, () => { b.left = 0; volley(p, b, 1); }); }
-  put_("Choisir la cible\n§8coordonnées, carnet, désignateur", "arsenal:designateur", async () => { const t = await pickTarget(p, b); if (t) { b.cx = t.cx; b.cz = t.cz; b.cy = t.cy; save(); own(p, "bip"); } return lrmMenu(p, b); });
-  put_(`Recharger\n§8${illimite(p) ? "infini" : have} en stock`, ROCKET, () => { const k = Math.min(room, have); if (k > 0) { if (!illimite(p)) takeAmmo(p, ROCKET, k); b.n += k; save(); charge(b, b.n - k); } else own(p, "etabli_erreur"); return lrmMenu(p, b); });
+  if (ok) { put_((EN ? `§4§lFIRE§r
+§8salvo of ${n}` : `§4§lTIRER§r\n§8salve de ${n}`), ROCKET, () => { b.left = cfg(b, "auto") ? cfg(b, "serie") - 1 : 0; volley(p, b, n); }); if (n > 1) put_((EN ? "§4Single rocket\n§8to adjust your aim" : "§4Une seule roquette\n§8pour régler le tir"), ROCKET, () => { b.left = 0; volley(p, b, 1); }); }
+  put_((EN ? "Choose the target\n§8coordinates, notebook, designator" : "Choisir la cible\n§8coordonnées, carnet, désignateur"), "arsenal:designateur", async () => { const t = await pickTarget(p, b); if (t) { b.cx = t.cx; b.cz = t.cz; b.cy = t.cy; save(); own(p, "bip"); } return lrmMenu(p, b); });
+  put_((EN ? `Reload
+§8${illimite(p) ? "unlimited" : have} in stock` : `Recharger\n§8${illimite(p) ? "infini" : have} en stock`), ROCKET, () => { const k = Math.min(room, have); if (k > 0) { if (!illimite(p)) takeAmmo(p, ROCKET, k); b.n += k; save(); charge(b, b.n - k); } else own(p, "etabli_erreur"); return lrmMenu(p, b); });
   extras(p, b, put_, () => lrmMenu(p, b));
   const i = await ask(p, form);
   if (i !== undefined) return acts[i]();
@@ -158,7 +170,7 @@ function spot(b, way, i, n) {
 export function volley(p, b, n) {
   if (bloque(b.o, "roquettes", p)) return;
   const dim = monde(b.d), way = norm({ x: b.cx + 0.5 - b.x, y: 0, z: b.cz + 0.5 - b.z }), dir = norm({ x: way.x, y: Math.tan((PITCH[cfg(b, "arc")] * Math.PI) / 180), z: way.z }), far = add(top(b, 1.6), mul(dir, 60)), alive = () => bases.includes(b);
-  b.busy = true; quiet(() => p.isValid && hud(p, `§6Pointage... §7${n} roquette${n > 1 ? "s" : ""}`, 50));
+  b.busy = true; quiet(() => p.isValid && hud(p, (EN ? `§6Aiming... §7${n} rocket${n > 1 ? "s" : ""}` : `§6Pointage... §7${n} roquette${n > 1 ? "s" : ""}`), 50));
   const lane = corridor(dim, top(b), { x: b.cx, y: 0, z: b.cz }); lane.users += n - 1;
   let t = 0, sent = 0, hush = 0;
   const run = system.runInterval(() => {
@@ -189,7 +201,7 @@ function send(p, b, dim, way, dir, to, i, lane) {
 export function stepRocket(m) {
   m.age++;
   const how = advance(m, "arsenal:roquette_sol_vol");
-  if (!m.warned && m.lead && ticks(m) < 80) { m.warned = true; if (!m.mute) tell(m.dim, m.to, 90, (o) => { hud(o, "§4§lTIR D'ARTILLERIE §r§c- À COUVERT", 50); own(o, "alerte_critique", 0.6); }); }
+  if (!m.warned && m.lead && ticks(m) < 80) { m.warned = true; if (!m.mute) tell(m.dim, m.to, 90, (o) => { hud(o, (EN ? "§4§lARTILLERY FIRE §r§c- TAKE COVER" : "§4§lTIR D'ARTILLERIE §r§c- À COUVERT"), 50); own(o, "alerte_critique", 0.6); }); }
   if (how === "loin") return true;
   if (m.to.y === undefined && m.age % 5 === 0 && ready(m)) m.to.y = (quiet(() => m.dim.getTopmostBlock({ x: Math.floor(m.to.x), z: Math.floor(m.to.z) })?.location.y) ?? 64) + 1;
   smokeTrail(m); roar(m);

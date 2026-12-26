@@ -1,3 +1,4 @@
+import { EN } from "./langue.js";
 import { world, system, EasingType } from "@minecraft/server";
 import { destruction, fx, gens, hud, live, own, quiet, report, rnd, shake, sound, state, world_, monde } from "./main.js";
 import { flat } from "./missiles.js";
@@ -38,7 +39,7 @@ export function exploser(F, { casse = false, mortelle = false, feu = 100, filme 
   for (let i = Z - 1; i >= 0; i--) plus(IMPLOSE + 14 + (Z - i) * MONTE, () => {
     const E = zones(F)[i], cage = T ? pt(F, -14, E.s + 2, 0) : pt(F, 0, E.s + 3, 0), piece = T ? pt(F, 4, E.s + 2.2, 0) : cage, k = 1 - i / N; sound(dim, "explosion_sourd", cage, 6, 0.5 + (1 - k) * 0.4); for (const p of dedans(F)) if (Math.abs(p.i - i) < 2) shake(p.p, 1.2, 0.6, "positional");
     if (filme || dedans(F).some((q) => Math.abs(q.i - i) < 3)) { fx(dim, "colonne_feu", cage, { taille: 2.4 }); fx(dim, "coeur_feu", cage, { taille: 2 }); fx(dim, "coeur_feu", piece, { taille: 2.2 }); fx(dim, "exp_flash", piece, { taille: 3 }); fx(dim, "exp_debris", piece, { taille: 1.2 }); fx(dim, "coeur_onde", { ...piece, y: piece.y - 1.6 }, { taille: 3 }); }
-    if (T && abime) endommager(F, i, (i > 7 ? 100 : i > 4 ? 60 : 30) * abime, undefined, "Explosion du cœur", i > 7 && casse ? [Math.round(5 + rnd(4)), Math.round(rnd(4))] : undefined); embraser(F, i, feu * (0.75 + k * 0.25)); irradier(F, i, Math.max(0, 85 - (Z - i) * 7) * abime);
+    if (T && abime) endommager(F, i, (i > 7 ? 100 : i > 4 ? 60 : 30) * abime, undefined, (EN ? "Core explosion" : "Explosion du cœur"), i > 7 && casse ? [Math.round(5 + rnd(4)), Math.round(rnd(4))] : undefined); embraser(F, i, feu * (0.75 + k * 0.25)); irradier(F, i, Math.max(0, 85 - (Z - i) * 7) * abime);
   });
   // ---- 4. la surface : les trappes crachent, une seconde boule de feu, une onde sur le sol, puis des braises qui retombent
   const S = P.trappes.map((/** @type {number[]} */ q) => pt(F, q[0], 1.2, q[1])), M = T ? pt(F, 5, 5, 0) : pt(F, 0, 5, -11);
@@ -62,7 +63,7 @@ function filmer(F, danger) {
     const t = system.currentTick - t0; for (const p of [...vus]) if (!p.isValid || (t > 14 && p.isSneaking) || t > fin) { if (!p.isValid) vus.splice(vus.indexOf(p), 1); else lache(p); } if (!vus.length) { system.clearRun(h); return; }
     let cam, but; if (t < coupe_) { const u = t / coupe_; cam = T ? pt(F, -3.6 + u * 0.8, -83.4 + u * 1.4, -5.6 - u * 0.4) : pt(F, -3.6, -15.4 + u, -7.6 + u * 0.6); but = { x: c.x, y: c.y + 0.3, z: c.z }; }
     else { const u = (t - coupe_) / 150, a = 0.9 + u * 0.8, r = PLANS[F.t].R + 21 + u * 7; cam = { x: M.x + Math.cos(a) * r, y: 0, z: M.z + Math.sin(a) * r }; if (t % 5 === 0 || t === coupe_) sol_ = Math.max(F.y, quiet(() => dim.getTopmostBlock({ x: Math.floor(cam.x), z: Math.floor(cam.z) })?.location.y) ?? sol_); cam.y = sol_ + 13 + u * 5; but = M; if (t === coupe_) for (const p of vus) quiet(() => p.camera.fade({ fadeColor: NOIR, fadeTime: { fadeInTime: 0, holdTime: 0.08, fadeOutTime: 0.2 } })); }
-    for (const p of vus) quiet(() => { suivre(p, cam, 5); p.camera.setCamera("minecraft:free", { location: cam, facingLocation: but, ...(t === coupe_ || t < 2 ? {} : { easeOptions: { easeTime: 0.12, easeType: EasingType.Linear } }) }); if (t === 16) hud(p, "§7Accroupi : passer", 40); });
+    for (const p of vus) quiet(() => { suivre(p, cam, 5); p.camera.setCamera("minecraft:free", { location: cam, facingLocation: but, ...(t === coupe_ || t < 2 ? {} : { easeOptions: { easeTime: 0.12, easeType: EasingType.Linear } }) }); if (t === 16) hud(p, (EN ? "§7Sneak: skip" : "§7Accroupi : passer"), 40); });
   }, 1);
 }
 export const enBrasier = (F) => (F.bras ?? 0) > Date.now();

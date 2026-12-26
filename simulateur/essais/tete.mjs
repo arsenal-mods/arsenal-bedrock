@@ -2,6 +2,9 @@ import {world,system,S,Player,ItemStack} from "@minecraft/server";import {seen} 
 export {world,system,S,Player,ItemStack,seen};export const log=(...a)=>console.log(...a);
 export const M=await import('./src/main.js');const imp=async n=>import('./src/'+n+'.js');
 export const BA=await imp('bataille'),FO=await imp('forts'),MI=await imp('missiles'),RA=await imp('radar'),CA=await imp('cameras'),MU=await imp('mur'),PO=await imp('postes'),RE=await imp('reacteur'),SO=await imp('soutien'),EQ=await imp('equipes'),CO=await imp('corps'),CF=await imp('confort'),FP=await imp('fpv'),PL=(await imp('plans')).PLANS,HY=await imp('hyper'),MA=await imp('machines');
+// LANGUE=en : toute la partie en anglais ; LANGUE=? : monde neuf où rien n'est encore choisi
+const tot=S.early;S.early=false;if(process.env.LANGUE!=='?')world.setDynamicProperty('arsenal:langue',process.env.LANGUE??'fr');
+if(process.env.MONDE&&!process.env.SAUVE)for(const[k,v]of Object.entries(JSON.parse((await import('fs')).readFileSync(process.env.MONDE,'utf8'))))world.setDynamicProperty(k,v);S.early=tot;
 const D0=1766570000000;Date.now=()=>D0+system.currentTick*50;
 S.start();
 export let ms=0,mx=0,mt=0,nt=0;const hist=[];

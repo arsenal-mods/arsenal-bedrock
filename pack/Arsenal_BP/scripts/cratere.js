@@ -1,3 +1,4 @@
+import { EN } from "./langue.js";
 import { world, system, BlockPermutation } from "@minecraft/server";
 import { gens, quiet, hud, fx, monde } from "./main.js";
 import { jeu } from "./equipes.js";
@@ -40,7 +41,7 @@ function* remettre(total) {
   const dim = monde(String(lire("_d") ?? "minecraft:overworld")), P = JSON.parse(String(lire("_p") ?? "[]")), perms = new Map(), vus = new Set(), carres = new Map(); let faits = 0;
   for (let i = 0; i < total; i++) { for (const s of String(lire("_" + i) ?? "").split(";")) { if (!s) continue; const [x, y, z, k] = s.split(",").map((v) => parseInt(v, 36)), c = `${x},${y},${z}`; if (vus.has(c)) continue; vus.add(c); const q = `${Math.floor(x / 48)},${Math.floor(z / 48)}`; (carres.get(q) ?? carres.set(q, []).get(q)).push([x, y, z, k]); } yield; }
   const perm = (k) => { if (!perms.has(k)) { const s = P[k] ?? "minecraft:dirt|{}", i = s.indexOf("|"); perms.set(k, quiet(() => BlockPermutation.resolve(s.slice(0, i), JSON.parse(s.slice(i + 1)))) ?? quiet(() => BlockPermutation.resolve(s.slice(0, i)))); } return perms.get(k); };
-  const pres = gens().filter((p) => p.dimension.id === dim.id); for (const p of pres) hud(p, "§6Les cratères se rebouchent...", 60);
+  const pres = gens().filter((p) => p.dimension.id === dim.id); for (const p of pres) hud(p, (EN ? "§6The craters are filling in..." : "§6Les cratères se rebouchent..."), 60);
   for (const [q, l] of carres) {
     const [cx, cz] = q.split(",").map(Number); quiet(() => world.tickingAreaManager.removeTickingArea("crateres")); quiet(() => { world.tickingAreaManager.createTickingArea("crateres", { dimension: dim, from: { x: cx * 48, y: 0, z: cz * 48 }, to: { x: cx * 48 + 47, y: 0, z: cz * 48 + 47 } }).catch(() => {}); });
     for (let k = 0; k < 200 && ![[0, 0], [47, 0], [0, 47], [47, 47], [24, 24]].every(([a, b]) => quiet(() => dim.getBlock({ x: cx * 48 + a, y: 64, z: cz * 48 + b }))); k++) yield;
@@ -49,7 +50,7 @@ function* remettre(total) {
       if (++k % LOT === 0) yield;
     } yield;
   }
-  for (const p of gens()) if (p.dimension.id === dim.id && faits) hud(p, `§aTerrain remis en état §8- ${faits} blocs`, 70);
+  for (const p of gens()) if (p.dimension.id === dim.id && faits) hud(p, (EN ? `§aTerrain restored §8- ${faits} blocks` : `§aTerrain remis en état §8- ${faits} blocs`), 70);
 }
 /** Au début d'une bataille : le monde où l'on note */
 export const ouvrirCarnet = (d) => { ecrire("_d", d); };

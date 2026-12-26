@@ -2,6 +2,11 @@
 
 Les versions de test d'avant la v40 ne sont pas détaillées.
 
+## v54
+- Français et anglais dans le même fichier. La langue est demandée à la première ouverture du monde, puis se change avec `/arsenal:langue`.
+- Les écrans de la salle de contrôle existent dans les deux langues, et tous les objets ont un nom anglais.
+- Un message confirme la mise à jour quand un monde vient d'une version plus ancienne, et prévient s'il vient d'une version plus récente.
+
 ## Java, bêta 1
 - Première version pour Minecraft Java 1.21.1 (Fabric). Elle reprend le contenu de la v53 de Bedrock.
 

@@ -1,3 +1,4 @@
+import { EN } from "./langue.js";
 import { system } from "@minecraft/server";
 import { add, fx, len, mul, norm, quiet, report, rnd, sound, sub, viser } from "./main.js";
 import { flat, flying, visual, drop } from "./missiles.js";
@@ -25,7 +26,7 @@ const hauts = [];
 export const nbHauts = () => hauts.length;
 const LOURDS = [8, 10, 15, 17, 18, 20];
 const cible = (F, m) => !m.plane && !m.rocket && !m.fpv && !m.cam && m.phase !== "crash" && m.dim.id === F.d && m.pos && flat(m.to, F) < PLANS[F.t].R + 60 && hostile(F, m);
-const sens = (a, b) => { const v = Math.atan2(b.x - a.x, b.z - a.z), k = Math.round((v / Math.PI) * 4 + 8) % 8; return ["le sud", "le sud-est", "l'est", "le nord-est", "le nord", "le nord-ouest", "l'ouest", "le sud-ouest"][k]; };
+const sens = (a, b) => { const v = Math.atan2(b.x - a.x, b.z - a.z), k = Math.round((v / Math.PI) * 4 + 8) % 8; return [(EN ? "the south" : "le sud"), (EN ? "the southeast" : "le sud-est"), (EN ? "the east" : "l'est"), (EN ? "the northeast" : "le nord-est"), (EN ? "the north" : "le nord"), (EN ? "the northwest" : "le nord-ouest"), (EN ? "the west" : "l'ouest"), (EN ? "the southwest" : "le sud-ouest")][k]; };
 
 /** L'équipe qui a tiré, quand il y a plus de deux camps */
 const tireur = (m) => { const e = jeu.b?.eq.length > 2 && equipeDe(m.oid); return e ? ` ${COUL[e.c].c}${COUL[e.c].n.toLowerCase()}§f` : ""; };
@@ -37,7 +38,7 @@ export function vivreDefenses(F, L, dim, now) {
   if (now % 2 || !flying.length) return; const l = flying.filter((m) => cible(F, m));
   if (voit && now % 10 === 0) for (const m of l) {
     if (m.warhead || m.faux || m.age < 24) continue; m.vuPar ??= new Set(); if (m.vuPar.has(F.id)) continue; m.vuPar.add(F.id); const s = Math.round(ticks(m) / 20); if (s < 4) continue;
-    signal(F, 1); noter(F, `Départ détecté : ${m.M.n}`, "§6"); prevenir(F, `§6§lDÉPART DÉTECTÉ §r§f${m.M.n}${tireur(m)}, depuis ${sens(F, m.from ?? m.pos)} §8- impact dans ${s} s`, "radar_alerte", 0.7);
+    signal(F, 1); noter(F, (EN ? `Launch detected: ${m.M.n}` : `Départ détecté : ${m.M.n}`), "§6"); prevenir(F, (EN ? `§6§lLAUNCH DETECTED §r§f${m.M.n}${tireur(m)}, from ${sens(F, m.from ?? m.pos)} §8- impact in ${s} s` : `§6§lDÉPART DÉTECTÉ §r§f${m.M.n}${tireur(m)}, depuis ${sens(F, m.from ?? m.pos)} §8- impact dans ${s} s`), "radar_alerte", 0.7);
   }
   if (guide && voit && now % 10 === 0 && F.ha >= 1 && F.haut !== false && now >= (L.haT ?? 0)) {
     const c = l.filter((m) => !m.warhead && (m.M.hs || LOURDS.includes(m.v)) && m.phase === "vol" && !hidden(m) && (m.haPar?.[F.id] ?? 0) < 2 && len(sub(m.pos, F)) < 430).map((m) => ({ m, t: ticks(m) })).filter((o) => o.t > 26 && o.t < 420).sort((a, b) => a.t - b.t)[0];
@@ -66,22 +67,25 @@ function arriver(I) {
   fx(dim, "exp_flash", m.pos, { taille: 3.4 }); fx(dim, "iem_onde", m.pos); report(dim, m.pos, "interception", "interception_loin", 1.8, 460);
   if (Math.random() >= ch) { fx(dim, "exp_fumee", m.pos, { taille: 1.4 }); return; }
   if (m.v === 13) { m.cracks ??= new Set(); m.cracks.add("h" + I.age); if (m.cracks.size < 2) return; }
-  signal(F, 3); prevenir(F, `§a§lINTERCEPTÉ EN ALTITUDE §r§f${m.M.n}`, "menu_ok", 0.7); shoot(m, "haut");
+  signal(F, 3); prevenir(F, (EN ? `§a§lINTERCEPTED AT ALTITUDE §r§f${m.M.n}` : `§a§lINTERCEPTÉ EN ALTITUDE §r§f${m.M.n}`), "menu_ok", 0.7); shoot(m, "haut");
 }
 
 // ===================== DERNIÈRE DÉFENSE =====================
 function ultime(F, dim, m) {
   F.hd--; signal(F, 6); const ok = m.v !== 13 && Math.random() < (m.M.hs || m.v === 16 ? 0.2 : 0.38), w = add(m.pos, mul(norm(m.vel), 2)), base = pt(F, rnd(8), 1.2, rnd(8)); fx(dim, "exp_flash", base, { taille: 1.4 }); fx(dim, "gerbe_feu", base, { direction: norm(sub(w, base)) });
   for (let k = 0; k < 10; k++) fx(dim, "tracante", base, { direction: norm(add(norm(sub(w, base)), { x: rnd(0.07), y: rnd(0.07), z: rnd(0.07) })), vitesse: 220, duree: 0.25 }); sound(dim, "ciws_fin", base, 3, 1.4); report(dim, w, "eclat_air", "interception_loin", 1.6, 260); fx(dim, "exp_boule", w, { taille: 1.3 });
-  if (ok) { signal(F, 3); shoot(m, "derniere"); prevenir(F, "§a§lARRÊTÉ AU DERNIER INSTANT", "menu_ok", 0.7); }
+  if (ok) { signal(F, 3); shoot(m, "derniere"); prevenir(F, (EN ? "§a§lSTOPPED AT THE LAST MOMENT" : "§a§lARRÊTÉ AU DERNIER INSTANT"), "menu_ok", 0.7); }
 }
 
 // ===================== MICRO-ONDES =====================
 function ondes(F, L, dim, d) {
   L.mo = 0; F.jus = Math.max(0, (F.jus ?? 100) - 20); signal(F, 5); const c = pt(F, 0, 5, 0); sound(dim, "iem", c, 4, 1.5); sound(dim, "brouille", c, 4, 0.6); for (let k = 0; k < 3; k++) system.runTimeout(() => fx(dim, "iem_onde", { ...c, y: c.y + k * 4 }), k * 4); let n = 0;
   for (const m of d.sort((a, b) => len(sub(a.pos, F)) - len(sub(b.pos, F))).slice(0, 12)) if (Math.random() < 0.5) { n++; system.runTimeout(() => { if (!flying.includes(m) || m.phase === "crash") return; fx(dim, "arc_em", m.pos); fx(dim, "etincelles_iem", m.pos, { direction: { x: rnd(1), y: 0.4, z: rnd(1) } }); m.hp = 0; shoot(m, "ondes"); }, 3 + n * 2); }
-  if (n) prevenir(F, `§d§lMICRO-ONDES §r§f${n} drone${n > 1 ? "s" : ""} grillé${n > 1 ? "s" : ""}`, "brouille_queue", 0.6);
+  if (n) prevenir(F, (EN ? `§d§lMICROWAVES §r§f${n} drone${n > 1 ? "s" : ""} fried` : `§d§lMICRO-ONDES §r§f${n} drone${n > 1 ? "s" : ""} grillé${n > 1 ? "s" : ""}`), "brouille_queue", 0.6);
 }
 export function rearmer(F) { F.ha = maxHaut(F); F.hd = maxDer(F); const L = vie(F); if (L) L.mo = 100; }
 /** Une ligne par couche, pour les menus */
-export const texteCouches = (F) => { const L = vie(F) ?? {}, g = alim(F, "dca"), z = (on, t) => (on ? t : "§4sans courant"); return `§7Haute altitude : ${z(g, `§f${Math.floor(F.ha ?? maxHaut(F))} / ${maxHaut(F)}`)}\n§7Laser lourd : ${z(alim(F, "laser"), `§f${Math.round(F.jus ?? 100)} %`)}\n§7Micro-ondes : ${z(alim(F, "laser"), (L.mo ?? 100) >= 100 ? "§aprêtes" : `§6${Math.round(L.mo)} %`)}\n§7Dernière défense : ${z(g, `§f${Math.floor(F.hd ?? maxDer(F))} / ${maxDer(F)} charges`)}`; };
+export const texteCouches = (F) => { const L = vie(F) ?? {}, g = alim(F, "dca"), z = (on, t) => (on ? t : (EN ? "§4no power" : "§4sans courant")); return (EN ? `§7High altitude: ${z(g, `§f${Math.floor(F.ha ?? maxHaut(F))} / ${maxHaut(F)}`)}
+§7Heavy laser: ${z(alim(F, "laser"), `§f${Math.round(F.jus ?? 100)} %`)}
+§7Microwaves: ${z(alim(F, "laser"), (L.mo ?? 100) >= 100 ? "§aready" : `§6${Math.round(L.mo)} %`)}
+§7Last defense: ${z(g, `§f${Math.floor(F.hd ?? maxDer(F))} / ${maxDer(F)} charges`)}` : `§7Haute altitude : ${z(g, `§f${Math.floor(F.ha ?? maxHaut(F))} / ${maxHaut(F)}`)}\n§7Laser lourd : ${z(alim(F, "laser"), `§f${Math.round(F.jus ?? 100)} %`)}\n§7Micro-ondes : ${z(alim(F, "laser"), (L.mo ?? 100) >= 100 ? "§aprêtes" : `§6${Math.round(L.mo)} %`)}\n§7Dernière défense : ${z(g, `§f${Math.floor(F.hd ?? maxDer(F))} / ${maxDer(F)} charges`)}`); };

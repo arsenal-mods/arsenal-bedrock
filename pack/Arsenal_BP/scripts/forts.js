@@ -1,3 +1,4 @@
+import { EN, bilingue } from "./langue.js";
 import { FULL } from "./appui.js";
 import { congedier, equipageMenu } from "./equipage.js";
 import { world, system, BlockTypes, EasingType, ItemStack, BlockPermutation, BlockVolume, StructureSaveMode } from "@minecraft/server";
@@ -32,7 +33,8 @@ import { eteinte, reseau, rompre, vivreReseaux } from "./reseaux.js";
 
 // ===================== BASES QUI SE CONSTRUISENT SEULES =====================
 // x : droite, z : devant (l'entrée est en -z, face au joueur), y 0 : niveau du sol
-export const THEMES = ["Olive", "Désert", "Arctique", "Nuit"];
+const THEMES$ = () => (["Olive", (EN ? "Desert" : "Désert"), (EN ? "Arctic" : "Arctique"), (EN ? "Night" : "Nuit")]);
+export let THEMES = THEMES$(); bilingue(THEMES$, () => THEMES, (v) => { THEMES = v; });
 const ALL = { W: "sea_lantern", c: "crafting_table", Y: "yellow_concrete", K: "black_concrete", B: "iron_bars", X: "reinforced_deepslate", b: "barrel", t: "crafting_table", T: "arsenal:etabli", H: "ladder", h: "ladder", I: "ladder", i: "ladder", A: "air" };
 const SKIN = [
   { M: "green_terracotta", m: "cyan_terracotta", S: "polished_deepslate", F: "gray_concrete", f: "deepslate_tiles", P: "smooth_stone", _: "smooth_stone_slab", L: "ochre_froglight", D: "polished_blackstone" },
@@ -118,7 +120,8 @@ const span = (P, z, m) => { let r = -1; for (let x = 0; x <= P.R + m; x++) if (i
 const clunk = (F, dim, y, v = 1.6) => { const P = PLANS[F.t], a = Math.random() * 6.283; sound(dim, Math.random() < 0.5 ? "tube_verrou" : "etabli_poser", { x: F.x + Math.cos(a) * P.R * 0.7, y: F.y + y, z: F.z + Math.sin(a) * P.R * 0.7 }, v, 0.6 + Math.random() * 0.5); };
 
 // ===================== MENU DU MODULE =====================
-const TELL = { tour: "douze étages, 6 silos, 4 DCA, 4 Gatling, 2 lance-roquettes, 1 radar, canon électromagnétique", defense: "4 DCA et 2 Gatling sur monte-charge, 1 radar", attaque: "6 silos, 2 lance-roquettes, 2 Gatling, 1 radar", mixte: "6 silos, 4 DCA, 4 Gatling, 2 lance-roquettes, 1 radar", ultime: "6 silos, 8 DCA, 6 Gatling, 2 lance-roquettes, 2 radars, mines" };
+const TELL$ = () => ({ tour: (EN ? "twelve floors, 6 silos, 4 air defense, 4 Gatling, 2 rocket artillery, 1 radar, electromagnetic cannon" : "douze étages, 6 silos, 4 DCA, 4 Gatling, 2 lance-roquettes, 1 radar, canon électromagnétique"), defense: (EN ? "4 air defense and 2 Gatling on lifts, 1 radar" : "4 DCA et 2 Gatling sur monte-charge, 1 radar"), attaque: (EN ? "6 silos, 2 rocket artillery, 2 Gatling, 1 radar" : "6 silos, 2 lance-roquettes, 2 Gatling, 1 radar"), mixte: (EN ? "6 silos, 4 air defense, 4 Gatling, 2 rocket artillery, 1 radar" : "6 silos, 4 DCA, 4 Gatling, 2 lance-roquettes, 1 radar"), ultime: (EN ? "6 silos, 8 air defense, 6 Gatling, 2 rocket artillery, 2 radars, mines" : "6 silos, 8 DCA, 6 Gatling, 2 lance-roquettes, 2 radars, mines") });
+let TELL = TELL$(); bilingue(TELL$, () => TELL, (v) => { TELL = v; });
 export const TYPES = Object.keys(TELL);
 const TEAM = ["light_gray", "blue", "red", "lime", "yellow"];
 /** Équipe d'une base : 1 à 4 en bataille, 0 sinon */
@@ -141,12 +144,12 @@ export const humide = (b) => !!b && (b.isLiquid || !!quiet(() => b.isWaterlogged
 /** Pourquoi on ne peut pas construire ici ; undefined si tout va bien */
 export function refuse(p, F) {
   const dim = p.dimension, { from, to } = box(F), H = quiet(() => dim.heightRange) ?? { min: -64, max: 320 };
-  if (from.y <= H.min || to.y >= H.max) return "trop près du haut ou du fond du monde";
-  if (forts.some((o) => o.d === F.d && Math.max(Math.abs(o.x - F.x), Math.abs(o.z - F.z)) <= PLANS[o.t].R + PLANS[F.t].R + 3)) return "une autre base est trop proche";
-  if (bases.some((b) => b.d === F.d && b.x >= from.x - 2 && b.x <= to.x + 2 && b.z >= from.z - 2 && b.z <= to.z + 2 && b.y > from.y - 4 && b.y < to.y)) return "il y a déjà une batterie à cet endroit";
-  for (const x of [from.x, to.x]) for (const z of [from.z, to.z]) if (!quiet(() => dim.getBlock({ x, y: F.y, z }))) return "terrain pas encore chargé, avance un peu";
-  if (noyee(dim, F)) return "il y a de l'eau : la base serait inondée";
-  for (let y = from.y; y <= to.y; y += 8) { const found = quiet(() => [...dim.getBlocks(new BlockVolume({ ...from, y }, { ...to, y: Math.min(to.y, y + 7) }), { includeTypes: stores() }, true).getBlockLocationIterator()][0]); if (found) return `un coffre, un lit ou une machine est sur l'emplacement (${found.x} ${found.y} ${found.z})`; }
+  if (from.y <= H.min || to.y >= H.max) return (EN ? "too close to the top or bottom of the world" : "trop près du haut ou du fond du monde");
+  if (forts.some((o) => o.d === F.d && Math.max(Math.abs(o.x - F.x), Math.abs(o.z - F.z)) <= PLANS[o.t].R + PLANS[F.t].R + 3)) return (EN ? "another base is too close" : "une autre base est trop proche");
+  if (bases.some((b) => b.d === F.d && b.x >= from.x - 2 && b.x <= to.x + 2 && b.z >= from.z - 2 && b.z <= to.z + 2 && b.y > from.y - 4 && b.y < to.y)) return (EN ? "there is already a battery here" : "il y a déjà une batterie à cet endroit");
+  for (const x of [from.x, to.x]) for (const z of [from.z, to.z]) if (!quiet(() => dim.getBlock({ x, y: F.y, z }))) return (EN ? "terrain not loaded yet, move forward a little" : "terrain pas encore chargé, avance un peu");
+  if (noyee(dim, F)) return (EN ? "there is water: the base would be flooded" : "il y a de l'eau : la base serait inondée");
+  for (let y = from.y; y <= to.y; y += 8) { const found = quiet(() => [...dim.getBlocks(new BlockVolume({ ...from, y }, { ...to, y: Math.min(to.y, y + 7) }), { includeTypes: stores() }, true).getBlockLocationIterator()][0]); if (found) return (EN ? `a chest, a bed or a machine is in the way (${found.x} ${found.y} ${found.z})` : `un coffre, un lit ou une machine est sur l'emplacement (${found.x} ${found.y} ${found.z})`); }
   return undefined;
 }
 /** Sol naturel de l'endroit : il recouvre la base */
@@ -160,20 +163,28 @@ function outline(p, F, time = 160) {
 }
 export async function deployMenu(p, t, item, th = 0, cine = true) {
   const P = PLANS[t], F = site(p, t, th), why = refuse(p, F), side = P.R * 2 + 1;
-  const i = await ask(p, new ActionFormData().title(P.n).body(`§7Contenu : §f${TELL[t]}, câblage\n§7Sous terre : §f${t === "tour" ? "un équipement par étage, sas, barrières laser, bornes de téléportation, équipage" : "salle de contrôle et son mur d'écrans, réacteur, armurerie, dortoir"}\n§7Mécanismes : §ftrappes, caméras, filets anti-drones, brouilleurs, leurres, bornes, blindage réactif\n§7Taille : §f${side} x ${side} blocs, sur ${t === "tour" ? "douze étages, 88 blocs de profondeur" : "deux niveaux"}\n§7Emplacement : §fjuste devant toi, l'entrée est la trappe la plus proche de toi\n\n${why ? `§cImpossible ici : ${why}` : "§aL'emplacement convient.§7 Le terrain est mémorisé : il revient tel quel si tu replies la base."}`)
-    .button(why ? "§8Construire ici" : "§l§2CONSTRUIRE ICI", icon("arsenal:module_" + t)).button("Voir l'emprise au sol\n§8contour lumineux, 8 secondes", icon("arsenal:designateur")).button(`Peinture : ${THEMES[th]}\n§8toucher pour changer`, "textures/items/arsenal/livree_" + th).button(`Caméra de cinéma : ${cine ? "§2oui" : "§4non"}\n§8${cine ? "accroupi pour la passer" : "tu regardes le chantier de tes yeux"}`, icon("arsenal:camera")).button("Annuler", "textures/ui/cancel"));
-  if (i === 1) { outline(p, F); hud(p, "§aEmprise affichée §8- réutilise le module pour construire", 100); return; }
+  const i = await ask(p, new ActionFormData().title(P.n).body((EN ? `§7Contents: §f${TELL[t]}, wiring
+§7Underground: §f${t === "tour" ? "one machine per floor, airlocks, laser barriers, teleport pads, crew" : "control room with its wall of screens, reactor, armory, bunks"}
+§7Mechanisms: §fhatches, cameras, anti-drone nets, jammers, decoys, bollards, reactive armor
+§7Size: §f${side} x ${side} blocks, on ${t === "tour" ? "twelve floors, 88 blocks deep" : "two levels"}
+§7Location: §fright in front of you, the entrance is the hatch closest to you
+
+${why ? `§cNot possible here: ${why}` : "§aThis spot works.§7 The terrain is saved: it comes back as it was if you fold the base."}` : `§7Contenu : §f${TELL[t]}, câblage\n§7Sous terre : §f${t === "tour" ? "un équipement par étage, sas, barrières laser, bornes de téléportation, équipage" : "salle de contrôle et son mur d'écrans, réacteur, armurerie, dortoir"}\n§7Mécanismes : §ftrappes, caméras, filets anti-drones, brouilleurs, leurres, bornes, blindage réactif\n§7Taille : §f${side} x ${side} blocs, sur ${t === "tour" ? "douze étages, 88 blocs de profondeur" : "deux niveaux"}\n§7Emplacement : §fjuste devant toi, l'entrée est la trappe la plus proche de toi\n\n${why ? `§cImpossible ici : ${why}` : "§aL'emplacement convient.§7 Le terrain est mémorisé : il revient tel quel si tu replies la base."}`))
+    .button(why ? (EN ? "§8Build here" : "§8Construire ici") : (EN ? "§l§2BUILD HERE" : "§l§2CONSTRUIRE ICI"), icon("arsenal:module_" + t)).button((EN ? "Show the footprint\n§8glowing outline, 8 seconds" : "Voir l'emprise au sol\n§8contour lumineux, 8 secondes"), icon("arsenal:designateur")).button((EN ? `Paint: ${THEMES[th]}
+§8tap to change` : `Peinture : ${THEMES[th]}\n§8toucher pour changer`), "textures/items/arsenal/livree_" + th).button((EN ? `Cinematic camera: ${cine ? "§2yes" : "§4no"}
+§8${cine ? "sneak to skip it" : "you watch the construction yourself"}` : `Caméra de cinéma : ${cine ? "§2oui" : "§4non"}\n§8${cine ? "accroupi pour la passer" : "tu regardes le chantier de tes yeux"}`), icon("arsenal:camera")).button((EN ? "Cancel" : "Annuler"), "textures/ui/cancel"));
+  if (i === 1) { outline(p, F); hud(p, (EN ? "§aFootprint shown §8- use the module again to build" : "§aEmprise affichée §8- réutilise le module pour construire"), 100); return; }
   if (i === 2) return deployMenu(p, t, item, (th + 1) % 4, cine);
   if (i === 3) return deployMenu(p, t, item, th, !cine);
   if (i !== 0) return;
-  if (why) { own(p, "etabli_erreur"); hud(p, `§cImpossible ici : ${why}`, 80); return; }
+  if (why) { own(p, "etabli_erreur"); hud(p, (EN ? `§cNot possible here: ${why}` : `§cImpossible ici : ${why}`), 80); return; }
   begin(p, F, item, false, cine);
 }
 let rang = 0;
 export function begin(p, F0, item, libre = false, cine = false) {
   const { from, to } = box(F0), id = "f" + Date.now().toString(36) + (rang++ % 36).toString(36), F = { ...F0, id, n: PLANS[F0.t].n, o: p.id, on: p.name, ok: false, v: 3, hp: 1000, en: 0, era: 0, mode: 0, sol: soil(p), rep: true, gate: 0, skip: [], gone: [], inf: creative(p) };
   const kept = quiet(() => { world.structureManager.createFromWorld("arsenal:" + id, p.dimension, from, to, { includeEntities: false, saveMode: StructureSaveMode.World }); return true; });
-  if (!kept) { own(p, "etabli_erreur"); hud(p, "§cLe terrain n'a pas pu être mémorisé, essaie un peu plus loin", 80); return undefined; }
+  if (!kept) { own(p, "etabli_erreur"); hud(p, (EN ? "§cThe terrain could not be saved, try a little further away" : "§cLe terrain n'a pas pu être mémorisé, essaie un peu plus loin"), 80); return undefined; }
   F.st = quiet(() => JSON.parse(String(item?.getDynamicProperty("etat")))) ?? undefined;
   if (!libre && !creative(p)) takeAmmo(p, "arsenal:module_" + F.t, 1);
   forts.push(F); save(); run(F, raise(F, p, cine));
@@ -219,7 +230,7 @@ function cinema(F, p) {
   C.pas = () => {
     if (!C.on) return; if (!quiet(() => p.isValid)) { C.on = false; return; } if (++C.t > 8 && descend(p)) return C.fin();
     const g = (a, b) => ({ x: a.x + (b.x - a.x) * C.k, y: a.y + (b.y - a.y) * C.k, z: a.z + (b.z - a.z) * C.k }); C.at = g(C.at, C.but); C.vue = g(C.vue, C.cible);
-    quiet(() => p.camera.setCamera("minecraft:free", { location: C.at, facingLocation: C.vue, easeOptions: { easeTime: 0.1, easeType: EasingType.Linear } })); if (C.t === 10) hud(p, "§7Accroupi : passer la caméra de cinéma", 60);
+    quiet(() => p.camera.setCamera("minecraft:free", { location: C.at, facingLocation: C.vue, easeOptions: { easeTime: 0.1, easeType: EasingType.Linear } })); if (C.t === 10) hud(p, (EN ? "§7Sneak: skip the cinematic camera" : "§7Accroupi : passer la caméra de cinéma"), 60);
   };
   return C;
 }
@@ -227,7 +238,7 @@ function* raise(F, p, cine = false) {
   const P = PLANS[F.t], dim = monde(F.d), c = { x: F.x + 0.5, y: F.y + 1, z: F.z + 0.5 }, grande = tour(F), O = emprise(F.t), cx = (O.x0 + O.x1) / 2, cz = (O.z0 + O.z1) / 2, hx = O.x1 - cx + 1, hz = O.z1 - cz + 1, W = (x, y, z) => pt(F, x, y, z);
   const note = (t) => quiet(() => p.isValid && hud(p, t, 40)), dans = (x, z) => x >= O.x0 && x <= O.x1 && z >= O.z0 && z <= O.z1, film = cine ? cinema(F, p) : undefined;
   const bruit = (n, y, v = 2, r = 1) => sound(dim, n, W(cx, y, cz), v, r), secoue = (k) => { for (const q of gens()) if (q.dimension.id === F.d && flat(q.location, F) < P.R + 34) shake(q, k, 0.45, "positional"); };
-  F.chantier = true; save(); yield* charger(F, dim); note("§6Sondage du terrain : les poches d'eau sont bouchées..."); if ((yield* etancher(F, dim)) > 0) sound(dim, "gravats", c, 2, 0.6); note("§6Ancrage du module..."); yield* deplier(F.t);
+  F.chantier = true; save(); yield* charger(F, dim); note((EN ? "§6Probing the ground: water pockets are being sealed..." : "§6Sondage du terrain : les poches d'eau sont bouchées...")); if ((yield* etancher(F, dim)) > 0) sound(dim, "gravats", c, 2, 0.6); note((EN ? "§6Anchoring the module..." : "§6Ancrage du module...")); yield* deplier(F.t);
   for (const q of gens()) if (q.dimension.id === F.d && Math.abs(q.location.y - F.y) < 9) { const l = q.location, f = DIRS[F.r], dx = l.x - F.x - 0.5, dz = l.z - F.z - 0.5, z = f.x * dx + f.z * dz, x = -f.z * dx + f.x * dz; if (Math.abs(x) <= P.R + 1 && Math.abs(z) <= P.R + 1) quiet(() => q.teleport({ ...W(0, 1, -P.R - 3) })); } // personne au-dessus du trou
   // ---- tout le plan, trié : ce qui entoure le puits se monte pendant la descente, ce qui est dedans se referme à la fin
   const all = cells(F.t), etages_ = grande ? P.et.map((e, i) => ({ s: e.s, top: i ? P.et[i - 1].s - 1 : -1 })) : [{ s: -9, top: -1 }, { s: P.bas, top: -10 }], N = etages_.length, niveau_ = (y) => { let i = 0; while (i < N - 1 && y < etages_[i].s) i++; return i; };
@@ -238,7 +249,7 @@ function* raise(F, p, cine = false) {
     if (dans(x, z)) { if (y >= -2) { if (ch !== "A") toit.push(q); } else if (ch !== "A") dedans[i].push(q); continue; }
     if (ch === "A") creux[i].push(q); else if (accroche(q)) pend[i].push(q); else coque[i].push(q); if (ETEINT[ch]) lumieres[i].push(q);
   } })();
-  const garde = () => { for (const q of gens()) if (q.dimension.id === F.d && q.location.y < F.y - 1.5 && q.location.y > F.y + P.bas - 3) { const l = q.location, f = DIRS[F.r], dx = l.x - F.x - 0.5, dz = l.z - F.z - 0.5, z = f.x * dx + f.z * dz, x = -f.z * dx + f.x * dz; if (Math.abs(x) <= P.R && Math.abs(z) <= P.R) quiet(() => { q.teleport({ ...W(0, 1, -P.R - 3) }); hud(q, "§cChantier en cours §8- reste au bord du trou", 60); }); } }; // une chute dans le puits ne tue personne
+  const garde = () => { for (const q of gens()) if (q.dimension.id === F.d && q.location.y < F.y - 1.5 && q.location.y > F.y + P.bas - 3) { const l = q.location, f = DIRS[F.r], dx = l.x - F.x - 0.5, dz = l.z - F.z - 0.5, z = f.x * dx + f.z * dz, x = -f.z * dx + f.x * dz; if (Math.abs(x) <= P.R && Math.abs(z) <= P.R) quiet(() => { q.teleport({ ...W(0, 1, -P.R - 3) }); hud(q, (EN ? "§cConstruction in progress §8- stay at the edge of the hole" : "§cChantier en cours §8- reste au bord du trou"), 60); }); } }; // une chute dans le puits ne tue personne
   const tic = () => { film?.pas(); if (system.currentTick % 3 === 0) garde(); };
   const suites = (l, sombre) => rangees(sombre ? l.map((q) => (ETEINT[q[3]] ? [q[0], q[1], q[2], ETEINT[q[3]]] : q)) : l);
   /** @type {any[]} */ let file = [];
@@ -260,7 +271,7 @@ function* raise(F, p, cine = false) {
     tic(); yield;
   }
   // ---- 2. les charges font le tour, le sol s'ouvre derrière elles
-  note("§6Ouverture du sol...");
+  note((EN ? "§6Opening the ground..." : "§6Ouverture du sol..."));
   const colonnes = []; for (let x = O.x0; x <= O.x1; x++) for (let z = O.z0; z <= O.z1; z++) colonnes.push([x, z, Math.abs(Math.atan2(x - cx, z - cz)) / Math.PI]); colonnes.sort((a, b) => a[2] - b[2]); let co = 0;
   film?.va(W(24, 19, -P.R - 4), W(cx, -1, cz), 0.028);
   for (let i = 0; i < 15; i++) {
@@ -270,7 +281,7 @@ function* raise(F, p, cine = false) {
   }
   bruit("basse_enorme", 0, 2.4); bruit("gravats", 0, 3, 0.8); secoue(0.9);
   // ---- 3. la plateforme descend, un étage après l'autre
-  note(grande ? "§6La plateforme descend : douze étages..." : "§6La plateforme descend...");
+  note(grande ? (EN ? "§6The platform is going down: twelve floors..." : "§6La plateforme descend : douze étages...") : (EN ? "§6The platform is going down..." : "§6La plateforme descend..."));
   const plat = quiet(() => dim.spawnEntity(/** @type {any} */ ("arsenal:plateforme"), W(cx, -1, cz))); quiet(() => { plat?.setRotation({ x: 0, y: F.r * 90 }); plat?.setProperty("arsenal:taille", grande ? 1 : 0); });
   let ici = -1, creuse_ = -2; const PAS = grande ? 14 : 20, PAUSE = grande ? 5 : 8, lampes = [[-0.55, -0.55], [0.55, 0.55], [-0.55, 0.55], [0.55, -0.55]].map(([a, b]) => [Math.round(cx + a * hx), Math.round(cz + b * hz)]); let feux = /** @type {any[]} */ ([]);
   const eclaire = (y) => { for (const l of feux) quiet(() => { const b = dim.getBlock(l); if (b && /light_block/.test(b.typeId)) b.setType("minecraft:air"); }); feux = []; if (y !== undefined) for (const [x, z] of lampes) { const l = at(F, x, y, z); if (quiet(() => { const b = dim.getBlock(l); if (!b?.isAir) return false; b.setType("minecraft:light_block_13"); return true; })) feux.push(l); } };
@@ -296,12 +307,12 @@ function* raise(F, p, cine = false) {
   }
   while (file.length) { travaille(); tic(); yield; }
   // ---- 4. au fond : le sol se pose, le réacteur tousse et prend
-  note("§6Démarrage du réacteur..."); quiet(() => plat?.teleport(W(cx, ici - 0.08, cz))); const bas = N - 1, plafondBas = etages_[bas].top - (grande ? 0 : 1); pose(suites(dedans[bas].filter((q) => q[1] < plafondBas && !accroche(q)), true)); pose(suites(dedans[bas].filter((q) => q[1] < plafondBas && accroche(q)), true)); while (file.length) { travaille(); tic(); yield; }
+  note((EN ? "§6Starting the reactor..." : "§6Démarrage du réacteur...")); quiet(() => plat?.teleport(W(cx, ici - 0.08, cz))); const bas = N - 1, plafondBas = etages_[bas].top - (grande ? 0 : 1); pose(suites(dedans[bas].filter((q) => q[1] < plafondBas && !accroche(q)), true)); pose(suites(dedans[bas].filter((q) => q[1] < plafondBas && accroche(q)), true)); while (file.length) { travaille(); tic(); yield; }
   quiet(() => plat?.remove()); eclaire(P.bas + 5); const pied = socle(F), rea = quiet(() => dim.spawnEntity(/** @type {any} */ ("arsenal:reacteur"), pied)); quiet(() => { rea?.setRotation({ x: 0, y: 0 }); rea?.setProperty("arsenal:theme", F.th); rea?.setProperty("arsenal:etat", 3); });
   film?.va(grande ? W(-2.6, P.bas + 6, -7.6) : W(-3.6, P.bas + 7, 3), { x: pied.x, y: pied.y + 2.8, z: pied.z }, 0.07);
   for (let k = 0; k < 98; k++) { if (k === 12) { quiet(() => rea?.setProperty("arsenal:etat", 0)); eveiller(dim, pied); } tic(); yield; }
   // ---- 5. la lumière remonte et referme les étages
-  note("§6Éclairage et fermeture des étages..."); eclaire(); const T5 = grande ? 4 : 11, montee = N * T5 + 6;
+  note((EN ? "§6Lighting and closing the floors..." : "§6Éclairage et fermeture des étages...")); eclaire(); const T5 = grande ? 4 : 11, montee = N * T5 + 6;
   for (let k = 0; k < montee || file.length; k++) {
     const u = Math.min(1, (k + 10) / montee), y = P.bas + 7 + (18 - P.bas) * u; film?.va(W(O.x0 + 1.6, y, O.z0 + 1.6), W(cx + 4, y - (u > 0.9 ? 14 : 4), cz + 5), 0.16);
     if (k % T5 === 0 && k / T5 < N) { const i = N - 1 - k / T5, l = i === bas ? dedans[i].filter((q) => q[1] >= plafondBas || ETEINT[q[3]]) : dedans[i]; pose(suites(l.filter((q) => !accroche(q)))); pose(suites(l.filter(accroche))); pose(suites(lumieres[i])); bruit("clic", etages_[i].s + 3, 2, 0.5); bruit("tube_verrou", etages_[i].s + 3, 2, 1.1 + (N - i) * 0.04); }
@@ -309,7 +320,7 @@ function* raise(F, p, cine = false) {
   }
   wakeBase(F); if (F.plein) garnir(F, dim);
   // ---- 6. les batteries, toutes ensemble
-  note("§6Déploiement des batteries..."); film?.va(W(-20, 13, -P.R - 6), W(0, 1, 0), 0.05);
+  note((EN ? "§6Deploying the batteries..." : "§6Déploiement des batteries...")); film?.va(W(-20, 13, -P.R - 6), W(0, 1, 0), 0.05);
   for (const i of order(P)) { machine(F, i, p); tic(); yield; }
   const puits = bases.filter((b) => b.lot === F.id && b.pit), ciels = P.trappes.filter((q) => q[3] > 0); for (const [x, z, r] of ciels) for (let a = -r; a <= r; a++) vider(x + a, x + a, 0, 0, z - r, z + r);
   sound(dim, "trappe", c, 4); sound(dim, "monte_charge", c, 4); sound(dim, "corne", c, 2.4); for (const [x, z] of ciels) for (let k = 0; k < 4; k++) fx(dim, "lancement", W(x + rnd(3), 1.1, z + rnd(3)), { direction: { x: rnd(1), y: 0.5, z: rnd(1) } });
@@ -317,7 +328,7 @@ function* raise(F, p, cine = false) {
   secoue(0.5); sound(dim, "deploiement_dca", c, 3); sound(dim, "impact_metal", c, 3, 0.5); const salut = (cap, site) => { for (const b of puits) { const s_ = partOf(b); if (!s_ || b.k === "radar" || b.k === "lm") continue; const face = s_.face ?? 180; let y = face + cap; y = ((y + 540) % 360) - 180; placer(s_, "cap", Math.round(y)); placer(s_, "site", site); } };
   for (let k = 0; k < 44; k++) { if (k === 2) salut(55, 48); if (k === 16) salut(-45, 48); if (k === 32) salut(0, 20); tic(); yield; }
   // ---- 7. l'herbe se referme du bord vers le milieu, les tourelles redescendent
-  note("§6Camouflage de la surface..."); film?.va(W(20, 12, -P.R - 5), W(0, 0, 0), 0.04); sound(dim, "gravats", c, 3, 1.2); sound(dim, "monte_charge", c, 3, 0.92);
+  note((EN ? "§6Camouflaging the surface..." : "§6Camouflage de la surface...")); film?.va(W(20, 12, -P.R - 5), W(0, 0, 0), 0.04); sound(dim, "gravats", c, 3, 1.2); sound(dim, "monte_charge", c, 3, 0.92);
   pose(suites(toit.filter((q) => !accroche(q)))); const bordure = [...sol].sort((a, b) => Math.hypot(b[0], b[2]) - Math.hypot(a[0], a[2])); let g = 0;
   for (let k = 0; k < 38 || g < bordure.length || file.length; k++) {
     travaille(120, 1500); const jusque = Math.min(bordure.length, Math.ceil((bordure.length * (k - 3)) / 34)); for (; g < jusque; g++) { const q = bordure[g]; quiet(() => dim.getBlock(at(F, q[0], q[1], q[2]))?.setPermutation(perm(F, q[3]))); if (g % 26 === 0) fx(dim, "souffle", W(q[0], 1.2, q[2]), { direction: { x: 0, y: 1, z: 0 } }); }
@@ -325,7 +336,7 @@ function* raise(F, p, cine = false) {
   }
   let n = 0; for (const q of haut.sort((a, b) => (accroche(a) ? 1 : 0) - (accroche(b) ? 1 : 0) || a[1] - b[1])) { quiet(() => dim.getBlock(at(F, q[0], q[1], q[2]))?.setPermutation(perm(F, q[3]))); if (++n % 40 === 0) { tic(); yield; } }
   // ---- 8. câblage, mines, mise en service
-  note("§6Câblage du réseau..."); for (const _ of wires(F)) void _;
+  note((EN ? "§6Wiring the network..." : "§6Câblage du réseau...")); for (const _ of wires(F)) void _;
   for (const [x, y, z] of P.mines) { const l = at(F, x, y, z), h = quiet(() => dim.getBlockFromRay({ x: l.x + 0.5, y: l.y + 6, z: l.z + 0.5 }, { x: 0, y: -1, z: 0 }, { maxDistance: 14, includePassableBlocks: false })); if (h) bury(dim, add(h.block.location, h.faceLocation), F.o, F.id); if (Math.random() < 0.4) { tic(); yield; } }
   for (let k = 0; k < 14; k++) { for (const b of puits) hoist(b, false); tic(); yield; }
   for (let tour_ = 0, S = enSurface(F); tour_ < 12; tour_++) { // contrôle final : le bunker est bien là, en entier
@@ -334,7 +345,7 @@ function* raise(F, p, cine = false) {
   }
   F.ok = true; F.st = undefined; F.chantier = undefined; F.m28 = 6; save(); film?.fin();
   sound(dim, "klaxon", { ...c, y: c.y + 4 }, 6); sound(dim, "deploiement_radar", c, 4); for (let i = 0; i < 40; i++) { const a = i * 0.157; fx(dim, "sillage_blanc", W(Math.cos(a) * (P.R - 3), 1.3, Math.sin(a) * (P.R - 3)), { direction: sens(F, Math.cos(a), 0.05, Math.sin(a)) }); }
-  for (const q of gens()) if (q.dimension.id === F.d && flat(q.location, F) < P.R + 30) { shake(q, 0.5, 0.6, "positional"); hud(q, `§a§l${F.n.toUpperCase()} OPÉRATIONNELLE §r§8- clique sur le centre de commande`, 140); }
+  for (const q of gens()) if (q.dimension.id === F.d && flat(q.location, F) < P.R + 30) { shake(q, 0.5, 0.6, "positional"); hud(q, (EN ? `§a§l${F.n.toUpperCase()} OPERATIONAL §r§8- click the command center` : `§a§l${F.n.toUpperCase()} OPÉRATIONNELLE §r§8- clique sur le centre de commande`), 140); }
 }
 /** Remplit les coffres d'une base de bataille */
 export function garnir(F, dim = monde(F.d)) {
@@ -380,35 +391,46 @@ function* fold(F, p, libre = false) {
   quiet(() => { world.structureManager.place("arsenal:" + F.id, dim, from, { includeEntities: false }); world.structureManager.delete("arsenal:" + F.id); }); if (F.puits) quiet(() => world.structureManager.delete("arsenal:puits_" + F.id));
   forts = forts.filter((o) => o !== F); live.delete(F.id); save(); thud(dim, c, 1.2);
   const it = new ItemStack("arsenal:module_" + mod(F.t), 1);
-  if (!F.inf && neuf(F)) { it.setDynamicProperty("etat", JSON.stringify(state_)); it.setLore([`§r§7Base repliée §8- ${state_.filter((x) => x).length} machines sur ${state_.length}`]); }
+  if (!F.inf && neuf(F)) { it.setDynamicProperty("etat", JSON.stringify(state_)); it.setLore([(EN ? `§r§7Folded base §8- ${state_.filter((x) => x).length} machines out of ${state_.length}` : `§r§7Base repliée §8- ${state_.filter((x) => x).length} machines sur ${state_.length}`)]); }
   if (!libre && p.isValid && !(creative(p) && F.inf)) { const rest = p.getComponent("minecraft:inventory")?.container?.addItem(it); if (rest) p.dimension.spawnItem(rest, p.location); }
-  quiet(() => hud(p, "§aBase repliée, terrain remis en état", 90)); own(p, "menu_ok");
+  quiet(() => hud(p, (EN ? "§aBase folded, terrain restored" : "§aBase repliée, terrain remis en état"), 90)); own(p, "menu_ok");
 }
 /** La base devient une ruine : ses blocs restent, le mod ne s'en occupe plus */
 export function abandonner(F) { const dim = monde(F.d); congedier(F); retire(F, dim); eteindre(F); for (const b of [...bases]) if (b.lot === F.id) raze(b); unbury(F.id); forgetNet(F); quiet(() => world.structureManager.delete("arsenal:" + F.id)); forts = forts.filter((o) => o !== F); live.delete(F.id); save(); }
 /** Repli sans question, pour la fin d'une bataille */
 export function replier(F, p) { if (forts.includes(F) && !working(F)) run(F, fold(F, p, true)); }
 export async function pack(p, F) {
-  if (working(F)) { hud(p, "§6Chantier en cours", 40); return; }
-  if (jeu.b?.eq.some((e) => e.fort === F.id)) { hud(p, "§6Impossible pendant une bataille", 50); return; }
-  const i = await ask(p, new ActionFormData().title("Replier la base").body(`§f${F.n}\n\n§7Le terrain d'avant revient et le module t'est rendu, avec ses munitions. Le contenu des coffres est déposé devant l'entrée.\n\n§6Ce que tu as construit toi-même dans l'enceinte disparaît.`).button("§4Replier").button("Annuler"));
+  if (working(F)) { hud(p, (EN ? "§6Construction in progress" : "§6Chantier en cours"), 40); return; }
+  if (jeu.b?.eq.some((e) => e.fort === F.id)) { hud(p, (EN ? "§6Not possible during a battle" : "§6Impossible pendant une bataille"), 50); return; }
+  const i = await ask(p, new ActionFormData().title((EN ? "Fold the base" : "Replier la base")).body((EN ? `§f${F.n}
+
+§7The original terrain comes back and you get the module back, with its ammo. Chest contents are dropped in front of the entrance.
+
+§6Anything you built yourself inside the walls disappears.` : `§f${F.n}\n\n§7Le terrain d'avant revient et le module t'est rendu, avec ses munitions. Le contenu des coffres est déposé devant l'entrée.\n\n§6Ce que tu as construit toi-même dans l'enceinte disparaît.`)).button((EN ? "§4Fold" : "§4Replier")).button((EN ? "Cancel" : "Annuler")));
   if (i === 0) run(F, fold(F, p));
 }
-export const GATES = ["automatiques", "verrouillées (toi seul)", "toujours ouvertes"];
+const GATES$ = () => ([(EN ? "automatic" : "automatiques"), (EN ? "locked (only you)" : "verrouillées (toi seul)"), (EN ? "always open" : "toujours ouvertes")]);
+export let GATES = GATES$(); bilingue(GATES$, () => GATES, (v) => { GATES = v; });
 /** Menu des toutes premières bases, sans salle de contrôle */
 export async function moderne(p, F, back) {
   const mine = chef(p, F.o) || (creative(p) && !jeu.b);
-  if (!mine) { own(p, "etabli_erreur"); hud(p, `§cBase de ${F.on}`, 40); return; }
+  if (!mine) { own(p, "etabli_erreur"); hud(p, (EN ? `§c${F.on}'s base` : `§cBase de ${F.on}`), 40); return; }
   const lost = PLANS[F.t].mach.length - bases.filter((b) => b.lot === F.id).length;
-  const i = await ask(p, new ActionFormData().title(F.n).body(`§7Machines : §f${PLANS[F.t].mach.length - lost} §8/ ${PLANS[F.t].mach.length}\n§7Portes : §f${GATES[F.gate]}\n§7Réparation automatique des murs : ${F.rep ? "§aoui" : "§cnon"}\n§7Batteries détruites : §freconstruites en 8 minutes`)
-    .button(`Portes : ${GATES[F.gate]}\n§8toucher pour changer`, icon("arsenal:detonateur")).button(`Réparation automatique : ${F.rep ? "§2oui" : "§4non"}\n§8un bloc que tu casses toi-même reste cassé`, icon("arsenal:etabli")).button(`Peinture : ${THEMES[F.th]}\n§8toucher pour repeindre`, "textures/items/arsenal/livree_" + F.th).button("§4Replier la base\n§8rend le terrain et le module", icon("arsenal:module_" + mod(F.t))).button("Retour", "textures/ui/arrow_left"));
+  const i = await ask(p, new ActionFormData().title(F.n).body((EN ? `§7Machines: §f${PLANS[F.t].mach.length - lost} §8/ ${PLANS[F.t].mach.length}
+§7Doors: §f${GATES[F.gate]}
+§7Automatic wall repair: ${F.rep ? "§ayes" : "§cno"}
+§7Destroyed batteries: §frebuilt in 8 minutes` : `§7Machines : §f${PLANS[F.t].mach.length - lost} §8/ ${PLANS[F.t].mach.length}\n§7Portes : §f${GATES[F.gate]}\n§7Réparation automatique des murs : ${F.rep ? "§aoui" : "§cnon"}\n§7Batteries détruites : §freconstruites en 8 minutes`))
+    .button((EN ? `Doors: ${GATES[F.gate]}
+§8tap to change` : `Portes : ${GATES[F.gate]}\n§8toucher pour changer`), icon("arsenal:detonateur")).button((EN ? `Automatic repair: ${F.rep ? "§2yes" : "§4no"}
+§8a block you break yourself stays broken` : `Réparation automatique : ${F.rep ? "§2oui" : "§4non"}\n§8un bloc que tu casses toi-même reste cassé`), icon("arsenal:etabli")).button((EN ? `Paint: ${THEMES[F.th]}
+§8tap to repaint` : `Peinture : ${THEMES[F.th]}\n§8toucher pour repeindre`), "textures/items/arsenal/livree_" + F.th).button((EN ? "§4Fold the base\n§8gives back the terrain and the module" : "§4Replier la base\n§8rend le terrain et le module"), icon("arsenal:module_" + mod(F.t))).button((EN ? "Back" : "Retour"), "textures/ui/arrow_left"));
   if (i === undefined) return;
   if (i === 0) { F.gate = (F.gate + 1) % 3; save(); own(p, "menu_onglet"); } else if (i === 1) { F.rep = !F.rep; save(); own(p, "menu_onglet"); }
-  else if (i === 2) { if (working(F)) hud(p, "§6Chantier en cours", 40); else { F.th = (F.th + 1) % 4; save(); run(F, repaint(F)); } return; }
+  else if (i === 2) { if (working(F)) hud(p, (EN ? "§6Construction in progress" : "§6Chantier en cours"), 40); else { F.th = (F.th + 1) % 4; save(); run(F, repaint(F)); } return; }
   else if (i === 3) return pack(p, F); else return back?.();
   return moderne(p, F, back);
 }
-export function repeindre(p, F) { if (working(F)) { hud(p, "§6Chantier en cours", 40); return; } F.th = (F.th + 1) % 4; save(); run(F, repaint(F)); }
+export function repeindre(p, F) { if (working(F)) { hud(p, (EN ? "§6Construction in progress" : "§6Chantier en cours"), 40); return; } F.th = (F.th + 1) % 4; save(); run(F, repaint(F)); }
 function* repaint(F) {
   const dim = monde(F.d), skip = new Set(F.skip); let n = 0;
   for (const b of bases) if (b.lot === F.id) { b.lv = F.th; dressUp(b); }
@@ -425,9 +447,9 @@ world.beforeEvents.playerInteractWithBlock.subscribe((ev) => {
   system.run(() => {
     const F = fortEn(d, l, 2), L = F && live.get(F.id); if (!F || !L || !F.ok) return; const now = system.currentTick;
     const k = PLANS[F.t].portes.findIndex(([x0, x1, y0, y1, z0, z1]) => { const a = at(F, x0, y0, z0), b = at(F, x1, y1, z1); return l.x >= Math.min(a.x, b.x) && l.x <= Math.max(a.x, b.x) && l.z >= Math.min(a.z, b.z) && l.z <= Math.max(a.z, b.z) && l.y >= a.y && l.y <= b.y; }); if (k < 0) return;
-    if (k === PLANS[F.t].volet && F.entr === 2 && !chef(p, F.o) && friend(F.o, p.id)) { hud(p, "§6Entrée verrouillée depuis la salle de contrôle", 40); own(p, "etabli_erreur", 0.6); return; }
-    if (infecte(F, "portes") && friend(F.o, p.id)) { if (now < (state(p).force ?? 0)) return; state(p).force = now + 60; own(p, "servo", 0.8, 0.5); hud(p, "§5Porte piratée : tu la forces à la main...", 44); system.runTimeout(() => { if (p.isValid && flat(p.location, l) < 4) (L.pirate ??= {})[k] = system.currentTick + 120; }, 40); return; }
-    if (!(F.gate === 1 ? chef(p, F.o) : passe(F, p))) { if (now >= (state(p).dit ?? 0)) { state(p).dit = now + 30; own(p, "etabli_erreur", 0.6); hud(p, "§cPorte verrouillée §8- l'outil de réparation permet de la pirater", 40); } return; }
+    if (k === PLANS[F.t].volet && F.entr === 2 && !chef(p, F.o) && friend(F.o, p.id)) { hud(p, (EN ? "§6Entrance locked from the control room" : "§6Entrée verrouillée depuis la salle de contrôle"), 40); own(p, "etabli_erreur", 0.6); return; }
+    if (infecte(F, "portes") && friend(F.o, p.id)) { if (now < (state(p).force ?? 0)) return; state(p).force = now + 60; own(p, "servo", 0.8, 0.5); hud(p, (EN ? "§5Hacked door: you are forcing it by hand..." : "§5Porte piratée : tu la forces à la main..."), 44); system.runTimeout(() => { if (p.isValid && flat(p.location, l) < 4) (L.pirate ??= {})[k] = system.currentTick + 120; }, 40); return; }
+    if (!(F.gate === 1 ? chef(p, F.o) : passe(F, p))) { if (now >= (state(p).dit ?? 0)) { state(p).dit = now + 30; own(p, "etabli_erreur", 0.6); hud(p, (EN ? "§cLocked door §8- the repair tool can hack it" : "§cPorte verrouillée §8- l'outil de réparation permet de la pirater"), 40); } return; }
     (L.pirate ??= {})[k] = Math.max(L.pirate[k] ?? 0, now + 200); own(p, "menu_ok", 0.5);
   });
 });
@@ -436,13 +458,13 @@ function blindee(F, L, dim, now, k, D, open) {
   const [x0, x1, y0, y1, z0] = D, m = pt(F, (x0 + x1) / 2, y0, z0), S = (L.pb ??= { o: undefined, t: -99, pose: undefined }), e = (L.pbe?.isValid ? L.pbe : undefined) ?? (L.pbe = quiet(() => { const l = dim.getEntities({ type: "arsenal:porte_blindee", location: m, maxDistance: 1.5 }); for (const q of l.slice(1)) q.remove(); const n = l[0] ?? dim.spawnEntity("arsenal:porte_blindee", m); n.teleport(m); n.setRotation({ x: 0, y: 0 }); L.pbv = {}; return n; }));
   const prop = (n, v) => { if (e && L.pbv?.[n] !== v) { (L.pbv ??= {})[n] = v; quiet(() => e.setProperty("arsenal:" + n, v)); } }, blocs = (f) => { for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) quiet(() => { const b = dim.getBlock(at(F, x, y, z0)); if (b) f(b); }); };
   if (e && now % 20 < 1) quiet(() => { const l = e.location, r = e.getRotation(); if (Math.abs(l.x - m.x) + Math.abs(l.y - m.y) + Math.abs(l.z - m.z) > 0.02 || Math.abs(r.y) > 0.5) { e.clearVelocity(); e.teleport(m); e.setRotation({ x: 0, y: 0 }); } }); // un souffle a pu la mettre de travers : elle se redresse seule
-  if (S.casse && now < S.casse) open = true; else if (S.casse) { S.casse = undefined; S.pose = undefined; noter(F, "Porte du bunker réparée", "§a"); }
+  if (S.casse && now < S.casse) open = true; else if (S.casse) { S.casse = undefined; S.pose = undefined; noter(F, (EN ? "Bunker door repaired" : "Porte du bunker réparée"), "§a"); }
   prop("face", F.r % 4); prop("verrou", F.entr === 2 ? 1 : 0);
   if (!open && S.pose === false && gens().some((p) => p.dimension.id === F.d && Math.abs(p.location.y - m.y) < 3 && flat(p.location, m) < 2.1)) return; // personne ne se fait écraser
   if (open !== S.o) { const neuf_ = S.o !== undefined; S.o = open; S.t = now; prop("ouvert", open ? 1 : 0); if (neuf_) { sound(dim, "monte_charge", m, 2.6, 1.15); sound(dim, "tube_verrou", m, 2.4, 0.55); for (const s of [-1, 1]) for (let q = 0; q < 4; q++) fx(dim, "purge", { x: m.x + rnd(3), y: m.y + 0.3 + q * 0.7, z: m.z }, { direction: { x: s, y: 0.1, z: rnd(0.4) } }); } }
   if (open && S.pose !== false && now - S.t >= 17) { blocs((b) => { if (/^arsenal:(porte|blindage_porte)$/.test(b.typeId)) b.setType("minecraft:air"); }); S.pose = false; }
   else if (!open && S.pose !== true && now - S.t >= 19) { blocs((b) => { if (b.isAir || b.typeId === "arsenal:porte") b.setType("arsenal:blindage_porte"); }); S.pose = true; sound(dim, "crash", m, 1.2, 1.4); thud(dim, m, 0.7); }
-  else if (!open && S.pose === true && now % 15 === 0) { let n = 0; blocs((b) => { if (b.typeId !== "arsenal:blindage_porte") n++; }); if (n > 2) { S.casse = now + 6000; blocs((b) => { if (b.typeId === "arsenal:blindage_porte") b.setType("minecraft:air"); }); S.pose = false; noter(F, "Porte du bunker éventrée", "§c"); prevenir(F, "§4§lPORTE DU BUNKER ÉVENTRÉE §r§cl'entrée est ouverte", "alerte_critique"); sound(dim, "crash", m, 3, 0.8); fx(dim, "exp_debris", { ...m, y: m.y + 1 }, { taille: 1.4 }); } }
+  else if (!open && S.pose === true && now % 15 === 0) { let n = 0; blocs((b) => { if (b.typeId !== "arsenal:blindage_porte") n++; }); if (n > 2) { S.casse = now + 6000; blocs((b) => { if (b.typeId === "arsenal:blindage_porte") b.setType("minecraft:air"); }); S.pose = false; noter(F, (EN ? "Bunker door torn open" : "Porte du bunker éventrée"), "§c"); prevenir(F, (EN ? "§4§lBUNKER DOOR TORN OPEN §r§cthe entrance is open" : "§4§lPORTE DU BUNKER ÉVENTRÉE §r§cl'entrée est ouverte"), "alerte_critique"); sound(dim, "crash", m, 3, 0.8); fx(dim, "exp_debris", { ...m, y: m.y + 1 }, { taille: 1.4 }); } }
   void k;
 }
 /** Portes : elles se lèvent pour toi et tes alliés, et se referment derrière */
@@ -484,7 +506,7 @@ function convalescence(F, L, now) {
   if (neuf(F) && F.hp !== undefined && F.hp < PV) { n++; if (F.hp <= 0) relance(F, L); else if (now % 100 === 0) soigner(F, 3.4); }
   if (n || L.dead.size || L.abime || L.reste) { L.malade = true; return; }
   if (!L.malade) return; L.malade = false; save();
-  for (const p of gens()) if (p.dimension.id === F.d && friend(F.o, p.id) && flat(p.location, F) < 120) { own(p, "menu_ok", 0.8); hud(p, `§a§l${F.n.toUpperCase()} §r§aentièrement réparée`, 80); }
+  for (const p of gens()) if (p.dimension.id === F.d && friend(F.o, p.id) && flat(p.location, F) < 120) { own(p, "menu_ok", 0.8); hud(p, (EN ? `§a§l${F.n.toUpperCase()} §r§afully repaired` : `§a§l${F.n.toUpperCase()} §r§aentièrement réparée`), 80); }
 }
 /** Bloc à remettre : du vide, un liquide, du feu, ou un bloc brûlant oublié par un arrêt du monde */
 const VIDE_ = new Set(["air", "fire", "water", "flowing_water", "lava", "flowing_lava"].map((n) => "minecraft:" + n)), manquant = (b, dim, l) => { const t = b.typeId; return VIDE_.has(t) || (t.startsWith("arsenal:bloc_") && CHAUD.test(t) && !encours(dim, l)); };
@@ -521,7 +543,7 @@ function mend(F, L, dim, now) {
     L.i = (L.i + 1) % all.length;
     if (!L.i) { L.net = !L.sale; L.sale = false; } // un tour entier sans rien trouver : la ronde ralentit jusqu'au prochain impact
     if (!L.i && F.fix) { F.fix = false; F.creuser = undefined; save(); }
-    if (L.compte !== undefined && ++L.compte > all.length) { L.compte = undefined; L.abime = false; L.trous = depuisLesBords(F, L.liste); L.liste = []; L.reste = L.vu; L.debit = Math.max(0.22, L.vu / (F.en === 3 ? 1500 : 3600)); if (L.vu > 12) for (const p of gens()) if (p.dimension.id === F.d && friend(F.o, p.id) && flat(p.location, F) < 90) hud(p, `§6Réparation : ${L.vu} blocs, ${Math.max(1, Math.ceil(resteReparation(F) / 60))} min au plus`, 80); return; }
+    if (L.compte !== undefined && ++L.compte > all.length) { L.compte = undefined; L.abime = false; L.trous = depuisLesBords(F, L.liste); L.liste = []; L.reste = L.vu; L.debit = Math.max(0.22, L.vu / (F.en === 3 ? 1500 : 3600)); if (L.vu > 12) for (const p of gens()) if (p.dimension.id === F.d && friend(F.o, p.id) && flat(p.location, F) < 90) hud(p, (EN ? `§6Repairs: ${L.vu} blocks, ${Math.max(1, Math.ceil(resteReparation(F) / 60))} min at most` : `§6Réparation : ${L.vu} blocs, ${Math.max(1, Math.ceil(resteReparation(F) / 60))} min au plus`), 80); return; }
     const [x, y, z, c] = all[L.i];
     if (((c === "D" || c === "A") && !F.creuser) || L.skip.has(L.i) || creuse(F, x, y, z)) continue;
     const l = at(F, x, y, z), b = quiet(() => dim.getBlock(l));
@@ -596,7 +618,7 @@ function* moderniser(F, de) {
   if (de < 5) yield* etancher(F, dim, true); // l'eau et la lave qui touchaient la base sont remplacées par de la roche
   for (const [i, q] of cells(F.t).entries()) { const neuve = maj.has(`${q[0]},${q[1]},${q[2]}`) || bunker(q); if (!neuve && (de >= 2 || (!"ųþƒÐ".includes(q[3]) && !(q[3] >= "È" && q[3] <= "Ò")))) continue; if (neuve) { if (ote.has(i)) continue; const v = bunker(q) ? undefined : quiet(() => dim.getBlock(at(F, q[0], q[1], q[2]))); if (v && ("Ójxπ".includes(q[3]) || q[3] >= "\u0400" ? !v.isAir : v.isAir)) continue; } const b = quiet(() => dim.getBlock(at(F, q[0], q[1], q[2]))); if (b) quiet(() => b.setPermutation(perm(F, q[3]))); if (b && q[3] === "Ñ") for (let k = 1; k < 3; k++) { const h = quiet(() => dim.getBlock(at(F, q[0], q[1] + k, q[2]))); if (quiet(() => h?.typeId) === "arsenal:baie") quiet(() => h?.setType("minecraft:air")); } if (++n % 6 === 0) yield; }
   yield* refaireSols(F, dim);
-  F.fil ??= 100; F.eau ??= 100; F.bat ??= 100; save(); noter(F, "Base modernisée : cœur, cuves, câblage, sous-sol étanche", "§a"); prevenir(F, "§aBase modernisée §8- nouveau cœur, réseaux visibles, sous-sol étanche", "menu_ok");
+  F.fil ??= 100; F.eau ??= 100; F.bat ??= 100; save(); noter(F, (EN ? "Base modernized: core, tanks, wiring, watertight basement" : "Base modernisée : cœur, cuves, câblage, sous-sol étanche"), "§a"); prevenir(F, (EN ? "§aBase modernized §8- new core, visible networks, watertight basement" : "§aBase modernisée §8- nouveau cœur, réseaux visibles, sous-sol étanche"), "menu_ok");
 }
 /** Un bloc retiré par le propriétaire ou un allié n'est pas remis */
 world.afterEvents.playerBreakBlock.subscribe(({ player, block }) => {
@@ -637,7 +659,8 @@ export const salle = (F, x, y, z) => { const s = PLANS[F.t].sa ?? [0, 0, 0]; ret
 export const plansDe = cells, permDe = perm;
 /** Coordonnées du plan d'un point du monde */
 export const local = (F, l) => { const f = DIRS[F.r], dx = l.x - F.x - 0.5, dz = l.z - F.z - 0.5; return { x: -f.z * dx + f.x * dz, y: l.y - F.y, z: f.x * dx + f.z * dz }; };
-const COTES = ["sud", "sud-ouest", "ouest", "nord-ouest", "nord", "nord-est", "est", "sud-est"];
+const COTES$ = () => ([(EN ? "south" : "sud"), (EN ? "southwest" : "sud-ouest"), (EN ? "west" : "ouest"), (EN ? "northwest" : "nord-ouest"), (EN ? "north" : "nord"), (EN ? "northeast" : "nord-est"), (EN ? "east" : "est"), (EN ? "southeast" : "sud-est")]);
+let COTES = COTES$(); bilingue(COTES$, () => COTES, (v) => { COTES = v; });
 /** Mâts caméra de toutes les bases récentes */
 export function matsDe() {
   const l = [], now = system.currentTick;

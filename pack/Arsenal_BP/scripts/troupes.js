@@ -1,3 +1,4 @@
+import { EN } from "./langue.js";
 import { world, system, EntityDamageCause } from "@minecraft/server";
 import { add, explode, fx, gens, hud, len, live, norm, own, quiet, rnd, shake, sound, state, sub, surExplosion, monde } from "./main.js";
 import { COUL, equipeDe, jeu } from "./equipes.js";
@@ -31,11 +32,11 @@ export function soldat(c, x, z, o, plus = {}) {
 /** Une équipe de n hommes autour d'un point */
 export function groupe(c, x, z, n, o, plus = {}) { const C = J(); if (!C) return []; C.grp = (C.grp ?? 0) + 1; const g = C.grp; return Array.from({ length: n }, (_, k) => { const a = (k / n) * 6.283 + g; return soldat(c, x + Math.cos(a) * (2 + (k % 3)), z + Math.sin(a) * (2 + (k % 3)), { ...o }, { g, ...plus }); }); }
 export const debout = (g) => (J()?.tr ?? []).filter((/** @type {any} */ s) => s.pv > 0 && (g === undefined ? s.c === 2 : s.g === g));
-const texteVie = (s) => (s.n ? `${COUL[s.c].c}${s.n}` : s.c === 1 ? "§9Équipier" : "");
+const texteVie = (s) => (s.n ? `${COUL[s.c].c}${s.n}` : s.c === 1 ? (EN ? "§9Squadmate" : "§9Équipier") : "");
 function oter(s) { const r = corpsDe.get(s.i); if (r?.e) drop(r.e); corpsDe.delete(s.i); }
 const blesse = (s, n, p) => {
   if (s.pv <= 0) return; s.pv -= n; const r = corpsDe.get(s.i); alerter(s.g, s.c, p?.location); if (s.pv > 0) { if (s.gros && p?.typeId === "minecraft:player") { const k = Math.ceil((s.pv / (s.max ??= s.pv + n)) * 12); vrai(() => hud(p, `§c${s.n} §f${"■".repeat(k)}§8${"□".repeat(12 - k)}`, 40)); } return; } s.fin = 60; if (r?.e) quiet(() => { r.e.setProperty("arsenal:mort", 1); r.e.setProperty("arsenal:marche", 0); r.e.nameTag = ""; });
-  if (p?.typeId === "minecraft:player") { own(p, "elimine", 0.8); hud(p, s.n ? `§a${s.n} éliminé` : "§aSoldat éliminé", 40); quiet(() => stat(p).k++); } else if (s.c === 1) for (const q of gens()) if (equipeDe(q.id)) hud(q, "§6Un de tes équipiers est à terre", 60);
+  if (p?.typeId === "minecraft:player") { own(p, "elimine", 0.8); hud(p, s.n ? (EN ? `§a${s.n} eliminated` : `§a${s.n} éliminé`) : (EN ? "§aSoldier eliminated" : "§aSoldat éliminé"), 40); quiet(() => stat(p).k++); } else if (s.c === 1) for (const q of gens()) if (equipeDe(q.id)) hud(q, (EN ? "§6One of your squadmates is down" : "§6Un de tes équipiers est à terre"), 60);
 };
 /** Tout le groupe sait qu'il y a quelqu'un */
 export function alerter(g, c, w) { const now = system.currentTick; for (const s of J()?.tr ?? []) if (s.g === g && s.c === c) { const r = corpsDe.get(s.i); if (r) { r.alerte = now + 260; if (w) r.vuA = { x: w.x, y: w.y, z: w.z }; } } }
@@ -48,7 +49,7 @@ function ennemis(B, s, P) { const l = s.c === 2 ? P.map((p) => ({ p, w: p.locati
 function penser(B, dim, s, r, P, now, noir) {
   const l = ennemis(B, s, P), eveil = r.alerte > now, porte = eveil ? 52 : s.et !== undefined ? VOIR * discretion(s.et) : (noir ? 22 : VOIR); r.t = undefined;
   for (const t of l.slice(0, 3)) { if (t.d > porte * (t.bas && !eveil ? 0.55 : 1)) continue; if (!libre(dim, oeil(s), add(t.w, { x: 0, y: 1.1, z: 0 }))) continue; r.t = t; break; }
-  if (r.t) { if (!eveil && s.c === 2) { r.pret = now + [26, 18, 12][dif()]; for (const p of P) if (Math.hypot(p.location.x - s.x, p.location.z - s.z) < 60 && now > (state(p).vuT ?? 0)) { /** @type {any} */ (state(p)).vuT = now + 160; vrai(() => hud(p, "§cRepéré", 30)); } } alerter(s.g, s.c, r.t.w); r.sans = 0; } else { r.sans = (r.sans ?? 0) + 1; if (r.sans > 6) r.raf = 0; }
+  if (r.t) { if (!eveil && s.c === 2) { r.pret = now + [26, 18, 12][dif()]; for (const p of P) if (Math.hypot(p.location.x - s.x, p.location.z - s.z) < 60 && now > (state(p).vuT ?? 0)) { /** @type {any} */ (state(p)).vuT = now + 160; vrai(() => hud(p, (EN ? "§cSpotted" : "§cRepéré"), 30)); } } alerter(s.g, s.c, r.t.w); r.sans = 0; } else { r.sans = (r.sans ?? 0) + 1; if (r.sans > 6) r.raf = 0; }
   // où aller
   const o = s.o, loin = o.x !== undefined ? Math.hypot(o.x - s.x, o.z - s.z) : 0; r.court = false;
   if (o.k === "suit") { const p = P[0]; if (!p) { r.but = undefined; return; } const w = p.location, d = Math.hypot(w.x - s.x, w.z - s.z), a = s.i * 2.4; if (d > 70 && w.y > s.y - 40) { const h = sol(dim, w.x + Math.cos(a) * 6, w.z + Math.sin(a) * 6); if (h && !fortEn(B.d, { x: w.x, y: w.y, z: w.z }, 0)) { s.x = w.x + Math.cos(a) * 6; s.z = w.z + Math.sin(a) * 6; s.y = h.y + 1; } } r.but = r.t && d < 22 ? flanc(s, r, now) : d > 4.5 ? { x: w.x + Math.cos(a) * 3, z: w.z + Math.sin(a) * 3 } : undefined; r.court = d > 9; return; }
@@ -78,7 +79,7 @@ function tirer(B, dim, s, r, now) {
 /** Une grenade pour déloger quelqu'un qui reste à couvert */
 function grenader(B, dim, s, r, P, now) {
   if (s.c !== 2 || r.t || !(r.alerte > now) || !r.vuA || now < (B.camp.grT ?? 0) || (r.sans ?? 0) < 7) return; const d = Math.hypot(r.vuA.x - s.x, r.vuA.z - s.z); if (d < 8 || d > 26 || !P.some((p) => Math.hypot(p.location.x - r.vuA.x, p.location.z - r.vuA.z) < 7)) return;
-  B.camp.grT = now + [420, 300, 220][dif()]; const de_ = oeil(s), v = { x: r.vuA.x + rnd(1.4), y: r.vuA.y + 0.2, z: r.vuA.z + rnd(1.4) }; lancees.push({ dim, de: de_, v, t: 0, h: s.et === undefined ? 5 : 1.1, e: visual(dim, "arsenal:grenade_vol", de_) }); sound(dim, "goupille", de_, 2); for (const p of P) if (Math.hypot(p.location.x - v.x, p.location.z - v.z) < 9) vrai(() => hud(p, "§6§lGRENADE §r§fbouge !", 34));
+  B.camp.grT = now + [420, 300, 220][dif()]; const de_ = oeil(s), v = { x: r.vuA.x + rnd(1.4), y: r.vuA.y + 0.2, z: r.vuA.z + rnd(1.4) }; lancees.push({ dim, de: de_, v, t: 0, h: s.et === undefined ? 5 : 1.1, e: visual(dim, "arsenal:grenade_vol", de_) }); sound(dim, "goupille", de_, 2); for (const p of P) if (Math.hypot(p.location.x - v.x, p.location.z - v.z) < 9) vrai(() => hud(p, (EN ? "§6§lGRENADE §r§fmove!" : "§6§lGRENADE §r§fbouge !"), 34));
 }
 function vivreLancees() {
   if (!lancees.length) return; lancees = lancees.filter((g) => { g.t += PAS; const k = Math.min(1, g.t / 30), w = { x: g.de.x + (g.v.x - g.de.x) * k, y: g.de.y + (g.v.y - g.de.y) * k + Math.sin(k * 3.1416) * (g.h ?? 5), z: g.de.z + (g.v.z - g.de.z) * k }; quiet(() => g.e?.teleport(w)); if (g.t === 30) sound(g.dim, "rebond", w, 1); if (g.t < 52) return true; drop(g.e); explode(g.dim, add(g.v, { x: 0, y: 0.4, z: 0 }), { power: 0, radius: 4.6, dmg: 11, fire: false, size: 0.7, snd: "explosion_grenade" }, undefined); return false; });
@@ -106,7 +107,7 @@ world.afterEvents.entityHurt.subscribe(({ hurtEntity: e, damage, damageSource })
 
 // ===================== CIBLES : CAMIONS, RADARS, MÂTS =====================
 /** t : modèle, sans « arsenal: » ; route : points à suivre ; v : vitesse en blocs par battement */
-export function cible(t, x, z, o = {}) { const C = J(); if (!C) return undefined; C.cib ??= []; C.id = (C.id ?? 0) + 1; const T = { i: C.id, t, x, y: o.y, z, pv: o.pv ?? 100, max: o.pv ?? 100, n: o.n ?? "Cible", vu: o.vu !== false, yaw: o.yaw ?? 0, route: o.route, k: 0, v: o.v ?? 0.16, arr: 0, d: o.d, g: o.g, blinde: o.blinde }; C.cib.push(T); return T; }
+export function cible(t, x, z, o = {}) { const C = J(); if (!C) return undefined; C.cib ??= []; C.id = (C.id ?? 0) + 1; const T = { i: C.id, t, x, y: o.y, z, pv: o.pv ?? 100, max: o.pv ?? 100, n: o.n ?? (EN ? "Target" : "Cible"), vu: o.vu !== false, yaw: o.yaw ?? 0, route: o.route, k: 0, v: o.v ?? 0.16, arr: 0, d: o.d, g: o.g, blinde: o.blinde }; C.cib.push(T); return T; }
 export const ciblesDebout = (g) => (J()?.cib ?? []).filter((/** @type {any} */ T) => T.pv > 0 && (g === undefined || T.g === g));
 /** Un lieu de mission à moins de vingt-six blocs ? */
 export const lieuProche = (at) => { const C = J(); return !!C && jeu.b?.phase === "combat" && ((C.cib ?? []).some((/** @type {any} */ T) => Math.hypot(T.x - at.x, T.z - at.z) < 26) || Object.values(C.pl ?? {}).some((/** @type {any} */ L) => L?.x !== undefined && Math.hypot(L.x - at.x, L.z - at.z) < 26)); };
@@ -116,7 +117,7 @@ export const quandDetruite = /** @type {((T: any, p: any) => void)[]} */ ([]);
 export function toucher(T, n, p) {
   if (!(T.pv > 0) || !(n > 0) || T.intouchable || jeu.b?.phase !== "combat") return; T.pv -= n; if (T.pv < T.max * 0.12) T.pv = 0; const dim = monde(jeu.b.d), w = { x: T.x, y: (T.y ?? 64) + 1.6, z: T.z }; for (let i = 0; i < 4; i++) fx(dim, "etincelles", add(w, { x: rnd(1.6), y: rnd(0.8), z: rnd(1.6) }), { direction: { x: rnd(1), y: 0.7, z: rnd(1) } }); T.vu = true;
   for (const q of gens()) if (equipeDe(q.id)) { const k = Math.max(0, T.pv / T.max); if (T.pv > 0 && !occupe(q)) hud(q, `§6${T.n} §f${"■".repeat(Math.ceil(k * 12))}§8${"□".repeat(12 - Math.ceil(k * 12))}`, 30); } if (T.pv > 0) return;
-  T.pv = 0; const e = cibleDe.get(T.i); if (e) drop(e); cibleDe.delete(T.i); explode(dim, w, { power: 3, radius: 7, dmg: 24, fire: true, size: 2.2, snd: "explosion" }, undefined); fx(dim, "coeur_feu", w, { taille: 2 }); for (const q of gens()) if (equipeDe(q.id)) { own(q, "elimine", 0.9); hud(q, `§a§l${T.n.toUpperCase()} DÉTRUIT`, 60); if (flat(q.location, w) < 60) shake(q, 0.4, 0.5, "positional"); } for (const f of quandDetruite) quiet(() => f(T, p));
+  T.pv = 0; const e = cibleDe.get(T.i); if (e) drop(e); cibleDe.delete(T.i); explode(dim, w, { power: 3, radius: 7, dmg: 24, fire: true, size: 2.2, snd: "explosion" }, undefined); fx(dim, "coeur_feu", w, { taille: 2 }); for (const q of gens()) if (equipeDe(q.id)) { own(q, "elimine", 0.9); hud(q, (EN ? `§a§l${T.n.toUpperCase()} DESTROYED` : `§a§l${T.n.toUpperCase()} DÉTRUIT`), 60); if (flat(q.location, w) < 60) shake(q, 0.4, 0.5, "positional"); } for (const f of quandDetruite) quiet(() => f(T, p));
 }
 system.run(() => { surExplosion.push((dim, pos, K) => { const B = jeu.b, C = B?.camp; if (!C?.cib?.length || dim.id !== B.d || K.blank) return; for (const T of [...C.cib]) { if (!(T.pv > 0)) continue; const d = Math.hypot(T.x - pos.x, (T.y ?? pos.y) + 1.5 - pos.y, T.z - pos.z), r = K.radius + 1.5; if (d < r) toucher(T, Math.max(4, K.dmg * (1.25 - d / r)) * (K.radius < 5.5 ? T.blinde ?? 1 : 1), undefined); } }); });
 /** Où viser pour toucher une cible qui roule, si le tir met s secondes à arriver */

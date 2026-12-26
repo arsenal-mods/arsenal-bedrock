@@ -1,3 +1,4 @@
+import { EN } from "./langue.js";
 import { vise } from "./etat.js";
 import { tousForts } from "./forts.js";
 import { jeu } from "./equipes.js";
@@ -31,7 +32,7 @@ export function openConsole(p, from) {
   const post = from ?? bases.filter((b) => (b.k === "cc" || b.k === "radar") && b.d === dim.id && friend(b.o, p.id)).sort((a, b) => flat(a, p.location) - flat(b, p.location))[0];
   const roof = quiet(() => dim.getTopmostBlock({ x: Math.floor(p.location.x), z: Math.floor(p.location.z) })?.location.y) ?? p.location.y, max = quiet(() => dim.heightRange.max) ?? 320;
   const at = { x: Math.floor(p.location.x) + 0.5 + open.size * 12, y: Math.min(max - 5, Math.max(roof, p.location.y) + 14), z: Math.floor(p.location.z) + 0.5 }, e = quiet(() => dim.spawnEntity(SCREEN, at));
-  if (!e) { own(p, "etabli_erreur"); hud(p, "§cConsole indisponible ici", 50); return; }
+  if (!e) { own(p, "etabli_erreur"); hud(p, (EN ? "§cConsole unavailable here" : "§cConsole indisponible ici"), 50); return; }
   live.add(e.id); quiet(() => e.setRotation({ x: 0, y: 0 }));
   const r = p.getRotation(), far = contacts(p.id, dim.id).filter((m) => threat(p.id, dim.id, m)).map((m) => flat(where(m), post ? { x: post.x, z: post.z } : p.location));
   const C = { p, pid: p.id, dim, d: dim.id, e, at, post, me: { ...p.location }, x: SX, y: 0, yaw: r.y, pitch: r.x, zoom: far.length ? clamp(REACH.findIndex((v) => v > Math.min(...far)), 0, 3) : 2, slots: new Map(), plots: new Map(), sent: {}, lock: undefined, over: undefined, btn: 0, born: now, press: false, next: now + 6, jump: true, sneak: true, main: quiet(() => p.selectedSlotIndex) };
@@ -77,7 +78,7 @@ export function image(C, now) {
     if (!P && !passed && m !== C.lock && now - C.born > 4) continue;
     if (!P || passed || m === C.lock) { const blur = m.ecm && m !== C.lock ? REACH[C.zoom] * 0.03 : m.faux ? REACH[C.zoom] * (m.net_ ? 0.006 : 0.022) : 0; C.plots.set(m, { x: w.x + (Math.random() - 0.5) * blur, z: w.z + (Math.random() - 0.5) * blur, dir: heading(m.vel), t: now }); }
   }
-  if (C.lock && (!flying.includes(C.lock) || C.lock.phase === "crash")) { const m = C.lock; C.lock = undefined; if (C.p) own(C.p, m.phase === "crash" ? "elimine" : "bip", 0.8); C.note = [m.phase === "crash" ? `§a§lCIBLE DÉTRUITE §r§7${label(m)}` : `§c${label(m)} : cible perdue`, now + 50]; }
+  if (C.lock && (!flying.includes(C.lock) || C.lock.phase === "crash")) { const m = C.lock; C.lock = undefined; if (C.p) own(C.p, m.phase === "crash" ? "elimine" : "bip", 0.8); C.note = [m.phase === "crash" ? (EN ? `§a§lTARGET DESTROYED §r§7${label(m)}` : `§a§lCIBLE DÉTRUITE §r§7${label(m)}`) : (EN ? `§c${label(m)}: target lost` : `§c${label(m)} : cible perdue`), now + 50]; }
   const bad = (m) => threat(pid, C.d, m), rank = (m) => (m === C.lock ? -1e6 : bad(m) ? eta(m) + (marque(C, m) ? 5e4 : C.post && !hostile(C.post, m) ? 3e4 : 0) : 1e5 + eta(m));
   for (const [m, P] of [...C.plots].sort((a, b) => rank(a[0]) - rank(b[0]))) { const q = spot(C, P); if (q) shown.push({ key: m, ...q, dir: P.dir, t: !bad(m) || marque(C, m) ? T.ami : m.plane ? T.avion : m.M?.hs ? T.hyper : T.missile, m }); }
   for (const s of interceptors()) if (s.dim.id === C.d && friend(s.b.o, pid)) { const q = spot(C, s.pos); if (q) shown.push({ key: s, ...q, dir: heading(s.vel), t: T.sam }); }
@@ -129,25 +130,25 @@ export function shootAt(p, m, n) {
 /** Leurre désigné : les DCA de la base ne gaspillent plus rien dessus */
 const lotDe = (C) => tousForts().find((F) => F.d === C.d && friend(F.o, C.pid) && (!C.post || !C.post.lot || C.post.lot === F.id))?.id, marque = (C, m) => !!m.ignore?.has(lotDe(C));
 function designer(C, m) {
-  const lot = lotDe(C); if (!lot || (m.plane && m.plane !== "drone")) { own(C.p, "etabli_erreur", 0.5); return; } m.ignore ??= new Set(); if (m.ignore.has(lot)) { m.ignore.delete(lot); C.note = ["§6Ce n'est plus un leurre : ta DCA peut tirer", system.currentTick + 50]; own(C.p, "clic"); return; }
-  m.ignore.add(lot); if (C.lock === m) C.lock = undefined; C.note = ["§eLEURRE §7: ta DCA l'ignore", system.currentTick + 50]; own(C.p, "menu_onglet"); if (m.faux && !m.juste) { m.juste = true; const s = jeu.b?.st[C.pid]; if (s) s.leu = (s.leu ?? 0) + 1; }
+  const lot = lotDe(C); if (!lot || (m.plane && m.plane !== "drone")) { own(C.p, "etabli_erreur", 0.5); return; } m.ignore ??= new Set(); if (m.ignore.has(lot)) { m.ignore.delete(lot); C.note = [(EN ? "§6No longer a decoy: your air defense can fire" : "§6Ce n'est plus un leurre : ta DCA peut tirer"), system.currentTick + 50]; own(C.p, "clic"); return; }
+  m.ignore.add(lot); if (C.lock === m) C.lock = undefined; C.note = [(EN ? "§eDECOY §7: your air defense ignores it" : "§eLEURRE §7: ta DCA l'ignore"), system.currentTick + 50]; own(C.p, "menu_onglet"); if (m.faux && !m.juste) { m.juste = true; const s = jeu.b?.st[C.pid]; if (s) s.leu = (s.leu ?? 0) + 1; }
 }
 function fire(C, n) {
   const p = C.p, m = C.lock, say = (t, k = 60) => { C.note = [t, system.currentTick + k]; };
-  if (!m) { own(p, "etabli_erreur", 0.6); say("§6Clique d'abord sur une cible"); return; }
-  if (!threat(p.id, C.d, m)) { own(p, "etabli_erreur", 0.6); say("§aEngin ami : tir refusé"); return; }
+  if (!m) { own(p, "etabli_erreur", 0.6); say((EN ? "§6Click a target first" : "§6Clique d'abord sur une cible")); return; }
+  if (!threat(p.id, C.d, m)) { own(p, "etabli_erreur", 0.6); say((EN ? "§aFriendly craft: fire refused" : "§aEngin ami : tir refusé")); return; }
   const list = shootAt(p, m, n);
-  if (!list.length) { own(p, "etabli_erreur", 0.6); const all = mine(p); say(!all.length ? "§cTu n'as aucune DCA dans cette dimension" : all.every((b) => !b.n) ? "§cToutes tes DCA sont vides" : all.some((b) => jammed(b) || linkOf(b).t === "coupee") ? "§cLiaison coupée avec tes DCA" : "§6Toutes tes DCA sont déjà engagées"); return; }
+  if (!list.length) { own(p, "etabli_erreur", 0.6); const all = mine(p); say(!all.length ? (EN ? "§cYou have no air defense in this dimension" : "§cTu n'as aucune DCA dans cette dimension") : all.every((b) => !b.n) ? (EN ? "§cAll your air defenses are empty" : "§cToutes tes DCA sont vides") : all.some((b) => jammed(b) || linkOf(b).t === "coupee") ? (EN ? "§cLink lost with your air defenses" : "§cLiaison coupée avec tes DCA") : (EN ? "§6All your air defenses are already busy" : "§6Toutes tes DCA sont déjà engagées")); return; }
   own(p, "menu_ok"); const b = list[0], out = flat(where(m), b) > reachOf(b);
-  say(`§c§lTIR ORDONNÉ §r§f${list.length > 1 ? `${list.length} batteries` : b.name || `DCA ${b.x} ${b.z}`}${out ? " §8- partira dès l'entrée à portée" : ""}`, 50);
-  if (!m.rwr2) { m.rwr2 = true; quiet(() => m.owner?.isValid && m.oid !== p.id && hud(m.owner, `§6Ton ${label(m).toLowerCase()} est accroché par un radar de tir`, 50)); }
+  say((EN ? `§c§lFIRE ORDERED §r§f${list.length > 1 ? `${list.length} batteries` : b.name || `Air defense ${b.x} ${b.z}`}${out ? " §8- will launch as soon as it is in range" : ""}` : `§c§lTIR ORDONNÉ §r§f${list.length > 1 ? `${list.length} batteries` : b.name || `DCA ${b.x} ${b.z}`}${out ? " §8- partira dès l'entrée à portée" : ""}`), 50);
+  if (!m.rwr2) { m.rwr2 = true; quiet(() => m.owner?.isValid && m.oid !== p.id && hud(m.owner, (EN ? `§6Your ${label(m).toLowerCase()} is being tracked by a fire-control radar` : `§6Ton ${label(m).toLowerCase()} est accroché par un radar de tir`), 50)); }
 }
 function click(C) {
   const p = C.p, k = C.btn ? ECRAN.boutons[C.btn - 1][0] : "";
   if (k === "feu") return fire(C, 1);
   if (k === "salve") return fire(C, 2);
   if (k === "plus" || k === "moins") { C.zoom = clamp(C.zoom + (k === "plus" ? 1 : -1), 0, 3); own(p, "zoom", 0.6); return; }
-  if (k === "mode") { const l = mine(p), v = !l.some((b) => b.hold); for (const b of l) { b.hold = v; pulse(b); } save(); own(p, "detonateur"); C.note = [!l.length ? "§6Aucune DCA à commander" : v ? "§6MANUEL §7: tes DCA ne tirent que sur ton ordre" : "§aAUTOMATIQUE §7: tes DCA tirent seules", system.currentTick + 60]; return; }
+  if (k === "mode") { const l = mine(p), v = !l.some((b) => b.hold); for (const b of l) { b.hold = v; pulse(b); } save(); own(p, "detonateur"); C.note = [!l.length ? (EN ? "§6No air defense to command" : "§6Aucune DCA à commander") : v ? (EN ? "§6MANUAL §7: your air defenses only fire on your order" : "§6MANUEL §7: tes DCA ne tirent que sur ton ordre") : (EN ? "§aAUTOMATIC §7: your air defenses fire on their own" : "§aAUTOMATIQUE §7: tes DCA tirent seules"), system.currentTick + 60]; return; }
   if (k === "quitter") return closeConsole(p);
   if (k === "bilan") { closeConsole(p); system.runTimeout(() => latest(p).catch(() => { state(p).menu = 0; }), 10); return; }
   const s = C.over;
@@ -165,19 +166,21 @@ function caption(C, now) {
   if (m) {
     const o = C.post ?? C.p.location, w = where(m), bad = threat(C.p.id, C.d, m), b = bad && best(C.p, m), going = interceptors().filter((s) => s.m === m && !s.lure).length, pc = b ? Math.round(odds(b, m) * 100) : 0;
     const n = C.slots.get(m), ailleurs = bad && !!C.post && !hostile(C.post, m), head = `${n === undefined ? "" : `§8${n + 1}. `}${bad ? "§c" : "§a"}§l${label(m)}§r §f${Math.round(flat(w, o))} m §8| §falt. ${Math.round(w.y)} §8| §f${Math.round(len(m.vel) * 72)} km/h §8| §f${Math.max(0, Math.round(eta(m)))} s`;
-    if (!bad) return head + "\n§aEngin ami"; if (marque(C, m)) return head + "\n§eMarqué comme leurre : ta DCA l'ignore §8- utiliser : annuler";
-    if (going) return head + `\n§6${going} intercepteur${going > 1 ? "s" : ""} en route §8- frapper : encore un tir`;
-    if ([...orders_.values()].some((x) => x.m === m)) return head + "\n§6Tir ordonné, la batterie s'oriente";
-    if (!b) return head + "\n§cAucune DCA disponible";
-    return head + `\n${ailleurs ? "§8vise une autre base §8- " : ""}§7${C.lock === m ? "Frapper : tirer" : "Frapper : verrouiller"} §8- §7${b.name || "DCA"} à ${Math.round(flat(w, b))} m, §f${m.v === 13 && !m.plane ? `${m.cracks?.size ?? 0}/3 touches` : pc + " %"}${flat(w, b) > reachOf(b) ? " §8(hors de portée)" : ""}${vise(C.pid, m)}${m.faux && !m.net_ ? " §8| §el'écho tremble" : ""}`;
+    if (!bad) return head + (EN ? "\n§aFriendly craft" : "\n§aEngin ami"); if (marque(C, m)) return head + (EN ? "\n§eMarked as a decoy: your air defense ignores it §8- use: undo" : "\n§eMarqué comme leurre : ta DCA l'ignore §8- utiliser : annuler");
+    if (going) return head + (EN ? `
+§6${going} interceptor${going > 1 ? "s" : ""} on the way §8- attack: fire again` : `\n§6${going} intercepteur${going > 1 ? "s" : ""} en route §8- frapper : encore un tir`);
+    if ([...orders_.values()].some((x) => x.m === m)) return head + (EN ? "\n§6Fire ordered, the battery is turning" : "\n§6Tir ordonné, la batterie s'oriente");
+    if (!b) return head + (EN ? "\n§cNo air defense available" : "\n§cAucune DCA disponible");
+    return head + (EN ? `
+${ailleurs ? "§8aimed at another base §8- " : ""}§7${C.lock === m ? "Attack: fire" : "Attack: lock on"} §8- §7${b.name || "Air defense"} at ${Math.round(flat(w, b))} m, §f${m.v === 13 && !m.plane ? `${m.cracks?.size ?? 0}/3 hits` : pc + " %"}${flat(w, b) > reachOf(b) ? " §8(out of range)" : ""}${vise(C.pid, m)}${m.faux && !m.net_ ? " §8| §ethe echo flickers" : ""}` : `\n${ailleurs ? "§8vise une autre base §8- " : ""}§7${C.lock === m ? "Frapper : tirer" : "Frapper : verrouiller"} §8- §7${b.name || "DCA"} à ${Math.round(flat(w, b))} m, §f${m.v === 13 && !m.plane ? `${m.cracks?.size ?? 0}/3 touches` : pc + " %"}${flat(w, b) > reachOf(b) ? " §8(hors de portée)" : ""}${vise(C.pid, m)}${m.faux && !m.net_ ? " §8| §el'écho tremble" : ""}`);
   }
-  if (C.over?.b) { const b = C.over.b; return `§9§l${b.name || "DCA"}§r §f${b.n}§8/${FULL.dca} §8| ${linked(b) ? "§aradar" : "§6sans radar"} §8| §fguide ${guiding(b)}/${channels(b)}${jammed(b) ? " §8| §bhors service" : b.hold ? " §8| §6attend tes ordres" : ""}`; }
-  return `${C.bad?.length ? `§c${C.bad.length} menace${C.bad.length > 1 ? "s" : ""}` : "§aCiel dégagé"} §8- §fclic gauche§7 : choisir puis tirer, §fsauter§7 : cible suivante, §fmolette§7 : échelle, §fclic droit§7 (objet en main) : leurre, §fMaj ou reculer§7 : quitter`;
+  if (C.over?.b) { const b = C.over.b; return (EN ? `§9§l${b.name || "Air defense"}§r §f${b.n}§8/${FULL.dca} §8| ${linked(b) ? "§aradar" : "§6no radar"} §8| §fguiding ${guiding(b)}/${channels(b)}${jammed(b) ? " §8| §boffline" : b.hold ? " §8| §6waiting for orders" : ""}` : `§9§l${b.name || "DCA"}§r §f${b.n}§8/${FULL.dca} §8| ${linked(b) ? "§aradar" : "§6sans radar"} §8| §fguide ${guiding(b)}/${channels(b)}${jammed(b) ? " §8| §bhors service" : b.hold ? " §8| §6attend tes ordres" : ""}`); }
+  return (EN ? `${C.bad?.length ? `§cThreats: ${C.bad.length}` : "§aClear sky"} §8- §fleft-click§7: select then fire, §fjump§7: next target, §fscroll§7: scale, §fright-click§7 (item in hand): decoy, §fSneak or walk back§7: leave` : `${C.bad?.length ? `§c${C.bad.length} menace${C.bad.length > 1 ? "s" : ""}` : "§aCiel dégagé"} §8- §fclic gauche§7 : choisir puis tirer, §fsauter§7 : cible suivante, §fmolette§7 : échelle, §fclic droit§7 (objet en main) : leurre, §fMaj ou reculer§7 : quitter`);
 }
 function step(C, now) {
   const p = C.p;
   if (!p.isValid || p.dimension.id !== C.d || (quiet(() => p.getComponent("minecraft:health")?.currentValue) ?? 1) <= 0) { closeConsole(p); return; }
-  if (!C.e.isValid) { closeConsole(p, "§cConsole coupée"); return; }
+  if (!C.e.isValid) { closeConsole(p, (EN ? "§cConsole offline" : "§cConsole coupée")); return; }
   if (now - C.born < 5) { const r = p.getRotation(); C.yaw = r.y; C.pitch = r.x; }
   image(C, now); cursor(C);
   const down = (b) => quiet(() => p.inputInfo.getButtonState(b)) === ButtonState.Pressed, jump = down(InputButton.Jump);
@@ -201,5 +204,5 @@ world.beforeEvents.playerInteractWithBlock.subscribe((ev) => { const C = open.ge
 world.beforeEvents.playerBreakBlock.subscribe((ev) => { if (open.has(ev.player.id)) ev.cancel = true; });
 world.beforeEvents.playerLeave.subscribe(({ player }) => { const C = open.get(player.id); if (!C) return; open.delete(player.id); const e = C.e; system.run(() => quiet(() => e.remove())); });
 world.afterEvents.playerSpawn.subscribe(({ player, initialSpawn }) => { if (initialSpawn && player.getDynamicProperty("arsenal:console")) quiet(() => { player.inputPermissions.setPermissionCategory(InputPermissionCategory.LateralMovement, true); player.setDynamicProperty("arsenal:console", undefined); }); }); // parti en pleine console : ses commandes reviennent
-world.afterEvents.entityHurt.subscribe(({ hurtEntity }) => { const C = open.get(hurtEntity.id); if (C) C.note = ["§4§lTU ES ATTAQUÉ §r§c- accroupi : quitter la console", system.currentTick + 40]; });
+world.afterEvents.entityHurt.subscribe(({ hurtEntity }) => { const C = open.get(hurtEntity.id); if (C) C.note = [(EN ? "§4§lYOU ARE UNDER ATTACK §r§c- sneak: leave the console" : "§4§lTU ES ATTAQUÉ §r§c- accroupi : quitter la console"), system.currentTick + 40]; });
 world.afterEvents.entityLoad.subscribe(({ entity }) => system.runTimeout(() => quiet(() => { if (entity.isValid && entity.typeId === SCREEN && ![...open.values()].some((C) => C.e.id === entity.id)) entity.remove(); }), 4));

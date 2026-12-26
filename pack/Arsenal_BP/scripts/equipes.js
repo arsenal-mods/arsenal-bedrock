@@ -1,8 +1,10 @@
+import { EN, bilingue } from "./langue.js";
 // ===================== ÉQUIPES =====================
 // Partagé par toutes les fonctions : qui est avec qui pendant une bataille.
 /** @type {{ b: any, t: any }} b : bataille entre bases ; t : TNT Wars */
 export const jeu = { b: undefined, t: undefined };
-export const COUL = [{ n: "Neutre", c: "§f", th: 2, rgb: { red: 0.9, green: 0.93, blue: 0.95 } }, { n: "Bleu", c: "§9", th: 2, rgb: { red: 0.3, green: 0.6, blue: 1 } }, { n: "Rouge", c: "§c", th: 3, rgb: { red: 1, green: 0.28, blue: 0.24 } }, { n: "Vert", c: "§a", th: 0, rgb: { red: 0.38, green: 0.9, blue: 0.45 } }, { n: "Jaune", c: "§e", th: 1, rgb: { red: 1, green: 0.8, blue: 0.28 } }];
+const COUL$ = () => ([{ n: (EN ? "Neutral" : "Neutre"), c: "§f", th: 2, rgb: { red: 0.9, green: 0.93, blue: 0.95 } }, { n: (EN ? "Blue" : "Bleu"), c: "§9", th: 2, rgb: { red: 0.3, green: 0.6, blue: 1 } }, { n: (EN ? "Red" : "Rouge"), c: "§c", th: 3, rgb: { red: 1, green: 0.28, blue: 0.24 } }, { n: (EN ? "Green" : "Vert"), c: "§a", th: 0, rgb: { red: 0.38, green: 0.9, blue: 0.45 } }, { n: (EN ? "Yellow" : "Jaune"), c: "§e", th: 1, rgb: { red: 1, green: 0.8, blue: 0.28 } }]);
+export let COUL = COUL$(); bilingue(COUL$, () => COUL, (v) => { COUL = v; });
 export const equipeDe = (id) => (jeu.b ? jeu.b.eq.find((/** @type {any} */ e) => e.ids.includes(id)) : undefined);
 /** Vrai ou faux si les deux sont dans la bataille ; indéfini sinon */
 export const equipeT = (id) => (jeu.t ? jeu.t.eq.find((/** @type {any} */ e) => e.ids.includes(id)) : undefined);

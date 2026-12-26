@@ -1,3 +1,4 @@
+import { EN, bilingue } from "./langue.js";
 import { ART } from "./pieces.js";
 import { calme, laisse } from "./calme.js";
 import { world, system, ItemStack, GameMode, EntityDamageCause, EntitySwingSource, MolangVariableMap, EasingType, EquipmentSlot, InputMode, CommandPermissionLevel, CustomCommandParamType, CustomCommandStatus } from "@minecraft/server";
@@ -101,31 +102,33 @@ const AIR = "minecraft:air";
 
 // ===================== OPTIONS =====================
 /** Options de chaque joueur. head : titre de rubrique */
-export const OPT = {
-  vol: { head: "Son", n: "Volume de l'Arsenal (%)", max: 150, v: 100 },
-  recul: { head: "Confort", n: "Recul de mes armes (%)", max: 150, v: 100 },
-  plans: { n: "Plan caméra de deux secondes sur mes gros coups", v: true },
-  secousse: { n: "Secousses de l'écran (%)", max: 150, v: 100 },
-  vite: { n: "Rechargements courts (30 % plus rapides)", v: false },
-  auto: { n: "Recharger tout seul quand l'arme est vide", v: true },
-  hud: { head: "Affichage", n: "Munitions à l'écran", v: true },
-  statut: { n: "État d'une batterie quand je la regarde", v: true },
-  souris: { n: "Vitesse du curseur sur l'écran radar (%)", max: 250, v: 100 },
-  libre: { head: "En créatif", n: "Rechargement", list: ["Jamais", "Lanceurs seulement", "Toujours, comme en survie"], v: 1 },
-};
+const OPT$ = () => ({
+  vol: { head: (EN ? "Sound" : "Son"), n: (EN ? "Arsenal volume (%)" : "Volume de l'Arsenal (%)"), max: 150, v: 100 },
+  recul: { head: (EN ? "Comfort" : "Confort"), n: (EN ? "Recoil of my weapons (%)" : "Recul de mes armes (%)"), max: 150, v: 100 },
+  plans: { n: (EN ? "Two-second camera shot on my big hits" : "Plan caméra de deux secondes sur mes gros coups"), v: true },
+  secousse: { n: (EN ? "Screen shake (%)" : "Secousses de l'écran (%)"), max: 150, v: 100 },
+  vite: { n: (EN ? "Short reloads (30% faster)" : "Rechargements courts (30 % plus rapides)"), v: false },
+  auto: { n: (EN ? "Reload by itself when the gun is empty" : "Recharger tout seul quand l'arme est vide"), v: true },
+  hud: { head: (EN ? "Display" : "Affichage"), n: (EN ? "Ammo on screen" : "Munitions à l'écran"), v: true },
+  statut: { n: (EN ? "Battery status when I look at it" : "État d'une batterie quand je la regarde"), v: true },
+  souris: { n: (EN ? "Cursor speed on the radar screen (%)" : "Vitesse du curseur sur l'écran radar (%)"), max: 250, v: 100 },
+  libre: { head: (EN ? "In creative" : "En créatif"), n: (EN ? "Reloading" : "Rechargement"), list: [(EN ? "Never" : "Jamais"), (EN ? "Launchers only" : "Lanceurs seulement"), (EN ? "Always, like in survival" : "Toujours, comme en survie")], v: 1 },
+});
+export let OPT = OPT$(); bilingue(OPT$, () => OPT, (v) => { OPT = v; });
 /** Options communes au monde */
-export const WORLD = {
-  destruction: { n: "Les explosions cassent les blocs", v: true },
-  nucleaire: { n: "Armes nucléaires autorisées", v: true },
-  degats: { n: "Dégâts des balles (%)", min: 20, max: 200, v: 100 },
-  souffle: { n: "Puissance des explosions (%)", min: 20, max: 200, v: 100 },
-  recul: { n: "Recul général (%)", max: 300, v: 100 },
-  defense: { n: "Difficulté de la défense aérienne", list: ["Facile : la DCA touche presque tout", "Normale", "Réaliste : horizon radar, guidage limité, ratés"], v: 2 },
-  loin: { n: "Caméras à longue distance (le joueur devient spectateur le temps de regarder)", v: true },
-  effets: { n: "Quantité de particules (%), à baisser si ça rame", min: 20, max: 100, v: 100 },
-  secours: { n: "Mouvements de secours (si tubes et tourelles restent figés)", v: false },
-  qualite: { n: "Affichage", list: ["Fluide : tout ce qui compte, rien de trop", "Beau : plus d'étincelles et de débris"], v: 0 },
-};
+const WORLD$ = () => ({
+  destruction: { n: (EN ? "Explosions break blocks" : "Les explosions cassent les blocs"), v: true },
+  nucleaire: { n: (EN ? "Nuclear weapons allowed" : "Armes nucléaires autorisées"), v: true },
+  degats: { n: (EN ? "Bullet damage (%)" : "Dégâts des balles (%)"), min: 20, max: 200, v: 100 },
+  souffle: { n: (EN ? "Explosion power (%)" : "Puissance des explosions (%)"), min: 20, max: 200, v: 100 },
+  recul: { n: (EN ? "Global recoil (%)" : "Recul général (%)"), max: 300, v: 100 },
+  defense: { n: (EN ? "Air defense difficulty" : "Difficulté de la défense aérienne"), list: [(EN ? "Easy: air defense hits almost everything" : "Facile : la DCA touche presque tout"), (EN ? "Normal" : "Normale"), (EN ? "Realistic: radar horizon, limited guidance, misses" : "Réaliste : horizon radar, guidage limité, ratés")], v: 2 },
+  loin: { n: (EN ? "Long-range cameras (the player becomes a spectator while watching)" : "Caméras à longue distance (le joueur devient spectateur le temps de regarder)"), v: true },
+  effets: { n: (EN ? "Particle amount (%), lower it if the game lags" : "Quantité de particules (%), à baisser si ça rame"), min: 20, max: 100, v: 100 },
+  secours: { n: (EN ? "Fallback motion (if tubes and turrets stay frozen)" : "Mouvements de secours (si tubes et tourelles restent figés)"), v: false },
+  qualite: { n: (EN ? "Display" : "Affichage"), list: [(EN ? "Smooth: everything that matters, nothing more" : "Fluide : tout ce qui compte, rien de trop"), (EN ? "Beautiful: more sparks and debris" : "Beau : plus d'étincelles et de débris")], v: 0 },
+});
+export let WORLD = WORLD$(); bilingue(WORLD$, () => WORLD, (v) => { WORLD = v; });
 const choices = new Map(), worldly = new Map();
 export function opt(p, k) {
   let o = choices.get(p.id);
@@ -238,15 +241,17 @@ const silence = (dim, name) => quiet(() => { for (const v of ["", "_loin", "_sou
 
 // ===================== MODULES =====================
 // Fiche d'une arme : o optique, c canon, a accessoire, m chargeur, r rareté
-export const MODULES = {
-  o: { label: "Optique", icon: "opt", list: [null, { n: "Viseur point rouge", d: "Visée nette, précision +25 %", p: 6 }, { n: "Viseur holographique", d: "Grand champ, précision +35 %", p: 8 }, { n: "Lunette x4", d: "Vraie lunette plein écran", p: 12 }] },
-  c: { label: "Canon", icon: "can", list: [null, { n: "Silencieux", d: "Tir étouffé, sans flamme, portée -15 %", p: 8 }, { n: "Compensateur", d: "Recul -40 %, portée -8 %", p: 8 }, { n: "Canon long", d: "Portée +35 %, dégâts +8 %, moins précis à la hanche", p: 10 }] },
-  a: { label: "Accessoire", icon: "acc", list: [null, { n: "Poignée verticale", d: "Recul -30 %, dispersion -15 %, rechargement +10 %", p: 6 }, { n: "Laser", d: "Tir à la hanche deux fois plus précis, mais le point rouge se voit", p: 8 }] },
-  m: { label: "Chargeur", icon: "cha", list: [null, { n: "Grande capacité", d: "+50 % de munitions, rechargement +25 %", p: 10 }, { n: "Chargeur rapide", d: "Rechargement 30 % plus court, 10 % de balles en moins", p: 8 }] },
-  b: { label: "Munition", icon: "mun", list: [null, { n: "Perforante", d: "Traverse corps et murs fins, moitié moins arrêtée par les gilets, dégâts -10 %", p: 6 }, { n: "Incendiaire", d: "Enflamme les cibles et le décor", p: 6 }, { n: "Explosive", d: "Petite explosion à chaque impact, dégâts -30 %", p: 12 }, { n: "Haute puissance", d: "Dégâts +30 %, recul +40 %", p: 10 }] },
-};
-export const RARITY = [{ n: "Commune", c: "§f", k: 1 }, { n: "Atypique", c: "§a", k: 1.08, p: 8, x: ["minecraft:iron_ingot", 8] }, { n: "Rare", c: "§9", k: 1.17, p: 14, x: ["minecraft:gold_ingot", 8] },
-  { n: "Épique", c: "§d", k: 1.27, p: 22, x: ["minecraft:diamond", 4] }, { n: "Légendaire", c: "§6", k: 1.4, p: 32, x: ["minecraft:netherite_scrap", 2] }];
+const MODULES$ = () => ({
+  o: { label: (EN ? "Optic" : "Optique"), icon: "opt", list: [null, { n: (EN ? "Red dot sight" : "Viseur point rouge"), d: (EN ? "Clear aim, accuracy +25%" : "Visée nette, précision +25 %"), p: 6 }, { n: (EN ? "Holographic sight" : "Viseur holographique"), d: (EN ? "Wide view, accuracy +35%" : "Grand champ, précision +35 %"), p: 8 }, { n: (EN ? "x4 scope" : "Lunette x4"), d: (EN ? "A real full-screen scope" : "Vraie lunette plein écran"), p: 12 }] },
+  c: { label: (EN ? "Barrel" : "Canon"), icon: "can", list: [null, { n: (EN ? "Suppressor" : "Silencieux"), d: (EN ? "Muffled shots, no flash, range -15%" : "Tir étouffé, sans flamme, portée -15 %"), p: 8 }, { n: (EN ? "Compensator" : "Compensateur"), d: (EN ? "Recoil -40%, range -8%" : "Recul -40 %, portée -8 %"), p: 8 }, { n: (EN ? "Long barrel" : "Canon long"), d: (EN ? "Range +35%, damage +8%, less accurate from the hip" : "Portée +35 %, dégâts +8 %, moins précis à la hanche"), p: 10 }] },
+  a: { label: (EN ? "Accessory" : "Accessoire"), icon: "acc", list: [null, { n: (EN ? "Vertical grip" : "Poignée verticale"), d: (EN ? "Recoil -30%, spread -15%, reload +10%" : "Recul -30 %, dispersion -15 %, rechargement +10 %"), p: 6 }, { n: "Laser", d: (EN ? "Hip fire twice as accurate, but the red dot can be seen" : "Tir à la hanche deux fois plus précis, mais le point rouge se voit"), p: 8 }] },
+  m: { label: (EN ? "Magazine" : "Chargeur"), icon: "cha", list: [null, { n: (EN ? "Extended" : "Grande capacité"), d: (EN ? "+50% ammo, reload +25%" : "+50 % de munitions, rechargement +25 %"), p: 10 }, { n: (EN ? "Quick magazine" : "Chargeur rapide"), d: (EN ? "Reload 30% shorter, 10% fewer rounds" : "Rechargement 30 % plus court, 10 % de balles en moins"), p: 8 }] },
+  b: { label: (EN ? "Ammo" : "Munition"), icon: "mun", list: [null, { n: (EN ? "Armor-piercing" : "Perforante"), d: (EN ? "Goes through bodies and thin walls, half as affected by vests, damage -10%" : "Traverse corps et murs fins, moitié moins arrêtée par les gilets, dégâts -10 %"), p: 6 }, { n: (EN ? "Incendiary" : "Incendiaire"), d: (EN ? "Sets targets and scenery on fire" : "Enflamme les cibles et le décor"), p: 6 }, { n: "Explosive", d: (EN ? "Small explosion on each impact, damage -30%" : "Petite explosion à chaque impact, dégâts -30 %"), p: 12 }, { n: (EN ? "High power" : "Haute puissance"), d: (EN ? "Damage +30%, recoil +40%" : "Dégâts +30 %, recul +40 %"), p: 10 }] },
+});
+export let MODULES = MODULES$(); bilingue(MODULES$, () => MODULES, (v) => { MODULES = v; });
+const RARITY$ = () => ([{ n: (EN ? "Common" : "Commune"), c: "§f", k: 1 }, { n: (EN ? "Uncommon" : "Atypique"), c: "§a", k: 1.08, p: 8, x: ["minecraft:iron_ingot", 8] }, { n: "Rare", c: "§9", k: 1.17, p: 14, x: ["minecraft:gold_ingot", 8] },
+  { n: (EN ? "Epic" : "Épique"), c: "§d", k: 1.27, p: 22, x: ["minecraft:diamond", 4] }, { n: (EN ? "Legendary" : "Légendaire"), c: "§6", k: 1.4, p: 32, x: ["minecraft:netherite_scrap", 2] }]);
+export let RARITY = RARITY$(); bilingue(RARITY$, () => RARITY, (v) => { RARITY = v; });
 const NO_MODS = { o: 0, c: 0, a: 0, m: 0, b: 0, r: 0 };
 export const parseMods = (txt) => { const v = { ...NO_MODS }; for (const [, k, n] of String(txt ?? "").matchAll(/([ocambr])(\d)/g)) v[k] = Number(n); return v; };
 const writeMods = (m) => Object.entries(m).map(([k, v]) => k + v).join("");
@@ -292,15 +297,19 @@ export function dress(item, m) {
   item.setDynamicProperty("mods", writeMods(m));
   item.nameTag = `§r${R.c}${NAMES[id] ?? id}${m.r ? " §l" + R.n.toUpperCase() : ""}`;
   for (const k of ["o", "c", "a", "m", "b"]) if (m[k]) lines.push(`§r§7- ${MODULES[k].list[m[k]].n}`);
-  item.setLore([`§r${R.c}${R.n} §8- dégâts x${R.k}`, ...lines]);
+  item.setLore([(EN ? `§r${R.c}${R.n} §8- damage x${R.k}` : `§r${R.c}${R.n} §8- dégâts x${R.k}`), ...lines]);
   return item;
 }
 
 // ===================== HUD =====================
 /** En bataille, ce qui ne demande aucune décision reste dans le journal de la base, pas à l'écran */
-const MUET = /a mordu au leurre|Interception ratée|Étage \d+ touché §8|Arrosage automatique|est de retour|a reconnu un leurre|DEFCON \d|Missile .* intercepté|Terre touchée/;
+const MUET$ = () => ((EN ? /took the bait|Interception missed|Floor \d+ hit §8|Automatic sprinklers|is back §8|recognized a decoy|DEFCON \d|missile intercepted|Terre touchée/ : /a mordu au leurre|Interception ratée|Étage \d+ touché §8|Arrosage automatique|est de retour|a reconnu un leurre|DEFCON \d|Missile .* intercepté|Terre touchée/));
+let MUET = MUET$(); bilingue(MUET$, () => MUET, (v) => { MUET = v; });
 /** En partie : ce qui est urgent passe devant, et le bruit de fond ne revient pas sans cesse */
-const URGENT = /^§[46c]§l|^§a§l(DÉTRUIT|TOUCHÉ|PRÊT|MISSILE|CONVOI)|MISSILE|BAROUD|TU ES |BOMBE|ANTENNE/, BRUIT = /interception|DÉPART DÉTECTÉ|ALERTE BASE|^§.(§l)?RADAR|DERNIER INSTANT|Masque :|D'ARTILLERIE/;
+const URGENT$ = () => ((EN ? /^§[46c]§l|^§a§l(DESTROYED|HIT|READY|MISSILE|THE CONVOY)|MISSILE|FINAL SALVO|YOU ARE (?!HIT)|BOMB|ANTENNA/ : /^§[46c]§l|^§a§l(DÉTRUIT|TOUCHÉ|PRÊT|MISSILE|CONVOI)|MISSILE|BAROUD|TU ES |BOMBE|ANTENNE/));
+let URGENT = URGENT$(); bilingue(URGENT$, () => URGENT, (v) => { URGENT = v; });
+const BRUIT$ = () => ((EN ? /interception|LAUNCH DETECTED|BASE ALERT|^§.(§l)?RADAR|LAST MOMENT|Mask:|ARTILLERY FIRE/ : /interception|DÉPART DÉTECTÉ|ALERTE BASE|^§.(§l)?RADAR|DERNIER INSTANT|Masque :|D'ARTILLERIE/));
+let BRUIT = BRUIT$(); bilingue(BRUIT$, () => BRUIT, (v) => { BRUIT = v; });
 function hud(p, text, hold = 0) {
   if (jeu.b && MUET.test(text)) return; if (calme.on && !calme.force && hold) { const q = /** @type {any} */ (state(p)); if (!(q.console || q.fpv || q.vue || q.tourelle || q.pilote) && system.currentTick - (q.agit ?? -99) > 14) return; } // en mission : on ne répond qu'à un geste
   if (jeu.b?.phase === "combat") { const s = /** @type {any} */ (state(p)), now = system.currentTick, n = BRUIT.test(text) ? 0 : URGENT.test(text) ? 2 : 1; if (n < (s.hudN ?? 0) && now < (s.hudF ?? 0)) return; if (!n) { const k = text.replace(/§./g, "").slice(0, 9), v = (s.bruit ??= {}); if (now < (v[k] ?? 0)) return; v[k] = now + 200; } s.hudN = n; s.hudF = now + Math.min(50, hold); }
@@ -324,12 +333,12 @@ function showAmmo(p, id) {
     else reserve = `§7${loose}`;
   }
   const low = m === 0 ? "§c" : m <= g.mag / 4 ? "§6" : "§f";
-  const lock = id === "arsenal:lance_missiles" && s.lock ? (s.lock.ready ? `   §c${I_LOCK} CIBLE VERROUILLÉE` : `   §6${I_LOCK} acquisition…`) : "";
-  const lens = s.optic ? `   §b${s.optic} §f${s.range ? Math.round(s.range) + " m §atir corrigé" : "§7-- m"} §8${s.g?.levels ? (manette(p) ? "L1 R1" : "molette") : "frapper"} : zoom` : id === "arsenal:mortier" ? tube(p) : g.levels && system.currentTick - (s.sortie ?? 0) < 120 ? "   §bAccroupis-toi pour regarder dans la lunette" : "";
+  const lock = id === "arsenal:lance_missiles" && s.lock ? (s.lock.ready ? (EN ? `   §c${I_LOCK} TARGET LOCKED` : `   §c${I_LOCK} CIBLE VERROUILLÉE`) : (EN ? `   §6${I_LOCK} locking on…` : `   §6${I_LOCK} acquisition…`)) : "";
+  const lens = s.optic ? (EN ? `   §b${s.optic} §f${s.range ? Math.round(s.range) + " m §aaim corrected" : "§7-- m"} §8${s.g?.levels ? (manette(p) ? "L1 R1" : "scroll") : "attack"}: zoom` : `   §b${s.optic} §f${s.range ? Math.round(s.range) + " m §atir corrigé" : "§7-- m"} §8${s.g?.levels ? (manette(p) ? "L1 R1" : "molette") : "frapper"} : zoom`) : id === "arsenal:mortier" ? tube(p) : g.levels && system.currentTick - (s.sortie ?? 0) < 120 ? (EN ? "   §bSneak to look through the scope" : "   §bAccroupis-toi pour regarder dans la lunette") : "";
   hud(p, `§f${icon} ${low}§l${m}§r§8 / ${g.mag}   ${reserve}${lock}${lens}`);
 }
 
-const tube = (p) => { const q = /** @type {any} */ (mortar(p)); return q.err ? `   §6${q.err}` : `   §a${Math.round(q.d)} m §8- ${(q.T / 20).toFixed(1)} s${q.mark ? " - désignateur" : ""}`; };
+const tube = (p) => { const q = /** @type {any} */ (mortar(p)); return q.err ? `   §6${q.err}` : (EN ? `   §a${Math.round(q.d)} m §8- ${(q.T / 20).toFixed(1)} s${q.mark ? " - designator" : ""}` : `   §a${Math.round(q.d)} m §8- ${(q.T / 20).toFixed(1)} s${q.mark ? " - désignateur" : ""}`); };
 
 // ===================== MUNITIONS =====================
 const ammoType = (g) => (g.clip ? CLIPS[g.clip].ammo : g.ammo);
@@ -368,7 +377,7 @@ function giveItem(p, id, n) {
 export function makeClip(type, rounds) {
   const spec = CLIPS[type], clip = new ItemStack(type, 1), bars = Math.round((rounds / spec.size) * 10);
   clip.setDynamicProperty("balles", rounds);
-  clip.setLore([`§r§f${rounds} §7/ ${spec.size}  ${rounds ? "§a" : "§8"}${"|".repeat(bars)}§8${"|".repeat(10 - bars)}`, "§r§8Utiliser : remplir tous les chargeurs"]);
+  clip.setLore([`§r§f${rounds} §7/ ${spec.size}  ${rounds ? "§a" : "§8"}${"|".repeat(bars)}§8${"|".repeat(10 - bars)}`, (EN ? "§r§8Use: fill all magazines" : "§r§8Utiliser : remplir tous les chargeurs")]);
   return clip;
 }
 const roundsIn = (it) => Number(it?.getDynamicProperty("balles") ?? 0);
@@ -393,7 +402,7 @@ function fillClips(p) {
     if (got < need) missing = true;
   }
   if (filled) for (let k = 0; k < 4; k++) system.runTimeout(() => quiet(() => p.isValid && sound(p.dimension, "remplir", p.location, 0.7)), k * 4);
-  hud(p, filled ? `§a${I_MAG} ${filled} chargeur${filled > 1 ? "s" : ""} rempli${filled > 1 ? "s" : ""}${missing ? " §7(munitions épuisées)" : ""}` : missing ? "§cAucune munition compatible" : "§aTous les chargeurs sont pleins", 30);
+  hud(p, filled ? (EN ? `§a${I_MAG} ${filled} magazine${filled > 1 ? "s" : ""} filled${missing ? " §7(out of ammo)" : ""}` : `§a${I_MAG} ${filled} chargeur${filled > 1 ? "s" : ""} rempli${filled > 1 ? "s" : ""}${missing ? " §7(munitions épuisées)" : ""}`) : missing ? (EN ? "§cNo compatible ammo" : "§cAucune munition compatible") : (EN ? "§aAll magazines are full" : "§aTous les chargeurs sont pleins"), 30);
 }
 
 function startReload(p, id) {
@@ -407,10 +416,10 @@ function startReload(p, id) {
     const size = CLIPS[g.clip].size, extra = g.mag > size ? Math.min(loose, g.mag - size) : 0;
     if (best?.rounds && best.rounds + extra + (m > 0 ? 1 : 0) > m) mode = "clip";
     else if (loose && m < g.mag) mode = "loose"; // pas de chargeur plein : on remplit directement celui de l'arme
-    else { if (m === 0) { own(p, "clic"); hud(p, `§c${ICON[ammoType(g)]} Plus de munitions`, 25); } return; }
+    else { if (m === 0) { own(p, "clic"); hud(p, (EN ? `§c${ICON[ammoType(g)]} Out of ammo` : `§c${ICON[ammoType(g)]} Plus de munitions`), 25); } return; }
   } else {
     if (m >= g.mag) return;
-    if (!countAmmo(p, g.ammo)) { if (m === 0) { own(p, "clic"); hud(p, `§c${ICON[g.ammo]} Plus de munitions`, 25); } return; }
+    if (!countAmmo(p, g.ammo)) { if (m === 0) { own(p, "clic"); hud(p, (EN ? `§c${ICON[g.ammo]} Out of ammo` : `§c${ICON[g.ammo]} Plus de munitions`), 25); } return; }
   }
   const quick = opt(p, "vite") && g.mods?.m !== 2, plein = RECHARGE[id], R = m > 0 && plein.tac ? plein.tac : plein, T = Math.max(8, Math.round(((g.reload * R.t) / plein.b) * (quick ? 0.7 : 1))), // il reste des balles : pas de culasse à manœuvrer, c'est plus court
      key = (s.rid = (s.rid ?? 0) + 1), fam = { fusil_assaut: "assaut", mitrailleuse: "lourd", minigun: "lourd", pompe_auto: "pompe", dmr: "assaut", antimateriel: "sniper", lance_flammes: "lourd", antidrone: "smg" }[short(id)] ?? short(id);
@@ -537,7 +546,7 @@ function hurt(target, amount, shooter, head, ap = false) {
   if (after >= before) w.late += amount; // refusé : redonné à la fin de la fenêtre
   if (src?.typeId === "minecraft:player") {
     const player = /** @type {import("@minecraft/server").Player} */ (src), s = state(player);
-    if (after <= 0) { own(player, "elimine", 1); hud(player, `§c${I_SKULL} §fÉliminé${head ? " §6tête !" : ""}`, 22); }
+    if (after <= 0) { own(player, "elimine", 1); hud(player, (EN ? `§c${I_SKULL} §fEliminated${head ? " §6headshot!" : ""}` : `§c${I_SKULL} §fÉliminé${head ? " §6tête !" : ""}`), 22); }
     else if (s.hitAt !== now) { s.hitAt = now; own(player, head ? "touche_tete" : "touche", 1, 1 + rnd(0.1)); }
   }
 }
@@ -753,9 +762,9 @@ function applyRecoil(p, s, now) {
 function fireLoop(p, s, now) {
   const id = s.firing, g = G(p, id);
   if (now < s.next) return;
-  if (g.chauffe) { s.chaud = Math.max(0, (s.chaud ?? 0) - Math.max(0, now - (s.chaudT ?? now) - 1) * 0.8) + 1; s.chaudT = now; if (now % 8 === 0) quiet(() => p.addEffect("slowness", 14, { amplifier: 1, showParticles: false })); if (s.chaud > g.chauffe) { release(p, s); s.next = now + 50; s.chaud = g.chauffe * 0.35; s.chaudT = now + 50; sound(p.dimension, "vapeur", p.location, 1.2); hud(p, "§6Canons brûlants : deux secondes et demie de repos", 50); return; } }
+  if (g.chauffe) { s.chaud = Math.max(0, (s.chaud ?? 0) - Math.max(0, now - (s.chaudT ?? now) - 1) * 0.8) + 1; s.chaudT = now; if (now % 8 === 0) quiet(() => p.addEffect("slowness", 14, { amplifier: 1, showParticles: false })); if (s.chaud > g.chauffe) { release(p, s); s.next = now + 50; s.chaud = g.chauffe * 0.35; s.chaudT = now + 50; sound(p.dimension, "vapeur", p.location, 1.2); hud(p, (EN ? "§6Barrels red-hot: two and a half seconds of rest" : "§6Canons brûlants : deux secondes et demie de repos"), 50); return; } }
   for (let k = 0; k < (g.burst ?? 1); k++) {
-    if (magOf(p, id) <= 0) { release(p, s); if (opt(p, "auto") || illimite(p)) system.runTimeout(() => { if (p.isValid && held(p)?.typeId === id) startReload(p, id); }, 3); else { own(p, "clic"); hud(p, "§cVide §8- frapper : recharger", 25); } return; }
+    if (magOf(p, id) <= 0) { release(p, s); if (opt(p, "auto") || illimite(p)) system.runTimeout(() => { if (p.isValid && held(p)?.typeId === id) startReload(p, id); }, 3); else { own(p, "clic"); hud(p, (EN ? "§cEmpty §8- attack: reload" : "§cVide §8- frapper : recharger"), 25); } return; }
     shoot(p, id, k === 0);
   }
   s.next = now + g.every;
@@ -858,7 +867,7 @@ export function explode(dim, pos, kind, owner, boost = 1) {
     const player = src?.typeId === "minecraft:player" && src.id !== e.id ? src : undefined;
     const hit = shielded(e, K.dmg * f * boost, "souffle");
     quiet(() => e.applyDamage(Math.max(1, Math.round(hit)), src ? { cause: EntityDamageCause.entityExplosion, damagingEntity: src } : { cause: EntityDamageCause.entityExplosion }));
-    if (player && (quiet(() => e.getComponent("minecraft:health")?.currentValue) ?? 0) <= 0) { own(player, "elimine"); hud(player, `§c${I_SKULL} §fÉliminé`, 22); }
+    if (player && (quiet(() => e.getComponent("minecraft:health")?.currentValue) ?? 0) <= 0) { own(player, "elimine"); hud(player, (EN ? `§c${I_SKULL} §fEliminated` : `§c${I_SKULL} §fÉliminé`), 22); }
     quiet(() => e.applyKnockback({ x: push.x * 2.4 * f, z: push.z * 2.4 * f }, 0.75 * f));
   }
   for (const c of [...charges]) if (c.dim === dim.id && !c.fired && len(sub(center(c), pos)) < K.radius * 0.6) blowCharge(c, 3); // réaction en chaîne
@@ -912,7 +921,7 @@ function launch(p, kind, dir, view) {
     const eye = p.getHeadLocation(), h = quiet(() => dim.getBlockFromRay(eye, view, { maxDistance: 110, includePassableBlocks: false })), d = h ? len(sub(add(h.block.location, h.faceLocation), eye)) : 0;
     if (d > 8) {
       const to = add(add(eye, mul(view, d + 1.4)), { x: 0, y: 0.9, z: 0 }), gap = sub(to, o.pos), T = Math.max(4, Math.round(Math.hypot(gap.x, gap.z) / 1.75)), reach = (1 - 0.995 ** T) / 0.005; // l'arme relève le tir toute seule
-      o.vel = { x: gap.x / reach, y: gap.y / T + (o.gravity * (T + 1)) / 2, z: gap.z / reach }; o.life = T; hud(p, `§bÉclatement programmé : §f${Math.round(d)} m`, 25); }
+      o.vel = { x: gap.x / reach, y: gap.y / T + (o.gravity * (T + 1)) / 2, z: gap.z / reach }; o.life = T; hud(p, (EN ? `§bAirburst set: §f${Math.round(d)} m` : `§bÉclatement programmé : §f${Math.round(d)} m`), 25); }
   }
   shots.push(o);
   if (kind === "rocket" || kind === "missile") {
@@ -944,7 +953,7 @@ function neuve(dim, type, w, vieille) {
   if (vieille) { live.delete(vieille.id); quiet(() => vieille.remove()); }
   const e = quiet(() => dim.spawnEntity(type, w)); if (e) { live.add(e.id); quiet(() => e.clearVelocity()); } return e;
 }
-const prevenir = (e, pret) => { if (e?.typeId === "minecraft:player") { own(e, pret ? "alerte_critique" : "bip", pret ? 0.7 : 0.5, pret ? 1.3 : 0.8); if (pret) hud(e, "§c§lMISSILE VERROUILLÉ SUR TOI §r§7mets-toi à couvert", 40); } };
+const prevenir = (e, pret) => { if (e?.typeId === "minecraft:player") { own(e, pret ? "alerte_critique" : "bip", pret ? 0.7 : 0.5, pret ? 1.3 : 0.8); if (pret) hud(e, (EN ? "§c§lMISSILE LOCKED ON YOU §r§7take cover" : "§c§lMISSILE VERROUILLÉ SUR TOI §r§7mets-toi à couvert"), 40); } };
 /** Engins dont l'angle est envoyé à part : le jeu n'affiche jamais son angle par défaut, couché, en attendant le vrai */
 const AXES = new Set(["avangard", "balistique", "brahmos", "dague", "dark_eagle", "iskander", "m51", "missile_tw", "noisetier", "ogive", "porteur", "sarmat", "scalp", "zircon", "missile_vol", "roquette_vol", "roquette_sol_vol", "intercepteur_haut", "obus_art", "roquette_art", "avion", "bombardier", "furtif", "reco", "drone", "drone_cam", "fpv", "bombe_vol", "bombe_lourde", "bombe_mop", "obus_vol"].map((n) => "arsenal:" + n)), axes = new Map();
 /** Oriente un engin le long de sa route ; cap : le côté vers lequel il va basculer, tant qu'il monte tout droit */
@@ -1030,7 +1039,7 @@ function throwGrenade(p, item = "arsenal:grenade", kind = "grenade") {
   if (system.currentTick < s.next) return;
   if (kind === "grenade" && p.isSneaking && !s.cuire) { // dégoupillée, gardée en main
     s.next = system.currentTick + 6; s.cuire = system.currentTick; sound(p.dimension, "goupille", p.location, 1); const t0 = s.cuire;
-    const run = system.runInterval(() => { const a = system.currentTick - t0; if (!p.isValid || s.cuire !== t0) return system.clearRun(run); if (held(p)?.typeId !== item || a >= FLIGHT.grenade.life) { system.clearRun(run); s.cuire = 0; consume(p, item); explode(p.dimension, add(p.location, { x: 0, y: 1, z: 0 }), "grenade", p); return; } if (a % 10 === 0) { own(p, "bip", 0.6, 1 + a / 90); hud(p, `§6Dégoupillée §f${((FLIGHT.grenade.life - a) / 20).toFixed(1)} s §8- utilise pour lancer`, 12); } }, 2); return;
+    const run = system.runInterval(() => { const a = system.currentTick - t0; if (!p.isValid || s.cuire !== t0) return system.clearRun(run); if (held(p)?.typeId !== item || a >= FLIGHT.grenade.life) { system.clearRun(run); s.cuire = 0; consume(p, item); explode(p.dimension, add(p.location, { x: 0, y: 1, z: 0 }), "grenade", p); return; } if (a % 10 === 0) { own(p, "bip", 0.6, 1 + a / 90); hud(p, (EN ? `§6Pin pulled §f${((FLIGHT.grenade.life - a) / 20).toFixed(1)} s §8- use to throw` : `§6Dégoupillée §f${((FLIGHT.grenade.life - a) / 20).toFixed(1)} s §8- utilise pour lancer`), 12); } }, 2); return;
   }
   const deja = kind === "grenade" && s.cuire ? system.currentTick - s.cuire : 0; s.cuire = 0;
   s.next = system.currentTick + 18;
@@ -1072,7 +1081,7 @@ function useC4(p) {
     if (c) {
       charges = charges.filter((x) => x !== c); dropPack(c); save();
       if (!illimite(p)) giveItem(p, "arsenal:c4", 1);
-      sound(p.dimension, "tube_mis", p.location, 0.7); hud(p, `§f${I_C4} Charge récupérée`, 25);
+      sound(p.dimension, "tube_mis", p.location, 0.7); hud(p, (EN ? `§f${I_C4} Charge recovered` : `§f${I_C4} Charge récupérée`), 25);
       return;
     }
   }
@@ -1108,7 +1117,7 @@ function stepToss(o) {
   sound(o.dim, "tube_mis", at, 1.1, 1.2);
   system.runTimeout(() => { sound(o.dim, "armer", center(c), 1); fx(o.dim, "voyant", center(c)); }, 5);
   const total = charges.filter((x) => x.o === o.oid && !x.fired).length;
-  quiet(() => o.owner?.isValid && hud(o.owner, `§f${I_C4} §a${total} charge${total > 1 ? "s" : ""} collée${total > 1 ? "s" : ""} §8- accroupi + détonateur : seulement celle que tu vises`, 45));
+  quiet(() => o.owner?.isValid && hud(o.owner, (EN ? `§f${I_C4} §aCharges placed: ${total} §8- sneak + detonator: only the one you aim at` : `§f${I_C4} §a${total} charge${total > 1 ? "s" : ""} collée${total > 1 ? "s" : ""} §8- accroupi + détonateur : seulement celle que tu vises`), 45));
   return false;
 }
 function blowCharge(c, delay) {
@@ -1127,13 +1136,13 @@ function triggerC4(p) {
   gesture(p, 2);
   const mine = charges.filter((c) => c.o === p.id && !c.fired);
   let ready = mine.filter((c) => quiet(() => monde(c.dim).getBlock(center(c))));
-  if (!ready.length) { hud(p, mine.length ? `§7${I_C4} Charges hors de portée` : `§7${I_C4} Aucune charge posée`, 25); return; }
+  if (!ready.length) { hud(p, mine.length ? (EN ? `§7${I_C4} Charges out of range` : `§7${I_C4} Charges hors de portée`) : (EN ? `§7${I_C4} No charge placed` : `§7${I_C4} Aucune charge posée`), 25); return; }
   if (p.isSneaking) { // une seule : la plus proche du viseur
     const eye = p.getHeadLocation(), v = p.getViewDirection(), aimed = ready.filter((c) => c.dim === p.dimension.id).map((c) => ({ c, k: dot(norm(sub(center(c), eye)), v) })).sort((a, b) => b.k - a.k)[0];
-    if (!aimed || aimed.k < 0.9) { hud(p, `§7${I_C4} Vise la charge à faire sauter`, 30); return; }
+    if (!aimed || aimed.k < 0.9) { hud(p, (EN ? `§7${I_C4} Aim at the charge to blow up` : `§7${I_C4} Vise la charge à faire sauter`), 30); return; }
     ready = [aimed.c];
   }
-  hud(p, `§c${I_C4} Mise à feu : ${ready.length}`, 30);
+  hud(p, (EN ? `§c${I_C4} Detonating: ${ready.length}` : `§c${I_C4} Mise à feu : ${ready.length}`), 30);
   ready.forEach((c, i) => { sound(monde(c.dim), "bip", center(c), 2, 1.4); blowCharge(c, 7 + i * 3); });
 }
 function tendCharges(now) {
@@ -1230,7 +1239,7 @@ function posture(p, s, id, now) {
   if (id !== "arsenal:jumelles") s.bino = false;
   const lens = zoom && g.levels ? g.levels : s.bino ? [2.5, 5, 10] : undefined;
   if (lens || s.optic) optics(p, s, lens, now);
-  if (s.bino && now % 4 === 0) hud(p, `§f${s.optic} §8| §f${s.range ? Math.round(s.range) + " m" : "-- m"}${s.seen ? " §8| §6" + s.seen.replace(/^.*:/, "").replace(/_/g, " ") : ""}   §8frapper : marquer la cible - accroupi : zoom`);
+  if (s.bino && now % 4 === 0) hud(p, (EN ? `§f${s.optic} §8| §f${s.range ? Math.round(s.range) + " m" : "-- m"}${s.seen ? " §8| §6" + s.seen.replace(/^.*:/, "").replace(/_/g, " ") : ""}   §8attack: mark the target - sneak: zoom` : `§f${s.optic} §8| §f${s.range ? Math.round(s.range) + " m" : "-- m"}${s.seen ? " §8| §6" + s.seen.replace(/^.*:/, "").replace(/_/g, " ") : ""}   §8frapper : marquer la cible - accroupi : zoom`));
   if (s.bino && p.isSneaking && !s.sneak) nextZoom(p, s);
   s.sneak = p.isSneaking;
   if (now % 5 === 0) outfit(p, s, now);
@@ -1288,10 +1297,10 @@ const PIECE = "arsenal:piece";
 const bar = (v, max) => { const n = Math.max(0, Math.min(12, Math.round((v / max) * 12))); return `§a${"|".repeat(n)}§8${"|".repeat(12 - n)}`; };
 function sheet(id, g) {
   const lines = [];
-  if (g.dmg) lines.push(`§7Dégâts    ${bar(g.dmg * (g.pellets ?? 1), 45)} §f${(g.dmg * (g.pellets ?? 1)).toFixed(1)}`);
-  if (g.every > 0 && !g.projectile) lines.push(`§7Cadence   ${bar((20 / g.every) * (g.burst ?? 1), 40)} §f${Math.round((1200 / g.every) * (g.burst ?? 1))}/min`);
-  if (g.range) lines.push(`§7Portée    ${bar(g.range, 300)} §f${Math.round(g.range)} m`);
-  lines.push(`§7Stabilité ${bar(6 - Math.min(6, g.rec), 6)}`, `§7Capacité  ${bar(Math.sqrt(g.mag), 21)} §f${g.mag}`, `§7Recharge  ${bar(150 - g.reload, 130)} §f${(g.reload / 20).toFixed(1)} s`);
+  if (g.dmg) lines.push((EN ? `§7Damage    ${bar(g.dmg * (g.pellets ?? 1), 45)} §f${(g.dmg * (g.pellets ?? 1)).toFixed(1)}` : `§7Dégâts    ${bar(g.dmg * (g.pellets ?? 1), 45)} §f${(g.dmg * (g.pellets ?? 1)).toFixed(1)}`));
+  if (g.every > 0 && !g.projectile) lines.push((EN ? `§7Fire rate ${bar((20 / g.every) * (g.burst ?? 1), 40)} §f${Math.round((1200 / g.every) * (g.burst ?? 1))}/min` : `§7Cadence   ${bar((20 / g.every) * (g.burst ?? 1), 40)} §f${Math.round((1200 / g.every) * (g.burst ?? 1))}/min`));
+  if (g.range) lines.push((EN ? `§7Range     ${bar(g.range, 300)} §f${Math.round(g.range)} m` : `§7Portée    ${bar(g.range, 300)} §f${Math.round(g.range)} m`));
+  lines.push((EN ? `§7Stability ${bar(6 - Math.min(6, g.rec), 6)}` : `§7Stabilité ${bar(6 - Math.min(6, g.rec), 6)}`), (EN ? `§7Capacity  ${bar(Math.sqrt(g.mag), 21)} §f${g.mag}` : `§7Capacité  ${bar(Math.sqrt(g.mag), 21)} §f${g.mag}`), (EN ? `§7Reload    ${bar(150 - g.reload, 130)} §f${(g.reload / 20).toFixed(1)} s` : `§7Recharge  ${bar(150 - g.reload, 130)} §f${(g.reload / 20).toFixed(1)} s`));
   return lines.join("\n");
 }
 const canPay = (p, cost) => creative(p) || cost.every(([id, n]) => countAmmo(p, id) >= n);
@@ -1306,52 +1315,59 @@ world.afterEvents.playerInteractWithBlock.subscribe(({ player }) => quiet(() => 
 
 async function bench(p, at, front) {
   const item = held(p), id = item?.typeId ?? "", gun = GUNS[id] ? id : "";
-  const form = new ActionFormData().title("Établi d'armurier"), acts = [];
+  const form = new ActionFormData().title((EN ? "Gunsmith's Bench" : "Établi d'armurier")), acts = [];
   if (gun) {
     const m = parseMods(item.getDynamicProperty("mods")), R = RARITY[m.r];
-    form.body(`${R.c}§l${NAMES[id]}§r ${R.c}${R.n}\n\n${sheet(id, tune(id, m))}\n\n§7Pièces d'arme : §f${creative(p) ? "illimitées" : countAmmo(p, PIECE)}`);
+    form.body((EN ? `${R.c}§l${NAMES[id]}§r ${R.c}${R.n}
+
+${sheet(id, tune(id, m))}
+
+§7Weapon parts: §f${creative(p) ? "unlimited" : countAmmo(p, PIECE)}` : `${R.c}§l${NAMES[id]}§r ${R.c}${R.n}\n\n${sheet(id, tune(id, m))}\n\n§7Pièces d'arme : §f${creative(p) ? "illimitées" : countAmmo(p, PIECE)}`));
     for (const k of ["b", "o", "c", "a", "m"]) {
       if (!SLOTS[id][k]?.length) continue;
       const cur = MODULES[k].list[m[k]];
-      form.button(`${MODULES[k].label}\n§8${cur ? cur.n : "emplacement libre"}`, `${ICONS}mod_${MODULES[k].icon}_${m[k] || SLOTS[id][k][0]}`);
+      form.button((EN ? `${MODULES[k].label}\n§8${cur ? cur.n : "empty slot"}` : `${MODULES[k].label}\n§8${cur ? cur.n : "emplacement libre"}`), `${ICONS}mod_${MODULES[k].icon}_${m[k] || SLOTS[id][k][0]}`);
       acts.push(() => pickModule(p, at, front, id, k));
     }
-    if (m.r < 4) { const N = RARITY[m.r + 1]; form.button(`Améliorer : ${N.n}\n§8dégâts x${N.k}`, `${ICONS}rarete_${m.r + 1}`); acts.push(() => upgrade(p, at, front, id)); }
-  } else form.body("§7Prends une arme en main pour la modifier, ou fabrique ton équipement.");
-  for (const [k, c] of Object.entries(CRAFTS)) { form.button(`Fabriquer : ${c.label}`, ICONS + c.icon); acts.push(() => craftList(p, at, front, k)); }
+    if (m.r < 4) { const N = RARITY[m.r + 1]; form.button((EN ? `Upgrade: ${N.n}
+§8damage x${N.k}` : `Améliorer : ${N.n}\n§8dégâts x${N.k}`), `${ICONS}rarete_${m.r + 1}`); acts.push(() => upgrade(p, at, front, id)); }
+  } else form.body((EN ? "§7Hold a weapon to modify it, or craft your gear." : "§7Prends une arme en main pour la modifier, ou fabrique ton équipement."));
+  for (const [k, c] of Object.entries(CRAFTS)) { form.button((EN ? `Craft: ${c.label}` : `Fabriquer : ${c.label}`), ICONS + c.icon); acts.push(() => craftList(p, at, front, k)); }
   const pick = await ask(p, form);
   if (pick !== undefined) await acts[pick]?.();
 }
 /** Changement de munition n'importe où : /arsenal:munition */
 async function ammoMenu(p) {
   const id = held(p)?.typeId ?? "";
-  if (!GUNS[id]) { hud(p, "§cPrends d'abord une arme en main", 40); return; }
-  const m = parseMods(held(p).getDynamicProperty("mods")), L = /** @type {any[]} */ (MODULES.b.list), choices = [0, ...SLOTS[id].b], form = new ActionFormData().title("Munition").body(`§7${NAMES[id]}`);
-  for (const i of choices) form.button(i ? `${L[i].n}${m.b === i ? " §2(chargée)" : ""}\n§8${L[i].d}` : `Standard${m.b ? "" : " §2(chargée)"}\n§8Aucun effet spécial`, i ? `${ICONS}mod_mun_${i}` : `${ICONS}balle_556`);
+  if (!GUNS[id]) { hud(p, (EN ? "§cHold a weapon first" : "§cPrends d'abord une arme en main"), 40); return; }
+  const m = parseMods(held(p).getDynamicProperty("mods")), L = /** @type {any[]} */ (MODULES.b.list), choices = [0, ...SLOTS[id].b], form = new ActionFormData().title((EN ? "Ammo" : "Munition")).body(`§7${NAMES[id]}`);
+  for (const i of choices) form.button(i ? (EN ? `${L[i].n}${m.b === i ? " §2(loaded)" : ""}\n§8${L[i].d}` : `${L[i].n}${m.b === i ? " §2(chargée)" : ""}\n§8${L[i].d}`) : (EN ? `Standard${m.b ? "" : " §2(loaded)"}
+§8No special effect` : `Standard${m.b ? "" : " §2(chargée)"}\n§8Aucun effet spécial`), i ? `${ICONS}mod_mun_${i}` : `${ICONS}balle_556`);
   const k = await ask(p, form);
   if (k === undefined || choices[k] === m.b) return;
   const cost = choices[k] ? [[PIECE, L[choices[k]].p]] : [];
-  if (!canPay(p, cost)) { own(p, "etabli_erreur"); hud(p, `§cIl faut ${L[choices[k]].p} pièces d'arme`, 50); return; }
+  if (!canPay(p, cost)) { own(p, "etabli_erreur"); hud(p, (EN ? `§cYou need ${L[choices[k]].p} weapon parts` : `§cIl faut ${L[choices[k]].p} pièces d'arme`), 50); return; }
   const item = held(p);
   if (item?.typeId !== id) return;
   pay(p, cost);
   container(p).setItem(p.selectedSlotIndex, dress(item, { ...m, b: choices[k] }));
-  sound(p.dimension, "armer", p.location, 1); hud(p, `§aMunition : §f${choices[k] ? L[choices[k]].n : "Standard"}`, 40);
+  sound(p.dimension, "armer", p.location, 1); hud(p, (EN ? `§aAmmo: §f${choices[k] ? L[choices[k]].n : "Standard"}` : `§aMunition : §f${choices[k] ? L[choices[k]].n : "Standard"}`), 40);
 }
 async function pickModule(p, at, front, id, k) {
   const item = held(p);
   if (item?.typeId !== id) return;
   const m = parseMods(item.getDynamicProperty("mods")), M = MODULES[k], choices = SLOTS[id][k];
-  const form = new ActionFormData().title(M.label).body(`§7${NAMES[id]}\n§8Le module remplacé rend la moitié de ses pièces.`);
-  for (const i of choices) { const x = M.list[i], on = m[k] === i; form.button(`${x.n}${on ? " §2(monté)" : ""}\n§8${on ? x.d : x.d + " - "}${on ? "" : price(p, [[PIECE, x.p]])}`, `${ICONS}mod_${M.icon}_${i}`); }
-  if (m[k]) form.button("Retirer le module", "textures/ui/cancel");
-  form.button("Retour", "textures/ui/arrow_left");
+  const form = new ActionFormData().title(M.label).body((EN ? `§7${NAMES[id]}
+§8The replaced module gives back half of its parts.` : `§7${NAMES[id]}\n§8Le module remplacé rend la moitié de ses pièces.`));
+  for (const i of choices) { const x = M.list[i], on = m[k] === i; form.button((EN ? `${x.n}${on ? " §2(fitted)" : ""}\n§8${on ? x.d : x.d + " - "}${on ? "" : price(p, [[PIECE, x.p]])}` : `${x.n}${on ? " §2(monté)" : ""}\n§8${on ? x.d : x.d + " - "}${on ? "" : price(p, [[PIECE, x.p]])}`), `${ICONS}mod_${M.icon}_${i}`); }
+  if (m[k]) form.button((EN ? "Remove the module" : "Retirer le module"), "textures/ui/cancel");
+  form.button((EN ? "Back" : "Retour"), "textures/ui/arrow_left");
   const pick = await ask(p, form);
   if (pick === undefined) return;
   const next = pick < choices.length ? choices[pick] : m[k] && pick === choices.length ? 0 : -1;
   if (next < 0 || next === m[k]) return bench(p, at, front);
   const cost = next ? [[PIECE, M.list[next].p]] : [];
-  if (!canPay(p, cost)) { own(p, "etabli_erreur"); hud(p, "§cPas assez de pièces d'arme", 40); return bench(p, at, front); }
+  if (!canPay(p, cost)) { own(p, "etabli_erreur"); hud(p, (EN ? "§cNot enough weapon parts" : "§cPas assez de pièces d'arme"), 40); return bench(p, at, front); }
   if (held(p)?.typeId !== id) return;
   pay(p, cost);
   if (m[k] && !creative(p)) giveItem(p, PIECE, Math.floor(M.list[m[k]].p / 2));
@@ -1361,23 +1377,31 @@ async function upgrade(p, at, front, id) {
   const item = held(p), m = parseMods(item?.getDynamicProperty("mods")), N = RARITY[m.r + 1];
   if (item?.typeId !== id || !N) return;
   const cost = [[PIECE, N.p], N.x];
-  const form = new ActionFormData().title("Améliorer l'arme").body(`${RARITY[m.r].c}${RARITY[m.r].n} §7devient ${N.c}§l${N.n}§r\n\n§7Avant\n${sheet(id, tune(id, m))}\n\n§7Après\n${sheet(id, tune(id, { ...m, r: m.r + 1 }))}\n\n§7Coût : ${price(p, cost)}`)
-    .button("Améliorer", `${ICONS}rarete_${m.r + 1}`).button("Retour", "textures/ui/arrow_left");
+  const form = new ActionFormData().title((EN ? "Upgrade the weapon" : "Améliorer l'arme")).body((EN ? `${RARITY[m.r].c}${RARITY[m.r].n} §7becomes ${N.c}§l${N.n}§r
+
+§7Before
+${sheet(id, tune(id, m))}
+
+§7After
+${sheet(id, tune(id, { ...m, r: m.r + 1 }))}
+
+§7Cost: ${price(p, cost)}` : `${RARITY[m.r].c}${RARITY[m.r].n} §7devient ${N.c}§l${N.n}§r\n\n§7Avant\n${sheet(id, tune(id, m))}\n\n§7Après\n${sheet(id, tune(id, { ...m, r: m.r + 1 }))}\n\n§7Coût : ${price(p, cost)}`))
+    .button((EN ? "Upgrade" : "Améliorer"), `${ICONS}rarete_${m.r + 1}`).button((EN ? "Back" : "Retour"), "textures/ui/arrow_left");
   if ((await ask(p, form)) !== 0) return bench(p, at, front);
-  if (!canPay(p, cost)) { own(p, "etabli_erreur"); hud(p, "§cIl manque des matériaux", 40); return bench(p, at, front); }
+  if (!canPay(p, cost)) { own(p, "etabli_erreur"); hud(p, (EN ? "§cMaterials are missing" : "§cIl manque des matériaux"), 40); return bench(p, at, front); }
   if (held(p)?.typeId !== id) return;
   pay(p, cost);
   await assemble(p, at, front, id, m, { ...m, r: m.r + 1 }, true);
 }
 async function craftList(p, at, front, key) {
-  const C = CRAFTS[key], form = new ActionFormData().title(C.label).body(`§7Pièces d'arme : §f${creative(p) ? "illimitées" : countAmmo(p, PIECE)}`);
+  const C = CRAFTS[key], form = new ActionFormData().title(C.label).body((EN ? `§7Weapon parts: §f${creative(p) ? "unlimited" : countAmmo(p, PIECE)}` : `§7Pièces d'arme : §f${creative(p) ? "illimitées" : countAmmo(p, PIECE)}`));
   for (const x of C.list) form.button(`${NAMES[x.id]}${x.n > 1 ? ` x${x.n}` : ""}\n${price(p, x.cost)}`, ICONS + short(x.id));
-  form.button("Retour", "textures/ui/arrow_left");
+  form.button((EN ? "Back" : "Retour"), "textures/ui/arrow_left");
   const pick = await ask(p, form);
   if (pick === undefined) return;
   const x = C.list[pick];
   if (!x) return bench(p, at, front);
-  if (!canPay(p, x.cost)) { own(p, "etabli_erreur"); hud(p, "§cIl manque des matériaux", 40); }
+  if (!canPay(p, x.cost)) { own(p, "etabli_erreur"); hud(p, (EN ? "§cMaterials are missing" : "§cIl manque des matériaux"), 40); }
   else {
     pay(p, x.cost);
     if (creative(p)) giveKit(p, [[x.id, Math.min(64, quiet(() => new ItemStack(x.id, 1).maxAmount) ?? 1)]]);
@@ -1497,7 +1521,7 @@ system.runInterval(() => {
 }, 1);
 
 system.beforeEvents.startup.subscribe(({ customCommandRegistry: reg, blockComponentRegistry: blocks }) => {
-  reg.registerCommand({ name: "arsenal:munition", description: "Change la munition de l'arme en main", permissionLevel: CommandPermissionLevel.Any, cheatsRequired: false }, (origin) => {
+  reg.registerCommand({ name: "arsenal:munition", description: "Change the ammo of the weapon in hand / Change la munition de l'arme en main", permissionLevel: CommandPermissionLevel.Any, cheatsRequired: false }, (origin) => {
     const p = /** @type {any} */ (origin.sourceEntity);
     if (p?.typeId !== "minecraft:player") return { status: CustomCommandStatus.Failure };
     system.run(() => { ammoMenu(p).catch(() => { state(p).menu = 0; }); });
@@ -1512,27 +1536,27 @@ system.beforeEvents.startup.subscribe(({ customCommandRegistry: reg, blockCompon
       bench(player, at, DIRS[dir] ?? DIRS.north).catch(() => { state(player).menu = 0; });
     },
   });
-  reg.registerCommand({ name: "arsenal:recul", description: "Force du recul en % (0 = aucun, 100 = normal, 200 = violent)", permissionLevel: CommandPermissionLevel.GameDirectors,
+  reg.registerCommand({ name: "arsenal:recul", description: "Recoil strength in % (0 = none, 100 = normal, 200 = violent) / Force du recul en % (0 = aucun, 100 = normal, 200 = violent)", permissionLevel: CommandPermissionLevel.GameDirectors,
     mandatoryParameters: [{ name: "pourcentage", type: CustomCommandParamType.Integer }] }, (_o, v) => {
     system.run(() => { const n = Math.max(0, Math.min(300, Number(v))); recoilSetting = n / 100; setWorld("recul", n); });
-    return { status: CustomCommandStatus.Success, message: `Recul : ${v} %` };
+    return { status: CustomCommandStatus.Success, message: (EN ? `Recoil: ${v}%` : `Recul : ${v} %`) };
   });
-  reg.registerCommand({ name: "arsenal:kit", description: "Donne toutes les armes et leurs munitions", permissionLevel: CommandPermissionLevel.GameDirectors }, (origin) => {
+  reg.registerCommand({ name: "arsenal:kit", description: "Gives every weapon and its ammo / Donne toutes les armes et leurs munitions", permissionLevel: CommandPermissionLevel.GameDirectors }, (origin) => {
     const p = origin.sourceEntity;
     if (p?.typeId !== "minecraft:player") return { status: CustomCommandStatus.Failure };
     system.run(() => giveKit(/** @type {import("@minecraft/server").Player} */ (p)));
     return { status: CustomCommandStatus.Success };
   });
-  reg.registerCommand({ name: "arsenal:kit_equipement", description: "Donne grenades, C4, protections, jumelles et établi", permissionLevel: CommandPermissionLevel.GameDirectors }, (origin) => {
+  reg.registerCommand({ name: "arsenal:kit_equipement", description: "Gives grenades, C4, protection, binoculars and bench / Donne grenades, C4, protections, jumelles et établi", permissionLevel: CommandPermissionLevel.GameDirectors }, (origin) => {
     const p = origin.sourceEntity;
     if (p?.typeId !== "minecraft:player") return { status: CustomCommandStatus.Failure };
     system.run(() => giveKit(/** @type {import("@minecraft/server").Player} */ (p), KIT_GEAR));
     return { status: CustomCommandStatus.Success };
   });
-  reg.registerCommand({ name: "arsenal:destruction", description: "Active ou coupe la casse des blocs", permissionLevel: CommandPermissionLevel.GameDirectors,
+  reg.registerCommand({ name: "arsenal:destruction", description: "Turns block breaking on or off / Active ou coupe la casse des blocs", permissionLevel: CommandPermissionLevel.GameDirectors,
     mandatoryParameters: [{ name: "active", type: CustomCommandParamType.Boolean }] }, (_o, active) => {
     system.run(() => setWorld("destruction", active));
-    return { status: CustomCommandStatus.Success, message: "Destruction : " + (active ? "activée" : "coupée") };
+    return { status: CustomCommandStatus.Success, message: (EN ? "Destruction: " : "Destruction : ") + (active ? (EN ? "on" : "activée") : (EN ? "off" : "coupée")) };
   });
 });
 

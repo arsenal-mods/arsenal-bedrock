@@ -1,3 +1,4 @@
+import { EN, bilingue } from "./langue.js";
 import { delai, feu, prete } from "./artillerie.js";
 import { fiche } from "./pieces.js";
 import { accueil } from "./menus.js";
@@ -24,7 +25,8 @@ import { cameraMenu } from "./cameras.js";
 import { journalMenu } from "./journal.js";
 
 // ===================== CENTRE DE COMMANDE =====================
-export const POST = [{ n: "Paix", d: "personne ne tire", c: "§b" }, { n: "Veille", d: "défense automatique contre ce qui vole et les monstres", c: "§a" }, { n: "Combat", d: "Gatling aussi sur les joueurs non alliés, deux intercepteurs par cible", c: "§6" }];
+const POST$ = () => ([{ n: (EN ? "Peace" : "Paix"), d: (EN ? "nobody fires" : "personne ne tire"), c: "§b" }, { n: (EN ? "Standby" : "Veille"), d: (EN ? "automatic defense against flying threats and monsters" : "défense automatique contre ce qui vole et les monstres"), c: "§a" }, { n: "Combat", d: (EN ? "Gatlings also fire at non-allied players, two interceptors per target" : "Gatling aussi sur les joueurs non alliés, deux intercepteurs par cible"), c: "§6" }]);
+export let POST = POST$(); bilingue(POST$, () => POST, (v) => { POST = v; });
 const members = (hub) => membersOf(hub);
 /** Ce qui peut frapper ce point tout de suite */
 function strikers(hub, t) {
@@ -46,14 +48,22 @@ export async function strike(p, hub, back) {
   const t = await pickTarget(p, hub);
   if (!t) return back?.();
   const { lms, lrms, arts } = strikers(hub, t), nuke = lms.some(hot);
-  if (!lms.length && !lrms.length && !arts.length) { own(p, "etabli_erreur"); hud(p, "§cAucune batterie câblée ne peut atteindre ce point", 60); return back?.(); }
-  const f = new ActionFormData().title("Attaque coordonnée").body(`§7Cible : §f${t.cx} ${t.cy ?? "sol"} ${t.cz} §8(${Math.round(flat({ x: t.cx, z: t.cz }, hub))} blocs)\n§7Rampes à portée : §f${lms.length}\n§7Lance-roquettes à portée : §f${lrms.length}\n§7Artillerie à portée : §f${arts.length}\n\n§7Les départs sont décalés pour que tout arrive en même temps.${nuke ? "\n\n§4§lAttention : ogive nucléaire dans la salve" : ""}`), acts = [];
-  const put = (n, i, x) => { f.button(n, icon("arsenal:" + i)); acts.push(x); }, go = (a, b, c = []) => { const s = volleyTogether(p, hub, t, a, b, c); sound(monde(hub.d), "klaxon", top(hub, 3), 4); hud(p, `§cAttaque coordonnée : impact dans environ §f${s} s`, 90); };
-  if ([lms, lrms, arts].filter((l) => l.length).length > 1) put("§4Tout envoyer", "m_fragment", () => go(lms, lrms, arts));
-  if (lms.length) put(`§4Missiles seulement\n§8${lms.length} rampes`, "m_explosif", () => go(lms, []));
-  if (lrms.length) put(`§4Roquettes seulement\n§8${lrms.length} lance-roquettes`, "roquette_sol", () => go([], lrms));
-  if (arts.length) put(`§4Artillerie seulement\n§8${arts.length} pièce${arts.length > 1 ? "s" : ""}`, "obus_artillerie", () => go([], [], arts));
-  put("Annuler", "centre", () => back?.());
+  if (!lms.length && !lrms.length && !arts.length) { own(p, "etabli_erreur"); hud(p, (EN ? "§cNo wired battery can reach this point" : "§cAucune batterie câblée ne peut atteindre ce point"), 60); return back?.(); }
+  const f = new ActionFormData().title((EN ? "Coordinated attack" : "Attaque coordonnée")).body((EN ? `§7Target: §f${t.cx} ${t.cy ?? "ground"} ${t.cz} §8(${Math.round(flat({ x: t.cx, z: t.cz }, hub))} blocks)
+§7Launchers in range: §f${lms.length}
+§7Rocket launchers in range: §f${lrms.length}
+§7Artillery in range: §f${arts.length}
+
+§7Departures are staggered so that everything arrives together.${nuke ? "\n\n§4§lWarning: nuclear warhead in the salvo" : ""}` : `§7Cible : §f${t.cx} ${t.cy ?? "sol"} ${t.cz} §8(${Math.round(flat({ x: t.cx, z: t.cz }, hub))} blocs)\n§7Rampes à portée : §f${lms.length}\n§7Lance-roquettes à portée : §f${lrms.length}\n§7Artillerie à portée : §f${arts.length}\n\n§7Les départs sont décalés pour que tout arrive en même temps.${nuke ? "\n\n§4§lAttention : ogive nucléaire dans la salve" : ""}`)), acts = [];
+  const put = (n, i, x) => { f.button(n, icon("arsenal:" + i)); acts.push(x); }, go = (a, b, c = []) => { const s = volleyTogether(p, hub, t, a, b, c); sound(monde(hub.d), "klaxon", top(hub, 3), 4); hud(p, (EN ? `§cCoordinated attack: impact in about §f${s} s` : `§cAttaque coordonnée : impact dans environ §f${s} s`), 90); };
+  if ([lms, lrms, arts].filter((l) => l.length).length > 1) put((EN ? "§4Send everything" : "§4Tout envoyer"), "m_fragment", () => go(lms, lrms, arts));
+  if (lms.length) put((EN ? `§4Missiles only
+§8${lms.length} launchers` : `§4Missiles seulement\n§8${lms.length} rampes`), "m_explosif", () => go(lms, []));
+  if (lrms.length) put((EN ? `§4Rockets only
+§8${lrms.length} rocket launchers` : `§4Roquettes seulement\n§8${lrms.length} lance-roquettes`), "roquette_sol", () => go([], lrms));
+  if (arts.length) put((EN ? `§4Artillery only
+§8${arts.length} piece${arts.length > 1 ? "s" : ""}` : `§4Artillerie seulement\n§8${arts.length} pièce${arts.length > 1 ? "s" : ""}`), "obus_artillerie", () => go([], [], arts));
+  put((EN ? "Cancel" : "Annuler"), "centre", () => back?.());
   const i = await ask(p, f);
   if (i !== undefined) return acts[i]();
 }
@@ -79,15 +89,18 @@ function supply(hub) {
   return n;
 }
 /** État d'une batterie en deux mots */
-const word = (b) => (jammed(b) ? "§bhors service" : loading(b) ? "§6recharge" : b.k === "lm" ? (b.busy ? "§ctir" : b.m ? "§aprête" : "§cvide") : !b.n ? "§cvide" : b.k === "dca" && guiding(b) ? "§cguide " + guiding(b) + " tir" + (guiding(b) > 1 ? "s" : "") : b.busy ? "§ctir" : b.hold ? "§8en attente d'ordre" : lockName(b) ? "§6vise " + lockName(b).toLowerCase() : "§aprête");
+const word = (b) => (jammed(b) ? (EN ? "§boffline" : "§bhors service") : loading(b) ? (EN ? "§6reloading" : "§6recharge") : b.k === "lm" ? (b.busy ? (EN ? "§cfiring" : "§ctir") : b.m ? (EN ? "§aready" : "§aprête") : (EN ? "§cempty" : "§cvide")) : !b.n ? (EN ? "§cempty" : "§cvide") : b.k === "dca" && guiding(b) ? (EN ? "§cguiding " : "§cguide ") + guiding(b) + (EN ? " shot" : " tir") + (guiding(b) > 1 ? "s" : "") : b.busy ? (EN ? "§cfiring" : "§ctir") : b.hold ? (EN ? "§8waiting for orders" : "§8en attente d'ordre") : lockName(b) ? (EN ? "§6aiming at " : "§6vise ") + lockName(b).toLowerCase() : (EN ? "§aready" : "§aprête"));
 const count = (l, k) => l.filter((b) => b.k === k);
 export async function netMenu(p, hub, back = () => accueil(p, hub)) {
   const l = membersOf(hub, true).filter((b) => b.k !== "cc"), N = netOf(hub), again = () => netMenu(p, hub, back), free = bases.filter((b) => b !== hub && b.d === hub.d && friend(hub.o, b.o) && flat(b, hub) <= 64 && !(netOf(b) && netOf(b) === N));
-  const form = new ActionFormData().title("Batteries et réseau").body(`§afibre§7 : par câble, impossible à brouiller, tir plus précis.\n§6radio§7 : automatique à moins de ${RADIO} blocs, coupée par un brouilleur ou une IEM.\n§ccoupée§7 : la batterie se défend seule.`), acts = [], put = (t, i, f) => { form.button(t, icon("arsenal:" + i)); acts.push(f); };
-  if (free.length) { const n = free.reduce((s, b) => s + cost(hub, b), 0); put(`§2Passer en fibre\n§8${free.length} batterie${free.length > 1 ? "s" : ""} à moins de 64 blocs${creative(p) ? "" : `, ${n} bobines`}`, "cable", () => { const [k, lack] = autoWire(p, hub); if (hub.po !== undefined) posture(hub, hub.po); own(p, k ? "menu_ok" : "etabli_erreur"); hud(p, `§a${k} reliée${k > 1 ? "s" : ""}${lack ? ` §6- il manque ${lack} bobines` : ""}`, 60); return again(); }); }
-  put("Recharger tout le réseau\n§8avec les coffres à 3 blocs du centre", "intercepteur", () => { const n = supply(hub); own(p, n ? "menu_ok" : "etabli_erreur"); hud(p, n ? `§a${n} batterie${n > 1 ? "s" : ""} rechargée${n > 1 ? "s" : ""}` : "§6Rien à charger, ou coffres vides", 50); return again(); });
-  for (const b of l) put(`${b.name || (b.k === "art" ? fiche(b)?.n : KIND[b.k])} §8${b.x} ${b.z} (${LIEN[linkOf(b).t]}§8)\n${b.k === "radar" ? (jammed(b) ? "§bhors service" : "§aen service") : `${word(b)} §8${b.k === "lm" ? (b.m ? MISSILES[b.m].n : "") : `${b.n}/${FULL[b.k]}`}`}`, b.k === "lm" ? "lanceur" : b.k === "art" ? b.g : b.k, () => (retours.set(p.id, { b, f: again }), b.k === "radar" ? command(p) : menuOf[b.k] ? menuOf[b.k](p, b) : b.k === "dca" ? dcaMenu(p, b) : launcherMenu(p, b)));
-  extras(p, hub, (t, i, f) => { form.button(t, icon(i)); acts.push(f); }, again); form.button("Retour", "textures/ui/arrow_left"); acts.push(back);
+  const form = new ActionFormData().title((EN ? "Batteries and network" : "Batteries et réseau")).body((EN ? `§afiber§7: by cable, impossible to jam, more accurate fire.
+§6radio§7: automatic within ${RADIO} blocks, cut by a jammer or an EMP.
+§ccut§7: the battery defends itself.` : `§afibre§7 : par câble, impossible à brouiller, tir plus précis.\n§6radio§7 : automatique à moins de ${RADIO} blocs, coupée par un brouilleur ou une IEM.\n§ccoupée§7 : la batterie se défend seule.`)), acts = [], put = (t, i, f) => { form.button(t, icon("arsenal:" + i)); acts.push(f); };
+  if (free.length) { const n = free.reduce((s, b) => s + cost(hub, b), 0); put((EN ? `§2Switch to fiber
+§8${free.length} within 64 blocks${creative(p) ? "" : `, ${n} reels`}` : `§2Passer en fibre\n§8${free.length} batterie${free.length > 1 ? "s" : ""} à moins de 64 blocs${creative(p) ? "" : `, ${n} bobines`}`), "cable", () => { const [k, lack] = autoWire(p, hub); if (hub.po !== undefined) posture(hub, hub.po); own(p, k ? "menu_ok" : "etabli_erreur"); hud(p, (EN ? `§a${k} linked${lack ? ` §6- ${lack} reels missing` : ""}` : `§a${k} reliée${k > 1 ? "s" : ""}${lack ? ` §6- il manque ${lack} bobines` : ""}`), 60); return again(); }); }
+  put((EN ? "Reload the whole network\n§8from chests within 3 blocks of the center" : "Recharger tout le réseau\n§8avec les coffres à 3 blocs du centre"), "intercepteur", () => { const n = supply(hub); own(p, n ? "menu_ok" : "etabli_erreur"); hud(p, n ? (EN ? `§aBatteries reloaded: ${n}` : `§a${n} batterie${n > 1 ? "s" : ""} rechargée${n > 1 ? "s" : ""}`) : (EN ? "§6Nothing to load, or empty chests" : "§6Rien à charger, ou coffres vides"), 50); return again(); });
+  for (const b of l) put((EN ? `${b.name || (b.k === "art" ? fiche(b)?.n : KIND[b.k])} §8${b.x} ${b.z} (${LIEN[linkOf(b).t]}§8)\n${b.k === "radar" ? (jammed(b) ? "§boffline" : "§aonline") : `${word(b)} §8${b.k === "lm" ? (b.m ? MISSILES[b.m].n : "") : `${b.n}/${FULL[b.k]}`}`}` : `${b.name || (b.k === "art" ? fiche(b)?.n : KIND[b.k])} §8${b.x} ${b.z} (${LIEN[linkOf(b).t]}§8)\n${b.k === "radar" ? (jammed(b) ? "§bhors service" : "§aen service") : `${word(b)} §8${b.k === "lm" ? (b.m ? MISSILES[b.m].n : "") : `${b.n}/${FULL[b.k]}`}`}`), b.k === "lm" ? "lanceur" : b.k === "art" ? b.g : b.k, () => (retours.set(p.id, { b, f: again }), b.k === "radar" ? command(p) : menuOf[b.k] ? menuOf[b.k](p, b) : b.k === "dca" ? dcaMenu(p, b) : launcherMenu(p, b)));
+  extras(p, hub, (t, i, f) => { form.button(t, icon(i)); acts.push(f); }, again); form.button((EN ? "Back" : "Retour"), "textures/ui/arrow_left"); acts.push(back);
   const i = await ask(p, form);
   if (i !== undefined) return acts[i]?.();
 }
@@ -102,7 +115,7 @@ export function avenge(owner, dim, x, z) {
     const t = { cx: x, cz: z, exact: true }, lms = strikers(hub, t).lms.filter((b) => !hot(b) && inSector(b, { x, z })).slice(0, cfg(hub, "riposte_n"));
     if (!lms.length) continue;
     calm = now + 400; volleyTogether(p, hub, t, lms, []); sound(monde(hub.d), "klaxon", top(hub, 3), 5);
-    quiet(() => p.sendMessage(`§6[CENTRE] §fRiposte automatique : ${lms.length} missile${lms.length > 1 ? "s" : ""} vers ${x} ${z}`)); return;
+    quiet(() => p.sendMessage((EN ? `§6[CENTER] §fAutomatic retaliation: ${lms.length} missile${lms.length > 1 ? "s" : ""} to ${x} ${z}` : `§6[CENTRE] §fRiposte automatique : ${lms.length} missile${lms.length > 1 ? "s" : ""} vers ${x} ${z}`))); return;
   }
 }
 system.run(() => { menuOf.cc = accueil; });

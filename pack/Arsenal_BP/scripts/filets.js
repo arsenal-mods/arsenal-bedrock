@@ -1,3 +1,4 @@
+import { EN } from "./langue.js";
 import { world, system } from "@minecraft/server";
 import { add, explode, fx, gens, hud, own, quiet, rnd, sound, monde } from "./main.js";
 import { bases, flat, flying, interceptors, top } from "./missiles.js";
@@ -53,7 +54,7 @@ function vieux(F, P, dim, at) {
   for (const c of l) { let vu = false; for (let a = -2; a <= 2; a++) for (let b = -2; b <= 2; b++) quiet(() => { const k = dim.getBlock({ x: c.x + a, y: c.y, z: c.z + b }); if (k?.typeId === "arsenal:filet") { k.setType("minecraft:air"); vu = true; } }); if (vu) for (const a of [-2, 2]) for (const b of [-2, 2]) for (let y = 1; y < 5; y++) quiet(() => { const k = dim.getBlock({ x: c.x + a, y: c.y - y, z: c.z + b }); if (k?.typeId === "minecraft:iron_bars") k.setType("minecraft:air"); }); }
 }
 /** Le camp de la base voit que son filet travaille */
-function annonce(F, dim, n, now, G) { if (now - (G.dit ?? -99) < 8) return; G.dit = now; for (const p of gens()) if (p.dimension.id === F.d && friend(F.o, p.id) && Math.hypot(p.location.x - F.x, p.location.z - F.z) < 150) quiet(() => { hud(p, `§aFilet : drone arrêté §8(${n} au total)`, 50); own(p, "menu_ok"); }); }
+function annonce(F, dim, n, now, G) { if (now - (G.dit ?? -99) < 8) return; G.dit = now; for (const p of gens()) if (p.dimension.id === F.d && friend(F.o, p.id) && Math.hypot(p.location.x - F.x, p.location.z - F.z) < 150) quiet(() => { hud(p, (EN ? `§aNet: drone stopped §8(${n} in total)` : `§aFilet : drone arrêté §8(${n} au total)`), 50); own(p, "menu_ok"); }); }
 export function vivreFilets(F, L, dim, now, P, at, prop, set) {
   let G = grands.get(F.id); if (!G) { if (!quiet(() => dim.getBlock({ x: F.x, y: F.y, z: F.z }))) return; grands.set(F.id, (G = tracer(F, P, dim))); }
   if (now % 40 === 7) vieux(F, P, dim, at);
@@ -77,7 +78,7 @@ export function vivreFilets(F, L, dim, now, P, at, prop, set) {
       if (!pris) { const t = Math.abs(v.y) > 0.02 ? -h / v.y : -1; if (t >= 0 && t < 16) ouvrir(G, chez(F, { x: m.pos.x + v.x * t, z: m.pos.z + v.z * t }), now, 25, 1.2); continue; }
       if (kamikaze && etait && h < 0 && v.y > 0.05 && friend(F.o, m.oid)) { const t = -h / v.y; if (t < 16) ouvrir(G, chez(F, { x: m.pos.x + v.x * t, z: m.pos.z + v.z * t }), now, 25, 1.2); } // le nôtre sort par le toit
       if (!dedans || etait !== false && etait !== undefined || etait === undefined && m.age < 3 || mort || plie || !q) continue;
-      if (haut && q.ouv > 0.5 || Math.random() > [1, 0.6, 0.3, 0][q.trou]) { if (kamikaze) quiet(() => hud(m.owner, "§6Passé par un trou du filet !", 40)); continue; }
+      if (haut && q.ouv > 0.5 || Math.random() > [1, 0.6, 0.3, 0][q.trou]) { if (kamikaze) quiet(() => hud(m.owner, (EN ? "§6Got through a hole in the net!" : "§6Passé par un trou du filet !"), 40)); continue; }
       const c = haut ? { x: m.pos.x, y: Y + 0.5, z: m.pos.z } : { x: m.pos.x - v.x, y: m.pos.y - v.y, z: m.pos.z - v.z };
       explode(dim, c, { power: 0, radius: 3, dmg: 0, fire: false, size: 0.9, snd: "fpv_choc", blank: true }, undefined); dechirer(q, 1, dim); L.pris = (L.pris ?? 0) + 1; m.pris = true; annonce(F, dim, L.pris, now, G); shoot(m, "filet"); continue;
     }

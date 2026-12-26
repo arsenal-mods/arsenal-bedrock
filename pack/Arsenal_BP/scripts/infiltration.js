@@ -1,3 +1,4 @@
+import { EN, bilingue } from "./langue.js";
 import { world, system, EntityDamageCause } from "@minecraft/server";
 import { fx, gens, hud, own, quiet, rnd, shake, sound } from "./main.js";
 import { jeu } from "./equipes.js";
@@ -40,7 +41,7 @@ export function peupler(X, i, n, o = {}) {
   J.grp = (J.grp ?? 0) + 1; const g = J.grp, vers = o.loin ? o.loin.location : undefined;
   for (let k = 0; k < n; k++) {
     let best, note = -1; for (let t = 0; t < 14; t++) { const [x, y, z] = L[Math.floor(Math.random() * L.length)], w = pt(G, x, y, z), d = Math.min(9, ...[...deja, ...pris].map((s) => Math.hypot(s.x - w.x, s.z - w.z))), m = d + (vers ? Math.min(18, Math.hypot(vers.x - w.x, vers.z - w.z)) : Math.random() * 6); if (m > note) { note = m; best = w; } }
-    if (!best) continue; const chef = o.chef && !k, s = soldat(2, best.x, best.z, o.k === "assaut" && vers ? { k: "assaut", x: vers.x, z: vers.z } : { k: "garde", x: best.x, z: best.z, r: 6 }, { y: best.y, et: i, g, n: chef ? "Commandant" : "Garde", gros: chef ? 1 : undefined, pv: chef ? n3(X, [80, 120, 160]) : undefined });
+    if (!best) continue; const chef = o.chef && !k, s = soldat(2, best.x, best.z, o.k === "assaut" && vers ? { k: "assaut", x: vers.x, z: vers.z } : { k: "garde", x: best.x, z: best.z, r: 6 }, { y: best.y, et: i, g, n: chef ? (EN ? "Commander" : "Commandant") : (EN ? "Guard" : "Garde"), gros: chef ? 1 : undefined, pv: chef ? n3(X, [80, 120, 160]) : undefined });
     if (s) pris.push(s);
   }
   if (o.eveil && vers) system.runTimeout(() => alerter(g, 2, vers), 12); return g;
@@ -76,13 +77,14 @@ function meubler(X, i) {
 
 // ---- cinq étages où il y a quelque chose à faire, sans jamais y être obligé
 /** @type {Record<number, { l: string, f: (X: any, p: any) => void }>} */
-const BONUS = {
-  2: { l: "Salle radar : coupe leurs caméras, ils te verront de moins loin", f: (X) => annonce("§l§aCAMÉRAS COUPÉES", "§7ils te repèrent de moins loin", "bien") },
-  3: { l: "Armurerie : viens te resservir en munitions", f: (X) => { for (const p of X.P) if (!absent(p)) quiet(() => equiper(p, [["arsenal:c4", 6], ["arsenal:grenade", 8], ["arsenal:grenade_flash", 4], ["arsenal:lance_roquettes", 1], ["arsenal:roquette", 4]])); annonce("§l§aARMURERIE PILLÉE", "§7C4, grenades et lance-roquettes", "bien"); } },
-  5: { l: "Munitions : pose une charge, leurs renforts seront bloqués", f: (X) => { X.J.n.rf = Math.max(X.J.n.rf ?? 0, 0) + 150; annonce("§l§aCHARGE POSÉE", "§7dix secondes, puis plus de renforts", "bien"); const w = pt(X.G, ...PLANS[X.G.t].et[5].o); system.runTimeout(() => { if (!J_()) return; for (const p of X.P) if (p.isValid) { shake(p, 0.9, 1.2, "positional"); if (sousTerre(X.G, p) >= 0) neons(X, p, sousTerre(X.G, p), 5); } souffle(X.dim, w, 3.2, 14); quiet(() => embraser(X.G, 5, 1)); }, 200); } },
-  6: { l: "Centrale : coupe le courant, les étages du bas seront dans le noir", f: (X) => { X.J.inf.noir = 1; for (const p of X.P) if (p.isValid && sousTerre(X.G, p) >= 0) neons(X, p, sousTerre(X.G, p), 6); sound(X.dim, "iem", pt(X.G, ...PLANS[X.G.t].et[6].o), 3, 0.6); annonce("§l§aCOURANT COUPÉ", "§7en bas ils n'y voient plus : mets tes lunettes", "bien"); } },
-  7: { l: "Dortoir : une armoire à pharmacie", f: (X) => { for (const p of X.P) if (!absent(p)) quiet(() => { const c = p.getComponent("minecraft:health"); c.setCurrentValue(c.effectiveMax); equiper(p, [["arsenal:trousse", 6]]); }); annonce("§l§aSOIGNÉ", "§7et des trousses pour la suite", "bien"); } },
-};
+const BONUS$ = () => ({
+  2: { l: (EN ? "Radar room: cut their cameras, they will spot you from less far" : "Salle radar : coupe leurs caméras, ils te verront de moins loin"), f: (X) => annonce((EN ? "§l§aCAMERAS CUT" : "§l§aCAMÉRAS COUPÉES"), (EN ? "§7they spot you from less far" : "§7ils te repèrent de moins loin"), "bien") },
+  3: { l: (EN ? "Armory: come and restock on ammo" : "Armurerie : viens te resservir en munitions"), f: (X) => { for (const p of X.P) if (!absent(p)) quiet(() => equiper(p, [["arsenal:c4", 6], ["arsenal:grenade", 8], ["arsenal:grenade_flash", 4], ["arsenal:lance_roquettes", 1], ["arsenal:roquette", 4]])); annonce((EN ? "§l§aARMORY LOOTED" : "§l§aARMURERIE PILLÉE"), (EN ? "§7C4, grenades and rocket launcher" : "§7C4, grenades et lance-roquettes"), "bien"); } },
+  5: { l: (EN ? "Ammo: plant a charge, their reinforcements will be blocked" : "Munitions : pose une charge, leurs renforts seront bloqués"), f: (X) => { X.J.n.rf = Math.max(X.J.n.rf ?? 0, 0) + 150; annonce((EN ? "§l§aCHARGE PLANTED" : "§l§aCHARGE POSÉE"), (EN ? "§7ten seconds, then no more reinforcements" : "§7dix secondes, puis plus de renforts"), "bien"); const w = pt(X.G, ...PLANS[X.G.t].et[5].o); system.runTimeout(() => { if (!J_()) return; for (const p of X.P) if (p.isValid) { shake(p, 0.9, 1.2, "positional"); if (sousTerre(X.G, p) >= 0) neons(X, p, sousTerre(X.G, p), 5); } souffle(X.dim, w, 3.2, 14); quiet(() => embraser(X.G, 5, 1)); }, 200); } },
+  6: { l: (EN ? "Power plant: cut the power, the lower floors will go dark" : "Centrale : coupe le courant, les étages du bas seront dans le noir"), f: (X) => { X.J.inf.noir = 1; for (const p of X.P) if (p.isValid && sousTerre(X.G, p) >= 0) neons(X, p, sousTerre(X.G, p), 6); sound(X.dim, "iem", pt(X.G, ...PLANS[X.G.t].et[6].o), 3, 0.6); annonce((EN ? "§l§aPOWER CUT" : "§l§aCOURANT COUPÉ"), (EN ? "§7they can't see down there anymore: put your goggles on" : "§7en bas ils n'y voient plus : mets tes lunettes"), "bien"); } },
+  7: { l: (EN ? "Bunks: a medicine cabinet" : "Dortoir : une armoire à pharmacie"), f: (X) => { for (const p of X.P) if (!absent(p)) quiet(() => { const c = p.getComponent("minecraft:health"); c.setCurrentValue(c.effectiveMax); equiper(p, [["arsenal:trousse", 6]]); }); annonce((EN ? "§l§aHEALED" : "§l§aSOIGNÉ"), (EN ? "§7and medkits for later" : "§7et des trousses pour la suite"), "bien"); } },
+});
+let BONUS = BONUS$(); bilingue(BONUS$, () => BONUS, (v) => { BONUS = v; });
 const dire = (p, t, d = 80) => vrai(() => hud(p, t, d));
 /** Une explosion pour l'image et le bruit ; force : dégâts tout près */
 function souffle(dim, w, taille, force) {
@@ -115,7 +117,7 @@ export function vivreDedans(X) {
   const { G, J } = X, I = etat(J), E = PLANS[G.t].et; if (I.deco < 11 && quiet(() => X.dim.getBlock(at(G, 0, E[I.deco].s, 0)))) meubler(X, I.deco++);
   for (const p of X.P) {
     if (absent(p)) continue; const i = sousTerre(G, p); if (i < 0) continue; const b = BONUS[i];
-    if (!I.vu[i]) { I.vu[i] = 1; if (!Object.keys(I.vu).some((k) => Number(k) !== i)) { vrai(() => own(p, "sirene", 0.7)); annonce("§l§cALERTE DANS LA BASE", "§7ils savent que tu es là", "danger"); } else dire(p, b ? `§6Étage ${i + 1} §f${b.l}` : `§6Étage ${i + 1} §7${nomEtage(G, i).toLowerCase()}`, b ? 110 : 50); }
+    if (!I.vu[i]) { I.vu[i] = 1; if (!Object.keys(I.vu).some((k) => Number(k) !== i)) { vrai(() => own(p, "sirene", 0.7)); annonce((EN ? "§l§cALARM IN THE BASE" : "§l§cALERTE DANS LA BASE"), (EN ? "§7they know you are here" : "§7ils savent que tu es là"), "danger"); } else dire(p, b ? (EN ? `§6Floor ${i + 1} §f${b.l}` : `§6Étage ${i + 1} §f${b.l}`) : (EN ? `§6Floor ${i + 1} §7${nomEtage(G, i).toLowerCase()}` : `§6Étage ${i + 1} §7${nomEtage(G, i).toLowerCase()}`), b ? 110 : 50); }
     halos(X, p, i); if (Math.random() < 0.9) ambiance(X, p, i); if (!b || I.ok[i]) continue; const w = pt(G, ...E[i].o); fx(X.dim, "lueur", { x: w.x, y: w.y + 1.6, z: w.z }, { taille: 0.9 });
     if (flat(p.location, w) < 3.6) { I.n = I.ici === i ? (I.n ?? 0) + 1 : 1; I.ici = i; own(p, "etabli_visser", 0.6); dire(p, `§6${"■".repeat(I.n * 4)}§8${"□".repeat(Math.max(0, 12 - I.n * 4))}`, 24); if (I.n >= 3) { I.ok[i] = 1; I.n = 0; b.f(X, p); } } else if (I.ici === i) I.n = 0;
   }

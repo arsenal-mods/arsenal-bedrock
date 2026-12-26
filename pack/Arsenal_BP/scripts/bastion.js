@@ -1,3 +1,4 @@
+import { EN } from "./langue.js";
 import { oublier, vivreFilets } from "./filets.js";
 import { world, system } from "@minecraft/server";
 import { gens, add, norm, rnd, quiet, fx, sound, own, hud, explode, IGNORE } from "./main.js";
@@ -65,13 +66,13 @@ function look(F, L, dim, now, P) {
   }
   L.drill = drills.get(F.id) ?? 0; const drill = now < L.drill;
   if (drone || drill) L.drone = now + 160;
-  if (air || L.men || drill) { if (now > (L.al ?? 0)) alarm(F, L, dim, now, P, drill ? "exercice" : moi ? "ton propre tir revient sur toi" : air ? "engin en approche" : "intrus"); L.al = now + 200; }
+  if (air || L.men || drill) { if (now > (L.al ?? 0)) alarm(F, L, dim, now, P, drill ? (EN ? "drill" : "exercice") : moi ? (EN ? "your own shot is coming back at you" : "ton propre tir revient sur toi") : air ? (EN ? "incoming threat" : "engin en approche") : (EN ? "intruder" : "intrus")); L.al = now + 200; }
   return now < (L.al ?? 0);
 }
 function alarm(F, L, dim, now, P, why) {
   const c = { x: F.x + 0.5, y: F.y + 2, z: F.z + 0.5 };
   for (let k = 0; k < 3; k++) system.runTimeout(() => sound(dim, "klaxon", c, 6, 0.8), k * 16);
-  for (const p of gens()) if (p.dimension.id === F.d && friend(F.o, p.id) && flat(p.location, F) < P.R + 60) hud(p, `§4§lALERTE BASE §r§c- ${why}§7, les défenses sortent`, 80);
+  for (const p of gens()) if (p.dimension.id === F.d && friend(F.o, p.id) && flat(p.location, F) < P.R + 60) hud(p, (EN ? `§4§lBASE ALERT §r§c- ${why}§7, defenses are coming out` : `§4§lALERTE BASE §r§c- ${why}§7, les défenses sortent`), 80);
 }
 
 // ===================== TRAPPES ET MONTE-CHARGE =====================
@@ -136,7 +137,7 @@ function lures(F, L, dim, now, P, at, hotNow) {
     m.lured = false;
     if (!m.rocket) veil(F, L, dim, now, P, at);
     if (m.M?.hs || flat(m.to, F) > P.R + 4) continue; // trop rapide pour changer d'avis
-    if (free.length && Math.random() < 0.4) { const k = free[Math.floor(Math.random() * free.length)], l = mid(at(P.leurres[k][0], 1, P.leurres[k][1])); m.lured = true; deviate(m, l.x, l.z); system.runTimeout(() => { L.fake[k] = system.currentTick + 2400; }, Math.round(ticks(m))); tellOwn(F, P, "§aUn missile a mordu au leurre"); }
+    if (free.length && Math.random() < 0.4) { const k = free[Math.floor(Math.random() * free.length)], l = mid(at(P.leurres[k][0], 1, P.leurres[k][1])); m.lured = true; deviate(m, l.x, l.z); system.runTimeout(() => { L.fake[k] = system.currentTick + 2400; }, Math.round(ticks(m))); tellOwn(F, P, (EN ? "§aA missile took the bait" : "§aUn missile a mordu au leurre")); }
     else if (Math.random() < 0.5) { const a = Math.random() * 6.283, r = 9 + Math.random() * 8; deviate(m, m.to.x + Math.cos(a) * r, m.to.z + Math.sin(a) * r); }
   }
 }

@@ -1,3 +1,4 @@
+import { EN, bilingue } from "./langue.js";
 import { ciblesTir } from "./campagne.js";
 import { fiche } from "./pieces.js";
 import { reperer } from "./artillerie.js";
@@ -29,22 +30,26 @@ import { bloque } from "./partie.js";
 export const SWARM = "arsenal:nuee_drones", RADAR = "arsenal:radar", TABLET = "arsenal:tablette";
 const SOLO = 150, REACH = { missile: 1500, avion: 1000, drone: 450 }, LINK = 600;
 /** Charges au choix : v = ogive (mêmes effets que les missiles) */
-const LOADS = {
-  1: { n: "Explosive", d: "Gros cratère", i: "m_explosif" }, 2: { n: "Incendiaire", d: "Met toute la zone en feu", i: "m_incendiaire" }, 4: { n: "À fragmentation", d: "S'ouvre en vol au-dessus de la cible", i: "m_fragment" },
-  5: { n: "Pénétrante", d: "Perce 14 blocs puis explose", i: "m_bunker" }, 7: { n: "Thermobarique", d: "Souffle énorme", i: "m_lourd" }, 3: { n: "Gaz toxique", d: "Mortel sans masque", i: "m_gaz" },
-  8: { n: "Nucléaire", d: "Consomme un missile nucléaire", i: "m_nucleaire", need: "arsenal:m_nucleaire" },
-  30: { n: "Anti-bunker, 13 tonnes", d: "Traverse la base et explose au fond", i: "b_mop", need: "arsenal:b_mop" },
-};
-const SHELLS = { 0: { n: "Standard", d: "Équilibrée", i: "balle_lourde" }, 1: { n: "Perforante", d: "Dégâts élevés, traverse les murs", i: "mod_mun_1" }, 2: { n: "Incendiaire", d: "Enflamme la ligne de tir", i: "mod_mun_2" }, 3: { n: "Explosive", d: "Chaque obus explose", i: "mod_mun_3" } };
-const POWERS = [{ n: "Normale", k: 1, p: 0 }, { n: "Lourde", k: 1.35, p: 8 }, { n: "Maximale", k: 1.75, p: 20 }];
+const LOADS$ = () => ({
+  1: { n: "Explosive", d: (EN ? "Big crater" : "Gros cratère"), i: "m_explosif" }, 2: { n: (EN ? "Incendiary" : "Incendiaire"), d: (EN ? "Sets the whole area on fire" : "Met toute la zone en feu"), i: "m_incendiaire" }, 4: { n: (EN ? "Cluster bomb" : "À fragmentation"), d: (EN ? "Opens in flight above the target" : "S'ouvre en vol au-dessus de la cible"), i: "m_fragment" },
+  5: { n: (EN ? "Penetrating" : "Pénétrante"), d: (EN ? "Pierces 14 blocks then explodes" : "Perce 14 blocs puis explose"), i: "m_bunker" }, 7: { n: (EN ? "Thermobaric" : "Thermobarique"), d: (EN ? "Huge blast" : "Souffle énorme"), i: "m_lourd" }, 3: { n: (EN ? "Toxic Gas" : "Gaz toxique"), d: (EN ? "Deadly without a mask" : "Mortel sans masque"), i: "m_gaz" },
+  8: { n: (EN ? "Nuclear" : "Nucléaire"), d: (EN ? "Uses a nuclear missile" : "Consomme un missile nucléaire"), i: "m_nucleaire", need: "arsenal:m_nucleaire" },
+  30: { n: (EN ? "Bunker buster, 13 tons" : "Anti-bunker, 13 tonnes"), d: (EN ? "Goes through the base and explodes at the bottom" : "Traverse la base et explose au fond"), i: "b_mop", need: "arsenal:b_mop" },
+});
+let LOADS = LOADS$(); bilingue(LOADS$, () => LOADS, (v) => { LOADS = v; });
+const SHELLS$ = () => ({ 0: { n: "Standard", d: (EN ? "Balanced" : "Équilibrée"), i: "balle_lourde" }, 1: { n: (EN ? "Armor-piercing" : "Perforante"), d: (EN ? "High damage, goes through walls" : "Dégâts élevés, traverse les murs"), i: "mod_mun_1" }, 2: { n: (EN ? "Incendiary" : "Incendiaire"), d: (EN ? "Sets the line of fire ablaze" : "Enflamme la ligne de tir"), i: "mod_mun_2" }, 3: { n: "Explosive", d: (EN ? "Each shell explodes" : "Chaque obus explose"), i: "mod_mun_3" } });
+let SHELLS = SHELLS$(); bilingue(SHELLS$, () => SHELLS, (v) => { SHELLS = v; });
+const POWERS$ = () => ([{ n: (EN ? "Normal" : "Normale"), k: 1, p: 0 }, { n: (EN ? "Heavy" : "Lourde"), k: 1.35, p: 8 }, { n: (EN ? "Maximum" : "Maximale"), k: 1.75, p: 20 }]);
+let POWERS = POWERS$(); bilingue(POWERS$, () => POWERS, (v) => { POWERS = v; });
 /** speed : blocs/tick, alt : hauteur au-dessus de la cible, dca : chance d'être touché par un intercepteur */
-export const PLANES = {
-  attaque:    { id: "arsenal:avion_attaque",   type: "arsenal:avion",      n: "Avion d'attaque",  c: "§e", speed: 1.8, alt: 42, hp: 140, size: 4,   dca: 0.45, d: "Mitraille 45 blocs au canon, munition au choix", shells: true },
-  bombardier: { id: "arsenal:avion_bombardier",type: "arsenal:bombardier", n: "Bombardier Tu-95", c: "§6", speed: 1.55, alt: 70, hp: 200, size: 6,   dca: 0.5,  d: "Une grosse bombe au choix, pile sur la cible", loads: [1, 2, 4, 5, 7, 3, 8], heavy: true },
-  furtif:     { id: "arsenal:avion_furtif",    type: "arsenal:furtif",     n: "Bombardier furtif", c: "§8", speed: 1.7, alt: 78, hp: 170, size: 6, dca: 0.34, furtif: true, d: "Invisible jusqu'à l'ouverture des soutes, porte la bombe de 13 tonnes", loads: [30, 5, 7, 1, 8], heavy: true },
-  drone:      { id: "arsenal:drone_kamikaze",  type: "arsenal:drone",      n: "Drone kamikaze",   c: "§c", speed: 1.15, alt: 28, hp: 16,  size: 1.8, dca: 0.55, d: "Vole bas, plonge sur la cible, charge au choix", loads: [1, 2, 5, 3], low: true },
-  recon:      { id: "arsenal:drone_recon",     type: "arsenal:reco",       n: "Drone de reconnaissance", c: "§b", speed: 1.5, alt: 88, hp: 40, size: 3, dca: 0.4, d: "Révèle les batteries ennemies à 160 blocs" },
-};
+const PLANES$ = () => ({
+  attaque:    { id: "arsenal:avion_attaque",   type: "arsenal:avion",      n: (EN ? "Attack Aircraft" : "Avion d'attaque"),  c: "§e", speed: 1.8, alt: 42, hp: 140, size: 4,   dca: 0.45, d: (EN ? "Strafes 45 blocks with its cannon, ammo of your choice" : "Mitraille 45 blocs au canon, munition au choix"), shells: true },
+  bombardier: { id: "arsenal:avion_bombardier",type: "arsenal:bombardier", n: (EN ? "Tu-95 Bomber" : "Bombardier Tu-95"), c: "§6", speed: 1.55, alt: 70, hp: 200, size: 6,   dca: 0.5,  d: (EN ? "One big bomb of your choice, right on the target" : "Une grosse bombe au choix, pile sur la cible"), loads: [1, 2, 4, 5, 7, 3, 8], heavy: true },
+  furtif:     { id: "arsenal:avion_furtif",    type: "arsenal:furtif",     n: (EN ? "Stealth bomber" : "Bombardier furtif"), c: "§8", speed: 1.7, alt: 78, hp: 170, size: 6, dca: 0.34, furtif: true, d: (EN ? "Invisible until its bay opens, carries the 13-ton bomb" : "Invisible jusqu'à l'ouverture des soutes, porte la bombe de 13 tonnes"), loads: [30, 5, 7, 1, 8], heavy: true },
+  drone:      { id: "arsenal:drone_kamikaze",  type: "arsenal:drone",      n: (EN ? "Kamikaze Drone" : "Drone kamikaze"),   c: "§c", speed: 1.15, alt: 28, hp: 16,  size: 1.8, dca: 0.55, d: (EN ? "Flies low, dives on the target, charge of your choice" : "Vole bas, plonge sur la cible, charge au choix"), loads: [1, 2, 5, 3], low: true },
+  recon:      { id: "arsenal:drone_recon",     type: "arsenal:reco",       n: (EN ? "Recon Drone" : "Drone de reconnaissance"), c: "§b", speed: 1.5, alt: 88, hp: 40, size: 3, dca: 0.4, d: (EN ? "Reveals enemy batteries within 160 blocks" : "Révèle les batteries ennemies à 160 blocs") },
+});
+export let PLANES = PLANES$(); bilingue(PLANES$, () => PLANES, (v) => { PLANES = v; });
 /** VIEW : distance à laquelle l'appareil devient visible ; OUT : distance où il s'efface ; DASH : vitesse d'approche avant d'être visible */
 const RANGE_AIR = 3000, VIEW = 250, OUT = 150, DASH = 2.6;
 
@@ -79,7 +84,7 @@ export const level = () => Number(world_("defense")) || 0;
 /** Horizon radar : un engin au ras du sol n'apparaît que de près, une hauteur voit plus loin */
 export const horizon = (r, m) => (level() ? (level() === 2 ? 110 : 170) * (energie(r) === 2 ? 1.7 : 1) + Math.max(0, where(m).y - r.y) * 11 + Math.max(0, r.y - 64) * 3 : jeu.b?.orage > Date.now() ? 700 : 1e9) * (jeu.b?.orage > Date.now() ? 0.4 : 1);
 export const sees = (r, m) => m.dim.id === r.d && !hidden(m) && flat(where(m), r) < horizon(r, m) && flat(where(m), r) < (m.plane ? (m.M.low ? REACH.drone : REACH.avion) : REACH.missile) * (m.ecm ? 0.4 : 1);
-export const label = (m) => (m.ecm ? "Signal brouillé" : m.pack ? `Nuée de ${m.pack} drones` : m.obus ? "Tir d'artillerie" : m.rocket ? "Salve de roquettes" : m.plane ? m.M.n : "Missile " + m.M.n.toLowerCase());
+export const label = (m) => (m.ecm ? (EN ? "Jammed signal" : "Signal brouillé") : m.pack ? (EN ? `Swarm of ${m.pack} drones` : `Nuée de ${m.pack} drones`) : m.obus ? (EN ? "Artillery fire" : "Tir d'artillerie") : m.rocket ? (EN ? "Rocket salvo" : "Salve de roquettes") : m.plane ? m.M.n : (EN ? m.M.n : "Missile ") + (EN ? " missile" : m.M.n.toLowerCase()));
 export const enemy = (r, m) => !friend(r.o, m.oid) || hostile(r, m);
 export function contacts(pid, dim) {
   const rs = net(pid, dim);
@@ -93,20 +98,20 @@ export const threat = (pid, dim, m) => { const rs = net(pid, dim); return rs.len
 /** Pourquoi il n'y a pas de radar, et quoi faire */
 export function noRadar(p) {
   const own_ = bases.filter((b) => b.k === "radar" && friend(b.o, p.id)), here = own_.filter((b) => b.d === p.dimension.id);
-  if (here.length) return `Radar brouillé encore ${Math.max(1, Math.ceil((Math.min(...here.map((b) => b.emp ?? 0)) - Date.now()) / 1000))} s`;
-  if (own_.length) return "Ton radar est dans une autre dimension";
-  return bases.some((b) => b.k === "radar" && b.d === p.dimension.id) ? "Ce radar appartient à un autre joueur" : "Pose un Radar pour voir à 1500 m";
+  if (here.length) return (EN ? `Radar jammed for another ${Math.max(1, Math.ceil((Math.min(...here.map((b) => b.emp ?? 0)) - Date.now()) / 1000))} s` : `Radar brouillé encore ${Math.max(1, Math.ceil((Math.min(...here.map((b) => b.emp ?? 0)) - Date.now()) / 1000))} s`);
+  if (own_.length) return (EN ? "Your radar is in another dimension" : "Ton radar est dans une autre dimension");
+  return bases.some((b) => b.k === "radar" && b.d === p.dimension.id) ? (EN ? "This radar belongs to another player" : "Ce radar appartient à un autre joueur") : (EN ? "Place a Radar to see up to 1500 m" : "Pose un Radar pour voir à 1500 m");
 }
 /** @type {Record<string, any[]>} */
 let sites = {}, intel = {};
 /** Garde le point de départ d'un tir parmi les cibles de son camp */
-export function noterDepart(id, m, x, z, d) { sites[id] = [{ x, y: Math.floor(m.from.y), z, n: m.M.n, on: m.oid === id ? "toi" : m.owner?.isValid ? m.owner.name : m.on || "inconnu", d, t: Date.now() }, ...(sites[id] ?? []).filter((o) => Math.abs(o.x - x) > 2 || Math.abs(o.z - z) > 2)].slice(0, 6); }
+export function noterDepart(id, m, x, z, d) { sites[id] = [{ x, y: Math.floor(m.from.y), z, n: m.M.n, on: m.oid === id ? (EN ? "you" : "toi") : m.owner?.isValid ? m.owner.name : m.on || (EN ? "unknown" : "inconnu"), d, t: Date.now() }, ...(sites[id] ?? []).filter((o) => Math.abs(o.x - x) > 2 || Math.abs(o.z - z) > 2)].slice(0, 6); }
 /** Une base est touchée : dit d'où le tir est parti si un radar l'a vu, et l'ajoute aux cibles */
 const dits = new Map();
 export function signaler(F, m) {
   if (m.plane || m.rocket || m.faux || !m.from || m.oid === FOE || !m.known) return; const now = system.currentTick, x = Math.floor(m.from.x), z = Math.floor(m.from.z), vu = Object.keys(m.known).some((o) => friend(o, F.o)), k = F.id + (vu ? x + "," + z : "?"); if (now - (dits.get(k) ?? -999) < 200) return; dits.set(k, now); if (dits.size > 60) dits.clear();
   if (vu) noterDepart(F.o, m, x, z, F.d);
-  for (const p of gens()) if (p.dimension.id === F.d && friend(F.o, p.id)) quiet(() => { if (jeu.b) return; p.sendMessage(vu ? `§4[BASE] §cTouchée par ${label(m)}. §6Départ repéré : §f${x} ${z}§7. C'est une cible : tablette, puis §fRiposter§7, ou « Site de tir » dans tous les menus.` : `§4[BASE] §cTouchée par ${label(m)}. §7Aucun radar n'a vu d'où il venait.`); if (vu) own(p, "verrou", 0.7); });
+  for (const p of gens()) if (p.dimension.id === F.d && friend(F.o, p.id)) quiet(() => { if (jeu.b) return; p.sendMessage(vu ? (EN ? `§4[BASE] §cHit by ${label(m)}. §6Launch located: §f${x} ${z}§7. It is now a target: tablet, then §fRetaliate§7, or "Firing site" in every menu.` : `§4[BASE] §cTouchée par ${label(m)}. §6Départ repéré : §f${x} ${z}§7. C'est une cible : tablette, puis §fRiposter§7, ou « Site de tir » dans tous les menus.`) : (EN ? `§4[BASE] §cHit by ${label(m)}. §7No radar saw where it came from.` : `§4[BASE] §cTouchée par ${label(m)}. §7Aucun radar n'a vu d'où il venait.`)); if (vu) own(p, "verrou", 0.7); });
 }
 function scan() {
   for (const r of bases) {
@@ -120,8 +125,8 @@ function scan() {
       if (m.oid !== r.o && m.oid !== FOE && !m.plane && !m.rocket) avenge(r.o, r.d, x, z);
       for (const p of gens()) {
         if (!friend(r.o, p.id)) continue;
-        if (!jeu.b) quiet(() => p.sendMessage(`§4[RADAR] §c${label(m)} §7détecté ${m.plane ? "venant" : "tiré"} de §f${x} ${z}§7, cap sur §f${Math.floor(m.to.x)} ${Math.floor(m.to.z)}§7, arrivée dans §f${s} s${note ? "§7. Départ noté dans tes cibles" : ""}`));
-        if (!(/** @type {any} */ (state(p)).radarOn) && !(jeu.b && system.currentTick < (/** @type {any} */ (state(p)).radarDit ?? 0))) { /** @type {any} */ (state(p)).radarDit = system.currentTick + 400; hud(p, `§4§lRADAR §r§c${label(m)} §7- arrivée §f${s} s`, 50); }
+        if (!jeu.b) quiet(() => p.sendMessage((EN ? `§4[RADAR] §c${label(m)} §7detected, ${m.plane ? "coming" : "fired"} from §f${x} ${z}§7, heading to §f${Math.floor(m.to.x)} ${Math.floor(m.to.z)}§7, arriving in §f${s} s${note ? "§7. Launch point added to your targets" : ""}` : `§4[RADAR] §c${label(m)} §7détecté ${m.plane ? "venant" : "tiré"} de §f${x} ${z}§7, cap sur §f${Math.floor(m.to.x)} ${Math.floor(m.to.z)}§7, arrivée dans §f${s} s${note ? "§7. Départ noté dans tes cibles" : ""}`)));
+        if (!(/** @type {any} */ (state(p)).radarOn) && !(jeu.b && system.currentTick < (/** @type {any} */ (state(p)).radarDit ?? 0))) { /** @type {any} */ (state(p)).radarDit = system.currentTick + 400; hud(p, (EN ? `§4§lRADAR §r§c${label(m)} §7- arriving in §f${s} s` : `§4§lRADAR §r§c${label(m)} §7- arrivée §f${s} s`), 50); }
         if (!near) own(p, "radar_bip", 0.6);
       }
     }
@@ -129,17 +134,18 @@ function scan() {
 }
 
 // ===================== ÉCRAN EN DIRECT =====================
-const SENS = ["devant", "devant à droite", "à droite", "derrière à droite", "derrière", "derrière à gauche", "à gauche", "devant à gauche"];
+const SENS$ = () => ([(EN ? "ahead" : "devant"), (EN ? "ahead to the right" : "devant à droite"), (EN ? "to the right" : "à droite"), (EN ? "behind to the right" : "derrière à droite"), (EN ? "behind" : "derrière"), (EN ? "behind to the left" : "derrière à gauche"), (EN ? "to the left" : "à gauche"), (EN ? "ahead to the left" : "devant à gauche")]);
+let SENS = SENS$(); bilingue(SENS$, () => SENS, (v) => { SENS = v; });
 /** Direction d'un point par rapport au regard du joueur */
 function cote(p, at) { const o = p.location, y = (p.getRotation().y * Math.PI) / 180, dx = at.x - o.x, dz = at.z - o.z, a = Math.atan2(dx * -Math.cos(y) + dz * -Math.sin(y), dx * -Math.sin(y) + dz * Math.cos(y)); return SENS[(Math.round((a * 180) / Math.PI / 45) + 8) % 8]; }
 /** Quelques lignes lisibles d'un coup d'œil : le grand écran, lui, est dans la console */
 export function screen(p) {
   const o = p.location, d = p.dimension.id, list = contacts(p.id, d), bad = list.filter((m) => threat(p.id, d, m)).sort((a, b) => eta(a) - eta(b)), rs = net(p.id, d), site = (sites[p.id] ?? []).find((s) => s.d === d), l = [];
   for (const m of bad.slice(0, 4)) { const s = Math.round(eta(m)); l.push(`${s < 6 ? "§4§l" : "§c"}${label(m)}§r §f${Math.round(flat(where(m), o))} m §7${cote(p, where(m))} §8- §f${s} s`); }
-  if (bad.length > 4) l.push(`§c+ ${bad.length - 4} autres`);
-  if (!bad.length) l.push(`§aCiel dégagé${list.length ? ` §8- §7${list.length} engin${list.length > 1 ? "s" : ""} ami${list.length > 1 ? "s" : ""}` : ""}`);
-  if (!rs.length) l.push(`§6${noRadar(p)}`); if (site) l.push(`§6Site de tir repéré §f${site.x} ${site.z} §8- ${Math.round(flat(site, o))} m ${cote(p, site)}`);
-  return l.join("\n") + "\n§8clic droit : menu et riposte - clic gauche : grand écran radar";
+  if (bad.length > 4) l.push((EN ? `§c+ ${bad.length - 4} more` : `§c+ ${bad.length - 4} autres`));
+  if (!bad.length) l.push((EN ? `§aClear sky${list.length ? ` §8- §7${list.length} friendly` : ""}` : `§aCiel dégagé${list.length ? ` §8- §7${list.length} engin${list.length > 1 ? "s" : ""} ami${list.length > 1 ? "s" : ""}` : ""}`));
+  if (!rs.length) l.push(`§6${noRadar(p)}`); if (site) l.push((EN ? `§6Firing site located §f${site.x} ${site.z} §8- ${Math.round(flat(site, o))} m ${cote(p, site)}` : `§6Site de tir repéré §f${site.x} ${site.z} §8- ${Math.round(flat(site, o))} m ${cote(p, site)}`));
+  return l.join("\n") + (EN ? "\n§8right-click: menu and retaliation - left-click: full radar screen" : "\n§8clic droit : menu et riposte - clic gauche : grand écran radar");
 }
 function tablet(p, now) {
   const s = /** @type {any} */ (state(p)), on = quiet(() => held(p)?.typeId) === TABLET;
@@ -157,15 +163,18 @@ export const siteTir = (p) => (sites[p.id] ?? []).find((s) => s.d === p.dimensio
 /** Salve de rampes choisies ; sans cible, on la demande d'abord */
 export async function salve(p, t, list, back) { const c = t ?? (await pickTarget(p)); return c ? strike(p, c, list) : back?.(); }
 async function strike(p, t, list) {
-  if (!list.length) { own(p, "etabli_erreur"); hud(p, "§cAucune rampe chargée", 50); return; }
+  if (!list.length) { own(p, "etabli_erreur"); hud(p, (EN ? "§cNo loaded launcher" : "§cAucune rampe chargée"), 50); return; }
   const reach = list.filter((b) => flat({ x: t.cx, z: t.cz }, b) <= MISSILES[b.m].range), nuke = nuclear() && reach.some(hot);
-  const i = await ask(p, new ActionFormData().title("Confirmer la salve").body(`§7Cible : §f${t.cx} ${t.cy ?? "sol"} ${t.cz}\n§7Missiles à portée : §f${reach.length} §8/ ${list.length}\n${reach.map((b) => `§8- ${MISSILES[b.m].c}${MISSILES[b.m].n}`).join("\n")}${nuke ? "\n\n§4§lAttention : ogive nucléaire dans la salve" : ""}`).button("§4Tirer").button("Annuler"));
+  const i = await ask(p, new ActionFormData().title((EN ? "Confirm the salvo" : "Confirmer la salve")).body((EN ? `§7Target: §f${t.cx} ${t.cy ?? "ground"} ${t.cz}
+§7Missiles in range: §f${reach.length} §8/ ${list.length}
+${reach.map((b) => `§8- ${MISSILES[b.m].c}${MISSILES[b.m].n}`).join("\n")}${nuke ? "\n\n§4§lWarning: nuclear warhead in the salvo" : ""}` : `§7Cible : §f${t.cx} ${t.cy ?? "sol"} ${t.cz}\n§7Missiles à portée : §f${reach.length} §8/ ${list.length}\n${reach.map((b) => `§8- ${MISSILES[b.m].c}${MISSILES[b.m].n}`).join("\n")}${nuke ? "\n\n§4§lAttention : ogive nucléaire dans la salve" : ""}`)).button((EN ? "§4Fire" : "§4Tirer")).button((EN ? "Cancel" : "Annuler")));
   if (i === 0) salvo(p, t, list);
 }
 export async function batteries(p, back) {
-  const list = mine(p).filter((b) => b.k !== "radar" && b.k !== "cc"), form = new ActionFormData().title("Mes batteries").body(list.length ? "§7Choisis une batterie à commander à distance." : "§7Aucune batterie dans cette dimension.");
-  for (const b of list) if (menuOf[b.k]) form.button(`${b.name || (b.k === "art" ? fiche(b)?.n : KIND[b.k])} §8${b.x} ${b.y} ${b.z}\n${b.n ? "" : "§4"}${b.n} ${b.k === "ciws" ? "munitions" : b.k === "art" ? "obus" : "roquettes"}${jammed(b) ? " §1brouillée" : ""}`, icon("arsenal:" + (b.k === "art" ? b.g : b.k))); else form.button(b.k === "lm" ? `${b.name || "Rampe"} §8${b.x} ${b.y} ${b.z}\n${b.m ? MISSILES[b.m].n : "§4vide"}${jammed(b) ? " §1brouillée" : ""}` : `${b.name || "DCA"} §8${b.x} ${b.y} ${b.z}\n${b.n ? "" : "§4"}${b.n} intercepteurs${linked(b) ? " §2reliée" : ""}${jammed(b) ? " §1brouillée" : ""}`, icon(b.k === "lm" ? MISSILES[b.m || 1].id : "arsenal:intercepteur"));
-  form.button("Retour");
+  const list = mine(p).filter((b) => b.k !== "radar" && b.k !== "cc"), form = new ActionFormData().title((EN ? "My batteries" : "Mes batteries")).body(list.length ? (EN ? "§7Choose a battery to command remotely." : "§7Choisis une batterie à commander à distance.") : (EN ? "§7No battery in this dimension." : "§7Aucune batterie dans cette dimension."));
+  for (const b of list) if (menuOf[b.k]) form.button((EN ? `${b.name || (b.k === "art" ? fiche(b)?.n : KIND[b.k])} §8${b.x} ${b.y} ${b.z}\n${b.n ? "" : "§4"}${b.n} ${b.k === "ciws" ? "ammo" : b.k === "art" ? "shells" : "rockets"}${jammed(b) ? " §1jammed" : ""}` : `${b.name || (b.k === "art" ? fiche(b)?.n : KIND[b.k])} §8${b.x} ${b.y} ${b.z}\n${b.n ? "" : "§4"}${b.n} ${b.k === "ciws" ? "munitions" : b.k === "art" ? "obus" : "roquettes"}${jammed(b) ? " §1brouillée" : ""}`), icon("arsenal:" + (b.k === "art" ? b.g : b.k))); else form.button(b.k === "lm" ? (EN ? `${b.name || "Launcher"} §8${b.x} ${b.y} ${b.z}\n${b.m ? MISSILES[b.m].n : "§4empty"}${jammed(b) ? " §1jammed" : ""}` : `${b.name || "Rampe"} §8${b.x} ${b.y} ${b.z}\n${b.m ? MISSILES[b.m].n : "§4vide"}${jammed(b) ? " §1brouillée" : ""}`) : (EN ? `${b.name || "Air defense"} §8${b.x} ${b.y} ${b.z}
+${b.n ? "" : "§4"}${b.n} interceptors${linked(b) ? " §2linked" : ""}${jammed(b) ? " §1jammed" : ""}` : `${b.name || "DCA"} §8${b.x} ${b.y} ${b.z}\n${b.n ? "" : "§4"}${b.n} intercepteurs${linked(b) ? " §2reliée" : ""}${jammed(b) ? " §1brouillée" : ""}`), icon(b.k === "lm" ? MISSILES[b.m || 1].id : "arsenal:intercepteur"));
+  form.button((EN ? "Back" : "Retour"));
   const i = await ask(p, form);
   if (i === undefined) return;
   const b = list[i];
@@ -174,10 +183,12 @@ export async function batteries(p, back) {
 }
 export async function allyMenu(p, back) {
   const cur = allies[p.id] ?? [], rest = gens().filter((q) => q.id !== p.id && !cur.some((a) => a.id === q.id));
-  const form = new ActionFormData().title("Alliés").body("§7Un allié voit ton radar, reçoit tes alertes et n'est pas visé par ta DCA. Il ne peut pas tirer avec tes rampes.");
-  for (const a of cur) form.button(`§2${a.n}\n§8retirer`);
-  for (const q of rest) form.button(`${q.name}\n§8ajouter`);
-  form.button("Retour");
+  const form = new ActionFormData().title((EN ? "Allies" : "Alliés")).body((EN ? "§7An ally sees your radar, gets your alerts and is not targeted by your air defense. They cannot fire your launchers." : "§7Un allié voit ton radar, reçoit tes alertes et n'est pas visé par ta DCA. Il ne peut pas tirer avec tes rampes."));
+  for (const a of cur) form.button((EN ? `§2${a.n}
+§8remove` : `§2${a.n}\n§8retirer`));
+  for (const q of rest) form.button((EN ? `${q.name}
+§8add` : `${q.name}\n§8ajouter`));
+  form.button((EN ? "Back" : "Retour"));
   const i = await ask(p, form);
   if (i === undefined) return;
   if (i >= cur.length + rest.length) return (back ?? command)(p);
@@ -187,16 +198,20 @@ export async function allyMenu(p, back) {
 }
 /** Choix d'un point : saisie, désignateur, site de tir ennemi ou batterie repérée */
 export async function pickTarget(p, b) {
-  const d = b?.d ?? p.dimension.id, from = b ?? p.location, form = new ActionFormData().title("Choisir la cible"), out = [], away = (t) => `${t.x} ${t.z} - ${Math.round(flat(t, from))} blocs`;
+  const d = b?.d ?? p.dimension.id, from = b ?? p.location, form = new ActionFormData().title((EN ? "Choose the target" : "Choisir la cible")), out = [], away = (t) => (EN ? `${t.x} ${t.z} - ${Math.round(flat(t, from))} blocks` : `${t.x} ${t.z} - ${Math.round(flat(t, from))} blocs`);
   const put = (t, i, v) => { form.button(t, icon(i)); out.push(v); }, pt = (o) => ({ cx: o.x, cy: o.y, cz: o.z, exact: true }), mark = quiet(() => JSON.parse(String(p.getDynamicProperty("arsenal:cible")))), eye = p.dimension.id === d ? looked(p) : undefined;
   for (const o of ciblesTir(p)) put(`§l§6${o.n}§r\n§8${away(o)}`, "arsenal:designateur", { cx: o.x, cy: undefined, cz: o.z, exact: true });
-  put("Entrer les coordonnées\n§8et les garder dans le carnet", "arsenal:tablette", "saisie");
-  for (const o of (sites[p.id] ?? []).filter((o) => o.d === d)) put(`§4Site de tir : ${o.on} §8(${o.n})\n§8${away(o)}${o.t ? `, il y a ${Math.max(1, Math.round((Date.now() - o.t) / 60000))} min` : ""}`, "arsenal:m_lourd", { cx: o.x, cy: o.y, cz: o.z, exact: true });
-  if (eye) put(`Le point que je regarde\n§8${away({ x: eye.cx, z: eye.cz })}`, "arsenal:jumelles", eye);
-  if (mark?.d === d) put(`Désignateur\n§8${away(mark)}`, "arsenal:designateur", pt(mark));
+  put((EN ? "Enter coordinates\n§8and save them in the notebook" : "Entrer les coordonnées\n§8et les garder dans le carnet"), "arsenal:tablette", "saisie");
+  for (const o of (sites[p.id] ?? []).filter((o) => o.d === d)) put((EN ? `§4Firing site: ${o.on} §8(${o.n})
+§8${away(o)}${o.t ? `, ${Math.max(1, Math.round((Date.now() - o.t) / 60000))} min ago` : ""}` : `§4Site de tir : ${o.on} §8(${o.n})\n§8${away(o)}${o.t ? `, il y a ${Math.max(1, Math.round((Date.now() - o.t) / 60000))} min` : ""}`), "arsenal:m_lourd", { cx: o.x, cy: o.y, cz: o.z, exact: true });
+  if (eye) put((EN ? `The point I am looking at
+§8${away({ x: eye.cx, z: eye.cz })}` : `Le point que je regarde\n§8${away({ x: eye.cx, z: eye.cz })}`), "arsenal:jumelles", eye);
+  if (mark?.d === d) put((EN ? `Designator
+§8${away(mark)}` : `Désignateur\n§8${away(mark)}`), "arsenal:designateur", pt(mark));
   for (const o of saved(p).filter((o) => o.d === d)) put(`§1${o.n}\n§8${away(o)}`, "arsenal:manuel", pt(o));
   for (const e of (intel[p.id] ?? []).filter((e) => e.d === d).slice(0, 8)) put(`§4${e.n}\n§8${away(e)}`, "arsenal:drone_recon", { cx: e.x, cz: e.z, exact: true });
-  for (const o of recent(p).filter((o) => o.d === d && !(mark?.x === o.x && mark?.z === o.z) && !saved(p).some((q) => q.x === o.x && q.z === o.z))) put(`Cible récente\n§8${away(o)}`, "arsenal:m_explosif", pt(o));
+  for (const o of recent(p).filter((o) => o.d === d && !(mark?.x === o.x && mark?.z === o.z) && !saved(p).some((q) => q.x === o.x && q.z === o.z))) put((EN ? `Recent target
+§8${away(o)}` : `Cible récente\n§8${away(o)}`), "arsenal:m_explosif", pt(o));
   const i = await ask(p, form);
   if (i === undefined) return undefined;
   const t = out[i] === "saisie" ? await askCoords(p, b?.cx === undefined ? {} : { x: b.cx, y: b.cy, z: b.cz, d }) : out[i];
@@ -209,11 +224,13 @@ export async function pickTarget(p, b) {
 /** @param {any} p @param {any} [aimed] @param {any} [back] @param {string} [direct] @param {number} [bombe] */
 export async function airMenu(p, aimed, back, direct, bombe) {
   if (direct) return preparer(p, aimed, direct, bombe);
-  const form = new ActionFormData().title("Frappe aérienne").body("§7L'appareil arrive depuis ta direction. La DCA ennemie et les joueurs peuvent l'abattre."), keys = Object.keys(PLANES);
-  for (const k of keys) { const P = PLANES[k], n = illimite(p) ? "infini" : countAmmo(p, P.id); form.button(`${P.n} ${n ? "§2x" + n : "§4aucun"}\n§8${P.d}`, icon(P.id)); }
+  const form = new ActionFormData().title((EN ? "Air strike" : "Frappe aérienne")).body((EN ? "§7The aircraft comes from your direction. Enemy air defense and players can shoot it down." : "§7L'appareil arrive depuis ta direction. La DCA ennemie et les joueurs peuvent l'abattre.")), keys = Object.keys(PLANES);
+  for (const k of keys) { const P = PLANES[k], n = illimite(p) ? (EN ? "unlimited" : "infini") : countAmmo(p, P.id); form.button((EN ? `${P.n} ${n ? "§2x" + n : "§4none"}\n§8${P.d}` : `${P.n} ${n ? "§2x" + n : "§4aucun"}\n§8${P.d}`), icon(P.id)); }
   const last = quiet(() => JSON.parse(String(p.getDynamicProperty("arsenal:frappe")))), again = last && PLANES[last.kind] && (last.opt.v !== 8 || nuclear());
-  if (again) form.button(`§2Refaire la dernière frappe\n§8${PLANES[last.kind].n}${last.count > 1 ? " x" + last.count : ""}, ${((PLANES[last.kind].shells ? SHELLS : LOADS)[last.opt.v]?.n ?? "reconnaissance").toLowerCase()}`, icon(PLANES[last.kind].id));
-  const n_ = illimite(p) ? "infini" : Math.min(countAmmo(p, "arsenal:avion_porteur"), countAmmo(p, "arsenal:m_dague")); form.button(`Intercepteur et Dague ${n_ ? "§2x" + n_ : "§4aucun"}\n§8missile hypersonique largué en vol`, icon("arsenal:avion_porteur")); if (!aimed) form.button("Retour", "textures/ui/arrow_left");
+  if (again) form.button((EN ? `§2Repeat the last strike
+§8${PLANES[last.kind].n}${last.count > 1 ? " x" + last.count : ""}, ${((PLANES[last.kind].shells ? SHELLS : LOADS)[last.opt.v]?.n ?? "recon").toLowerCase()}` : `§2Refaire la dernière frappe\n§8${PLANES[last.kind].n}${last.count > 1 ? " x" + last.count : ""}, ${((PLANES[last.kind].shells ? SHELLS : LOADS)[last.opt.v]?.n ?? "reconnaissance").toLowerCase()}`), icon(PLANES[last.kind].id));
+  const n_ = illimite(p) ? (EN ? "unlimited" : "infini") : Math.min(countAmmo(p, "arsenal:avion_porteur"), countAmmo(p, "arsenal:m_dague")); form.button((EN ? `Interceptor and Dagger ${n_ ? "§2x" + n_ : "§4none"}
+§8hypersonic missile dropped in flight` : `Intercepteur et Dague ${n_ ? "§2x" + n_ : "§4aucun"}\n§8missile hypersonique largué en vol`), icon("arsenal:avion_porteur")); if (!aimed) form.button((EN ? "Back" : "Retour"), "textures/ui/arrow_left");
   const i = await ask(p, form);
   if (i === undefined) return;
   if (i === keys.length + (again ? 2 : 1)) return aimed ? undefined : (back ?? command)(p);
@@ -224,30 +241,32 @@ export async function airMenu(p, aimed, back, direct, bombe) {
 /** @param {any} p @param {any} aimed @param {string} kind @param {number} [bombe] */
 async function preparer(p, aimed, kind, bombe) {
   const P = PLANES[kind];
-  if (!illimite(p) && !countAmmo(p, P.id)) { own(p, "etabli_erreur"); hud(p, "§cAppareil à fabriquer à l'établi, rubrique missiles", 50); return airMenu(p, aimed); }
+  if (!illimite(p) && !countAmmo(p, P.id)) { own(p, "etabli_erreur"); hud(p, (EN ? "§cAircraft to craft at the bench, missiles section" : "§cAppareil à fabriquer à l'établi, rubrique missiles"), 50); return airMenu(p, aimed); }
   const opt = { v: 0, k: 1 }, bill = [];
-  if (P.shells) { const v = await choose(p, "Munition du canon", Object.keys(SHELLS).map((x) => [Number(x), SHELLS[x]])); if (v === undefined) return airMenu(p, aimed); opt.v = v; }
+  if (P.shells) { const v = await choose(p, (EN ? "Cannon ammo" : "Munition du canon"), Object.keys(SHELLS).map((x) => [Number(x), SHELLS[x]])); if (v === undefined) return airMenu(p, aimed); opt.v = v; }
   if (P.loads) {
-    const v = bombe ?? await choose(p, P.heavy ? "Type de bombe" : "Charge du drone", P.loads.filter((x) => x !== 8 || nuclear()).map((x) => [x, LOADS[x]]));
+    const v = bombe ?? await choose(p, P.heavy ? (EN ? "Bomb type" : "Type de bombe") : (EN ? "Drone charge" : "Charge du drone"), P.loads.filter((x) => x !== 8 || nuclear()).map((x) => [x, LOADS[x]]));
     if (v === undefined) return airMenu(p, aimed);
     opt.v = v;
     if (LOADS[v].need) bill.push([LOADS[v].need, 1]);
     if (P.heavy && v !== 8 && v !== 3 && v !== 30) {
-      const i = await ask(p, POWERS.reduce((f, W) => f.button(`${W.n}\n§8effet x${W.k}${W.p && !illimite(p) ? ` - ${W.p} pièces d'arme` : ""}`, icon(LOADS[v].i.replace(/^/, "arsenal:"))), new ActionFormData().title("Puissance").body(`§7Bombe : §f${LOADS[v].n}`)));
+      const i = await ask(p, POWERS.reduce((f, W) => f.button((EN ? `${W.n}
+§8effect x${W.k}${W.p && !illimite(p) ? ` - ${W.p} weapon parts` : ""}` : `${W.n}\n§8effet x${W.k}${W.p && !illimite(p) ? ` - ${W.p} pièces d'arme` : ""}`), icon(LOADS[v].i.replace(/^/, "arsenal:"))), new ActionFormData().title((EN ? "Power" : "Puissance")).body((EN ? `§7Bomb: §f${LOADS[v].n}` : `§7Bombe : §f${LOADS[v].n}`))));
       if (i === undefined) return airMenu(p, aimed);
       opt.k = POWERS[i].k; if (POWERS[i].p) bill.push(["arsenal:piece", POWERS[i].p]);
     }
   }
-  if (!illimite(p) && bill.some(([id, n]) => countAmmo(p, id) < n)) { own(p, "etabli_erreur"); hud(p, "§cIl manque de quoi armer l'appareil", 50); return airMenu(p, aimed); }
+  if (!illimite(p) && bill.some(([id, n]) => countAmmo(p, id) < n)) { own(p, "etabli_erreur"); hud(p, (EN ? "§cYou are missing what is needed to arm the aircraft" : "§cIl manque de quoi armer l'appareil"), 50); return airMenu(p, aimed); }
   let count = 1;
   if (P.low) {
-    const have = illimite(p) ? 99 : countAmmo(p, P.id), sizes = [1, 4, 8, 12, 20].filter((n) => n <= have), form = new ActionFormData().title("Combien de drones ?").body("§7Une nuée arrive groupée et vise les alentours de la cible. Elle sature la DCA.");
-    for (const n of sizes) form.button(n === 1 ? "Un seul drone\n§8frappe précise" : `Nuée de ${n}\n§8${n} drones, dispersés sur la zone`, icon(P.id));
+    const have = illimite(p) ? 99 : countAmmo(p, P.id), sizes = [1, 4, 8, 12, 20].filter((n) => n <= have), form = new ActionFormData().title((EN ? "How many drones?" : "Combien de drones ?")).body((EN ? "§7A swarm arrives in a group and targets the area around the target. It saturates air defense." : "§7Une nuée arrive groupée et vise les alentours de la cible. Elle sature la DCA."));
+    for (const n of sizes) form.button(n === 1 ? (EN ? "A single drone\n§8precise strike" : "Un seul drone\n§8frappe précise") : (EN ? `Swarm of ${n}
+§8${n} drones, spread over the area` : `Nuée de ${n}\n§8${n} drones, dispersés sur la zone`), icon(P.id));
     const i = await ask(p, form);
     if (i === undefined) return airMenu(p, aimed);
     count = sizes[i];
   }
-  const cm = await ask(p, CM.reduce((f, n, i) => f.button(n.replace(/§./g, "").replace(/^./, (x) => x.toUpperCase()) + "\n§8" + ["l'appareil part nu", "détourne souvent les intercepteurs, 2 fois", "radar aveugle de loin, DCA deux fois moins juste", "les deux à la fois"][i], icon(i === 2 ? "arsenal:brouilleur" : i ? "arsenal:leurres" : P.id)), new ActionFormData().title("Contre-mesures").body(illimite(p) ? "" : `§7En stock : leurres §f${countAmmo(p, "arsenal:leurres")}§7, brouilleurs §f${countAmmo(p, "arsenal:brouilleur")}`)));
+  const cm = await ask(p, CM.reduce((f, n, i) => f.button(n.replace(/§./g, "").replace(/^./, (x) => x.toUpperCase()) + "\n§8" + [(EN ? "the aircraft leaves with nothing extra" : "l'appareil part nu"), (EN ? "often diverts interceptors, twice" : "détourne souvent les intercepteurs, 2 fois"), (EN ? "radar blind from afar, air defense half as accurate" : "radar aveugle de loin, DCA deux fois moins juste"), (EN ? "both at once" : "les deux à la fois")][i], icon(i === 2 ? "arsenal:brouilleur" : i ? "arsenal:leurres" : P.id)), new ActionFormData().title((EN ? "Countermeasures" : "Contre-mesures")).body(illimite(p) ? "" : (EN ? `§7In stock: decoys §f${countAmmo(p, "arsenal:leurres")}§7, jammers §f${countAmmo(p, "arsenal:brouilleur")}` : `§7En stock : leurres §f${countAmmo(p, "arsenal:leurres")}§7, brouilleurs §f${countAmmo(p, "arsenal:brouilleur")}`))));
   if (cm === undefined) return airMenu(p, aimed);
   return sortie(p, { kind, opt, count, cm, bill }, aimed);
 }
@@ -255,9 +274,9 @@ async function preparer(p, aimed, kind, bombe) {
 async function sortie(p, F, aimed) {
   const P = PLANES[F.kind], bill = [[P.id, F.count], ...F.bill], t = aimed ?? (await pickTarget(p));
   if (!t) return airMenu(p);
-  if (flat({ x: t.cx, z: t.cz }, p.location) > RANGE_AIR) { own(p, "etabli_erreur"); hud(p, `§cTrop loin §8(${RANGE_AIR} blocs au plus)`, 50); return; }
+  if (flat({ x: t.cx, z: t.cz }, p.location) > RANGE_AIR) { own(p, "etabli_erreur"); hud(p, (EN ? `§cToo far §8(${RANGE_AIR} blocks at most)` : `§cTrop loin §8(${RANGE_AIR} blocs au plus)`), 50); return; }
   if (!illimite(p)) {
-    if (bill.some(([id, n]) => countAmmo(p, id) < n)) { own(p, "etabli_erreur"); hud(p, "§cIl manque de quoi refaire cette frappe", 50); return; }
+    if (bill.some(([id, n]) => countAmmo(p, id) < n)) { own(p, "etabli_erreur"); hud(p, (EN ? "§cYou are missing what is needed to repeat this strike" : "§cIl manque de quoi refaire cette frappe"), 50); return; }
     for (const [id, n] of bill) takeAmmo(p, id, n);
   }
   quiet(() => p.setDynamicProperty("arsenal:frappe", JSON.stringify(F)));
@@ -267,17 +286,20 @@ async function sortie(p, F, aimed) {
 /** Entrée directe : l'objet « Nuée de drones » ou le bouton du poste de commandement */
 export async function swarmMenu(p, aimed, back) {
   const crates = illimite(p) ? 99 : countAmmo(p, SWARM), loose = illimite(p) ? 99 : countAmmo(p, PLANES.drone.id), sizes = [8, 20, 35, 60].filter((n) => crates >= Math.ceil(n / 20) || loose >= n);
-  if (!sizes.length) { own(p, "etabli_erreur"); hud(p, "§cIl faut une caisse « Nuée de drones » ou au moins 8 drones kamikazes", 70); return; }
-  const form = new ActionFormData().title("Nuée de drones").body(`§7Les drones arrivent groupés, ondulent, puis plongent chacun sur un point différent autour de la cible.\n\n§7Caisses : §f${illimite(p) ? "illimitées" : crates} §8(une caisse pour 20 drones)`);
-  for (const n of sizes) form.button(`${n} drones\n§8${n < 20 ? "petit groupe" : n < 35 ? "sature deux ou trois DCA" : n < 60 ? "sature une vraie défense" : "déluge, peut faire ramer"}`, icon(SWARM));
-  form.button(back ? "Retour" : "Fermer", back ? "textures/ui/arrow_left" : "textures/ui/cancel");
+  if (!sizes.length) { own(p, "etabli_erreur"); hud(p, (EN ? "§cYou need a \"Kamikaze Drone Swarm\" crate or at least 8 kamikaze drones" : "§cIl faut une caisse « Nuée de drones » ou au moins 8 drones kamikazes"), 70); return; }
+  const form = new ActionFormData().title((EN ? "Drone swarm" : "Nuée de drones")).body((EN ? `§7The drones arrive in a group, weave, then each dives on a different point around the target.
+
+§7Crates: §f${illimite(p) ? "unlimited" : crates} §8(one crate for 20 drones)` : `§7Les drones arrivent groupés, ondulent, puis plongent chacun sur un point différent autour de la cible.\n\n§7Caisses : §f${illimite(p) ? "illimitées" : crates} §8(une caisse pour 20 drones)`));
+  for (const n of sizes) form.button((EN ? `${n} drones
+§8${n < 20 ? "small group" : n < 35 ? "saturates two or three air defenses" : n < 60 ? "saturates a real defense" : "deluge, may cause lag"}` : `${n} drones\n§8${n < 20 ? "petit groupe" : n < 35 ? "sature deux ou trois DCA" : n < 60 ? "sature une vraie défense" : "déluge, peut faire ramer"}`), icon(SWARM));
+  form.button(back ? (EN ? "Back" : "Retour") : (EN ? "Close" : "Fermer"), back ? "textures/ui/arrow_left" : "textures/ui/cancel");
   const i = await ask(p, form);
   if (i === undefined) return; if (i >= sizes.length) return back?.();
-  const v = await choose(p, "Charge des drones", PLANES.drone.loads.map((x) => [x, LOADS[x]]));
+  const v = await choose(p, (EN ? "Drone charge" : "Charge des drones"), PLANES.drone.loads.map((x) => [x, LOADS[x]]));
   if (v === undefined) return swarmMenu(p, aimed, back);
   const t = aimed ?? (await pickTarget(p));
   if (!t) return;
-  if (flat({ x: t.cx, z: t.cz }, p.location) > RANGE_AIR) { own(p, "etabli_erreur"); hud(p, `§cTrop loin §8(${RANGE_AIR} blocs au plus)`, 50); return; }
+  if (flat({ x: t.cx, z: t.cz }, p.location) > RANGE_AIR) { own(p, "etabli_erreur"); hud(p, (EN ? `§cToo far §8(${RANGE_AIR} blocks at most)` : `§cTrop loin §8(${RANGE_AIR} blocs au plus)`), 50); return; }
   if (!illimite(p)) { const need = Math.ceil(sizes[i] / 20); if (crates >= need) takeAmmo(p, SWARM, need); else takeAmmo(p, PLANES.drone.id, sizes[i]); }
   sendSwarm(p, t, { v }, sizes[i]);
 }
@@ -288,7 +310,7 @@ async function choose(p, title, list) {
   return i === undefined ? undefined : list[i][0];
 }
 export function sendPlane(p, kind, t, opt = {}) {
-  if (treve() && !opt.libre) { hud(p, "§6Préparation : les attaques sont bloquées jusqu'au début de la bataille", 60); return undefined; }
+  if (treve() && !opt.libre) { hud(p, (EN ? "§6Preparation: attacks are blocked until the battle starts" : "§6Préparation : les attaques sont bloquées jusqu'au début de la bataille"), 60); return undefined; }
   if (!opt.libre && kind !== "reco" && bloque(opt.foe ?? p.id, kind === "drone" ? "drones" : "avions", opt.mute ? undefined : p)) return undefined;
   const M = PLANES[kind], to = { x: t.cx + 0.5, y: t.cy, z: t.cz + 0.5 }, gap = { x: to.x - p.location.x, y: 0, z: to.z - p.location.z };
   const dir = opt.dir ? opt.dir : Math.hypot(gap.x, gap.z) > 3 ? norm(gap) : norm({ x: p.getViewDirection().x, y: 0, z: p.getViewDirection().z + 0.001 });
@@ -297,7 +319,7 @@ export function sendPlane(p, kind, t, opt = {}) {
   if (m.area) m.area.users++; else openArea(m);
   if (m.lane) m.lane.users++; else m.lane = openLane(m);
   addFlying(m);
-  if (!m.mute && !opt.foe) { own(p, "verrou"); hud(p, `${M.c}${opt.pack ? `Nuée de ${opt.pack} drones` : M.n} §7en route, sur zone dans §f${Math.round(eta(m))} s`, 80); }
+  if (!m.mute && !opt.foe) { own(p, "verrou"); hud(p, (EN ? `${M.c}${opt.pack ? `Swarm of ${opt.pack} drones` : M.n} §7on its way, over the area in §f${Math.round(eta(m))} s` : `${M.c}${opt.pack ? `Nuée de ${opt.pack} drones` : M.n} §7en route, sur zone dans §f${Math.round(eta(m))} s`), 80); }
   return m;
 }
 /** Nuée : un groupe serré, chacun sa trajectoire ondulante et son point d'impact */
@@ -341,7 +363,7 @@ export function stepPlane(m) {
   if (m.phase === "approche") {
     if (m.rem <= VIEW) {
       const entry = { x: m.to.x - m.dir.x * m.rem + (m.drift?.x ?? 0), y: 100, z: m.to.z - m.dir.z * m.rem + (m.drift?.z ?? 0) };
-      if (!ready(m)) { if (++m.wait > 300) { news(m, "§cAppareil rappelé : zone inaccessible"); closeArea(m, 1); closeLane(m, 1); return false; } return true; }
+      if (!ready(m)) { if (++m.wait > 300) { news(m, (EN ? "§cAircraft called back: area unreachable" : "§cAppareil rappelé : zone inaccessible")); closeArea(m, 1); closeLane(m, 1); return false; } return true; }
       if (!quiet(() => m.dim.getBlock(entry)) && ++m.wait < 80) return true; // laisse le temps au terrain lointain de se charger
       const y = quiet(() => m.dim.getTopmostBlock({ x: Math.floor(m.to.x), z: Math.floor(m.to.z) })?.location.y);
       if (m.to.y === undefined) m.to.y = (y ?? 64) + 1;
@@ -380,7 +402,7 @@ export function stepPlane(m) {
   if (m.plane === "drone" && m.rem <= 26) m.dive = true;
   if (m.plane === "recon" && m.rem <= 0 && !m.done) { m.done = true; reveal(m); }
   if (m.rem < -OUT + m.M.speed * 26) pose(m, 4); // s'efface dans le lointain
-  if (m.rem < -OUT) { drop(m.entity); closeLane(m, 10); closeArea(m, m.v === 8 ? 1500 : 320); if (m.plane !== "recon") news(m, `§a${m.M.n} : mission accomplie`); return false; }
+  if (m.rem < -OUT) { drop(m.entity); closeLane(m, 10); closeArea(m, m.v === 8 ? 1500 : 320); if (m.plane !== "recon") news(m, (EN ? `§a${m.M.n}: mission accomplished` : `§a${m.M.n} : mission accomplie`)); return false; }
   return true;
 }
 const pose = (m, n) => { if (!m.ghost && (m.pose !== n || m.poseE !== m.entity)) { m.pose = n; if (m.entity) quiet(() => { m.entity.setProperty("arsenal:etat", n); m.poseE = m.entity; }); } };
@@ -442,11 +464,11 @@ function strafe(m) {
   }
 }
 function reveal(m) {
-  const NAMES = { cc: "Centre de commande", ciws: "Tourelle Gatling", lrm: "Lance-roquettes", lm: "Rampe de missiles", dca: "DCA", radar: "Radar" };
-  const list = bases.filter((b) => b.d === m.dim.id && !friend(m.oid, b.o) && flat(top(b), m.to) < 160).map((b) => ({ d: b.d, x: b.x, z: b.z, n: `${b.k === "art" ? fiche(b)?.n ?? "Artillerie" : NAMES[b.k]} de ${b.on}`, y: b.y, end: Date.now() + 9e5 }));
+  const NAMES = { cc: (EN ? "Command Center" : "Centre de commande"), ciws: (EN ? "Gatling Turret" : "Tourelle Gatling"), lrm: (EN ? "Rocket Launcher" : "Lance-roquettes"), lm: (EN ? "Missile launcher" : "Rampe de missiles"), dca: (EN ? "Air defense" : "DCA"), radar: "Radar" };
+  const list = bases.filter((b) => b.d === m.dim.id && !friend(m.oid, b.o) && flat(top(b), m.to) < 160).map((b) => ({ d: b.d, x: b.x, z: b.z, n: (EN ? `${b.on}'s ${b.k === "art" ? fiche(b)?.n ?? "Artillery" : NAMES[b.k]}` : `${b.k === "art" ? fiche(b)?.n ?? "Artillerie" : NAMES[b.k]} de ${b.on}`), y: b.y, end: Date.now() + 9e5 }));
   intel[m.oid] = [...list, ...(intel[m.oid] ?? []).filter((e) => !list.some((o) => o.x === e.x && o.z === e.z))].slice(0, 30);
-  news(m, list.length ? `§b${list.length} installation(s) repérée(s)` : "§bReconnaissance : aucune installation ennemie");
-  quiet(() => { if (m.owner?.isValid && list.length) m.owner.sendMessage("§b[RECO] §7Installations repérées, ajoutées à ton radar :\n" + list.slice(0, 10).map((e) => `§8- §f${e.n} §7: ${e.x} ${e.y} ${e.z}`).join("\n")); });
+  news(m, list.length ? (EN ? `§b${list.length} installation(s) spotted` : `§b${list.length} installation(s) repérée(s)`) : (EN ? "§bRecon: no enemy installation" : "§bReconnaissance : aucune installation ennemie"));
+  quiet(() => { if (m.owner?.isValid && list.length) m.owner.sendMessage((EN ? "§b[RECON] §7Installations spotted, added to your radar:\n" : "§b[RECO] §7Installations repérées, ajoutées à ton radar :\n") + list.slice(0, 10).map((e) => `§8- §f${e.n} §7: ${e.x} ${e.y} ${e.z}`).join("\n")); });
 }
 
 // ===================== TIR SUR CE QUI VOLE =====================
@@ -462,13 +484,13 @@ export function hitAir(dim, from, d, dmg, shooter, margin = 0) {
     fx(dim, "etincelles", m.pos, { direction: mul(u, -1) });
     m.hp = (m.hp ?? 45) - dmg;
     if (shooter?.typeId === "minecraft:player") own(shooter, "touche", 0.6);
-    if (m.hp <= 0) { shoot(m, "joueur"); if (shooter?.typeId === "minecraft:player") { own(shooter, "elimine"); hud(shooter, `§a${m.plane ? m.M.n + " abattu" : "Missile détruit"} !`, 60); } }
+    if (m.hp <= 0) { shoot(m, "joueur"); if (shooter?.typeId === "minecraft:player") { own(shooter, "elimine"); hud(shooter, (EN ? `§a${m.plane ? m.M.n + " shot down" : "Missile destroyed"} !` : `§a${m.plane ? m.M.n + " abattu" : "Missile détruit"} !`), 60); } }
     return true;
   }
   return false;
 }
 export function blastAir(dim, pos, radius, dmg, shooter) {
-  for (const m of flying) if (m.plane && m.entity && m.phase !== "crash" && !(m.wave !== undefined && (shooter?.id ?? FOE) === m.oid) && m.dim.id === dim.id && len(sub(m.pos, pos)) < radius * 0.7 + m.size) { m.hp -= dmg * 2; if (m.hp <= 0) { shoot(m, "joueur"); if (shooter?.typeId === "minecraft:player") hud(shooter, `§a${m.M.n} abattu !`, 60); } }
+  for (const m of flying) if (m.plane && m.entity && m.phase !== "crash" && !(m.wave !== undefined && (shooter?.id ?? FOE) === m.oid) && m.dim.id === dim.id && len(sub(m.pos, pos)) < radius * 0.7 + m.size) { m.hp -= dmg * 2; if (m.hp <= 0) { shoot(m, "joueur"); if (shooter?.typeId === "minecraft:player") hud(shooter, (EN ? `§a${m.M.n} shot down!` : `§a${m.M.n} abattu !`), 60); } }
 }
 export const isAir = (e) => e.typeId === "arsenal:fpv" || e.typeId === "arsenal:drone_cam" || Object.values(PLANES).some((P) => P.type === e.typeId);
 /** Touché : l'appareil ou le missile tombe en flammes et s'écrase */
@@ -476,7 +498,7 @@ export const isAir = (e) => e.typeId === "arsenal:fpv" || e.typeId === "arsenal:
 export function shoot(m, by) {
   if (m.phase === "crash") return;
   killed(m, by); if (by === "joueur") remonterVers(m);
-  if (m.plane) news(m, `§cTon ${m.M.n.toLowerCase()} a été abattu`);
+  if (m.plane) news(m, (EN ? `§cYour ${m.M.n.toLowerCase()} was shot down` : `§cTon ${m.M.n.toLowerCase()} a été abattu`));
   strikeDown(m);
 }
 

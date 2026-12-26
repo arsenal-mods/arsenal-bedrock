@@ -6,7 +6,7 @@
 
 Arsenal is a Minecraft Bedrock add-on that is mainly about modern warfare: missile warfare and base defence. It also adds firearms, artillery and twelve-floor underground bases. You can fight with two or three bases, play TNT Wars, raid an enemy base or go through the solo campaign (twelve missions).
 
-Most of the in-game text is in French for now. An English translation is in progress.
+The Bedrock version is fully playable in English. The Java version is still in French.
 
 ## Beta
 
@@ -35,6 +35,18 @@ These images are rendered from the mod's models. They are not in-game screenshot
 
 You need Minecraft Bedrock 1.26.30 or later.
 
+### Choosing the language
+
+English and French are in the same file. The first time you open a world with Arsenal, the game asks which one to use. The choice applies to everyone in that world, and you can change it later with `/arsenal:langue`, outside a match. Item names follow each player's own Minecraft language.
+
+### Updating
+
+Close the world, then open the new `.mcaddon` file. Minecraft replaces the old version, and your worlds pick up the new one the next time you open them, with their bases, batteries and campaign. A chat message confirms the update. Opening the same version twice, or an older one, changes nothing: Minecraft refuses or ignores it.
+
+If the old version is still listed, delete it under Settings > Storage. Always back up your world before updating: Arsenal is a beta.
+
+On a dedicated server, also put the new version number in `world_behavior_packs.json` and `world_resource_packs.json`.
+
 Consoles cannot open a `.mcaddon` file. Host the world on a PC and let console players join it: they receive the packs when they connect.
 
 ## Install on Java (beta)
@@ -44,6 +56,7 @@ The Java version needs Minecraft Java 1.21.1 and Fabric. See [java/README.en.md]
 ## Before you play
 
 - The mod changes the player entity, so it can conflict with other add-ons that do the same.
+- Command names are French in both languages: `/arsenal:langue` is the language, `/arsenal:quitter` gets you out of a stuck camera.
 - Explosions really break blocks. `/arsenal:destruction` turns this off.
 
 ## Credits

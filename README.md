@@ -38,6 +38,18 @@ Ces images sont des rendus faits à partir des modèles du mod, pas des captures
 
 Il faut Minecraft Bedrock 1.26.30 ou plus récent.
 
+### Choisir la langue
+
+Tout est dans le même fichier, en français et en anglais. La première fois que vous ouvrez un monde avec Arsenal, le jeu vous demande laquelle utiliser. Le choix vaut pour tous les joueurs du monde et se change ensuite avec `/arsenal:langue`, en dehors d'une partie. Seuls les noms des objets suivent la langue réglée dans le Minecraft de chacun.
+
+### Passer à une nouvelle version
+
+Fermez le monde, puis ouvrez le nouveau fichier `.mcaddon`. Minecraft remplace l'ancienne version par la nouvelle, et vos mondes la reprennent à leur prochaine ouverture avec leurs bases, leurs batteries et la campagne. Un message dans le chat confirme la mise à jour. Si vous ouvrez deux fois la même version, ou une version plus ancienne, Minecraft la refuse ou l'ignore.
+
+Si l'ancienne version reste affichée, supprimez-la dans Paramètres > Stockage. Gardez toujours une copie du monde avant une mise à jour : Arsenal est en bêta.
+
+Sur un serveur dédié, il faut aussi mettre le nouveau numéro dans `world_behavior_packs.json` et `world_resource_packs.json`.
+
 Sur console, on ne peut pas ouvrir un fichier `.mcaddon`. Le monde doit être hébergé sur un PC, et les joueurs sur console le rejoignent : les packs leur sont envoyés à la connexion.
 
 ## Installer sur Java (bêta)
@@ -51,6 +63,7 @@ Les deux versions ne jouent pas ensemble : un joueur Bedrock ou console ne peut 
 | Commande | Effet |
 |---|---|
 | `/arsenal:menu` | Aide, options, cibles, catalogue en créatif |
+| `/arsenal:langue` | Français ou anglais, pour tout le monde |
 | `/arsenal:kit` | Donne toutes les armes et leurs munitions |
 | `/arsenal:operateur` | Console d'opérateur : préparer et gérer une partie |
 | `/arsenal:munition` | Change la munition de l'arme en main |
@@ -61,7 +74,8 @@ Les deux versions ne jouent pas ensemble : un joueur Bedrock ou console ne peut 
 ## À savoir avant de jouer
 
 - Le mod modifie l'entité du joueur. Un autre addon qui le fait aussi peut entrer en conflit avec lui.
-- Une bonne partie des textes en jeu n'existe qu'en français. La traduction anglaise est en cours.
+- Les commandes gardent leur nom français dans les deux langues.
+- La version Java reste pour l'instant sur la v53, en français.
 - La casse des blocs est réelle : `/arsenal:destruction` la coupe.
 
 ## Modifier le mod

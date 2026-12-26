@@ -1,3 +1,4 @@
+import { EN, bilingue } from "./langue.js";
 import { world, system } from "@minecraft/server";
 import { gens, hud, own, quiet } from "./main.js";
 import { flat } from "./missiles.js";
@@ -9,15 +10,17 @@ import { PLANS } from "./plans.js";
 
 // ===================== ZONES D'UNE BASE =====================
 // La grande base a douze zones, une par étage ; les petites en ont deux. Le courant, l'air et le feu se comptent par zone.
-const PETITE = [{ n: "Couloirs et puits", s: -9 }, { n: "Salle de contrôle et réacteur", s: -19 }];
+const PETITE$ = () => ([{ n: (EN ? "Corridors and shaft" : "Couloirs et puits"), s: -9 }, { n: (EN ? "Control room and reactor" : "Salle de contrôle et réacteur"), s: -19 }]);
+let PETITE = PETITE$(); bilingue(PETITE$, () => PETITE, (v) => { PETITE = v; });
 export const zones = (F) => (tour(F) ? PLANS[F.t].et : PETITE);
 /** Zone d'une hauteur du plan ; -1 à la surface */
 export const zoneY = (F, y) => (tour(F) ? etageDe(F, y) : y > -3 ? -1 : y > -10.5 ? 0 : 1);
 /** Zone où se trouve quelqu'un, -1 s'il est dehors */
 export function zoneDe(F, l) { if (l.y > F.y - 2.4 || Math.max(Math.abs(l.x - F.x), Math.abs(l.z - F.z)) > PLANS[F.t].R + 1) return -1; return zoneY(F, local(F, l).y); }
-export const nomZone = (F, i) => (tour(F) ? `étage ${i + 1}, ${zones(F)[i].n.toLowerCase()}` : zones(F)[i].n.toLowerCase());
+export const nomZone = (F, i) => (tour(F) ? (EN ? `floor ${i + 1}, ${zones(F)[i].n.toLowerCase()}` : `étage ${i + 1}, ${zones(F)[i].n.toLowerCase()}`) : zones(F)[i].n.toLowerCase());
 /** Secteurs que l'on peut confiner : quatre étages à la fois */
-export const SECTEURS = ["Haut, étages 1 à 4", "Milieu, étages 5 à 8", "Fond, étages 9 à 12"];
+const SECTEURS$ = () => ([(EN ? "Top, floors 1 to 4" : "Haut, étages 1 à 4"), (EN ? "Middle, floors 5 to 8" : "Milieu, étages 5 à 8"), (EN ? "Bottom, floors 9 to 12" : "Fond, étages 9 à 12")]);
+export let SECTEURS = SECTEURS$(); bilingue(SECTEURS$, () => SECTEURS, (v) => { SECTEURS = v; });
 export const secteur = (F, i) => (tour(F) ? i >> 2 : i);
 export const confine = (F, i) => i >= 0 && !!F.conf?.[secteur(F, i)];
 /** @type {Map<string, number[][][]>} */

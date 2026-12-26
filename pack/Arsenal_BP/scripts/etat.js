@@ -1,3 +1,4 @@
+import { EN } from "./langue.js";
 import { grand } from "./calme.js";
 import { world, system, ButtonState, EasingType, InputButton } from "@minecraft/server";
 import { gens, quiet, own, hud, state, opt, add } from "./main.js";
@@ -28,12 +29,12 @@ export const contre = (F) => flying.filter((m) => !m.plane && !m.rocket && m.pha
 /** Étage qu'un missile va toucher, si les serveurs et le radar le calculent encore ; -1 sinon */
 export function prevu(F, m) { if (!tour(F) || (m.blank && !m.faux) || !marche(F, SERVEURS) || !marche(F, RADAR) || hidden(m)) return -1; return (m.cible ??= viser(F, m)); }
 /** Texte pour la console : ce que vise l'engin suivi */
-export function vise(pid, m) { const F = tousForts().find((o) => o.d === m.dim.id && friend(o.o, pid) && flat(m.to, o) < PLANS[o.t].R + 8); if (!F) return ""; const i = prevu(F, m); return i < 0 ? "" : ` §8| §6vise l'étage ${i + 1}, ${nomEtage(F, i).toLowerCase()}`; }
+export function vise(pid, m) { const F = tousForts().find((o) => o.d === m.dim.id && friend(o.o, pid) && flat(m.to, o) < PLANS[o.t].R + 8); if (!F) return ""; const i = prevu(F, m); return i < 0 ? "" : (EN ? ` §8| §6aiming at floor ${i + 1}, ${nomEtage(F, i).toLowerCase()}` : ` §8| §6vise l'étage ${i + 1}, ${nomEtage(F, i).toLowerCase()}`); }
 system.runInterval(() => {
   if (!flying.length) return;
   for (const F of tousForts()) {
     if (!F.ok || !jeu.b) continue; const l = contre(F).filter((m) => !m.far && !hidden(m) && !m.warhead).map((m) => ({ m, s: Math.ceil(ticks(m) / 20) })).sort((a, b) => a.s - b.s)[0]; if (!l || l.s > 5 || l.s < 1 || l.m.dit === l.s) continue; l.m.dit = l.s; const i = prevu(F, l.m);
-    for (const p of gens()) { if (p.dimension.id !== F.d || !friend(F.o, p.id) || flat(p.location, F) > PLANS[F.t].R + 30) continue; own(p, "bip", 0.5, 0.9 + (5 - l.s) * 0.14); if (/** @type {any} */ (state(p)).scope || occupe(p)) continue; quiet(() => grand(p, " ", { subtitle: `§c§lIMPACT DANS ${l.s}${i < 0 ? "" : `§r §7étage ${i + 1}, ${nomEtage(F, i).toLowerCase()}`}`, fadeInDuration: 0, stayDuration: 22, fadeOutDuration: 4 })); }
+    for (const p of gens()) { if (p.dimension.id !== F.d || !friend(F.o, p.id) || flat(p.location, F) > PLANS[F.t].R + 30) continue; own(p, "bip", 0.5, 0.9 + (5 - l.s) * 0.14); if (/** @type {any} */ (state(p)).scope || occupe(p)) continue; quiet(() => grand(p, " ", { subtitle: (EN ? `§c§lIMPACT IN ${l.s}${i < 0 ? "" : `§r §7floor ${i + 1}, ${nomEtage(F, i).toLowerCase()}`}` : `§c§lIMPACT DANS ${l.s}${i < 0 ? "" : `§r §7étage ${i + 1}, ${nomEtage(F, i).toLowerCase()}`}`), fadeInDuration: 0, stayDuration: 22, fadeOutDuration: 4 })); }
   }
 }, 2);
 
@@ -44,7 +45,7 @@ export function compte(p, k, n = 1) { const s = p && stats(p); if (s) s[k] = (s[
 /** Une interception de l'équipe de o : la série en cours */
 export function serie(o, qui, gain) {
   const B = jeu.b, e = B && equipeDe(o); if (!e) return; const now = system.currentTick; e.serie = now - (e.serieT ?? -999) < 240 ? (e.serie ?? 0) + 1 : 1; e.serieT = now; e.inter = (e.inter ?? 0) + 1; if ((e.best ?? 0) < e.serie) e.best = e.serie; if (qui) compte(qui, "i");
-  for (const p of gens()) if (e.ids.includes(p.id) && !occupe(p)) hud(p, `§a+1 interception${e.serie > 1 ? ` §8| §fsérie ${e.serie}` : ""}`, 30);
+  for (const p of gens()) if (e.ids.includes(p.id) && !occupe(p)) hud(p, (EN ? `§a+1 interception${e.serie > 1 ? ` §8| §fstreak ${e.serie}` : ""}` : `§a+1 interception${e.serie > 1 ? ` §8| §fsérie ${e.serie}` : ""}`), 30);
 }
 /** Retient le coup le plus dur de la partie */
 export function coup(p, n, quoi) { const B = jeu.b; if (!B || !p) return; if (n > (B.coup?.n ?? 0)) B.coup = { n: Math.round(n), quoi, qui: p.name ?? p }; }
@@ -65,6 +66,6 @@ system.runInterval(() => {
     const t = now - V.t, p = V.p; if (!p.isValid) { plans.delete(id); continue; }
     if (t > 62 || (t > 8 && (descend(p) || quiet(() => p.inputInfo.getButtonState(InputButton.Jump)) === ButtonState.Pressed))) { plans.delete(id); quiet(() => p.camera.fade({ fadeColor: { red: 0, green: 0, blue: 0 }, fadeTime: { fadeInTime: 0.05, holdTime: 0.25, fadeOutTime: 0.3 } })); quiet(() => p.camera.clear()); rentrer(p); state(p).menu = now + 6; continue; }
     const r = 46 - t * 0.12, a = V.a + t * 0.004, at = add(V.c, { x: Math.cos(a) * r, y: 20, z: Math.sin(a) * r }); suivre(p, at, 5);
-    quiet(() => p.camera.setCamera("minecraft:free", { location: at, facingLocation: V.c, easeOptions: { easeTime: 0.1, easeType: EasingType.Linear } })); if (t === 8) hud(p, "§aCoup au but §8- accroupi ou saut : passer", 50);
+    quiet(() => p.camera.setCamera("minecraft:free", { location: at, facingLocation: V.c, easeOptions: { easeTime: 0.1, easeType: EasingType.Linear } })); if (t === 8) hud(p, (EN ? "§aDirect hit §8- sneak or jump: skip" : "§aCoup au but §8- accroupi ou saut : passer"), 50);
   }
 }, 1);

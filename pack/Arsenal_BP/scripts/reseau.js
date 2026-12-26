@@ -1,3 +1,4 @@
+import { EN, bilingue } from "./langue.js";
 import { world, system } from "@minecraft/server";
 import { gens, quiet, fx, own, rnd, sound, hud, state, creative, countAmmo, takeAmmo, giveItem, monde } from "./main.js";
 import { bases, flat, flying, top, jammed, blockAt } from "./missiles.js";
@@ -83,7 +84,10 @@ export const commanded = (b) => netOf(b)?.hub;
 
 // ===================== LIAISONS =====================
 // Fibre : le câble, impossible à brouiller. Radio : automatique autour du centre, coupée par un brouilleur ennemi ou une IEM.
-export const RADIO = 200, NOISE = 220, LIEN = { fibre: "§afibre", radio: "§6radio", coupee: "§ccoupée", seule: "§8autonome" };
+export const RADIO = 200;
+export const NOISE = 220;
+const LIEN$ = () => ({ fibre: (EN ? "§afiber" : "§afibre"), radio: "§6radio", coupee: (EN ? "§ccut" : "§ccoupée"), seule: (EN ? "§8standalone" : "§8autonome") });
+export let LIEN = LIEN$(); bilingue(LIEN$, () => LIEN, (v) => { LIEN = v; });
 /** Un engin ennemi qui brouille à proximité coupe les liaisons sans fil */
 export const scrambled = (b) => flying.some((m) => m.ecm && m.phase !== "crash" && m.dim.id === b.d && hostile(b, m) && flat(m.pos, b) < NOISE);
 /** @type {Map<any, any>} */
@@ -125,23 +129,23 @@ system.runInterval(() => { // liaison perdue ou rétablie : un seul message par 
   }
   for (const b of before.keys()) if (!bases.includes(b)) before.delete(b);
   for (const [hub, [off, on]] of change) for (const p of gens()) if (p.id === hub.o) quiet(() => {
-    if (off) { if (!jeu.b) p.sendMessage(`§6[RÉSEAU] §cLiaison coupée avec ${off} batterie${off > 1 ? "s" : ""}§7 : ${jammed(hub) ? "centre hors service" : "brouillage ou IEM"}. Elles se défendent seules.`); own(p, "bip", 0.6, 0.7); }
-    if (on) { if (!jeu.b) p.sendMessage(`§6[RÉSEAU] §aLiaison rétablie avec ${on} batterie${on > 1 ? "s" : ""}.`); own(p, "menu_ok", 0.5); }
+    if (off) { if (!jeu.b) p.sendMessage((EN ? `§6[NETWORK] §cLink lost with batteries: ${off}§7. Reason: ${jammed(hub) ? "center offline" : "jamming or EMP"}. They defend themselves.` : `§6[RÉSEAU] §cLiaison coupée avec ${off} batterie${off > 1 ? "s" : ""}§7 : ${jammed(hub) ? "centre hors service" : "brouillage ou IEM"}. Elles se défendent seules.`)); own(p, "bip", 0.6, 0.7); }
+    if (on) { if (!jeu.b) p.sendMessage((EN ? `§6[NETWORK] §aLink restored with batteries: ${on}.` : `§6[RÉSEAU] §aLiaison rétablie avec ${on} batterie${on > 1 ? "s" : ""}.`)); own(p, "menu_ok", 0.5); }
   });
 }, 20);
 
 // ===================== POSE À LA MAIN =====================
 export function wire(p, b) {
   const s = /** @type {any} */ (state(p)), from = s.wire && find(s.wire.d, s.wire.k);
-  if (!from || from.d !== b.d) { s.wire = { d: b.d, k: at(b), t: system.currentTick }; sound(p.dimension, "tube_mis", top(b), 1); hud(p, `§aCâble accroché §8- clique sur l'autre batterie (${MAX} blocs au plus)`, 80); return; }
+  if (!from || from.d !== b.d) { s.wire = { d: b.d, k: at(b), t: system.currentTick }; sound(p.dimension, "tube_mis", top(b), 1); hud(p, (EN ? `§aCable attached §8- click the other battery (${MAX} blocks at most)` : `§aCâble accroché §8- clique sur l'autre batterie (${MAX} blocs au plus)`), 80); return; }
   s.wire = undefined;
-  if (from === b) { hud(p, "§7Câble décroché", 30); own(p, "clic"); return; }
+  if (from === b) { hud(p, (EN ? "§7Cable detached" : "§7Câble décroché"), 30); own(p, "clic"); return; }
   const old = joined(from, b), n = cost(from, b);
-  if (old) { unplug(old); if (!creative(p)) giveItem(p, CABLE, n); hud(p, "§6Câble retiré", 40); sound(p.dimension, "tube_verrou", top(b), 1); return; }
-  if (flat(from, b) > MAX) { own(p, "etabli_erreur"); hud(p, `§cTrop loin : ${Math.round(flat(from, b))} blocs §8(${MAX} au plus)`, 50); return; }
-  if (!creative(p)) { if (countAmmo(p, CABLE) < n) { own(p, "etabli_erreur"); hud(p, `§cIl faut ${n} bobines de câble`, 50); return; } takeAmmo(p, CABLE, n); }
+  if (old) { unplug(old); if (!creative(p)) giveItem(p, CABLE, n); hud(p, (EN ? "§6Cable removed" : "§6Câble retiré"), 40); sound(p.dimension, "tube_verrou", top(b), 1); return; }
+  if (flat(from, b) > MAX) { own(p, "etabli_erreur"); hud(p, (EN ? `§cToo far: ${Math.round(flat(from, b))} blocks §8(${MAX} at most)` : `§cTrop loin : ${Math.round(flat(from, b))} blocs §8(${MAX} au plus)`), 50); return; }
+  if (!creative(p)) { if (countAmmo(p, CABLE) < n) { own(p, "etabli_erreur"); hud(p, (EN ? `§cYou need ${n} cable reels` : `§cIl faut ${n} bobines de câble`), 50); return; } takeAmmo(p, CABLE, n); }
   plug(from, b); fx(monde(b.d), "etincelles", top(from, from.k === "cc" ? 2.8 : 0.9), { direction: { x: 0, y: 1, z: 0 } });
-  const N = netOf(b); hud(p, `§aRelié §8- réseau de ${N?.list.length ?? 2} batteries${N?.hub ? ", centre de commande connecté" : ""}`, 70);
+  const N = netOf(b); hud(p, (EN ? `§aLinked §8- network of ${N?.list.length ?? 2} batteries${N?.hub ? ", command center connected" : ""}` : `§aRelié §8- réseau de ${N?.list.length ?? 2} batteries${N?.hub ? ", centre de commande connecté" : ""}`), 70);
 }
 /** Relie au centre toutes les batteries proches du même joueur ; renvoie [reliées, bobines manquantes] */
 export function autoWire(p, hub) {
@@ -196,7 +200,7 @@ system.runInterval(() => {
     const s = /** @type {any} */ (state(p)), b = s.wire && find(s.wire.d, s.wire.k);
     if (!b) continue;
     if (now - s.wire.t > 1200 || !quiet(() => p.getComponent("minecraft:inventory")?.container?.getItem(p.selectedSlotIndex)?.typeId === CABLE)) { s.wire = undefined; continue; }
-    const d = Math.round(flat(b, p.location)); hud(p, `§7Câble : ${d > MAX ? "§c" : "§f"}${d} §8/ ${MAX} blocs, ${Math.max(1, Math.ceil(d / PER))} bobine${d > PER ? "s" : ""}`);
+    const d = Math.round(flat(b, p.location)); hud(p, (EN ? `§7Cable: ${d > MAX ? "§c" : "§f"}${d} §8/ ${MAX} blocks, ${Math.max(1, Math.ceil(d / PER))} reel${d > PER ? "s" : ""}` : `§7Câble : ${d > MAX ? "§c" : "§f"}${d} §8/ ${MAX} blocs, ${Math.max(1, Math.ceil(d / PER))} bobine${d > PER ? "s" : ""}`));
   }
 }, 10);
 world.afterEvents.entityLoad.subscribe(({ entity }) => system.runTimeout(() => quiet(() => { if (entity.isValid && entity.typeId === LINK && ![...seen.values()].some((e) => e?.id === entity.id) && !morceaux.some((m) => m.id === entity.id)) entity.remove(); }), 4));

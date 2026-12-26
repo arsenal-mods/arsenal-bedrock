@@ -1,3 +1,4 @@
+import { EN, bilingue } from "./langue.js";
 import { world, system } from "@minecraft/server";
 import { fx, hud, own, quiet, rnd, sound, monde } from "./main.js";
 import { at, fortEn, local, permDe, plansDe, pt, sauverForts, vie } from "./forts.js";
@@ -14,7 +15,9 @@ import { PLANS } from "./plans.js";
 // Dans chaque étage, trois réseaux partent de la colonne technique, suivent les conduites du plafond, puis se séparent vers chaque lampe, bouche et arroseur.
 // Tout se casse : à la main, à la balle, à l'explosif. On suit alors le réseau case par case : ce qui est derrière la coupure ne reçoit plus rien, le reste marche encore.
 // Rien ne revient tout seul comme un mur : il faut souder, ou attendre l'équipage, qui n'en répare qu'une à la fois.
-const NOMS = /** @type {Record<string, string[]>} */ ({ c: ["Câble sectionné", "§e", "le câble"], a: ["Gaine d'air crevée", "§7", "la gaine"], e: ["Tuyau d'eau percé", "§9", "le tuyau"], t: ["Conduite principale coupée", "§6", "la conduite"], k: ["Colonne technique détruite", "§6", "la colonne"] }), DUREE = 80;
+const NOMS$ = () => (/** @type {Record<string, string[]>} */ ({ c: [(EN ? "Cable severed" : "Câble sectionné"), "§e", (EN ? "the cable" : "le câble")], a: [(EN ? "Burst air duct" : "Gaine d'air crevée"), "§7", (EN ? "the duct" : "la gaine")], e: [(EN ? "Punctured water pipe" : "Tuyau d'eau percé"), "§9", (EN ? "the pipe" : "le tuyau")], t: [(EN ? "Main line cut" : "Conduite principale coupée"), "§6", (EN ? "the main line" : "la conduite")], k: [(EN ? "Utility column destroyed" : "Colonne technique détruite"), "§6", (EN ? "the column" : "la colonne")] }));
+let NOMS = NOMS$(); bilingue(NOMS$, () => NOMS, (v) => { NOMS = v; });
+const DUREE = 80;
 const TYPES = /** @type {Record<string, string>} */ ({ "arsenal:cable_courant": "c", "arsenal:cable_air": "a", "arsenal:cable_eau": "e", "arsenal:conduite": "t", "arsenal:colonne": "k" }), CAR = (c) => { const n = c.charCodeAt(0) - 0x400; return n >= 0 && n < 48 ? "cae"[n >> 4] : c === "x" || c === "z" ? "t" : c === "π" ? "k" : ""; };
 /** Une case du plan en un seul nombre : bien plus rapide qu'un texte */
 const clef = (x, y, z) => (x + 200) * 1e6 + (y + 300) * 1e3 + z + 200, NET = ["c", "a", "e"];
@@ -71,10 +74,10 @@ export function rompre(F, x, y, z, quoi = "", main, suite = false) {
   O.l.push({ t: DUREE, x, y, z, c: q.c, k: q.k }); quiet(() => { const b = dim.getBlock(at(F, x, y, z)); if (b && !b.isAir) b.setType("minecraft:air"); }); if (suite) { if (["e", "t", "k"].includes(q.k) && alim(F, "eau")) crever(F, i, [x, z]); fx(dim, q.k === "a" || q.k === "e" ? "purge" : "etincelles_iem", p, { direction: { x: rnd(1), y: -0.6, z: rnd(1) } }); return true; } suivre(F, i);
   if (jus && q.k !== "a" && q.k !== "e") { fx(dim, "exp_flash", p, { taille: 0.7 }); sound(dim, "iem", p, 2, 1.2); } else sound(dim, "dechirure", p, 2, 0.7); for (let n = 0; n < 8; n++) fx(dim, q.k === "a" || q.k === "e" ? "purge" : "etincelles_iem", p, { direction: { x: rnd(1), y: -0.6, z: rnd(1) } });
   if (["e", "t", "k"].includes(q.k) && alim(F, "eau")) crever(F, i, [x, z]);
-  if (main && jus && ["c", "t", "k"].includes(q.k) && mortel(main)) { quiet(() => main.applyDamage(q.k === "c" ? 4 : 7)); own(main, "brouille", 0.8); hud(main, "§eDécharge ! §7Coupe le courant avant de toucher aux câbles", 60); }
-  const d = [O.c && !av.c ? `§c${zones(F)[i].n.toLowerCase()} sans courant` : "", O.m.length > av.m ? `${O.m.length} lampe${O.m.length > 1 ? "s" : ""} éteinte${O.m.length > 1 ? "s" : ""}` : "", O.b.length > av.b ? `${O.b.length} bouche${O.b.length > 1 ? "s" : ""} d'air muette${O.b.length > 1 ? "s" : ""}` : "", O.j.length > av.j ? `${O.j.length} arroseur${O.j.length > 1 ? "s" : ""} à sec` : ""].filter(Boolean).join("§7, ");
+  if (main && jus && ["c", "t", "k"].includes(q.k) && mortel(main)) { quiet(() => main.applyDamage(q.k === "c" ? 4 : 7)); own(main, "brouille", 0.8); hud(main, (EN ? "§eElectric shock! §7Cut the power before touching the cables" : "§eDécharge ! §7Coupe le courant avant de toucher aux câbles"), 60); }
+  const d = [O.c && !av.c ? (EN ? `§c${zones(F)[i].n.toLowerCase()} without power` : `§c${zones(F)[i].n.toLowerCase()} sans courant`) : "", O.m.length > av.m ? (EN ? `lamps out: ${O.m.length}` : `${O.m.length} lampe${O.m.length > 1 ? "s" : ""} éteinte${O.m.length > 1 ? "s" : ""}`) : "", O.b.length > av.b ? (EN ? `silent air vents: ${O.b.length}` : `${O.b.length} bouche${O.b.length > 1 ? "s" : ""} d'air muette${O.b.length > 1 ? "s" : ""}`) : "", O.j.length > av.j ? (EN ? `dry sprinklers: ${O.j.length}` : `${O.j.length} arroseur${O.j.length > 1 ? "s" : ""} à sec`) : ""].filter(Boolean).join("§7, ");
   const now = system.currentTick, L = vie(F); if (!L || now - (L.dit?.[i] ?? -99) > 12) { if (L) (L.dit ??= {})[i] = now; noter(F, `${N[0]}, ${nomZone(F, i)}${quoi ? ` (${quoi.toLowerCase()})` : ""}`, "§6"); prevenir(F, `${N[1]}§l${N[0].toUpperCase()} §r§f${nomZone(F, i)}${d ? ` §8- §7${d}` : ""}`, "tube_verrou", 0.8); }
-  if (main && !friend(F.o, main.id)) { own(main, "menu_ok"); hud(main, d ? `§aCoupé : §7${d}` : `§a${N[0]}`, 70); } else if (main && d) hud(main, `§6Coupé : §7${d} §8- à souder avec l'outil`, 80); sauverForts(); return true;
+  if (main && !friend(F.o, main.id)) { own(main, "menu_ok"); hud(main, d ? (EN ? `§aCut: §7${d}` : `§aCoupé : §7${d}`) : `§a${N[0]}`, 70); } else if (main && d) hud(main, (EN ? `§6Cut: §7${d} §8- weld it with the tool` : `§6Coupé : §7${d} §8- à souder avec l'outil`), 80); sauverForts(); return true;
 }
 /** Coupe un étage à distance : k = c, a ou e ; w : point du plan [x, z] */
 export function trancher(F, i, k, w, quoi = "") {
@@ -84,10 +87,10 @@ export function trancher(F, i, k, w, quoi = "") {
 /** Remet une case en place */
 function ressouder(F, i, o, qui) {
   const O = F.cab?.[i]; if (!O) return; O.l = O.l.filter((/** @type {any} */ q) => q !== o); const dim = monde(F.d), l = at(F, o.x, o.y, o.z), p = pt(F, o.x, o.y, o.z); quiet(() => souder(F.id, dim, l, permDe(F, o.c))); suivre(F, i); if (["e", "t", "k"].includes(o.k) && F.fui?.[i]) delete F.fui[i]; const fini = !O.l.length; if (fini) delete F.cab[i];
-  fx(dim, "etincelles", p, { direction: { x: 0, y: -1, z: 0 } }); sound(dim, "deploiement_radar", p, 1.6, 1.3); if (fini) { noter(F, `Réseaux réparés${qui ? ` par ${qui}` : ""}, ${nomZone(F, i)}`, "§a"); prevenir(F, `§aCourant, air et eau rétablis, ${nomZone(F, i)}`, "servo", 0.5); } sauverForts();
+  fx(dim, "etincelles", p, { direction: { x: 0, y: -1, z: 0 } }); sound(dim, "deploiement_radar", p, 1.6, 1.3); if (fini) { noter(F, (EN ? `Networks repaired${qui ? ` by ${qui}` : ""}, ${nomZone(F, i)}` : `Réseaux réparés${qui ? ` par ${qui}` : ""}, ${nomZone(F, i)}`), "§a"); prevenir(F, (EN ? `§aPower, air and water restored, ${nomZone(F, i)}` : `§aCourant, air et eau rétablis, ${nomZone(F, i)}`), "servo", 0.5); } sauverForts();
 }
 system.run(() => quandEtage.push((F, i, d, _q, quoi) => {
-  if (d < 18 || quoi === "Sabotage") return; const r = Math.random(); if (quoi === "Incendie") { if (r < 0.05) trancher(F, i, "c", undefined, "brûlé"); return; }
+  if (d < 18 || quoi === "Sabotage") return; const r = Math.random(); if (quoi === (EN ? "Fire" : "Incendie")) { if (r < 0.05) trancher(F, i, "c", undefined, (EN ? "burned" : "brûlé")); return; }
   if (r < 0.12) trancher(F, i, "c", undefined, "impact"); else if (r < 0.2) trancher(F, i, "a", undefined, "impact"); else if (r < 0.28) trancher(F, i, "e", undefined, "impact");
 }));
 /** Tout remettre en place d'un coup : base relancée, ou remise à neuf par l'arbitre */
@@ -96,21 +99,21 @@ export function toutSouder(F) { const C = F.cab; F.cab = undefined; if (!C) retu
 export function vivreReseaux(F, dim) {
   if (tour(F) && !traces.has(F.t) && !enCours.has(F.t)) { enCours.add(F.t); system.runJob((function* () { yield* dresser(F); yield* trier(F); enCours.delete(F.t); })()); }
   if (!F.cab) return; const l = dedans(F), ia = String(F.o).startsWith("ia:"); for (const [i_, O] of Object.entries(F.cab)) if (!Array.isArray(/** @type {any} */ (O).l)) delete F.cab[i_]; // ancienne sauvegarde
-  const files = Object.entries(F.cab).sort((a, b) => Number(/** @type {any} */ (b[1]).c) - Number(/** @type {any} */ (a[1]).c)), une = files[0]; if (une && (marche(F, ATELIER) || ia)) { const o = /** @type {any} */ (une[1]).l[0]; o.t -= ia ? 1.6 : 0.7; if (o.t <= 0) ressouder(F, Number(une[0]), o, ia ? "" : "l'équipage"); } // une seule soudure à la fois, d'abord là où l'équipement est à l'arrêt
+  const files = Object.entries(F.cab).sort((a, b) => Number(/** @type {any} */ (b[1]).c) - Number(/** @type {any} */ (a[1]).c)), une = files[0]; if (une && (marche(F, ATELIER) || ia)) { const o = /** @type {any} */ (une[1]).l[0]; o.t -= ia ? 1.6 : 0.7; if (o.t <= 0) ressouder(F, Number(une[0]), o, ia ? "" : (EN ? "the crew" : "l'équipage")); } // une seule soudure à la fois, d'abord là où l'équipement est à l'arrêt
   for (const [i_, O] of files) { const i = Number(i_), la = l.filter((q) => q.i === i); if (!la.length) continue; const jus = puissance(F) > 0;
     for (const o of /** @type {any} */ (O).l.slice(0, 4)) { const p = pt(F, o.x, o.y, o.z); if (o.k === "a") { for (let q = 0; q < 4; q++) system.runTimeout(() => fx(dim, "purge", p, { direction: { x: rnd(0.6), y: -1, z: rnd(0.6) } }), q * 5); sound(dim, "gaz", p, 0.6, 0.6); } else if (o.k !== "e" && jus) for (const t of [0, 4, 11]) if (Math.random() < 0.6) system.runTimeout(() => { fx(dim, "etincelles", p, { direction: { x: rnd(0.8), y: -1, z: rnd(0.8) } }); fx(dim, "arc_em", p); if (t) sound(dim, "brouille_queue", p, 0.5, 1.4); }, t); }
-    if (jus && (F.ino?.[i] ?? 0) > 6 && /** @type {any} */ (O).l.some((/** @type {any} */ o) => o.k !== "a" && o.k !== "e")) for (const { p } of la) if (mortel(p) && quiet(() => p.isInWater)) { quiet(() => p.applyDamage(3)); hud(p, "§4L'eau conduit le courant §c- sors, ou coupe le réacteur", 40); own(p, "brouille_queue", 0.8); }
+    if (jus && (F.ino?.[i] ?? 0) > 6 && /** @type {any} */ (O).l.some((/** @type {any} */ o) => o.k !== "a" && o.k !== "e")) for (const { p } of la) if (mortel(p) && quiet(() => p.isInWater)) { quiet(() => p.applyDamage(3)); hud(p, (EN ? "§4Water conducts electricity §c- get out, or cut the reactor" : "§4L'eau conduit le courant §c- sors, ou coupe le réacteur"), 40); own(p, "brouille_queue", 0.8); }
   }
 }
 /** Outil sous la coupure ; vrai si le coup a servi */
 export function rebrancher(p, F, spark) {
   const i = etageDuJoueur(F, p), O = F.cab?.[i]; if (!O?.l?.length) return false; const q = local(F, p.location), o = [...O.l].sort((a, b) => Math.hypot(q.x - a.x, q.z - a.z) - Math.hypot(q.x - b.x, q.z - b.z))[0]; if (Math.hypot(q.x - o.x, q.z - o.z) > 3.8) return false;
-  o.t -= 20; spark(); if (o.t <= 0) { ressouder(F, i, o, p.name); own(p, "menu_ok"); const n = F.cab?.[i]?.l.length ?? 0; hud(p, n ? `§aSoudé §8- encore ${n} coupure${n > 1 ? "s" : ""} à cet étage` : "§aSoudé §8- tout l'étage est de nouveau alimenté", 50); } else hud(p, `${NOMS[o.k][1]}Soudure : ${NOMS[o.k][2]} §f${Math.round((1 - o.t / DUREE) * 100)} %`, 20); return true;
+  o.t -= 20; spark(); if (o.t <= 0) { ressouder(F, i, o, p.name); own(p, "menu_ok"); const n = F.cab?.[i]?.l.length ?? 0; hud(p, n ? (EN ? `§aWelded §8- ${n} more cut${n > 1 ? "s" : ""} on this floor` : `§aSoudé §8- encore ${n} coupure${n > 1 ? "s" : ""} à cet étage`) : (EN ? "§aWelded §8- the whole floor is supplied again" : "§aSoudé §8- tout l'étage est de nouveau alimenté"), 50); } else hud(p, (EN ? `${NOMS[o.k][1]}Welding: ${NOMS[o.k][2]} §f${Math.round((1 - o.t / DUREE) * 100)}%` : `${NOMS[o.k][1]}Soudure : ${NOMS[o.k][2]} §f${Math.round((1 - o.t / DUREE) * 100)} %`), 20); return true;
 }
 /** Chez l'ennemi : quatre coups d'outil sur la colonne technique la détruisent, et l'étage perd tout */
 export function debrancher(p, F, spark, now) {
   const i = etageDuJoueur(F, p), R = PLANS[F.t].reseau?.[i]; if (!R || R[0] === 99) return false; const col = plan(F).et[i].col; if (!col.length || col.some((/** @type {number[]} */ c) => sectionne(F, c[0], c[1], c[2]))) return false; const q = local(F, p.location); if (Math.hypot(q.x - 15, q.z - R[0]) > 1.9) return false; const L = vie(F); if (!L) return false;
-  const h = L.debr && now - L.debr.t < 40 && L.debr.i === i ? L.debr : (L.debr = { n: 0, i, t: now }); h.n++; h.t = now; spark(); hud(p, `§6Colonne technique §f${"|".repeat(h.n)}§8${"|".repeat(Math.max(0, 4 - h.n))}`, 20); if (h.n < 4) return true; L.debr = undefined; rompre(F, col[1]?.[0] ?? col[0][0], col[1]?.[1] ?? col[0][1], col[0][2], "sabotage"); own(p, "menu_ok"); hud(p, `§aÉtage ${i + 1} coupé : plus de courant, d'air ni d'eau`, 60); return true;
+  const h = L.debr && now - L.debr.t < 40 && L.debr.i === i ? L.debr : (L.debr = { n: 0, i, t: now }); h.n++; h.t = now; spark(); hud(p, (EN ? `§6Utility column §f${"|".repeat(h.n)}§8${"|".repeat(Math.max(0, 4 - h.n))}` : `§6Colonne technique §f${"|".repeat(h.n)}§8${"|".repeat(Math.max(0, 4 - h.n))}`), 20); if (h.n < 4) return true; L.debr = undefined; rompre(F, col[1]?.[0] ?? col[0][0], col[1]?.[1] ?? col[0][1], col[0][2], "sabotage"); own(p, "menu_ok"); hud(p, (EN ? `§aFloor ${i + 1} cut off: no more power, air or water` : `§aÉtage ${i + 1} coupé : plus de courant, d'air ni d'eau`), 60); return true;
 }
 /** L'équipement d'un étage est-il privé de courant par une coupure ? La salle électrique et le cœur n'y perdent que la lumière */
 export const debranche = (F, i) => i !== COURANT && i !== REACTEUR && coupe(F, i, "c");

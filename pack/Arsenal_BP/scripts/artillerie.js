@@ -1,3 +1,4 @@
+import { EN, bilingue } from "./langue.js";
 import { world, system } from "@minecraft/server";
 import { ActionFormData } from "@minecraft/server-ui";
 import { gens, add, sub, mul, len, norm, rnd, quiet, fx, sound, own, report, shake, hud, countAmmo, takeAmmo, ask, explode, dropBomb, destruction, souffler, illimite, monde } from "./main.js";
@@ -18,20 +19,22 @@ import { bloque } from "./partie.js";
 // ce que l'on voit est donc toujours ce qui se passe vraiment.
 export const MUN = "arsenal:obus_artillerie", PLEIN = 40, PRES = 30;
 /** @type {Record<string, { n: string, i: string, d: string }>} */
-const OBUS = {
-  explosif: { n: "Explosif", i: "m_explosif", d: "éclate en touchant" },
-  retard: { n: "Perforant", i: "m_bunker", d: "s'enfonce, puis explose" },
-  fusant: { n: "Fusant", i: "m_fragment", d: "éclate en l'air : à découvert, rien ne tient" },
-  eclairant: { n: "Éclairant", i: "leurres", d: "éclaire trente secondes et signale les ennemis" },
-  grappe: { n: "Sous-munitions", i: "m_multiple", d: "s'ouvre en l'air, couvre une grande zone" },
-  guide: { n: "Guidé", i: "guidage", d: "tombe pile sur le point, plus long à charger" },
-  incendiaire: { n: "Incendiaire", i: "m_incendiaire", d: "met le feu à la zone" },
-  thermo: { n: "Thermobarique", i: "m_lourd", d: "une boule de feu qui aspire l'air" },
-};
-const MODES = [["Tir de réglage", "un seul coup : il corrige les suivants"], ["Salve", "tous les coups à la suite"], ["Coups simultanés", "plusieurs obus, plusieurs hauteurs, une seule arrivée"], ["Barrage roulant", "l'impact avance de huit blocs à chaque coup"], ["Harcèlement", "un coup de temps en temps, jusqu'à l'arrêt"]];
+const OBUS$ = () => ({
+  explosif: { n: (EN ? "Explosive" : "Explosif"), i: "m_explosif", d: (EN ? "bursts on contact" : "éclate en touchant") },
+  retard: { n: (EN ? "Armor-piercing" : "Perforant"), i: "m_bunker", d: (EN ? "digs in, then explodes" : "s'enfonce, puis explose") },
+  fusant: { n: (EN ? "Airburst" : "Fusant"), i: "m_fragment", d: (EN ? "bursts in the air: nothing survives in the open" : "éclate en l'air : à découvert, rien ne tient") },
+  eclairant: { n: (EN ? "Illumination" : "Éclairant"), i: "leurres", d: (EN ? "lights up the area for thirty seconds and marks enemies" : "éclaire trente secondes et signale les ennemis") },
+  grappe: { n: (EN ? "Cluster" : "Sous-munitions"), i: "m_multiple", d: (EN ? "opens in the air, covers a wide area" : "s'ouvre en l'air, couvre une grande zone") },
+  guide: { n: (EN ? "Guided" : "Guidé"), i: "guidage", d: (EN ? "lands right on the point, slower to load" : "tombe pile sur le point, plus long à charger") },
+  incendiaire: { n: (EN ? "Incendiary" : "Incendiaire"), i: "m_incendiaire", d: (EN ? "sets the area on fire" : "met le feu à la zone") },
+  thermo: { n: (EN ? "Thermobaric" : "Thermobarique"), i: "m_lourd", d: (EN ? "a fireball that sucks the air in" : "une boule de feu qui aspire l'air") },
+});
+let OBUS = OBUS$(); bilingue(OBUS$, () => OBUS, (v) => { OBUS = v; });
+const MODES$ = () => ([[(EN ? "Ranging shot" : "Tir de réglage"), (EN ? "a single round: it corrects the next ones" : "un seul coup : il corrige les suivants")], [(EN ? "Salvo" : "Salve"), (EN ? "all rounds in a row" : "tous les coups à la suite")], [(EN ? "Simultaneous impact" : "Coups simultanés"), (EN ? "several shells, several arcs, one arrival" : "plusieurs obus, plusieurs hauteurs, une seule arrivée")], [(EN ? "Rolling barrage" : "Barrage roulant"), (EN ? "the impact moves forward eight blocks each round" : "l'impact avance de huit blocs à chaque coup")], [(EN ? "Harassment" : "Harcèlement"), (EN ? "a round now and then, until you stop it" : "un coup de temps en temps, jusqu'à l'arrêt")]]);
+let MODES = MODES$(); bilingue(MODES$, () => MODES, (v) => { MODES = v; });
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), wrap = (a) => ((a % 360) + 540) % 360 - 180, RAD = Math.PI / 180;
 export const obusDe = (b) => { const F = fiche(b), o = cfg(b, "ob"); return F.o.includes(o) ? o : F.o[0]; };
-export const nomPiece = (b) => fiche(b)?.n ?? "Artillerie";
+export const nomPiece = (b) => fiche(b)?.n ?? (EN ? "Artillery" : "Artillerie");
 export const portee = (b) => fiche(b)?.por ?? 0;
 /** Une pièce prête à tirer sur ce point ? */
 export const prete = (b, at) => b.k === "art" && b.n > 0 && !b.busy && !jammed(b) && flat(at, b) >= PRES && flat(at, b) <= portee(b);
@@ -70,7 +73,7 @@ export function delai(b, t) { const F = fiche(b), v = viser(b, { x: t.cx + 0.5, 
 /** Lance un tir ; mode : voir MODES ; arrivee : tick où le premier coup doit tomber */
 export function feu(p, b, mode = cfg(b, "md"), nb = 0, arrivee = 0) {
   const F = fiche(b), now = system.currentTick; if (!F || b.busy || !b.n || jammed(b) || !Number.isFinite(b.cx)) return false;
-  if (treve()) { quiet(() => p?.isValid && hud(p, "§6Préparation : les tirs sont bloqués jusqu'au début de la bataille", 60)); return false; }
+  if (treve()) { quiet(() => p?.isValid && hud(p, (EN ? "§6Preparation: firing is blocked until the battle starts" : "§6Préparation : les tirs sont bloqués jusqu'au début de la bataille"), 60)); return false; }
   if (bloque(b.o, "artillerie", p)) return false; const d = flat({ x: b.cx, z: b.cz }, b); if (d < PRES || d > F.por) return false;
   if (mode === 2 && F.mr < 2) mode = 1; const ob = obusDe(b), e = etat(b), dim = monde(b.d), n = mode === 0 || mode === 4 ? 1 : Math.min(b.n, nb || (mode === 2 ? F.mr : cfg(b, "nb") || F.sal)), w = norm({ x: b.cx + 0.5 - b.x, y: 0, z: b.cz + 0.5 - b.z }), S = ecart(b, F, ob), R = mode === 0 || ob === "guide" && mode !== 1 ? 0 : cfg(b, "ray"), A = PITCH[cfg(b, "arc")] ?? 43, L = [];
   for (let i = 0; i < n; i++) {
@@ -79,7 +82,7 @@ export function feu(p, b, mode = cfg(b, "md"), nb = 0, arrivee = 0) {
   }
   if (mode === 2) { const T = L.map((c) => temps(b, F, { ...c.to, y: c.to.y ?? b.y }, c.angle)); let t = 0; L.forEach((c, i) => { t = Math.max(i ? t + 15 : 0, T[0] - T[i]); c.t = t; }); } else L.forEach((c, i) => { c.t = i * F.cad * (ob === "guide" ? 1.6 : 1); });
   Object.assign(e, { file: L, t0: 0, p, on: true, lane: corridor(dim, top(b), { x: b.cx, y: 0, z: b.cz }), tard: arrivee ? arrivee - temps(b, F, { x: b.cx, y: b.cy ?? b.y, z: b.cz }, L[0].angle) : 0 }); e.lane.users += n - 1; b.busy = true; b.harc = mode === 4; save();
-  quiet(() => p?.isValid && hud(p, `§6${F.n} §7- ${MODES[mode][0].toLowerCase()}, ${n} coup${n > 1 ? "s" : ""}`, 60)); return true;
+  quiet(() => p?.isValid && hud(p, (EN ? `§6${F.n} §7- ${MODES[mode][0].toLowerCase()}, ${n} round${n > 1 ? "s" : ""}` : `§6${F.n} §7- ${MODES[mode][0].toLowerCase()}, ${n} coup${n > 1 ? "s" : ""}`), 60)); return true;
 }
 export function cesser(b) { const e = etats.get(b); b.harc = false; if (!e?.on) return; for (let i = 0; i < e.file.length; i++) { const q = { lane: e.lane }; leave(q, 1); } e.file = []; arreter(b, e); }
 function arreter(b, e) { e.on = false; e.lane = undefined; e.fin = system.currentTick + 170; b.busy = false; save(); if (!b.harc && b.left > 0) b.left = 0; }
@@ -136,7 +139,7 @@ function tirer(b, F, e, c, dim, now) {
     for (let k = 0; k < 3; k++) { fx(dim, "flamme_missile", add(cul, mul(dir, -k * 0.5)), { direction: mul(dir, -1) }); fx(dim, "gerbe_feu", from, { direction: mul(dir, -1) }); }
     fx(dim, "exp_flash", from, { taille: 1.1 }); vibre(dim, from, 0.35 + gros * 0.2, 18);
   }
-  const m = { rocket: true, obus: F.t === "c" ? 1 : 2, arme: `Artillerie (${F.n})`, gros: !!F.gros, prof: "obus", ob: c.ob, F, piece: b, mode: c.mode, dernier: c.i === c.n - 1, v: 1, M: { id: MUN, n: F.n, c: "§6", t: 1, range: F.por, gap: 0, dca: F.gros ? 0.5 : 0, vit: F.v ?? 1.6 }, dim, owner: e.p, oid: b.o, on: b.on, angle: c.angle, to: c.to, from, pos: from, dir, vel: mul(dir, 2), speed: F.t === "c" ? 5 : 1.4, phase: "montee", age: 0, beat: c.i * 7, lead: c.i % 4 === 0, hp: F.t === "c" ? 8 : F.gros ? 22 : 11, k: F.k * (jeu.b ? 0.55 : 1), perce: c.ob === "retard" ? (F.cal > 180 ? 3 : 1.6) : 0, mute: c.i > 0, chased: {}, known: {}, flares: 0, lane: e.lane, entity: undefined, area: undefined };
+  const m = { rocket: true, obus: F.t === "c" ? 1 : 2, arme: (EN ? `Artillery (${F.n})` : `Artillerie (${F.n})`), gros: !!F.gros, prof: "obus", ob: c.ob, F, piece: b, mode: c.mode, dernier: c.i === c.n - 1, v: 1, M: { id: MUN, n: F.n, c: "§6", t: 1, range: F.por, gap: 0, dca: F.gros ? 0.5 : 0, vit: F.v ?? 1.6 }, dim, owner: e.p, oid: b.o, on: b.on, angle: c.angle, to: c.to, from, pos: from, dir, vel: mul(dir, 2), speed: F.t === "c" ? 5 : 1.4, phase: "montee", age: 0, beat: c.i * 7, lead: c.i % 4 === 0, hp: F.t === "c" ? 8 : F.gros ? 22 : 11, k: F.k * (jeu.b ? 0.55 : 1), perce: c.ob === "retard" ? (F.cal > 180 ? 3 : 1.6) : 0, mute: c.i > 0, chased: {}, known: {}, flares: 0, lane: e.lane, entity: undefined, area: undefined };
   plan(m, 1); m.entity = visual(dim, engin(m), from, undefined, dir); taille(m); addFlying(m); openArea(m); repere(b, m);
 }
 /** Culasse, pour la douille qui tombe */
@@ -152,7 +155,7 @@ export function stepObus(m) {
   const how = advance(m, engin(m)); taille(m);
   if (how === "loin") return true;
   const t = ticks(m);
-  if (!m.warned && m.lead && t < 80) { m.warned = true; if (!m.mute) tell(dim, m.to, 90, (o) => { hud(o, "§4§lTIR D'ARTILLERIE §r§c- À COUVERT", 50); own(o, "alerte_critique", 0.6); }); }
+  if (!m.warned && m.lead && t < 80) { m.warned = true; if (!m.mute) tell(dim, m.to, 90, (o) => { hud(o, (EN ? "§4§lARTILLERY FIRE §r§c- TAKE COVER" : "§4§lTIR D'ARTILLERIE §r§c- À COUVERT"), 50); own(o, "alerte_critique", 0.6); }); }
   if (m.to.y === undefined && m.age % 5 === 0 && ready(m)) m.to.y = (quiet(() => dim.getTopmostBlock({ x: Math.floor(m.to.x), z: Math.floor(m.to.z) })?.location.y) ?? 64) + 1;
   if (m.obus === 2) { const back = mul(m.dir, -1); fx(dim, "flamme", add(m.pos, mul(back, 1.6)), { direction: back }); if (m.age % (m.F.sal > 20 ? 4 : 2) === 0) trainer(m, "trainee_fine", 6, 0.35); } else if (m.age % 2 === 0) fx(dim, "lueur", m.pos, { taille: 0.45 + m.F.cal / 400 });
   if (!m.dive && m.u > 0.5 && t < 40) { m.dive = true; if (system.currentTick - siffle > 5) { siffle = system.currentTick; sound(dim, "art_sifflet", m.to, 5, m.F.cal > 180 ? 0.8 : 1); } }
@@ -177,17 +180,18 @@ function tomber(m, at, air) {
   if (hot) for (let i = 0; i < 9; i++) { const g = ground(m, at.x + rnd(7), at.z + rnd(7), at.y); if (!g) continue; fx(dim, "nappe", g); if (destruction()) quiet(() => { const f = dim.getBlock(g); if (f?.isAir) f.setType("minecraft:fire"); }); }
 }
 /** Le coup de réglage : on lit l'écart, et les suivants tombent deux fois plus près */
-const COTES = ["sud", "sud-ouest", "ouest", "nord-ouest", "nord", "nord-est", "est", "sud-est"];
+const COTES$ = () => ([(EN ? "south" : "sud"), (EN ? "southwest" : "sud-ouest"), (EN ? "west" : "ouest"), (EN ? "northwest" : "nord-ouest"), (EN ? "north" : "nord"), (EN ? "northeast" : "nord-est"), (EN ? "east" : "est"), (EN ? "southeast" : "sud-est")]);
+let COTES = COTES$(); bilingue(COTES$, () => COTES, (v) => { COTES = v; });
 function regler(m, at) {
   const b = m.piece, x = at.x - b.cx - 0.5, z = at.z - b.cz - 0.5, d = Math.round(Math.hypot(x, z)); b.rg = `${b.cx},${b.cz}`; save();
-  quiet(() => m.owner?.isValid && hud(m.owner, `§6RÉGLAGE §7${d < 3 ? "au but" : `écart §f${d} blocs§7 vers le ${COTES[(Math.round(Math.atan2(-x, z) / (Math.PI / 4)) + 8) % 8]}`}§7. §aTir corrigé, prêt pour la salve`, 110)); quiet(() => m.owner?.isValid && own(m.owner, "verrou"));
+  quiet(() => m.owner?.isValid && hud(m.owner, (EN ? `§6RANGING §7${d < 3 ? "on target" : `off by §f${d} blocks§7 to the ${COTES[(Math.round(Math.atan2(-x, z) / (Math.PI / 4)) + 8) % 8]}`}§7. §aAim corrected, ready for the salvo` : `§6RÉGLAGE §7${d < 3 ? "au but" : `écart §f${d} blocs§7 vers le ${COTES[(Math.round(Math.atan2(-x, z) / (Math.PI / 4)) + 8) % 8]}`}§7. §aTir corrigé, prêt pour la salve`), 110)); quiet(() => m.owner?.isValid && own(m.owner, "verrou"));
 }
 /** Obus éclairant : un feu descend sous son parachute, le sol s'éclaire, les ennemis présents sont signalés */
 function eclairer(m, at) {
   const dim = m.dim, L = []; sound(dim, "art_eclairant", at, 6); fx(dim, "exp_flash", at, { taille: 0.8 });
   for (let x = -24; x <= 24; x += 12) for (let z = -24; z <= 24; z += 12) { if (Math.hypot(x, z) > 30) continue; const g = ground(m, at.x + x, at.z + z, at.y); if (!g) continue; quiet(() => { const k = dim.getBlock({ x: Math.floor(g.x), y: Math.floor(g.y) + 2, z: Math.floor(g.z) }); if (k?.isAir) { k.setType("minecraft:light_block_14"); L.push(k.location); } }); }
   for (let k = 0; k < 300; k++) system.runTimeout(() => { const q = { x: at.x + Math.sin(k * 0.03) * 2 + k * 0.012, y: at.y - k * 0.085, z: at.z + Math.cos(k * 0.026) * 2 }; fx(dim, "leurre_feu", q, { direction: { x: 0, y: -0.15, z: 0 } }); fx(dim, "lueur", q, { taille: 3.2 }); if (k % 60 === 0) voir(); }, k * 2);
-  const voir = () => { const l = gens().filter((o) => o.dimension.id === dim.id && flat(o.location, at) < 45 && intrusDe(m.oid, o)); if (l.length) for (const p of gens()) if (friend(m.oid, p.id)) hud(p, `§e§lÉCLAIRANT §r§f${l.map((o) => `${o.name} ${Math.floor(o.location.x)} ${Math.floor(o.location.z)}`).slice(0, 3).join("§7, §f")}`, 70); };
+  const voir = () => { const l = gens().filter((o) => o.dimension.id === dim.id && flat(o.location, at) < 45 && intrusDe(m.oid, o)); if (l.length) for (const p of gens()) if (friend(m.oid, p.id)) hud(p, (EN ? `§e§lILLUMINATION §r§f${l.map((o) => `${o.name} ${Math.floor(o.location.x)} ${Math.floor(o.location.z)}`).slice(0, 3).join("§7, §f")}` : `§e§lÉCLAIRANT §r§f${l.map((o) => `${o.name} ${Math.floor(o.location.x)} ${Math.floor(o.location.z)}`).slice(0, 3).join("§7, §f")}`), 70); };
   system.runTimeout(() => { for (const l of L) quiet(() => { const k = dim.getBlock(l); if (k?.typeId.startsWith("minecraft:light_block")) k.setType("minecraft:air"); }); }, 610);
 }
 
@@ -199,7 +203,7 @@ const repere = (b, m) => { m.site = `${b.d}|${b.x},${b.y},${b.z}`; };
 export function reperer(r, m) {
   if (!m.site || friend(r.o, m.oid)) return; const now = system.currentTick, k = r.o + m.site, v = vus.get(k) ?? { n: 0, dit: -9999 }; vus.set(k, v); if (vus.size > 80) vus.clear();
   if (++v.n < (m.F.cal > 180 && m.obus === 1 ? 1 : 3) || now - v.dit < 1200) return; v.dit = now; const b = m.piece, x = b.x, z = b.z; noterDepart(r.o, { ...m, from: { x, y: b.y, z } }, x, z, b.d);
-  for (const p of gens()) if (p.dimension.id === b.d && friend(r.o, p.id)) { hud(p, `§4§lCONTRE-BATTERIE §r§7${m.F.n} repéré en §f${x} ${z}`, 90); own(p, "verrou", 0.7); if (!jeu.b) quiet(() => p.sendMessage(`§4[RADAR] §c${m.F.n} §7tire depuis §f${x} ${z}§7. C'est noté dans tes cibles : « Site de tir ».`)); }
+  for (const p of gens()) if (p.dimension.id === b.d && friend(r.o, p.id)) { hud(p, (EN ? `§4§lCOUNTER-BATTERY §r§7${m.F.n} located at §f${x} ${z}` : `§4§lCONTRE-BATTERIE §r§7${m.F.n} repéré en §f${x} ${z}`), 90); own(p, "verrou", 0.7); if (!jeu.b) quiet(() => p.sendMessage((EN ? `§4[RADAR] §c${m.F.n} §7is firing from §f${x} ${z}§7. Saved in your targets as "Firing site".` : `§4[RADAR] §c${m.F.n} §7tire depuis §f${x} ${z}§7. C'est noté dans tes cibles : « Site de tir ».`))); }
   const l = bases.filter((o) => o.k === "art" && o.d === b.d && friend(o.o, r.o) && cfg(o, "cb") && !o.busy && prete(o, b)); for (const o of l.slice(0, 3)) { Object.assign(o, { cx: x, cy: b.y, cz: z }); feu(gens().find((p) => p.id === o.o), o, 1, Math.min(o.n, fiche(o).t === "r" ? Math.ceil(fiche(o).sal / 2) : 4)); }
 }
 
@@ -207,31 +211,43 @@ export function reperer(r, m) {
 export async function artMenu(p, b) {
   const F = fiche(b); if (!F) return; const ob = obusDe(b), md = Math.min(cfg(b, "md"), 4), have = illimite(p) ? PLEIN : countAmmo(p, MUN), at = { x: b.cx, z: b.cz }, d = b.cx === undefined ? 0 : Math.round(flat(at, b)), bon = d >= PRES && d <= F.por, ok = bon && b.n > 0 && !b.busy && !jammed(b), e = etat(b), again = () => artMenu(p, b);
   const amis = b.cx === undefined ? [] : bases.filter((o) => o !== b && o.d === b.d && o.o === b.o && prete(o, at)), nb = md === 0 || md === 4 ? 1 : Math.min(b.n, md === 2 ? F.mr : cfg(b, "nb") || F.sal);
-  const etat_ = jammed(b) ? "§bbrouillée par une IEM" : b.harc ? "§charcèlement en cours" : b.busy ? `§ctir en cours, encore ${e.file.length}` : loading(b) ? "§6rechargement" : b.n ? "§aprête" : "§cvide";
-  const f = new ActionFormData().title(b.name || F.n).body(`§8${F.p}\n§7${F.d}\n\n§7État : ${etat_}\n§7Munitions : ${b.n ? "§f" : "§c"}${b.n} §8/ ${PLEIN}\n§7Cible : ${b.cx === undefined ? "§8aucune" : `§f${b.cx} ${b.cz} §8(${d} blocs${d < PRES ? ", §ctrop près" : d > F.por ? ", §ctrop loin" : `, écart ${Math.max(1, Math.round(ecart(b, F, ob)))}`}§8)`}\n§7Portée : §f${PRES} à ${F.por} blocs${b.rg && b.rg === `${b.cx},${b.cz}` ? "\n§aTir réglé sur cette cible : deux fois plus précis" : ""}`), acts = [], put = (t, i, g) => { f.button(t, icon("arsenal:" + i)); acts.push(g); };
-  if (b.busy || b.harc) put("§4Cesser le feu", "detonateur", () => { cesser(b); own(p, "menu_ok"); return again(); });
-  else if (ok) { put(`§4§lFEU§r\n§8${MODES[md][0].toLowerCase()}, ${nb} coup${nb > 1 ? "s" : ""}, ${OBUS[ob].n.toLowerCase()}`, OBUS[ob].i, () => { feu(p, b); }); if (amis.length) put(`§4Toutes mes pièces ensemble\n§8${amis.length + 1} pièces, arrivée au même instant`, "art_" + b.g.slice(4), () => ensemble(p, [b, ...amis], b)); }
-  put("Choisir la cible\n§8coordonnées, carnet, désignateur, site de tir", "designateur", async () => { const t = await pickTarget(p, b); if (t) { Object.assign(b, { cx: t.cx, cy: t.cy, cz: t.cz }); save(); own(p, "bip"); } return again(); });
-  if (F.o.length > 1) put(`Obus : §1${OBUS[ob].n}\n§8${OBUS[ob].d}`, OBUS[ob].i, () => choixObus(p, b, again));
-  put(`Tir : §1${MODES[md][0]}\n§8${MODES[md][1]}`, "etabli", () => choixMode(p, b, again));
-  put(`Contre-batterie seule : ${cfg(b, "cb") ? "§2oui" : "§4non"}\n§8répond aux canons qu'un radar repère`, "radar", () => { (b.c ??= {}).cb = !cfg(b, "cb"); save(); own(p, "menu_onglet"); return again(); });
-  put(`Recharger\n§8${illimite(p) ? "infini" : have + " en stock"}`, "obus_artillerie", () => { const n = Math.min(PLEIN - b.n, have); if (n > 0 && !b.busy) { if (!illimite(p)) takeAmmo(p, MUN, n); b.n += n; save(); charge(b, b.n - n); } else own(p, "etabli_erreur"); return again(); });
+  const etat_ = jammed(b) ? (EN ? "§bjammed by an EMP" : "§bbrouillée par une IEM") : b.harc ? (EN ? "§charassment under way" : "§charcèlement en cours") : b.busy ? (EN ? `§cfiring, ${e.file.length} left` : `§ctir en cours, encore ${e.file.length}`) : loading(b) ? (EN ? "§6reloading" : "§6rechargement") : b.n ? (EN ? "§aready" : "§aprête") : (EN ? "§cempty" : "§cvide");
+  const f = new ActionFormData().title(b.name || F.n).body((EN ? `§8${F.p}
+§7${F.d}
+
+§7Status: ${etat_}
+§7Ammo: ${b.n ? "§f" : "§c"}${b.n} §8/ ${PLEIN}
+§7Target: ${b.cx === undefined ? "§8none" : `§f${b.cx} ${b.cz} §8(${d} blocks${d < PRES ? ", §ctoo close" : d > F.por ? ", §ctoo far" : `, spread ${Math.max(1, Math.round(ecart(b, F, ob)))}`}§8)`}
+§7Range: §f${PRES} to ${F.por} blocks${b.rg && b.rg === `${b.cx},${b.cz}` ? "\n§aAim adjusted on this target: twice as accurate" : ""}` : `§8${F.p}\n§7${F.d}\n\n§7État : ${etat_}\n§7Munitions : ${b.n ? "§f" : "§c"}${b.n} §8/ ${PLEIN}\n§7Cible : ${b.cx === undefined ? "§8aucune" : `§f${b.cx} ${b.cz} §8(${d} blocs${d < PRES ? ", §ctrop près" : d > F.por ? ", §ctrop loin" : `, écart ${Math.max(1, Math.round(ecart(b, F, ob)))}`}§8)`}\n§7Portée : §f${PRES} à ${F.por} blocs${b.rg && b.rg === `${b.cx},${b.cz}` ? "\n§aTir réglé sur cette cible : deux fois plus précis" : ""}`)), acts = [], put = (t, i, g) => { f.button(t, icon("arsenal:" + i)); acts.push(g); };
+  if (b.busy || b.harc) put((EN ? "§4Cease fire" : "§4Cesser le feu"), "detonateur", () => { cesser(b); own(p, "menu_ok"); return again(); });
+  else if (ok) { put((EN ? `§4§lFIRE§r
+§8${MODES[md][0].toLowerCase()}, ${nb} round${nb > 1 ? "s" : ""}, ${OBUS[ob].n.toLowerCase()}` : `§4§lFEU§r\n§8${MODES[md][0].toLowerCase()}, ${nb} coup${nb > 1 ? "s" : ""}, ${OBUS[ob].n.toLowerCase()}`), OBUS[ob].i, () => { feu(p, b); }); if (amis.length) put((EN ? `§4All my pieces together
+§8${amis.length + 1} pieces, arriving at the same moment` : `§4Toutes mes pièces ensemble\n§8${amis.length + 1} pièces, arrivée au même instant`), "art_" + b.g.slice(4), () => ensemble(p, [b, ...amis], b)); }
+  put((EN ? "Choose the target\n§8coordinates, notebook, designator, firing site" : "Choisir la cible\n§8coordonnées, carnet, désignateur, site de tir"), "designateur", async () => { const t = await pickTarget(p, b); if (t) { Object.assign(b, { cx: t.cx, cy: t.cy, cz: t.cz }); save(); own(p, "bip"); } return again(); });
+  if (F.o.length > 1) put((EN ? `Shell: §1${OBUS[ob].n}
+§8${OBUS[ob].d}` : `Obus : §1${OBUS[ob].n}\n§8${OBUS[ob].d}`), OBUS[ob].i, () => choixObus(p, b, again));
+  put((EN ? `Fire mode: §1${MODES[md][0]}
+§8${MODES[md][1]}` : `Tir : §1${MODES[md][0]}\n§8${MODES[md][1]}`), "etabli", () => choixMode(p, b, again));
+  put((EN ? `Automatic counter-battery: ${cfg(b, "cb") ? "§2yes" : "§4no"}
+§8answers guns spotted by a radar` : `Contre-batterie seule : ${cfg(b, "cb") ? "§2oui" : "§4non"}\n§8répond aux canons qu'un radar repère`), "radar", () => { (b.c ??= {}).cb = !cfg(b, "cb"); save(); own(p, "menu_onglet"); return again(); });
+  put((EN ? `Reload
+§8${illimite(p) ? "unlimited" : have + " in stock"}` : `Recharger\n§8${illimite(p) ? "infini" : have + " en stock"}`), "obus_artillerie", () => { const n = Math.min(PLEIN - b.n, have); if (n > 0 && !b.busy) { if (!illimite(p)) takeAmmo(p, MUN, n); b.n += n; save(); charge(b, b.n - n); } else own(p, "etabli_erreur"); return again(); });
   extras(p, b, (t, i, g) => { f.button(t, icon(i)); acts.push(g); }, again);
   const i = await ask(p, f); if (i !== undefined) return acts[i]();
 }
 async function choixObus(p, b, back) {
-  const F = fiche(b), f = new ActionFormData().title("Obus").body("§7Le même stock sert pour tous."); for (const o of F.o) f.button(`${OBUS[o].n}${obusDe(b) === o ? " §2(choisi)" : ""}\n§8${OBUS[o].d}`, icon("arsenal:" + OBUS[o].i));
-  f.button("Retour", "textures/ui/arrow_left"); const i = await ask(p, f); if (i === undefined) return; if (F.o[i]) { (b.c ??= {}).ob = F.o[i]; save(); own(p, "menu_ok"); } return back();
+  const F = fiche(b), f = new ActionFormData().title((EN ? "Shell" : "Obus")).body((EN ? "§7The same stock is used for all of them." : "§7Le même stock sert pour tous.")); for (const o of F.o) f.button((EN ? `${OBUS[o].n}${obusDe(b) === o ? " §2(chosen)" : ""}\n§8${OBUS[o].d}` : `${OBUS[o].n}${obusDe(b) === o ? " §2(choisi)" : ""}\n§8${OBUS[o].d}`), icon("arsenal:" + OBUS[o].i));
+  f.button((EN ? "Back" : "Retour"), "textures/ui/arrow_left"); const i = await ask(p, f); if (i === undefined) return; if (F.o[i]) { (b.c ??= {}).ob = F.o[i]; save(); own(p, "menu_ok"); } return back();
 }
 async function choixMode(p, b, back) {
-  const F = fiche(b), L = MODES.map((m, i) => i).filter((i) => i !== 2 || F.mr > 1), f = new ActionFormData().title("Façon de tirer"); for (const i of L) f.button(`${MODES[i][0]}${cfg(b, "md") === i ? " §2(choisie)" : ""}\n§8${i === 2 ? `${F.mr} obus, une seule arrivée` : MODES[i][1]}`);
-  f.button("Retour", "textures/ui/arrow_left"); const i = await ask(p, f); if (i === undefined) return; if (L[i] !== undefined) { (b.c ??= {}).md = L[i]; save(); own(p, "menu_ok"); } return back();
+  const F = fiche(b), L = MODES.map((m, i) => i).filter((i) => i !== 2 || F.mr > 1), f = new ActionFormData().title((EN ? "Fire mode" : "Façon de tirer")); for (const i of L) f.button((EN ? `${MODES[i][0]}${cfg(b, "md") === i ? " §2(chosen)" : ""}\n§8${i === 2 ? `${F.mr} shells, one arrival` : MODES[i][1]}` : `${MODES[i][0]}${cfg(b, "md") === i ? " §2(choisie)" : ""}\n§8${i === 2 ? `${F.mr} obus, une seule arrivée` : MODES[i][1]}`));
+  f.button((EN ? "Back" : "Retour"), "textures/ui/arrow_left"); const i = await ask(p, f); if (i === undefined) return; if (L[i] !== undefined) { (b.c ??= {}).md = L[i]; save(); own(p, "menu_ok"); } return back();
 }
 /** Plusieurs pièces sur la même cible : chacune part à son heure pour que tout tombe ensemble */
 export function ensemble(p, l, t) {
   const T = l.map((b) => ({ b, d: delai(b, t) })), fin = system.currentTick + Math.max(...T.map((o) => o.d)) + 12; let n = 0;
   for (const { b } of T) { Object.assign(b, { cx: t.cx, cy: t.cy, cz: t.cz }); if (feu(p, b, cfg(b, "md") === 4 ? 1 : cfg(b, "md"), 0, fin)) n++; }
-  quiet(() => p.isValid && hud(p, `§6${n} pièces §7- premiers impacts dans §f${Math.round((fin - system.currentTick) / 20)} s`, 80)); return fin - system.currentTick;
+  quiet(() => p.isValid && hud(p, (EN ? `§6${n} pieces §7- first impacts in §f${Math.round((fin - system.currentTick) / 20)} s` : `§6${n} pièces §7- premiers impacts dans §f${Math.round((fin - system.currentTick) / 20)} s`), 80)); return fin - system.currentTick;
 }
 /** Un clic avec le désignateur, ou l'ordre d'un centre de commande */
 export function pointer(b, t) { Object.assign(b, { cx: t.cx ?? t.x, cy: t.cy ?? t.y, cz: t.cz ?? t.z }); save(); }

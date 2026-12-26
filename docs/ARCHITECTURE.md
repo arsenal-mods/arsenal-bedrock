@@ -55,3 +55,11 @@ Les enregistrements bruts (925 Mo) ne sont pas dans le dépôt. Les sons finis y
 3. Sur GitHub, ouvrez **Releases**, puis **Draft a new release**, créez l'étiquette (par exemple `v54`) et publiez. GitHub contrôle le pack, crée le `.mcaddon` et le joint à la version en une minute environ.
 
 La version Java a sa propre page, avec une partie pour les développeurs : [java/README.md](../java/README.md).
+
+## Les deux langues
+
+Chaque texte est écrit en français et en anglais à l'endroit où il sert : `EN ? "english" : "français"`. `EN` vient de `langue.js` et vaut pour tout le monde. Les tables de textes calculées au chargement sont déclarées avec `bilingue()`, qui les remet dans la bonne langue sans recharger le monde. Les noms des objets sont dans `texts/*.lang`, et les écrans peints ont une seconde texture qui finit par `_en`.
+
+## Les mises à jour
+
+L'identifiant des deux packs ne doit jamais changer : c'est lui qui permet à Minecraft de remplacer l'ancienne version. À chaque version, il faut augmenter le numéro dans les deux manifestes et `VERSION` dans `langue.js`.

@@ -1,3 +1,4 @@
+import { EN } from "./langue.js";
 import { system } from "@minecraft/server";
 import { gens, own, hud } from "./main.js";
 import { MISSILES, bases, jammed } from "./missiles.js";
@@ -40,6 +41,6 @@ export function intendance(F, B) {
     } else if (b.k === "ciws" && b.n < FULL.ciws) b.n = Math.min(FULL.ciws, b.n + 20); else if (b.k === "lrm" && b.n < FULL.lrm && B.ecoule % 3 === 0) b.n++;
   }
   // DCA à sec : l'adversaire l'apprend, c'est sa fenêtre
-  const dcas = bases.filter((b) => b.lot === F.id && b.k === "dca" && !jammed(b)); if (dcas.length && dcas.every((b) => b.n < 1) && B.ecoule > (F.secA ?? 0)) { F.secA = B.ecoule + 45; const e = B.eq.find((/** @type {any} */ q) => q.fort === F.id); for (const p of gens()) if (equipeDe(p.id) && p.dimension.id === F.d) { const ami = friend(F.o, p.id); own(p, ami ? "alerte_critique" : "radar_bip", 0.7); hud(p, ami ? "§4§lDCA À SEC §r§cvingt secondes pour se remplir" : `§6§lDCA ${COUL[e?.c ?? 0].n.toUpperCase()} À SEC §r§7vingt secondes pour frapper`, 90); } }
-  if (fini && n === rampes.length) for (const p of gens()) if (friend(F.o, p.id)) { own(p, "radar_bip", 0.6); hud(p, "§aToutes les rampes sont prêtes §8- pupitre Attaque", 60); }
+  const dcas = bases.filter((b) => b.lot === F.id && b.k === "dca" && !jammed(b)); if (dcas.length && dcas.every((b) => b.n < 1) && B.ecoule > (F.secA ?? 0)) { F.secA = B.ecoule + 45; const e = B.eq.find((/** @type {any} */ q) => q.fort === F.id); for (const p of gens()) if (equipeDe(p.id) && p.dimension.id === F.d) { const ami = friend(F.o, p.id); own(p, ami ? "alerte_critique" : "radar_bip", 0.7); hud(p, ami ? (EN ? "§4§lAIR DEFENSE EMPTY §r§ctwenty seconds to refill" : "§4§lDCA À SEC §r§cvingt secondes pour se remplir") : (EN ? `§6§l${COUL[e?.c ?? 0].n.toUpperCase()} AIR DEFENSE EMPTY §r§7twenty seconds to strike` : `§6§lDCA ${COUL[e?.c ?? 0].n.toUpperCase()} À SEC §r§7vingt secondes pour frapper`), 90); } }
+  if (fini && n === rampes.length) for (const p of gens()) if (friend(F.o, p.id)) { own(p, "radar_bip", 0.6); hud(p, (EN ? "§aAll launchers are ready §8- Attack console" : "§aToutes les rampes sont prêtes §8- pupitre Attaque"), 60); }
 }

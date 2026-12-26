@@ -1,3 +1,4 @@
+import { EN } from "./langue.js";
 import { ART, fiche } from "./pieces.js";
 import { world, system, EasingType, EntityDamageCause } from "@minecraft/server";
 import { illimite, pour, monde } from "./main.js";
@@ -46,12 +47,12 @@ export function sousCamion(b, l, marge = 0) {
 export function second(p, b) {
   if (b.g !== "cam2" || b.m !== ZIRCON || b.r2) return false;
   if (!illimite(p)) takeAmmo(p, MISSILES[ZIRCON].id, 1);
-  b.r2 = 1; save(); sound(monde(b.d), "chargement_missile", top(b), 3); hud(p, "§aSecond tube chargé", 50); return true;
+  b.r2 = 1; save(); sound(monde(b.d), "chargement_missile", top(b), 3); hud(p, (EN ? "§aSecond tube loaded" : "§aSecond tube chargé"), 50); return true;
 }
 /** Tête de la Dague : classique ou nucléaire (un missile nucléaire est consommé, rendu si on change d'avis) */
 export function swapHead(p, b) {
   if (b.nk) { b.nk = 0; if (!illimite(p) && !b.inf) giveItem(p, MISSILES[8].id, 1); }
-  else { if (!illimite(p) && !b.inf) { if (!countAmmo(p, MISSILES[8].id)) { own(p, "etabli_erreur"); hud(p, "§cIl faut un missile nucléaire pour changer la tête", 60); return; } takeAmmo(p, MISSILES[8].id, 1); } b.nk = 1; }
+  else { if (!illimite(p) && !b.inf) { if (!countAmmo(p, MISSILES[8].id)) { own(p, "etabli_erreur"); hud(p, (EN ? "§cYou need a nuclear missile to change the warhead" : "§cIl faut un missile nucléaire pour changer la tête"), 60); return; } takeAmmo(p, MISSILES[8].id, 1); } b.nk = 1; }
   save(); own(p, "tube_verrou");
 }
 
@@ -196,7 +197,7 @@ export function ride(p, m) {
   if (!p?.isValid) return;
   eyes.set(p.id, { p, m, t: 0, hold: 0 }); state(p).menu = system.currentTick + 100000;
   quiet(() => p.camera.fade({ fadeColor: { red: 0, green: 0, blue: 0 }, fadeTime: { fadeInTime: 0.1, holdTime: 0.05, fadeOutTime: 0.3 } }));
-  hud(p, "§7Caméra du missile §8- accroupis-toi pour revenir", 80);
+  hud(p, (EN ? "§7Missile camera §8- sneak to come back" : "§7Caméra du missile §8- accroupis-toi pour revenir"), 80);
 }
 function release(id, why) {
   const E = eyes.get(id); eyes.delete(id);
@@ -212,7 +213,7 @@ function stepEye(id, E) {
   if ((E.t++ > 10 && descend(p)) || p.dimension.id !== m.dim.id) return release(id);
   const alive = flying.includes(m) && m.phase !== "crash";
   if (alive && !E.hold) {
-    if (flat(m.pos, p.location) > SEE) return release(id, "§7Hors de vue : le missile continue sans toi");
+    if (flat(m.pos, p.location) > SEE) return release(id, (EN ? "§7Out of sight: the missile goes on without you" : "§7Hors de vue : le missile continue sans toi"));
     const up = Math.abs(m.dir.y) > 0.9, side = up ? { x: 1, y: 0, z: 0 } : norm({ x: -m.dir.z, y: 0, z: m.dir.x });
     free(add(add(m.pos, mul(m.dir, up ? -7 : -9)), add(mul(side, up ? 7 : 2.6), { x: 0, y: up ? 0 : 2.4, z: 0 })), add(m.pos, mul(m.dir, 6)), 0.1); return;
   }
@@ -227,20 +228,21 @@ function stepEye(id, E) {
 /** L'intercepteur passe au-dessus du joueur, largue la Dague vers la cible et dégage */
 export async function carrier(p, t) {
   const M = MISSILES[DAGUE], d = Math.round(flat({ x: t.cx, z: t.cz }, p.location)), can = nuclear() && (illimite(p) || countAmmo(p, MISSILES[8].id) > 0);
-  if (d < 60 || d > M.range) { own(p, "etabli_erreur"); hud(p, d < 60 ? "§cCible trop proche §8(60 blocs au moins)" : `§cTrop loin §8(${M.range} blocs au plus)`, 60); return; }
-  const f = new ActionFormData().title("Larguer une Dague").body(`§7Cible : §f${t.cx} ${t.cy ?? "sol"} ${t.cz} §8(${d} blocs)\n§7Consomme : §fun intercepteur porteur et une Dague`), acts = [], go = (nk, eye) => () => send(p, t, nk, eye), put = (n, i, x) => { f.button(n, icon("arsenal:" + i)); acts.push(x); };
-  put("§4LARGUER", "m_dague", go(false, false)); if (d < 420) put("§4LARGUER ET SUIVRE\n§8caméra embarquée", "jumelles", go(false, true));
-  if (can) put("§4Tête nucléaire\n§8rase toute la zone", "m_nucleaire", go(true, false));
-  put("Annuler", "avion_porteur", () => {});
+  if (d < 60 || d > M.range) { own(p, "etabli_erreur"); hud(p, d < 60 ? (EN ? "§cTarget too close §8(60 blocks at least)" : "§cCible trop proche §8(60 blocs au moins)") : (EN ? `§cToo far §8(${M.range} blocks at most)` : `§cTrop loin §8(${M.range} blocs au plus)`), 60); return; }
+  const f = new ActionFormData().title((EN ? "Drop a Dagger" : "Larguer une Dague")).body((EN ? `§7Target: §f${t.cx} ${t.cy ?? "ground"} ${t.cz} §8(${d} blocks)
+§7Uses: §fone carrier interceptor and one Dagger` : `§7Cible : §f${t.cx} ${t.cy ?? "sol"} ${t.cz} §8(${d} blocs)\n§7Consomme : §fun intercepteur porteur et une Dague`)), acts = [], go = (nk, eye) => () => send(p, t, nk, eye), put = (n, i, x) => { f.button(n, icon("arsenal:" + i)); acts.push(x); };
+  put((EN ? "§4DROP" : "§4LARGUER"), "m_dague", go(false, false)); if (d < 420) put((EN ? "§4DROP AND FOLLOW\n§8onboard camera" : "§4LARGUER ET SUIVRE\n§8caméra embarquée"), "jumelles", go(false, true));
+  if (can) put((EN ? "§4Nuclear warhead\n§8flattens the whole area" : "§4Tête nucléaire\n§8rase toute la zone"), "m_nucleaire", go(true, false));
+  put((EN ? "Cancel" : "Annuler"), "avion_porteur", () => {});
   const i = await ask(p, f);
   if (i !== undefined) return acts[i]();
 }
 export function send(p, t, nk, eye) {
   const M = MISSILES[DAGUE], need = [["arsenal:avion_porteur", 1], [M.id, 1], ...(nk ? [[MISSILES[8].id, 1]] : [])];
-  if (!illimite(p)) { if (need.some(([id, n]) => countAmmo(p, id) < n)) { own(p, "etabli_erreur"); hud(p, "§cIl faut un intercepteur porteur et une Dague", 60); return; } for (const [id, n] of need) takeAmmo(p, id, n); }
+  if (!illimite(p)) { if (need.some(([id, n]) => countAmmo(p, id) < n)) { own(p, "etabli_erreur"); hud(p, (EN ? "§cYou need a carrier interceptor and a Dagger" : "§cIl faut un intercepteur porteur et une Dague"), 60); return; } for (const [id, n] of need) takeAmmo(p, id, n); }
   const dim = p.dimension, l = p.location, w = norm({ x: t.cx + 0.5 - l.x, y: 0, z: t.cz + 0.5 - l.z }), H = Math.min((quiet(() => dim.heightRange.max) ?? 320) - 10, l.y + 62), S = 2.6, side = { x: -w.z, y: 0, z: w.x }, oid = p.id;
   const o = { entity: /** @type {any} */ (undefined), pos: { x: l.x - w.x * 118 + side.x * 12, y: H, z: l.z - w.z * 118 + side.z * 12 }, dir: w, vel: mul(w, S) }, to = { x: t.cx + 0.5, y: t.cy, z: t.cz + 0.5 }, lane = corridor(dim, l, to);
-  o.entity = visual(dim, "arsenal:porteur", o.pos, undefined, w); own(p, "verrou"); hud(p, "§6L'intercepteur arrive, largage dans 2 s", 60);
+  o.entity = visual(dim, "arsenal:porteur", o.pos, undefined, w); own(p, "verrou"); hud(p, (EN ? "§6The interceptor is coming, drop in 2 s" : "§6L'intercepteur arrive, largage dans 2 s"), 60);
   let n = 0;
   const run = system.runInterval(() => {
     n++;
@@ -257,7 +259,7 @@ function release_(p, dim, oid, from, w, to, lane, nk, eye) {
   plan(m, 2); flying.push(m); openArea(m);
   report(dim, from, "hs_depart", "hs_depart_loin", 1.7, 340); system.runTimeout(() => ring(m), 8);
   if (eye) ride(p, m);
-  quiet(() => p.isValid && !eye && hud(p, `§3Dague §7larguée, impact dans environ §f${Math.round(ticks(m) / 20)} s`, 80));
+  quiet(() => p.isValid && !eye && hud(p, (EN ? `§3Dagger §7dropped, impact in about §f${Math.round(ticks(m) / 20)} s` : `§3Dague §7larguée, impact dans environ §f${Math.round(ticks(m) / 20)} s`), 80));
 }
 system.runInterval(() => {
   waste = waste.filter((o) => { try { return stepWaste(o); } catch { drop(o.entity); return false; } });

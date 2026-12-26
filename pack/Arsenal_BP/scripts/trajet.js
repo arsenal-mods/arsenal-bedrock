@@ -1,10 +1,14 @@
+import { EN, bilingue } from "./langue.js";
 import { world, system } from "@minecraft/server";
 import { add, gens, sub, mul, len, norm, quiet, sound, follow } from "./main.js";
 import { flat, visual, drop } from "./missiles.js";
 
 // ===================== TRAJECTOIRE CONTINUE =====================
 // Chaque engin suit une seule courbe, du tube à l'impact. Très loin de tout joueur il accélère, sans jamais quitter la courbe.
-export const ARCS = ["Tendue", "Normale", "Haute"], ARCS_M = [...ARCS, "Rasante", "Par le côté"];
+const ARCS$ = () => ([(EN ? "Flat" : "Tendue"), (EN ? "Normal" : "Normale"), (EN ? "High" : "Haute")]);
+export let ARCS = ARCS$(); bilingue(ARCS$, () => ARCS, (v) => { ARCS = v; });
+const ARCS_M$ = () => ([...ARCS, (EN ? "Low-level" : "Rasante"), (EN ? "From the side" : "Par le côté")]);
+export let ARCS_M = ARCS_M$(); bilingue(ARCS_M$, () => ARCS_M, (v) => { ARCS_M = v; });
 /** Angle de départ des roquettes, en degrés */
 export const PITCH = [27, 43, 62];
 /** Rien de ce qui vole ne s'arrête dans un filet */

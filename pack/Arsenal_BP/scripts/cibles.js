@@ -1,3 +1,4 @@
+import { EN } from "./langue.js";
 import { system } from "@minecraft/server";
 import { ActionFormData, ModalFormData } from "@minecraft/server-ui";
 import { quiet, own, hud, state, creative, ask } from "./main.js";
@@ -20,31 +21,31 @@ export function parse(text, here) {
 /** Saisie d'un point ; un nom l'ajoute au carnet */
 export async function askCoords(p, cur = /** @type {any} */ ({})) {
   const l = p.location, v = (n) => ({ defaultValue: n === undefined ? "" : String(n) }), s = state(p);
-  const form = new ModalFormData().title("Coordonnées de la cible").textField("X  §8(~ = ma position, ~50 = 50 blocs plus loin)", String(Math.floor(l.x)), v(cur.x)).textField("Y  §8(vide = surface du sol)", "surface", v(cur.y)).textField("Z", String(Math.floor(l.z)), v(cur.z)).textField("Nom  §8(facultatif : garde la cible dans ton carnet)", "Avant-poste", v(cur.n)).submitButton("Valider");
+  const form = new ModalFormData().title((EN ? "Target coordinates" : "Coordonnées de la cible")).textField((EN ? "X  §8(~ = my position, ~50 = 50 blocks further)" : "X  §8(~ = ma position, ~50 = 50 blocs plus loin)"), String(Math.floor(l.x)), v(cur.x)).textField((EN ? "Y  §8(empty = ground level)" : "Y  §8(vide = surface du sol)"), "surface", v(cur.y)).textField("Z", String(Math.floor(l.z)), v(cur.z)).textField((EN ? "Name  §8(optional: saves the target in your notebook)" : "Nom  §8(facultatif : garde la cible dans ton carnet)"), (EN ? "Outpost" : "Avant-poste"), v(cur.n)).submitButton((EN ? "Confirm" : "Valider"));
   s.menu = system.currentTick + 100000;
   const r = await form.show(p).catch(() => undefined);
   s.menu = system.currentTick + 8;
   if (!r || r.canceled || !r.formValues) return undefined;
   const [a, b, c, name] = r.formValues, x = parse(a, l.x), y = parse(b, l.y), z = parse(c, l.z), n = String(name ?? "").trim().slice(0, 20);
-  if (x === undefined || z === undefined || bad(x) || bad(z) || (y !== undefined && bad(y))) { own(p, "etabli_erreur"); hud(p, "§cCoordonnées invalides", 40); return undefined; }
+  if (x === undefined || z === undefined || bad(x) || bad(z) || (y !== undefined && bad(y))) { own(p, "etabli_erreur"); hud(p, (EN ? "§cInvalid coordinates" : "§cCoordonnées invalides"), 40); return undefined; }
   if (n) keep(p, { n, d: cur.d ?? p.dimension.id, x, y, z }, cur.n);
   return { cx: x, cy: y, cz: z, typed: true, exact: true };
 }
 function keep(p, t, old) {
   const list = saved(p).filter((o) => o.n !== t.n && o.n !== old);
-  if (list.length >= MAX) { hud(p, `§6Carnet plein §8(${MAX} cibles)`, 50); return; }
+  if (list.length >= MAX) { hud(p, (EN ? `§6Notebook full §8(${MAX} targets)` : `§6Carnet plein §8(${MAX} cibles)`), 50); return; }
   store(p, "reperes", [...list, t]);
 }
 /** Gestion du carnet */
 export async function targets(p) {
-  const list = saved(p), form = new ActionFormData().title("Mes cibles").body(list.length ? "§7Choisis une cible pour la modifier ou la supprimer." : "§7Carnet vide. Une cible gardée ici apparaît dans tous les menus de tir.");
-  form.button("Ajouter une cible", icon("arsenal:designateur"));
-  for (const t of list) form.button(`${t.n}\n§8${t.x} ${t.y ?? "sol"} ${t.z}${t.d === p.dimension.id ? ` - ${Math.round(flat(t, p.location))} blocs` : " - autre dimension"}`, icon("arsenal:m_explosif"));
-  form.button("Retour", "textures/ui/arrow_left");
+  const list = saved(p), form = new ActionFormData().title((EN ? "My targets" : "Mes cibles")).body(list.length ? (EN ? "§7Choose a target to edit or delete it." : "§7Choisis une cible pour la modifier ou la supprimer.") : (EN ? "§7Empty notebook. A target saved here shows up in every targeting menu." : "§7Carnet vide. Une cible gardée ici apparaît dans tous les menus de tir."));
+  form.button((EN ? "Add a target" : "Ajouter une cible"), icon("arsenal:designateur"));
+  for (const t of list) form.button((EN ? `${t.n}\n§8${t.x} ${t.y ?? "ground"} ${t.z}${t.d === p.dimension.id ? ` - ${Math.round(flat(t, p.location))} blocks` : " - other dimension"}` : `${t.n}\n§8${t.x} ${t.y ?? "sol"} ${t.z}${t.d === p.dimension.id ? ` - ${Math.round(flat(t, p.location))} blocs` : " - autre dimension"}`), icon("arsenal:m_explosif"));
+  form.button((EN ? "Back" : "Retour"), "textures/ui/arrow_left");
   const i = await ask(p, form);
   if (i === undefined || i > list.length) return;
-  if (i === 0) { await askCoords(p, { n: `Cible ${list.length + 1}` }); return targets(p); }
-  const t = list[i - 1], k = await ask(p, new ActionFormData().title(t.n).body(`§7Position : §f${t.x} ${t.y ?? "sol"} ${t.z}`).button("Modifier").button("§4Supprimer").button("Retour"));
+  if (i === 0) { await askCoords(p, { n: (EN ? `Target ${list.length + 1}` : `Cible ${list.length + 1}`) }); return targets(p); }
+  const t = list[i - 1], k = await ask(p, new ActionFormData().title(t.n).body((EN ? `§7Position: §f${t.x} ${t.y ?? "ground"} ${t.z}` : `§7Position : §f${t.x} ${t.y ?? "sol"} ${t.z}`)).button((EN ? "Edit" : "Modifier")).button((EN ? "§4Delete" : "§4Supprimer")).button((EN ? "Back" : "Retour")));
   if (k === 0) await askCoords(p, t); else if (k === 1) { store(p, "reperes", list.filter((o) => o !== t)); own(p, "menu_ok"); }
   return targets(p);
 }

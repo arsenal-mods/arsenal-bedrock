@@ -1,3 +1,4 @@
+import { EN } from "./langue.js";
 import { world, system, CommandPermissionLevel, CustomCommandStatus, GameMode, InputButton, InputPermissionCategory, ButtonState } from "@minecraft/server";
 import { gens, quiet, own, hud, state, live, len, sub, monde } from "./main.js";
 import { jeu } from "./equipes.js";
@@ -20,7 +21,7 @@ export function quitter(p) {
   if (!quiet(() => { p.setGameMode(GameMode.Spectator); return true; })) { quiet(() => p.setDynamicProperty(KEY, undefined)); return false; }
   out.set(p.id, c);
   c.e = quiet(() => p.dimension.spawnEntity(TYPE, c.loc));
-  if (c.e) { live.add(c.e.id); quiet(() => { c.e.setRotation({ x: 0, y: c.rot.y }); c.e.nameTag = `${p.name} §8(aux écrans)`; }); }
+  if (c.e) { live.add(c.e.id); quiet(() => { c.e.setRotation({ x: 0, y: c.rot.y }); c.e.nameTag = (EN ? `${p.name} §8(at the screens)` : `${p.name} §8(aux écrans)`); }); }
   return true;
 }
 /** Garde le joueur près de ce qu'il regarde, pour que le terrain s'affiche */
@@ -52,7 +53,7 @@ world.afterEvents.entityHurt.subscribe(({ hurtEntity, damage, damageSource }) =>
     if (c.e?.id !== hurtEntity.id) continue;
     const p = gens().find((o) => o.id === id);
     if (!p) return;
-    const back = rappel.get(id); if (back) back("§4§lTU ES ATTAQUÉ"); else rentrer(p, "§4§lTU ES ATTAQUÉ");
+    const back = rappel.get(id); if (back) back((EN ? "§4§lYOU ARE UNDER ATTACK" : "§4§lTU ES ATTAQUÉ")); else rentrer(p, (EN ? "§4§lYOU ARE UNDER ATTACK" : "§4§lTU ES ATTAQUÉ"));
     own(p, "bip", 1, 0.7);
     system.runTimeout(() => quiet(() => { p.removeEffect("resistance"); p.applyDamage(Math.min(damage, 12), damageSource?.damagingEntity?.isValid ? { cause: damageSource.cause, damagingEntity: damageSource.damagingEntity } : undefined); }), 2);
     return;
@@ -86,7 +87,7 @@ export function veutSortir(V, p, t = 8, recul = false) {
 /** Chaque vue y met de quoi se fermer. Sert à la commande de secours */
 export const fermetures = /** @type {((p: any) => void)[]} */ ([]);
 /** Rend tout au joueur, quoi qu'il se soit passé : corps, caméra, affichage, commandes */
-export function liberer(p, why = "§aTu as repris la main") {
+export function liberer(p, why = (EN ? "§aYou are back in control" : "§aTu as repris la main")) {
   quiet(() => rappel.get(p.id)?.(" ")); for (const f of fermetures) quiet(() => f(p)); if (out.has(p.id)) rentrer(p); nettoyer(p);
   const s = /** @type {any} */ (state(p)); s.console = s.vue = s.tourelle = s.pilote = undefined; s.menu = system.currentTick + 10; s.zoom = -1; hud(p, why, 60);
 }
@@ -95,7 +96,7 @@ function nettoyer(p) { quiet(() => p.camera.clear()); quiet(() => p.camera.setFo
 const occupes = new Map();
 // l'ordre de rendre la caméra peut se perdre pendant un retour lointain : on le répète deux fois après chaque vue
 system.runInterval(() => { const now = system.currentTick; for (const p of gens()) { if (occupe(p)) { occupes.set(p.id, now); continue; } const t = occupes.get(p.id); if (t === undefined) continue; if (now - t > 30 || out.has(p.id)) { if (out.has(p.id) && now - t > 60 && !(jeu.b?.phase === "cine")) liberer(p); else if (!out.has(p.id)) occupes.delete(p.id); continue; } if (state(p).menu < now + 5000) nettoyer(p); } }, 10);
-system.beforeEvents.startup.subscribe(({ customCommandRegistry: reg }) => { reg.registerCommand({ name: "arsenal:quitter", description: "Sortir de force d'une caméra, du radar ou d'une tourelle", permissionLevel: CommandPermissionLevel.Any, cheatsRequired: false }, (o) => { const p = /** @type {any} */ (o.sourceEntity); if (p?.typeId === "minecraft:player") system.run(() => liberer(p)); return { status: CustomCommandStatus.Success }; }); });
+system.beforeEvents.startup.subscribe(({ customCommandRegistry: reg }) => { reg.registerCommand({ name: "arsenal:quitter", description: "Force your way out of a camera, the radar or a turret / Sortir de force d'une caméra, du radar ou d'une tourelle", permissionLevel: CommandPermissionLevel.Any, cheatsRequired: false }, (o) => { const p = /** @type {any} */ (o.sourceEntity); if (p?.typeId === "minecraft:player") system.run(() => liberer(p)); return { status: CustomCommandStatus.Success }; }); });
 /** Le joueur appuie-t-il sur la touche s'accroupir, quel que soit son état ? */
 export function descend(p) {
   if (quiet(() => p.isSneaking) || quiet(() => p.inputInfo.getButtonState(InputButton.Sneak)) === ButtonState.Pressed || system.currentTick - (appuis.get(p.id) ?? -99) <= 1) return true;

@@ -17,7 +17,7 @@ for (const [f, u] of Object.entries(donnees)) {
 }
 // les scripts, avec un mouchard sur les erreurs avalées
 const src = path.join(essais, "src"); fs.rmSync(src, { recursive: true, force: true }); fs.mkdirSync(src, { recursive: true }); fs.writeFileSync(path.join(src, "package.json"), '{"type":"module"}');
-const scripts = path.join(racine, "pack", "Arsenal_BP", "scripts");
+const scripts = path.join(racine, process.env.PACK ?? "pack", "Arsenal_BP", "scripts");
 for (const f of fs.readdirSync(scripts)) if (f.endsWith(".js")) fs.writeFileSync(path.join(src, f), fs.readFileSync(path.join(scripts, f), "utf8").replaceAll("catch {", "catch (E__) { globalThis.ERR?.(E__);"));
 fs.cpSync(path.join(ici, "faux-minecraft"), path.join(essais, "node_modules", "@minecraft"), { recursive: true });
 const r = spawnSync(process.execPath, [path.join(essais, nom.replace(/\.mjs$/, "") + ".mjs"), ...reglages], { stdio: "inherit", cwd: essais, env: { ...process.env, OUT: process.env.OUT ?? path.join(racine, "pack"), REF: reference } });

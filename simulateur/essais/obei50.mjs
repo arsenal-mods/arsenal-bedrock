@@ -1,9 +1,13 @@
 // un joueur qui ne connaît rien au mod : il suit le bandeau et le rayon, et clique sur le bouton cité
+// partie en anglais (LANGUE=en) : le joueur lit les consignes dans l'autre sens
+import fs_ from 'fs';const EN=process.env.LANGUE==='en'?Object.entries(JSON.parse(fs_.readFileSync(new URL('./textes_en.json',import.meta.url)))).filter(([a,b])=>a!==b&&/[A-Za-z]{3}/.test(b.replace(/§./g,''))&&!b.includes('\n')):[];
+const DIRECT=new Map(EN.map(([a,b])=>[b.replace(/§./g,''),a])),MODELES=EN.filter(([,b])=>/\{\d/.test(b)).sort((a,b)=>b[1].length-a[1].length).map(([a,b])=>{const n=[];return[new RegExp('^'+b.replace(/§./g,'').split(/(\{\d+\})/).map(t=>/^\{\d+\}$/.test(t)?(n.push(t),'(.*?)'):t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('')+'$'),n,a]}),LU=new Map();
+const fr=t=>{if(!EN.length||!t)return t;if(LU.has(t))return LU.get(t);const u=String(t).replace(/§./g,'').split('\n')[0];let r=DIRECT.get(u);if(r===undefined){for(const[x,n,a]of MODELES){const m=x.exec(u);if(m){r=a;n.forEach((k,i)=>{r=r.split(k).join(fr2(m[i+1]))});break}}}LU.set(t,r??=u.replace(/"([^"]+)"/g,(_,x)=>'« '+fr2(x)+' »'));return r},fr2=t=>DIRECT.get(t)??t;
 const D=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);let CA;const im=n=>import('./src/'+n+'.js');CA=await im('campagne');const FIL=await im('fil'),GE=await im('gestes');
 const G_=(o,x,z)=>o.S.ground(Math.floor(x),Math.floor(z));let mem={},FF;
 export default async function(X,p,s,o){
- const B=X.B,F=X.F;FF=F;p.hp=Math.min(20,p.hp+(Number(process.env.SOIN)||1));const v=CA.maintenant(B,p);if(!v){mem.rien=(mem.rien??0)+1;return}mem.rien=0;const l=v.l??'',w=v.w;
- const E=CA.M_(X.J.k).etapes[X.J.et];const act=()=>E?.act?.(X,p)??[];
+ const B=X.B,F=X.F;FF=F;p.hp=Math.min(20,p.hp+(Number(process.env.SOIN)||1));const v=CA.maintenant(B,p);if(!v){mem.rien=(mem.rien??0)+1;return}mem.rien=0;const l=fr(v.l??''),w=v.w;
+ const E=CA.M_(X.J.k).etapes[X.J.et];const act=()=>(E?.act?.(X,p)??[]).map(a=>[fr(a[0]),...a.slice(1)]);
  const inF=o.FO.local(F,p.location),dedans=Math.abs(inF.x)<24&&Math.abs(inF.z)<15&&inF.y<-3;
  let m;if((m=/choisis l'étage (\d+)/.exec(l))){if(mem.att!==l){mem.att=l;return}mem.att='';const P=o.PL[F.t].et[m[1]-1].b;p.teleport(o.FO.pt(F,P[0]+.1,P[1]+.1,P[2]));return}
  if(/choisis Surface/.test(l)){if(mem.att!==l){mem.att=l;return}mem.att='';p.teleport(o.FO.pt(F,-20,1.1,9));return}
@@ -29,4 +33,4 @@ const net=t=>String(t).replace(/§./g,'');
 const near=(p,w,r=1.4)=>p.teleport({x:w.x+r*.7,y:w.y,z:w.z+r*.7});
 const va=(p,o,w,v=4.6)=>{const d=D(p.location,w);if(d<1)return;const k=Math.min(1,v/d),x=p.location.x+(w.x-p.location.x)*k,z=p.location.z+(w.z-p.location.z)*k;const q=o.FO.local(FF,{x,y:0,z}),b=Math.abs(q.x)<28&&Math.abs(q.z)<22;p.teleport({x,y:b?Math.max(FF.y+1,G_(o,x,z)):G_(o,x,z),z})};
 const tireSold=(p,o,r=34)=>{for(const s of o.TR.debout().sort((a,b)=>D(a,p.location)-D(b,p.location))){if(D(s,p.location)>r||(s.et!==undefined&&Math.abs(s.y-p.location.y)>4))continue;const e=[...o.S.ents.values()].find(e=>e.typeId==='arsenal:escorte'&&e.isValid&&D(e.location,s)<1.2);if(!e)continue;e.applyDamage(8,{cause:'entityAttack',damagingEntity:p});return true}return false};
-const tue=(p,o)=>{for(const e of o.S.ents.values())if(e.typeId==='arsenal:escorte'&&e.isValid&&/Commando|Ombre|Garde/.test(e.nameTag??'')&&D(e.location,p.location)<20&&Math.abs(e.location.y-p.location.y)<4){e.applyDamage(8,{cause:'entityAttack',damagingEntity:p});return true}return false};
+const tue=(p,o)=>{for(const e of o.S.ents.values())if(e.typeId==='arsenal:escorte'&&e.isValid&&/Commando|Ombre|Garde|Raider|Shadow|Guard/.test(e.nameTag??'')&&D(e.location,p.location)<20&&Math.abs(e.location.y-p.location.y)<4){e.applyDamage(8,{cause:'entityAttack',damagingEntity:p});return true}return false};

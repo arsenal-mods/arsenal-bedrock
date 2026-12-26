@@ -1,3 +1,4 @@
+import { EN, bilingue } from "./langue.js";
 import { world, system, WeatherType } from "@minecraft/server";
 import { gens, quiet, own, hud, state, rnd } from "./main.js";
 import { bases, flat, flying, save as saveBases } from "./missiles.js";
@@ -23,19 +24,20 @@ export function composer(n, k = 1) {
 export function debutVagues(B) { B.vague = { n: 0, ph: "pause", t: 20 }; }
 /** Une fois par seconde */
 export function tenirVagues(B, F, dim) {
-  const V = B.vague; if (!V || F.hp <= 0) return; B.pal = V.n < 4 ? 1 : V.n < 8 ? 2 : 3; const g = /** @type {any} */ ({ id: VAGUE, name: "Vague", dimension: dim, location: pt(F, 0, 4, 0), isValid: false, getViewDirection: () => ({ x: 0, y: 0, z: 1 }) });
-  if (V.ph === "pause") { V.t--; if (V.t > 0) { if (V.t <= 5 || V.t % 5 === 0) for (const p of joueurs()) { hud(p, `§6Vague ${V.n + 1} dans ${V.t} s §8- répare, recharge, place ton équipage`, 25); if (V.t <= 3) own(p, "bip", 0.6); } return; } V.n++; V.ph = "assaut"; V.l = composer(V.n, 1 + 0.3 * (joueurs().length - 1)); V.i = 0; V.t = 0; V.cap = Math.random() * 6.283; for (const p of joueurs()) { titre(p, `§l§cVAGUE ${V.n}`, V.n % 10 === 0 ? "§4un Noisetier est en route" : `§7${V.l.length} attaques`); own(p, "alarme_combat", 0.7); } return; }
+  const V = B.vague; if (!V || F.hp <= 0) return; B.pal = V.n < 4 ? 1 : V.n < 8 ? 2 : 3; const g = /** @type {any} */ ({ id: VAGUE, name: (EN ? "Wave" : "Vague"), dimension: dim, location: pt(F, 0, 4, 0), isValid: false, getViewDirection: () => ({ x: 0, y: 0, z: 1 }) });
+  if (V.ph === "pause") { V.t--; if (V.t > 0) { if (V.t <= 5 || V.t % 5 === 0) for (const p of joueurs()) { hud(p, (EN ? `§6Wave ${V.n + 1} in ${V.t} s §8- repair, reload, place your crew` : `§6Vague ${V.n + 1} dans ${V.t} s §8- répare, recharge, place ton équipage`), 25); if (V.t <= 3) own(p, "bip", 0.6); } return; } V.n++; V.ph = "assaut"; V.l = composer(V.n, 1 + 0.3 * (joueurs().length - 1)); V.i = 0; V.t = 0; V.cap = Math.random() * 6.283; for (const p of joueurs()) { titre(p, (EN ? `§l§cWAVE ${V.n}` : `§l§cVAGUE ${V.n}`), V.n % 10 === 0 ? (EN ? "§4a Hazel is on its way" : "§4un Noisetier est en route") : (EN ? `§7${V.l.length} attacks` : `§7${V.l.length} attaques`)); own(p, "alarme_combat", 0.7); } return; }
   V.t++; const pas = Math.max(1, 4 - Math.floor(V.n / 5)); if (V.i < V.l.length && V.t % pas === 0) { const o = V.l[V.i++], a = V.cap + rnd(V.n > 5 ? 3.2 : 1.4), dir = { x: Math.cos(a), y: 0, z: Math.sin(a) }, c = tour(F) ? pt(F, 5 + rnd(14), 0, rnd(12)) : pt(F, rnd(26), 0, rnd(26)), t = { cx: Math.round(c.x), cy: undefined, cz: Math.round(c.z), exact: true };
-    quiet(() => { if (o.t === "m") { const m = missile(dim, /** @type {any} */ (t), dir, !!o.faux, o.v, VAGUE, "Vague"); if (o.faux && m) /** @type {any} */ (m).faux = true; } else if (o.t === "d") sendSwarm(g, /** @type {any} */ (t), /** @type {any} */ ({ v: 1, foe: VAGUE, dir }), o.n); else sendPlane(g, o.k, t, { foe: VAGUE, v: o.k === "attaque" ? 0 : o.k === "furtif" ? 18 : 7, dir, flares: V.n > 8 ? 2 : 0 }); }); }
+    quiet(() => { if (o.t === "m") { const m = missile(dim, /** @type {any} */ (t), dir, !!o.faux, o.v, VAGUE, (EN ? "Wave" : "Vague")); if (o.faux && m) /** @type {any} */ (m).faux = true; } else if (o.t === "d") sendSwarm(g, /** @type {any} */ (t), /** @type {any} */ ({ v: 1, foe: VAGUE, dir }), o.n); else sendPlane(g, o.k, t, { foe: VAGUE, v: o.k === "attaque" ? 0 : o.k === "furtif" ? 18 : 7, dir, flares: V.n > 8 ? 2 : 0 }); }); }
   if (V.i < V.l.length || (V.t < 200 && flying.some((m) => m.oid === VAGUE && m.phase !== "crash" && !(m.plane && m.rem < -20)))) return; V.ph = "pause"; V.t = PAUSE; toutPret(F); ravitailler(F); const r = record(); if (V.n > r) quiet(() => world.setDynamicProperty(RECORD, V.n));
-  for (const p of joueurs()) { titre(p, "§l§aVAGUE REPOUSSÉE", V.n > r ? `§6nouveau record : ${V.n}` : "§7batteries pleines, soutiens prêts"); own(p, "elimine"); }
+  for (const p of joueurs()) { titre(p, (EN ? "§l§aWAVE REPELLED" : "§l§aVAGUE REPOUSSÉE"), V.n > r ? (EN ? `§6new record: ${V.n}` : `§6nouveau record : ${V.n}`) : (EN ? "§7batteries full, support ready" : "§7batteries pleines, soutiens prêts")); own(p, "elimine"); }
 }
 
 // ===================== PARTIES ÉCLAIR =====================
-export const ECLAIR = [
-  { k: "hyper", n: "Hypersonique", d: "les rampes ne tirent que des missiles très rapides" }, { k: "riche", n: "Arsenal ouvert", d: "tous les soutiens reviennent trois fois plus vite" }, { k: "fragile", n: "Réacteurs fragiles", d: "les deux réacteurs partent à 50 %" },
-  { k: "essaims", n: "Essaims", d: "chaque base lance dix drones toutes les 45 secondes" }, { k: "orage", n: "Orage magnétique", d: "radars presque aveugles toute la partie" }, { k: "orbital", n: "Ciel ouvert", d: "le tir orbital coûte trois fois moins cher et revient vite" },
-];
+const ECLAIR$ = () => ([
+  { k: "hyper", n: (EN ? "Hypersonic" : "Hypersonique"), d: (EN ? "launchers only fire very fast missiles" : "les rampes ne tirent que des missiles très rapides") }, { k: "riche", n: (EN ? "Open arsenal" : "Arsenal ouvert"), d: (EN ? "all support comes back three times faster" : "tous les soutiens reviennent trois fois plus vite") }, { k: "fragile", n: (EN ? "Fragile reactors" : "Réacteurs fragiles"), d: (EN ? "both reactors start at 50%" : "les deux réacteurs partent à 50 %") },
+  { k: "essaims", n: (EN ? "Swarms" : "Essaims"), d: (EN ? "each base launches ten drones every 45 seconds" : "chaque base lance dix drones toutes les 45 secondes") }, { k: "orage", n: (EN ? "Magnetic storm" : "Orage magnétique"), d: (EN ? "radars almost blind for the whole match" : "radars presque aveugles toute la partie") }, { k: "orbital", n: (EN ? "Open sky" : "Ciel ouvert"), d: (EN ? "the orbital strike costs three times less and comes back fast" : "le tir orbital coûte trois fois moins cher et revient vite") },
+]);
+export let ECLAIR = ECLAIR$(); bilingue(ECLAIR$, () => ECLAIR, (v) => { ECLAIR = v; });
 export const regle = () => ECLAIR.find((r) => r.k === jeu.b?.regle);
 /** Au début de la préparation */
 export function appliquerRegle(B, dim) {
