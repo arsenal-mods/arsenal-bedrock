@@ -83,3 +83,7 @@ Ouvrez un [signalement](../../issues/new/choose) en indiquant la version du mod,
 Une partie des sons vient d'enregistrements libres, listés dans [CREDITS.md](CREDITS.md).
 
 Arsenal n'est pas un produit officiel Minecraft. Il n'est ni approuvé par Mojang ou Microsoft, ni associé à eux.
+
+## Licence
+
+Tous droits réservés : vous pouvez jouer avec le mod, mais pas le copier ni le republier. Le détail est dans [LICENSE](LICENSE).

@@ -41,3 +41,7 @@ Consoles cannot open a `.mcaddon` file. Host the world on a PC and let console p
 Some sounds come from free recordings, all listed in [CREDITS.md](CREDITS.md).
 
 NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.
+
+## License
+
+All rights reserved: you can play the mod, but not copy or republish it. See [LICENSE](LICENSE).
