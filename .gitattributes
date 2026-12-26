@@ -8,3 +8,7 @@ pack/Arsenal_BP/scripts/plans.js linguist-generated
 fabrication/base_out/** linguist-generated
 pack/** -text
 fabrication/base_out/** -text linguist-generated
+*.jar binary
+*.bat text eol=crlf
+gradlew text eol=lf
+java/convertir/package-lock.json linguist-generated

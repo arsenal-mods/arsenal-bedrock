@@ -1,0 +1,22 @@
+plugins { id 'fabric-loom' version '1.11.8'; id 'java' }
+version = mod_version; group = 'arsenal'
+base { archivesName = 'Arsenal_Java' }
+repositories { mavenCentral() }
+dependencies {
+  minecraft "com.mojang:minecraft:${minecraft_version}"
+  mappings loom.officialMojangMappings()
+  modImplementation 'net.fabricmc:fabric-loader:0.16.14'
+  modImplementation 'net.fabricmc.fabric-api:fabric-api:0.116.19+1.21.1'
+  include 'net.fabricmc.fabric-api:fabric-api:0.116.19+1.21.1'
+  implementation 'org.mozilla:rhino:1.7.15'
+  include 'org.mozilla:rhino:1.7.15'
+}
+java { toolchain { languageVersion = JavaLanguageVersion.of(21) } }
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8'; options.release = 21 }
+processResources { inputs.property 'version', version; filesMatching('fabric.mod.json') { expand version: version } }
+// essais automatiques : ESSAI=<fichier d'ordres> ./gradlew runClient (voir client/Essai.java)
+def essai = System.getenv('ESSAI') ? ["-Darsenal.essai=${System.getenv('ESSAI')}".toString(), "-Darsenal.photos=${file('run/photos')}".toString()] : []
+loom { accessWidenerPath = file('src/main/resources/arsenal.accesswidener'); runs { client { vmArgs(['-Xmx3G'] + essai) }; server { vmArgs '-Xmx2G' } } }
+// lance le vrai .jar dans un Minecraft normal
+tasks.register('prodClient', net.fabricmc.loom.task.prod.ClientProductionRunTask) { mods.from(tasks.remapJar); jvmArgs.addAll(['-Xmx3G'] + essai); useXVFB = false; runDir = file('run-prod') }
+gradle.taskGraph.whenReady { g -> if (g.hasTask(':processResources') && !file('src/main/resources/arsenal_pack/js/liste.json').exists()) throw new GradleException("Lance d'abord : python3 convertir/prepare.py ../pack") }

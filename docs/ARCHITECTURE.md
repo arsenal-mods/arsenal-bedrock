@@ -17,7 +17,7 @@
 
 Règles à connaître :
 
-- `plans.js` est généré par `fabrication/gen_plans.py`. Ne le modifie pas à la main.
+- `plans.js` est généré par `fabrication/gen_plans.py`. Ne le modifiez pas à la main.
 - Dans une animation d'entité, une variable Molang ne doit jamais être relue d'une image à l'autre : le modèle resterait figé.
 - Un code qui change une propriété d'un objet posé doit appeler `reveil(e)`, sinon l'affichage peut avoir une seconde de retard.
 
@@ -50,6 +50,8 @@ Les enregistrements bruts (925 Mo) ne sont pas dans le dépôt. Les sons finis y
 
 ## Publier une version
 
-1. Change le numéro de version dans les deux `manifest.json` : en-tête, modules et dépendances.
-2. Ajoute les nouveautés dans `CHANGELOG.md`.
-3. Sur GitHub, ouvre **Releases**, puis **Draft a new release**, crée l'étiquette (par exemple `v54`) et publie. GitHub contrôle le pack, crée le `.mcaddon` et le joint à la version en une minute environ.
+1. Changez le numéro de version dans les deux `manifest.json` : en-tête, modules et dépendances.
+2. Ajoutez les nouveautés dans `CHANGELOG.md`.
+3. Sur GitHub, ouvrez **Releases**, puis **Draft a new release**, créez l'étiquette (par exemple `v54`) et publiez. GitHub contrôle le pack, crée le `.mcaddon` et le joint à la version en une minute environ.
+
+La version Java a sa propre page, avec une partie pour les développeurs : [java/README.md](../java/README.md).

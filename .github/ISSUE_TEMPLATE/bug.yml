@@ -4,13 +4,13 @@ labels: [bug]
 body:
   - type: input
     id: version
-    attributes: { label: Version du mod, placeholder: v53 }
+    attributes: { label: Version du mod, placeholder: "v53, ou Java bêta 1" }
     validations: { required: true }
   - type: dropdown
     id: plateforme
     attributes:
       label: Plateforme
-      options: [PC Windows, PlayStation, Xbox, Switch, Téléphone ou tablette, Serveur]
+      options: [PC Windows (Bedrock), PC (Java), PlayStation, Xbox, Switch, Téléphone ou tablette, Serveur]
     validations: { required: true }
   - type: textarea
     id: probleme
@@ -18,8 +18,8 @@ body:
     validations: { required: true }
   - type: textarea
     id: etapes
-    attributes: { label: "Que faisais-tu juste avant ?" }
+    attributes: { label: "Que faisiez-vous juste avant ?" }
     validations: { required: true }
   - type: textarea
     id: autres
-    attributes: { label: "Autres addons installés, captures ou vidéo" }
+    attributes: { label: "Autres addons ou mods installés, captures ou vidéo", description: "Sur Java, joignez aussi le fichier latest.log du dossier .minecraft/logs." }

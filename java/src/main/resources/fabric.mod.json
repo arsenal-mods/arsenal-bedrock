@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "arsenal",
+  "version": "${version}",
+  "name": "Arsenal (bêta)",
+  "description": "Version bêta. Copie Java de l'addon Bedrock Arsenal : armes, missiles, bases souterraines, batailles et campagne.",
+  "authors": ["rototoplan-dotcom"],
+  "contact": {
+    "homepage": "https://github.com/rototoplan-dotcom/arsenal-bedrock",
+    "issues": "https://github.com/rototoplan-dotcom/arsenal-bedrock/issues"
+  },
+  "license": "LicenseRef-All-Rights-Reserved",
+  "environment": "*",
+  "entrypoints": { "main": ["arsenal.Arsenal"], "client": ["arsenal.client.ArsenalClient"] },
+  "mixins": ["arsenal.mixins.json"],
+  "accessWidener": "arsenal.accesswidener",
+  "depends": { "fabricloader": ">=0.16.0", "minecraft": "1.21.1", "java": ">=21", "fabric-api": "*" }
+}

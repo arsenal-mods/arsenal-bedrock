@@ -1,0 +1,11 @@
+{
+  "name": "arsenal-java-convertir",
+  "private": true,
+  "type": "module",
+  "description": "Convertit les scripts du pack Bedrock pour le moteur Rhino",
+  "devDependencies": {
+    "@babel/core": "8.1.9",
+    "@babel/preset-env": "8.1.5",
+    "esbuild": "0.28.2"
+  }
+}

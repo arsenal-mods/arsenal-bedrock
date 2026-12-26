@@ -21,6 +21,15 @@ Le son du missile Zircon et ceux de l'artillerie sont fabriqués par calcul. Pou
 
 Le mixage, les modèles, les textures et le code sont originaux.
 
+## Version Java
+
+Le `.jar` de la version Java contient deux bibliothèques libres, sans modification :
+
+- Fabric API 0.116.19+1.21.1 - Apache License 2.0 - https://github.com/FabricMC/fabric
+- Rhino 1.7.15, le moteur JavaScript de Mozilla - Mozilla Public License 2.0 - code source : https://github.com/mozilla/rhino/tree/Rhino1_7_15_Release
+
+Leur licence est jointe dans chacune d'elles. Les scripts sont convertis avec esbuild et Babel (licence MIT), qui ne sont pas dans le `.jar`.
+
 ## Minecraft
 
 Minecraft est une marque de Mojang et de Microsoft. Les deux fichiers de l'entité du joueur (`player.json` et `player.entity.json`) partent de ceux du jeu, comme dans tout addon qui la modifie. Aucun autre fichier du jeu n'est copié dans ce dépôt. Le simulateur télécharge trois listes (blocs, objets, sons) depuis le dépôt public [Mojang/bedrock-samples](https://github.com/Mojang/bedrock-samples).

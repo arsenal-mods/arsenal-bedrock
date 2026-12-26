@@ -2,6 +2,9 @@
 
 Les versions de test d'avant la v40 ne sont pas détaillées.
 
+## Java, bêta 1
+- Première version pour Minecraft Java 1.21.1 (Fabric). Elle reprend le contenu de la v53 de Bedrock.
+
 ## v53
 - Le bunker de surface et son sas se construisent même si le joueur s'éloigne pendant le chantier.
 - La couleur violette du cœur du réacteur est corrigée.

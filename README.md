@@ -8,7 +8,7 @@ Arsenal est un addon pour Minecraft Bedrock consacré avant tout à la guerre mo
 
 ## Bêta
 
-Arsenal n'est pour l'instant qu'une bêta. Il reste des bugs, donc faites une copie de votre monde avant de l'installer. Des mises à jour vont suivre, et une version Java et une version Rust arriveront bientôt.
+Arsenal n'est pour l'instant qu'une bêta. Il reste des bugs, donc faites une copie de votre monde avant de l'installer. Des mises à jour vont suivre. La [version Java](java/README.md) existe aussi, elle est également en bêta, et une version Rust arrivera bientôt.
 
 Un problème ? N'hésitez pas à le [signaler](../../issues/new/choose).
 
@@ -29,7 +29,7 @@ La base a sa salle de contrôle, son réacteur, son courant, son eau et sa venti
 
 Ces images sont des rendus faits à partir des modèles du mod, pas des captures du jeu.
 
-## Installer
+## Installer sur Bedrock
 
 1. Téléchargez `Arsenal_vXX.mcaddon` dans les [versions publiées](../../releases).
 2. Ouvrez le fichier : Minecraft importe les deux packs.
@@ -39,6 +39,12 @@ Ces images sont des rendus faits à partir des modèles du mod, pas des captures
 Il faut Minecraft Bedrock 1.26.30 ou plus récent.
 
 Sur console, on ne peut pas ouvrir un fichier `.mcaddon`. Le monde doit être hébergé sur un PC, et les joueurs sur console le rejoignent : les packs leur sont envoyés à la connexion.
+
+## Installer sur Java (bêta)
+
+La version Java demande Minecraft Java 1.21.1 et Fabric. Les étapes et ce qui n'a pas encore été vérifié sont dans [java/README.md](java/README.md).
+
+Les deux versions ne jouent pas ensemble : un joueur Bedrock ou console ne peut pas rejoindre un monde Java.
 
 ## Commandes utiles
 
@@ -66,6 +72,7 @@ fabrication/  les programmes Python et C qui créent modèles, textures et anima
 simulateur/   un faux serveur Bedrock pour essayer le mod sans Minecraft
 outils/       contrôle du pack et création du .mcaddon
 docs/         explications techniques et images
+java/         la version Java, en bêta
 ```
 
 Pour changer le comportement, modifiez `pack/Arsenal_BP/scripts`, puis lancez :

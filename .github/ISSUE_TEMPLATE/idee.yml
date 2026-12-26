@@ -4,7 +4,7 @@ labels: [enhancement]
 body:
   - type: textarea
     id: idee
-    attributes: { label: Ton idée }
+    attributes: { label: Votre idée }
     validations: { required: true }
   - type: textarea
     id: pourquoi

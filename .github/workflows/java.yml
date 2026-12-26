@@ -1,0 +1,60 @@
+name: Fabriquer la version Java
+on:
+  push:
+    branches: [main]
+    paths: ["java/**", ".github/workflows/java.yml"]
+  release:
+    types: [published]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  jar:
+    if: github.event_name != 'release' || startsWith(github.event.release.tag_name, 'java-')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Préparer le pack Bedrock recopié par cette version
+        working-directory: java
+        run: |
+          python3 -m pip install --quiet pillow
+          npm ci --prefix convertir
+          V=v$(sed -n 's/^pack_version=//p' gradle.properties)
+          mkdir -p build/pack
+          git -C .. archive "$V" pack | tar -x -C build/pack
+          python3 convertir/prepare.py build/pack/pack
+      - name: Fabriquer le .jar
+        working-directory: java
+        run: ./gradlew build --console=plain
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Arsenal_Java
+          path: java/build/libs/*.jar
+  version:
+    if: github.event_name == 'release' && startsWith(github.event.release.tag_name, 'java-')
+    needs: jar
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Arsenal_Java
+          path: dist
+      - name: Joindre le .jar à la version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          mv dist/*.jar "dist/Arsenal_Java_$(echo "${TAG#java-}" | tr - _).jar"
+          gh release upload "$TAG" dist/*.jar --repo "$GITHUB_REPOSITORY" --clobber

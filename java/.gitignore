@@ -1,0 +1,11 @@
+.gradle/
+build/
+run/
+run-prod/
+node_modules/
+# fabriqué par convertir/prepare.py à partir de ../pack
+src/main/resources/arsenal_pack/
+src/main/resources/assets/
+src/main/resources/data/
+src/main/resources/LICENSE_ARSENAL
+src/main/resources/CREDITS_ARSENAL.md

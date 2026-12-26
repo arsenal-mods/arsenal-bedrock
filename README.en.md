@@ -10,7 +10,7 @@ Most of the in-game text is in French for now.
 
 ## Beta
 
-Arsenal is only a beta for now. There are bugs left, so back up your world before installing it. Updates are on the way, and a Java version and a Rust version are coming soon.
+Arsenal is only a beta for now. There are bugs left, so back up your world before installing it. Updates are on the way. There is also a [Java version](java/README.en.md), in beta too, and a Rust version is coming soon.
 
 Found a problem? Please don't hesitate to [report it](../../issues/new/choose).
 
@@ -26,7 +26,7 @@ Your base has a control room, a reactor, power, water and ventilation. Any of it
 
 These images are rendered from the mod's models. They are not in-game screenshots.
 
-## Install
+## Install on Bedrock
 
 1. Download `Arsenal_vXX.mcaddon` from the [releases](../../releases).
 2. Open the file. Minecraft imports both packs.
@@ -36,6 +36,10 @@ These images are rendered from the mod's models. They are not in-game screenshot
 You need Minecraft Bedrock 1.26.30 or later.
 
 Consoles cannot open a `.mcaddon` file. Host the world on a PC and let console players join it: they receive the packs when they connect.
+
+## Install on Java (beta)
+
+The Java version needs Minecraft Java 1.21.1 and Fabric. See [java/README.en.md](java/README.en.md). Bedrock and console players cannot join a Java world.
 
 ## Before you play
 

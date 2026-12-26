@@ -13,12 +13,13 @@ de GitHub, qui permettent notamment de consulter ce dépôt et d'en faire une
 copie (fork) sur GitHub.
 
 Elle ne s'applique pas aux éléments qui appartiennent à d'autres : les sons
-listés dans CREDITS.md gardent leur propre licence (CC0 ou CC BY 4.0), et les
+listés dans CREDITS.md gardent leur propre licence (CC0 ou CC BY 4.0), les
+bibliothèques jointes à la version Java aussi (Apache 2.0 et MPL 2.0), et les
 éléments issus de Minecraft restent la propriété de Mojang et de Microsoft.
 
 ----
 
 All rights reserved. You may download the mod from this repository's releases
 and play it. Copying, modifying, republishing or selling it, in whole or in
-part, requires the author's written permission. Third-party sounds and
-Minecraft material keep their own terms (see CREDITS.md).
+part, requires the author's written permission. Third-party sounds,
+libraries and Minecraft material keep their own terms (see CREDITS.md).
