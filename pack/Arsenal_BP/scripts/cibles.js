@@ -20,14 +20,14 @@ export function parse(text, here) {
 }
 /** Saisie d'un point ; un nom l'ajoute au carnet */
 export async function askCoords(p, cur = /** @type {any} */ ({})) {
-  const l = p.location, v = (n) => ({ defaultValue: n === undefined ? "" : String(n) }), s = state(p);
+  const l = p.location, v = (n) => ({ defaultValue: n === undefined ? "" : String(n) }), ici = (/** @type {any} */ t, /** @type {number} */ d) => (String(t ?? "").trim() ? t : String(Math.floor(d))), s = state(p);
   const form = new ModalFormData().title((EN ? "Target coordinates" : "Coordonnées de la cible")).textField((EN ? "X  §8(~ = my position, ~50 = 50 blocks further)" : "X  §8(~ = ma position, ~50 = 50 blocs plus loin)"), String(Math.floor(l.x)), v(cur.x)).textField((EN ? "Y  §8(empty = ground level)" : "Y  §8(vide = surface du sol)"), "surface", v(cur.y)).textField("Z", String(Math.floor(l.z)), v(cur.z)).textField((EN ? "Name  §8(optional: saves the target in your notebook)" : "Nom  §8(facultatif : garde la cible dans ton carnet)"), (EN ? "Outpost" : "Avant-poste"), v(cur.n)).submitButton((EN ? "Confirm" : "Valider"));
   s.menu = system.currentTick + 100000;
   const r = await form.show(p).catch(() => undefined);
   s.menu = system.currentTick + 8;
   if (!r || r.canceled || !r.formValues) return undefined;
-  const [a, b, c, name] = r.formValues, x = parse(a, l.x), y = parse(b, l.y), z = parse(c, l.z), n = String(name ?? "").trim().slice(0, 20);
-  if (x === undefined || z === undefined || bad(x) || bad(z) || (y !== undefined && bad(y))) { own(p, "etabli_erreur"); hud(p, (EN ? "§cInvalid coordinates" : "§cCoordonnées invalides"), 40); return undefined; }
+  const [a, b, c, name] = r.formValues, vide = !String(a ?? "").trim() && !String(c ?? "").trim(), x = vide ? undefined : parse(ici(a, l.x), l.x), y = parse(b, l.y), z = vide ? undefined : parse(ici(c, l.z), l.z), n = String(name ?? "").trim().slice(0, 20);
+  if (x === undefined || z === undefined || bad(x) || bad(z) || (y !== undefined && bad(y))) { own(p, "etabli_erreur"); p.sendMessage(vide ? (EN ? "§6[ARSENAL] §fNo target: type X and Z §8(the greyed numbers are your own position)" : "§6[ARSENAL] §fAucune cible : écris X et Z §8(les nombres grisés sont ta propre position)") : (EN ? "§6[ARSENAL] §cInvalid coordinates §f: numbers only, for example 250 or ~50" : "§6[ARSENAL] §cCoordonnées invalides §f: des nombres seulement, par exemple 250 ou ~50")); return undefined; }
   if (n) keep(p, { n, d: cur.d ?? p.dimension.id, x, y, z }, cur.n);
   return { cx: x, cy: y, cz: z, typed: true, exact: true };
 }

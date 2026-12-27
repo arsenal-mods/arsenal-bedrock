@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/images/accueil-bedrock.webp" alt="Arsenal Bedrock : un camion lève son tube et tire un missile hypersonique au coucher du soleil" width="100%"></p>
+<p align="center"><img src="docs/images/bedrock-salve.webp" alt="Arsenal Bedrock : une salve de missiles quitte la base au coucher du soleil" width="100%"></p>
 
 <p align="center"><b>Français</b> · <a href="README.en.md">English</a></p>
 
@@ -14,26 +14,26 @@ Arsenal est un addon de guerre de missiles pour Minecraft Bedrock, à jouer seul
 
 ## Posez un module, le sol s'ouvre
 
-![Le sol s'ouvre, une plateforme descend et les douze étages se montent](docs/images/construction.webp)
+![Le sol s'ouvre, une plateforme descend et les douze étages se montent](docs/images/bedrock-construction.webp)
 
 Un seul objet suffit. Les charges ouvrent le terrain, une plateforme descend, et les étages se montent derrière elle. Quand tout est en place, les tourelles sortent et l'herbe se referme.
 
-## Au fond, le réacteur démarre
+## Tout en bas, le réacteur
 
-![Le réacteur s'allume dans le noir, puis la lumière revient](docs/images/reacteur-allumage.webp)
+![Le cœur du réacteur en marche, entre ses cuves](docs/images/bedrock-reacteur.webp)
 
 Il alimente toute la base. S'il lâche, la partie est perdue, et c'est lui que l'adversaire vient chercher.
 
 ## Et si ça tourne mal, ça vient de l'espace
 
-![Un satellite se déploie, lâche un projectile, et le puits traverse toute la base](docs/images/frappe-orbitale.webp)
+![Un satellite se déploie, lâche un projectile, et il tombe en feu jusqu'au sol](docs/images/bedrock-frappe-orbitale.webp)
 
 La frappe orbitale est l'arme de fin de partie. Le satellite se déploie, le projectile tombe, et il ne reste qu'un puits qui traverse les douze étages.
 
 ## Une attaque en quatre temps
 
 <table>
-<tr><td width="50%" valign="top"><img src="docs/images/salve.jpg" alt="1. La salve part" width="100%"><br><b>1. La salve part</b><br>Six missiles quittent les silos. Chacun a sa trajectoire et son rôle.</td><td width="50%" valign="top"><img src="docs/images/defense-de-nuit.webp" alt="2. La défense ouvre le feu" width="100%"><br><b>2. La défense ouvre le feu</b><br>Le radar donne l’alerte, les Gatling et la DCA cherchent la cible.</td></tr>
+<tr><td width="50%" valign="top"><img src="docs/images/salve.jpg" alt="1. La salve part" width="100%"><br><b>1. La salve part</b><br>Six missiles quittent les silos. Chacun a sa trajectoire et son rôle.</td><td width="50%" valign="top"><img src="docs/images/bedrock-defense.webp" alt="2. La défense ouvre le feu" width="100%"><br><b>2. La défense ouvre le feu</b><br>Le radar donne l’alerte, les Gatling et la DCA cherchent la cible.</td></tr>
 <tr><td width="50%" valign="top"><img src="docs/images/impact.jpg" alt="3. Un missile passe" width="100%"><br><b>3. Un missile passe</b><br>L’étage touché tombe en panne, avec tout ce qu’il faisait marcher.</td><td width="50%" valign="top"><img src="docs/images/puits.jpg" alt="4. La base est ouverte" width="100%"><br><b>4. La base est ouverte</b><br>Il reste à descendre finir le travail à pied, ou à frapper encore.</td></tr>
 </table>
 
@@ -43,7 +43,7 @@ La frappe orbitale est l'arme de fin de partie. Le satellite se déploie, le pro
 
 Sans l'étage 3, les écrans radar s'éteignent. Sans le 7, le courant part, un équipement après l'autre. Les câbles, les gaines d'air et les tuyaux se coupent vraiment, le feu passe d'une pièce à l'autre, l'eau monte, les ordinateurs se font pirater. Tout se répare, à l'outil ou par l'équipage.
 
-![La salle de contrôle, avec la maquette de la base en hologramme](docs/images/salle-de-controle.jpg)
+![On traverse la salle de contrôle, avec la maquette de la base en hologramme](docs/images/bedrock-salle-de-controle.webp)
 
 Tout se dirige depuis la salle de contrôle. Les écrans montrent l'état réel de la base, et chaque pupitre a son poste.
 
@@ -67,7 +67,7 @@ Il y a aussi dix-sept pièces d'artillerie, des avions, des nuées de drones et 
 
 ![Une forteresse de TNT Wars](docs/images/java-tnt-wars.jpg)
 
-Les images ont été prises dans la version Java, qui a les mêmes modèles et les mêmes textures. Sur Bedrock, la lumière et les effets sont un peu différents. Pour la vue en coupe, le terrain a été enlevé devant la base, et les animations sont accélérées ou raccourcies.
+Les animations ont été filmées dans la version Bedrock, sur PC, avec les graphismes au maximum. Celle de la construction est accélérée. Les images fixes viennent de la version Java, qui a les mêmes modèles et les mêmes textures. Pour la vue en coupe, le terrain a été enlevé devant la base.
 
 ## Installer et jouer
 

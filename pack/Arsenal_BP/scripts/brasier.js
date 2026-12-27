@@ -9,7 +9,7 @@ import { coeur } from "./reacteur.js";
 import { jeu } from "./equipes.js";
 import { embraser } from "./feu.js";
 import { irradier } from "./air.js";
-import { absent, occupe, quitter, rentrer, suivre } from "./corps.js";
+import { absent, occupe, quitter, rentrer, suivre, ecran } from "./corps.js";
 import { dedans, mortel, zones } from "./zones.js";
 import { PLANS } from "./plans.js";
 const boucle = boucles("brasier");
@@ -65,7 +65,7 @@ function filmer(F, danger) {
     const t = system.currentTick - t0; for (const p of [...vus]) if (!p.isValid || (t > 14 && p.isSneaking) || t > fin) { if (!p.isValid) vus.splice(vus.indexOf(p), 1); else lache(p); } if (!vus.length) { system.clearRun(h); return; }
     let cam, but; if (t < coupe_) { const u = t / coupe_; cam = T ? pt(F, -3.6 + u * 0.8, -83.4 + u * 1.4, -5.6 - u * 0.4) : pt(F, -3.6, -15.4 + u, -7.6 + u * 0.6); but = { x: c.x, y: c.y + 0.3, z: c.z }; }
     else { const u = (t - coupe_) / 150, a = 0.9 + u * 0.8, r = PLANS[F.t].R + 21 + u * 7; cam = { x: M.x + Math.cos(a) * r, y: 0, z: M.z + Math.sin(a) * r }; if (t % 5 === 0 || t === coupe_) sol_ = Math.max(F.y, quiet(() => dim.getTopmostBlock({ x: Math.floor(cam.x), z: Math.floor(cam.z) })?.location.y) ?? sol_); cam.y = sol_ + 13 + u * 5; but = M; if (t === coupe_) for (const p of vus) quiet(() => p.camera.fade({ fadeColor: NOIR, fadeTime: { fadeInTime: 0, holdTime: 0.08, fadeOutTime: 0.2 } })); }
-    for (const p of vus) quiet(() => { suivre(p, cam, 5); p.camera.setCamera("minecraft:free", { location: cam, facingLocation: but, ...(t === coupe_ || t < 2 ? {} : { easeOptions: { easeTime: 0.12, easeType: EasingType.Linear } }) }); if (t === 16) hud(p, (EN ? "§7Sneak: skip" : "§7Accroupi : passer"), 40); });
+    for (const p of vus) quiet(() => { suivre(p, cam, 5); ecran(p); p.camera.setCamera("minecraft:free", { location: cam, facingLocation: but, ...(t === coupe_ || t < 2 ? {} : { easeOptions: { easeTime: 0.12, easeType: EasingType.Linear } }) }); if (t === 16) hud(p, (EN ? "§7Sneak: skip" : "§7Accroupi : passer"), 40); });
   }, 1);
 }
 export const enBrasier = (F) => (F.bras ?? 0) > Date.now();

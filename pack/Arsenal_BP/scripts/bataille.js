@@ -21,7 +21,7 @@ import { equipageMenu } from "./equipage.js";
 import { bilan, bilanTexte, carteMenu, tenirCartes } from "./cartes.js";
 import { appliquerRegle, debutVagues, ECLAIR, record, regle, tenirEclair, tenirVagues } from "./vagues.js";
 import { coup, gros, prevu } from "./etat.js";
-import { absent, occupe, quitter, rappel, rentrer, suivre } from "./corps.js";
+import { absent, occupe, quitter, rappel, rentrer, suivre, ecran } from "./corps.js";
 import { cameraMenu } from "./cameras.js";
 import { home, missile, OUTFITS } from "./confort.js";
 import { PLANS } from "./plans.js";
@@ -385,7 +385,7 @@ export function film(F, sec = 17) {
   const run = boucle(() => {
     const t = system.currentTick - t0; if (t > sec * 20 || jeu.b !== B) return fini(); if (t < 8) return;
     const a = t * 0.0065 + 0.8, r = 44 - Math.min(8, t * 0.03), at = { x: c.x + Math.cos(a) * r, y: 0, z: c.z + Math.sin(a) * r }; if (t % 5 === 0) sol_ = Math.max(F.y, sol(dim, at.x, at.z)?.y ?? sol_); at.y = sol_ + 17 - Math.min(5, t * 0.015);
-    for (const p of vus_) quiet(() => { if (!p.isValid) return; suivre(p, at, 5); p.camera.setCamera("minecraft:free", { location: at, facingLocation: c, easeOptions: { easeTime: 0.15, easeType: EasingType.Linear } }); });
+    for (const p of vus_) quiet(() => { if (!p.isValid) return; suivre(p, at, 5); ecran(p); p.camera.setCamera("minecraft:free", { location: at, facingLocation: c, easeOptions: { easeTime: 0.15, easeType: EasingType.Linear } }); });
   }, 1);
 }
 /** Le réacteur s'emballe : tout saute, du fond vers la surface */

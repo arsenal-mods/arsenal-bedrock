@@ -1,6 +1,6 @@
 import { boucles } from "./erreurs.js";
 import { EN } from "./langue.js";
-import { world, system, CommandPermissionLevel, CustomCommandStatus, GameMode, InputButton, InputPermissionCategory, ButtonState } from "@minecraft/server";
+import { world, system, CommandPermissionLevel, CustomCommandStatus, GameMode, InputButton, InputPermissionCategory, ButtonState, HudElement, HudVisibility } from "@minecraft/server";
 import { gens, quiet, own, hud, state, live, len, sub, monde } from "./main.js";
 import { jeu } from "./equipes.js";
 const boucle = boucles("corps");
@@ -28,10 +28,16 @@ export function quitter(p) {
 }
 /** Garde le joueur près de ce qu'il regarde, pour que le terrain s'affiche */
 export function suivre(p, at, r = 10) {
-  const c = out.get(p.id);
-  if (c && len(sub(p.location, at)) > r) c.tp = system.currentTick;
-  if (c && len(sub(p.location, at)) > r) quiet(() => p.teleport({ x: at.x, y: at.y - 1.6, z: at.z }, { dimension: monde(c.d), rotation: p.getRotation(), checkForBlocks: false }));
+  const c = out.get(p.id), d = r + 3, la = { x: at.x, y: at.y - d < -58 ? at.y + d : at.y - d, z: at.z }; // sous la caméra, jamais dedans : sinon on voit l'intérieur de sa propre tête, en transparence
+  if (!c || len(sub(p.location, la)) <= r) return;
+  c.tp = system.currentTick;
+  quiet(() => p.teleport(la, { dimension: monde(c.d), rotation: p.getRotation(), checkForBlocks: false }));
 }
+/** @type {Map<string, number>} */
+const films = new Map(), CACHES = [HudElement.PaperDoll, HudElement.Crosshair, HudElement.Hotbar, HudElement.Health, HudElement.Armor, HudElement.Hunger, HudElement.ProgressBar, HudElement.HorseHealth, HudElement.StatusEffects, HudElement.AirBubbles, HudElement.ItemText];
+/** À appeler à chaque image d'une cinématique : l'affichage du jeu se cache, et revient de lui-même dès qu'elle s'arrête */
+export function ecran(p) { if (!films.has(p.id)) quiet(() => p.onScreenDisplay.setHudVisibility(HudVisibility.Hide, CACHES)); films.set(p.id, system.currentTick); }
+boucle(() => { const now = system.currentTick; for (const [id, t] of films) if (now - t > 5) { films.delete(id); const p = gens().find((o) => o.id === id); if (p) quiet(() => p.onScreenDisplay.resetHudElementsVisibility()); } }, 4);
 export function rentrer(p, why) {
   const c = out.get(p.id);
   if (!c) return;
@@ -62,7 +68,7 @@ world.afterEvents.entityHurt.subscribe(({ hurtEntity, damage, damageSource }) =>
   }
 });
 world.afterEvents.playerSpawn.subscribe(({ player: p, initialSpawn }) => {
-  if (!initialSpawn) return;
+  if (!initialSpawn) return; films.delete(p.id); quiet(() => p.onScreenDisplay.resetHudElementsVisibility());
   const c = quiet(() => JSON.parse(String(p.getDynamicProperty(KEY) ?? "null")));
   if (c) { out.delete(p.id); system.runTimeout(() => { if (p.isValid) remettre(p, c); }, 10); }
 });

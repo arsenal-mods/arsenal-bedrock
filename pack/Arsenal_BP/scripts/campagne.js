@@ -11,7 +11,7 @@ import { PV } from "./reacteur.js";
 import { etages, nomEtage, quandEtage, tour } from "./etages.js";
 import { ravitailler, toutPret } from "./soutien.js";
 import { combler, enReparation } from "./cratere.js";
-import { absent, occupe, quitter, rappel, rentrer, suivre, veutSortir } from "./corps.js";
+import { absent, occupe, quitter, rappel, rentrer, suivre, veutSortir, ecran } from "./corps.js";
 import { panneau } from "./menus.js";
 import { calme, vrai } from "./calme.js";
 import { consigne, cote, effacerFil, montrer, prochain, sousTerre } from "./fil.js";
@@ -249,7 +249,7 @@ export function travelling(P, l, fini) {
   const run = boucle(() => {
     if (jeu.b !== B) return finir_(); u++; if (u < 0) return; const o = l[k]; if (!o || (!qui.length && u > 2)) return finir_(); const n = o.s * 20, a = o.a + (o.da * u) / n, x = o.c.x + Math.cos(a) * o.r, z = o.c.z + Math.sin(a) * o.r, dim = monde(B.d);
     if (u % 5 === 0) { const s = sol(dim, x, z); if (s) y = y === undefined ? s.y : y + (s.y - y) * 0.3; } const cam = { x, y: Math.max((o.c.y ?? 66) + o.h * 0.6, (y ?? o.c.y ?? 66) + 5) + o.h * 0.4, z }, vise = { x: o.c.x, y: (o.c.y ?? 66) + (o.v ?? 2), z: o.c.z };
-    for (const q of [...qui]) { const p = q.p; if (!p.isValid) { qui.splice(qui.indexOf(q), 1); continue; } if (u === 0) { noir(p, k ? 0.35 : 0.1); quiet(() => vrai(() => p.onScreenDisplay.setTitle(o.t, { subtitle: o.d ?? "", fadeInDuration: 8, stayDuration: n - 24, fadeOutDuration: 12 }))); } quiet(() => suivre(p, cam, 5)); quiet(() => p.camera.setCamera("minecraft:free", { location: cam, facingLocation: vise, ...(u < 2 ? {} : { easeOptions: { easeTime: 0.15, easeType: EasingType.Linear } }) })); if (u % 40 === 20 && !k) vrai(() => hud(p, (EN ? "§8sneak to skip" : "§8accroupis-toi pour passer"), 40)); if (veutSortir(q.V, p, 14)) sortir(p); }
+    for (const q of [...qui]) { const p = q.p; if (!p.isValid) { qui.splice(qui.indexOf(q), 1); continue; } if (u === 0) { noir(p, k ? 0.35 : 0.1); quiet(() => vrai(() => p.onScreenDisplay.setTitle(o.t, { subtitle: o.d ?? "", fadeInDuration: 8, stayDuration: n - 24, fadeOutDuration: 12 }))); } quiet(() => suivre(p, cam, 5)); ecran(p); quiet(() => p.camera.setCamera("minecraft:free", { location: cam, facingLocation: vise, ...(u < 2 ? {} : { easeOptions: { easeTime: 0.15, easeType: EasingType.Linear } }) })); if (u % 40 === 20 && !k) vrai(() => hud(p, (EN ? "§8sneak to skip" : "§8accroupis-toi pour passer"), 40)); if (veutSortir(q.V, p, 14)) sortir(p); }
     if (u >= n) { k++; u = -1; y = undefined; }
   }, 1);
 }

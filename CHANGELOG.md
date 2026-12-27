@@ -2,6 +2,14 @@
 
 Les versions de test d'avant la v40 ne sont pas détaillées.
 
+## v55.2
+- Pendant les cinématiques, la barre d'objets et le reste de l'affichage se cachent, puis reviennent.
+- « Lancer et suivre » : la caméra attend le missile dehors au lieu de démarrer dans la terre du silo.
+- L'alerte DEFCON et le compte à rebours d'impact n'affichent plus de carré vide au-dessus du texte.
+- Frappe orbitale : plus de voiles transparents devant le satellite.
+- Coordonnées d'une cible : si X ou Z manque, votre position est utilisée, et un message explique ce qui ne va pas si le point est refusé.
+- `/arsenal:diagnostic` écrit les erreurs en entier, et n'en signale plus une fausse après la construction d'une base.
+
 ## v55.1
 - Première version stable de la version Bedrock.
 - Sauvegardes : les gros mondes ne perdent plus leurs câbles, leurs missiles en vol, leurs mines ou leur partie en cours quand la liste devient trop longue. Les mondes des versions précédentes sont repris tels quels.

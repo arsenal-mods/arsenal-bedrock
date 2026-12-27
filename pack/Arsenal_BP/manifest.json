@@ -4,7 +4,7 @@
   "name": "Arsenal Bedrock",
   "description": "v55.1 - Français / English - Armes, missiles et bases / Weapons, missiles and bases",
   "uuid": "9aa02069-68f5-5b4f-b8a4-d2420386e700",
-  "version": [55, 1, 0],
+  "version": [55, 2, 0],
   "min_engine_version": [
    1,
    26,
@@ -15,20 +15,20 @@
   {
    "type": "data",
    "uuid": "8b8cbacd-ec4b-522b-ad75-65136d715395",
-   "version": [55, 1, 0]
+   "version": [55, 2, 0]
   },
   {
    "type": "script",
    "language": "javascript",
    "entry": "scripts/main.js",
    "uuid": "af197d20-0ed2-5c77-bb96-830ab28d3c39",
-   "version": [55, 1, 0]
+   "version": [55, 2, 0]
   }
  ],
  "dependencies": [
   {
    "uuid": "57c14c30-a382-52a8-b738-b60accb231ae",
-   "version": [55, 1, 0]
+   "version": [55, 2, 0]
   },
   {
    "module_name": "@minecraft/server",

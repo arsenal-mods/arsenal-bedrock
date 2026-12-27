@@ -8,7 +8,7 @@ import { friend } from "./radar.js";
 import { discret, equipeDe, jeu } from "./equipes.js";
 import { ticks } from "./trajet.js";
 import { hidden } from "./hyper.js";
-import { absent, descend, occupe, quitter, rentrer, suivre } from "./corps.js";
+import { absent, descend, occupe, quitter, rentrer, suivre, ecran } from "./corps.js";
 import { fortEn, tousForts } from "./forts.js";
 import { etageDuJoueur, marche, nomEtage, RADAR, SERVEURS, tour, viser } from "./etages.js";
 import { PLANS } from "./plans.js";
@@ -36,7 +36,7 @@ boucle(() => {
   if (!flying.length) return;
   for (const F of tousForts()) {
     if (!F.ok || !jeu.b) continue; const l = contre(F).filter((m) => !m.far && !hidden(m) && !m.warhead).map((m) => ({ m, s: Math.ceil(ticks(m) / 20) })).sort((a, b) => a.s - b.s)[0]; if (!l || l.s > 5 || l.s < 1 || l.m.dit === l.s) continue; l.m.dit = l.s; const i = prevu(F, l.m);
-    for (const p of gens()) { if (p.dimension.id !== F.d || !friend(F.o, p.id) || flat(p.location, F) > PLANS[F.t].R + 30) continue; own(p, "bip", 0.5, 0.9 + (5 - l.s) * 0.14); if (/** @type {any} */ (state(p)).scope || occupe(p)) continue; quiet(() => grand(p, " ", { subtitle: (EN ? `§c§lIMPACT IN ${l.s}${i < 0 ? "" : `§r §7floor ${i + 1}, ${nomEtage(F, i).toLowerCase()}`}` : `§c§lIMPACT DANS ${l.s}${i < 0 ? "" : `§r §7étage ${i + 1}, ${nomEtage(F, i).toLowerCase()}`}`), fadeInDuration: 0, stayDuration: 22, fadeOutDuration: 4 })); }
+    for (const p of gens()) { if (p.dimension.id !== F.d || !friend(F.o, p.id) || flat(p.location, F) > PLANS[F.t].R + 30) continue; own(p, "bip", 0.5, 0.9 + (5 - l.s) * 0.14); if (/** @type {any} */ (state(p)).scope || occupe(p)) continue; quiet(() => grand(p, (EN ? `§cIMPACT IN ${l.s}` : `§cIMPACT DANS ${l.s}`), { subtitle: i < 0 ? "" : (EN ? `§7floor ${i + 1}, ${nomEtage(F, i).toLowerCase()}` : `§7étage ${i + 1}, ${nomEtage(F, i).toLowerCase()}`), fadeInDuration: 0, stayDuration: 22, fadeOutDuration: 4 })); }
   }
 }, 2);
 
@@ -67,7 +67,7 @@ boucle(() => {
   for (const [id, V] of plans) {
     const t = now - V.t, p = V.p; if (!p.isValid) { plans.delete(id); continue; }
     if (t > 62 || (t > 8 && (descend(p) || quiet(() => p.inputInfo.getButtonState(InputButton.Jump)) === ButtonState.Pressed))) { plans.delete(id); quiet(() => p.camera.fade({ fadeColor: { red: 0, green: 0, blue: 0 }, fadeTime: { fadeInTime: 0.05, holdTime: 0.25, fadeOutTime: 0.3 } })); quiet(() => p.camera.clear()); rentrer(p); state(p).menu = now + 6; continue; }
-    const r = 46 - t * 0.12, a = V.a + t * 0.004, at = add(V.c, { x: Math.cos(a) * r, y: 20, z: Math.sin(a) * r }); suivre(p, at, 5);
+    const r = 46 - t * 0.12, a = V.a + t * 0.004, at = add(V.c, { x: Math.cos(a) * r, y: 20, z: Math.sin(a) * r }); suivre(p, at, 5); ecran(p);
     quiet(() => p.camera.setCamera("minecraft:free", { location: at, facingLocation: V.c, easeOptions: { easeTime: 0.1, easeType: EasingType.Linear } })); if (t === 8) hud(p, (EN ? "§aDirect hit §8- sneak or jump: skip" : "§aCoup au but §8- accroupi ou saut : passer"), 50);
   }
 }, 1);

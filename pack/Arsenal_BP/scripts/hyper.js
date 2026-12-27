@@ -5,7 +5,7 @@ import { world, system, EasingType, EntityDamageCause } from "@minecraft/server"
 import { illimite, pour, monde } from "./main.js";
 import { effacer } from "./calme.js";
 import { ActionFormData } from "@minecraft/server-ui";
-import { descend } from "./corps.js";
+import { descend, ecran } from "./corps.js";
 import { fendre } from "./blindage.js";
 import { gens, add, sub, mul, len, norm, rnd, quiet, fx, sound, own, report, shake, hud, state, creative, countAmmo, takeAmmo, giveItem, ask, explode, destruction, souffler, follow as place, IGNORE } from "./main.js";
 import { MISSILES, bases, blockAt, closeArea, drop, flat, flying, ground, icon, impact, nuclear, openArea, save, tell, top, visual } from "./missiles.js";
@@ -197,7 +197,10 @@ const SEE = 190;
 const eyes = new Map();
 export function ride(p, m) {
   if (!p?.isValid) return;
-  eyes.set(p.id, { p, m, t: 0, hold: 0 }); state(p).menu = system.currentTick + 100000;
+  // en silo ou au ras du sol, une caméra collée au missile serait dans la terre : elle attend dehors, du côté le plus dégagé, qu'il soit sorti
+  const f = m.from ?? m.pos, haut = (x, z) => quiet(() => m.dim.getTopmostBlock({ x: Math.floor(x), z: Math.floor(z) })?.location.y) ?? f.y, sol = haut(f.x, f.z);
+  const poste = m.pos.y < sol + 12 ? [[13, 9], [-13, 9], [13, -9], [-13, -9]].map(([a, b]) => ({ x: f.x + a, y: Math.max(haut(f.x + a, f.z + b), sol) + 4, z: f.z + b })).sort((a, b) => a.y - b.y)[0] : undefined;
+  eyes.set(p.id, { p, m, t: 0, hold: 0, sol, poste }); state(p).menu = system.currentTick + 100000;
   quiet(() => p.camera.fade({ fadeColor: { red: 0, green: 0, blue: 0 }, fadeTime: { fadeInTime: 0.1, holdTime: 0.05, fadeOutTime: 0.3 } }));
   hud(p, (EN ? "§7Missile camera §8- sneak to come back" : "§7Caméra du missile §8- accroupis-toi pour revenir"), 80);
 }
@@ -213,9 +216,10 @@ function stepEye(id, E) {
   const { p, m } = E, free = (at, look, t) => quiet(() => p.camera.setCamera("minecraft:free", { location: at, facingLocation: look, easeOptions: { easeTime: t, easeType: EasingType.Linear } }));
   if (!p.isValid) { eyes.delete(id); return; }
   if ((E.t++ > 10 && descend(p)) || p.dimension.id !== m.dim.id) return release(id);
-  const alive = flying.includes(m) && m.phase !== "crash";
+  const alive = flying.includes(m) && m.phase !== "crash"; ecran(p);
   if (alive && !E.hold) {
     if (flat(m.pos, p.location) > SEE) return release(id, (EN ? "§7Out of sight: the missile goes on without you" : "§7Hors de vue : le missile continue sans toi"));
+    if (E.poste) { if (m.pos.y < E.sol + 26 && E.t < 160) return free(E.poste, { x: m.pos.x, y: Math.max(E.sol + 1, m.pos.y), z: m.pos.z }, 0.1); E.poste = undefined; }
     const up = Math.abs(m.dir.y) > 0.9, side = up ? { x: 1, y: 0, z: 0 } : norm({ x: -m.dir.z, y: 0, z: m.dir.x });
     free(add(add(m.pos, mul(m.dir, up ? -7 : -9)), add(mul(side, up ? 7 : 2.6), { x: 0, y: up ? 0 : 2.4, z: 0 })), add(m.pos, mul(m.dir, 6)), 0.1); return;
   }

@@ -17,7 +17,7 @@ import { drop as forgetNet, tendBase, wake as wakeBase, retire } from "./bastion
 import { chef, enGuerre, jeu } from "./equipes.js";
 import { lueur } from "./infiltration.js";
 import { eteindre } from "./mur.js";
-import { absent, descend, rentrer } from "./corps.js";
+import { absent, descend, rentrer, ecran } from "./corps.js";
 import { ampoule, cle as cube, creuse, gardePorte, grille, porteTour, resteEtages, seSoigner, tour } from "./etages.js";
 import { eveiller, PV, socle, soigner } from "./reacteur.js";
 import { niveau } from "./etat.js";
@@ -187,7 +187,7 @@ export function begin(p, F0, item, libre = false, cine = false) {
   const { from, to } = box(F0), id = "f" + Date.now().toString(36) + (rang++ % 36).toString(36), F = { ...F0, id, n: PLANS[F0.t].n, o: p.id, on: p.name, ok: false, v: 3, hp: 1000, en: 0, era: 0, mode: 0, sol: soil(p), rep: true, gate: 0, skip: [], gone: [], inf: creative(p) };
   const kept = quiet(() => { world.structureManager.createFromWorld("arsenal:" + id, p.dimension, from, to, { includeEntities: false, saveMode: StructureSaveMode.World }); return true; });
   if (!kept) { own(p, "etabli_erreur"); hud(p, (EN ? "§cThe terrain could not be saved, try a little further away" : "§cLe terrain n'a pas pu être mémorisé, essaie un peu plus loin"), 80); return undefined; }
-  F.st = quiet(() => JSON.parse(String(item?.getDynamicProperty("etat")))) ?? undefined;
+  F.st = quiet(() => JSON.parse(String(item?.getDynamicProperty("etat") ?? "null"))) ?? undefined;
   if (!libre && !creative(p)) takeAmmo(p, "arsenal:module_" + F.t, 1);
   forts.push(F); save(); run(F, raise(F, p, cine));
   return F;
@@ -232,7 +232,7 @@ function cinema(F, p) {
   C.pas = () => {
     if (!C.on) return; if (!quiet(() => p.isValid)) { C.on = false; return; } if (++C.t > 8 && descend(p)) return C.fin();
     const g = (a, b) => ({ x: a.x + (b.x - a.x) * C.k, y: a.y + (b.y - a.y) * C.k, z: a.z + (b.z - a.z) * C.k }); C.at = g(C.at, C.but); C.vue = g(C.vue, C.cible);
-    quiet(() => p.camera.setCamera("minecraft:free", { location: C.at, facingLocation: C.vue, easeOptions: { easeTime: 0.1, easeType: EasingType.Linear } })); if (C.t === 10) hud(p, (EN ? "§7Sneak: skip the cinematic camera" : "§7Accroupi : passer la caméra de cinéma"), 60);
+    ecran(p); quiet(() => p.camera.setCamera("minecraft:free", { location: C.at, facingLocation: C.vue, easeOptions: { easeTime: 0.1, easeType: EasingType.Linear } })); if (C.t === 10) hud(p, (EN ? "§7Sneak: skip the cinematic camera" : "§7Accroupi : passer la caméra de cinéma"), 60);
   };
   return C;
 }

@@ -24,9 +24,10 @@ export function rapport(p) {
 export async function diagnostic(p) {
   const t = rapport(p), l = erreurs(); console.warn("[Arsenal] " + t); state(p).menu = system.currentTick + 100000;
   try {
-    await new ModalFormData().title("Diagnostic")
-      .label(l.length ? (EN ? `§6${l.length} error(s) noted since the world was opened.` : `§6${l.length} erreur(s) notée(s) depuis l'ouverture du monde.`) : (EN ? "§aNo error since the world was opened." : "§aAucune erreur depuis l'ouverture du monde."))
-      .textField(EN ? "Click in the box, Ctrl+A then Ctrl+C, and paste it in your report." : "Clique dans la case, Ctrl+A puis Ctrl+C, et colle le tout dans ton signalement.", "", { defaultValue: t })
+    const F = new ModalFormData().title("Diagnostic");
+    F.label(l.length ? (EN ? `§6${l.length} error(s) noted since the world was opened.` : `§6${l.length} erreur(s) notée(s) depuis l'ouverture du monde.`) : (EN ? "§aNo error since the world was opened." : "§aAucune erreur depuis l'ouverture du monde."));
+    for (const e of l.slice(0, 6)) F.label(`§8[${e.n}x] §f${String(e.t).slice(0, 300)}`); // la case à copier ne défile pas : les erreurs sont aussi écrites en entier
+    await F.textField(EN ? "Click in the box, Ctrl+A then Ctrl+C, and paste it in your report." : "Clique dans la case, Ctrl+A puis Ctrl+C, et colle le tout dans ton signalement.", "", { defaultValue: t })
       .submitButton(EN ? "Close" : "Fermer").show(p);
   } finally { if (p.isValid) state(p).menu = system.currentTick + 8; }
 }

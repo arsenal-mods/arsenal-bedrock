@@ -10,7 +10,7 @@ import { friend, pickTarget, sendPlane } from "./radar.js";
 import { COUL, equipeDe, jeu, enLigne } from "./equipes.js";
 import { at, local, pt, sauverForts, tousForts, vie, working } from "./forts.js";
 import { tour } from "./etages.js";
-import { absent, quitter, rappel, rentrer, suivre } from "./corps.js";
+import { absent, quitter, rappel, rentrer, suivre, ecran } from "./corps.js";
 import { retire } from "./bastion.js";
 import { eteindre } from "./mur.js";
 import { bouclierDe, lever, orbital, toutPret } from "./soutien.js";
@@ -188,7 +188,7 @@ export function cinema(F, e, a, essai) {
       const j = (t - T.fin) / (T.bout - T.fin), g = cote + 0.5 + j * 0.5, r = 40 + j * 12; cam = { x: C0.x + Math.cos(g) * r, y: Math.max(F.y, surface(dim, C0.x + Math.cos(g) * r, C0.z + Math.sin(g) * r) ?? F.y) + 26 + j * 12, z: C0.z + Math.sin(g) * r }; if (t === T.fin) solCam = cam.y; solCam += (cam.y - solCam) * 0.12; cam.y = solCam; but = centre(F, -6); fov = 62; if (t % 5 === 0) { fx(dim, "colonne_noire", add(C0, { x: rnd(12), y: 0, z: rnd(12) })); fx(dim, "braise_vol", add(C0, { x: rnd(16), y: 0, z: rnd(16) })); }
       if (t === T.fin + 10) { for (const p of l) { const m = equipeDe(p.id); quiet(() => p.onScreenDisplay.setTitle(essai ? (EN ? "§l§6ORBITAL STRIKE" : "§l§6FRAPPE ORBITALE") : m === e ? (EN ? "§l§4BASE WIPED OFF THE MAP" : "§l§4BASE RAYÉE DE LA CARTE") : (EN ? "§l§6CRUSHING VICTORY" : "§l§6VICTOIRE ÉCRASANTE"), { subtitle: essai ? (EN ? "§7test over" : "§7essai terminé") : (EN ? `§7${COUL[a.c].c}${COUL[a.c].n}§7 guided the orbital strike` : `§7${COUL[a.c].c}${COUL[a.c].n}§7 a guidé la frappe orbitale`), fadeInDuration: 10, stayDuration: 60, fadeOutDuration: 14 })); } dire("corne", 1, 0.6); }
     }
-    if (!cam || !but) return; for (const p of vus) quiet(() => { if (!p.isValid) return; suivre(p, cam, 4); p.camera.setCamera("minecraft:free", { location: cam, facingLocation: but, easeOptions: { easeTime: 0.1, easeType: EasingType.Linear } }); if (t % 10 === 0) p.camera.setFov({ fov, easeOptions: { easeTime: 0.5, easeType: EasingType.Linear } }); });
+    if (!cam || !but) return; for (const p of vus) quiet(() => { if (!p.isValid) return; suivre(p, cam, 4); ecran(p); p.camera.setCamera("minecraft:free", { location: cam, facingLocation: but, easeOptions: { easeTime: 0.1, easeType: EasingType.Linear } }); if (t % 10 === 0) p.camera.setFov({ fov, easeOptions: { easeTime: 0.5, easeType: EasingType.Linear } }); });
   }
 }
 /** Tout ce qui fonctionnait dans la base disparaît avec elle */

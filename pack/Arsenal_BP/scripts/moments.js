@@ -8,7 +8,7 @@ import { at, sauverForts } from "./forts.js";
 import { etages, nomEtage, quandEtage, tour } from "./etages.js";
 import { quandBlesse } from "./reacteur.js";
 import { lever, ravitailler, toutPret } from "./soutien.js";
-import { absent, occupe, quitter, rentrer, suivre } from "./corps.js";
+import { absent, occupe, quitter, rentrer, suivre, ecran } from "./corps.js";
 import { rappel } from "./corps.js";
 import { de, dit, essaim, fort, nom, save, sol, stat, titre, tous, zone } from "./bataille.js";
 const boucle = boucles("moments");
@@ -105,7 +105,7 @@ export function meilleurs(B) {
     if (!P) return; const vol = 52, x = Math.min(1, u / vol), pos = sub(P.but, mul(P.dir, 62 * (1 - x))), A = P.a + u * 0.0045, r = 30 - u * 0.05, cam = { x: P.but.x + Math.cos(A) * r, y: P.but.y + 13, z: P.but.z + Math.sin(A) * r }, vise = u < vol ? { x: P.but.x * 0.6 + pos.x * 0.4, y: P.but.y * 0.62 + pos.y * 0.38, z: P.but.z * 0.6 + pos.z * 0.4 } : P.but;
     if (u < vol) { quiet(() => P.e?.teleport(pos)); viser(P.e, P.dir, undefined); fx(dim, "flamme_missile", sub(pos, mul(P.dir, 2)), { direction: mul(P.dir, -1) }); if (u % 2 === 0) fx(dim, "sillage_feu", sub(pos, mul(P.dir, 2.4)), { direction: mul(P.dir, -1) }); if (u % 7 === 0) for (const p of vus) own(p, "souffle", 0.25, 0.5); }
     if (u === vol) { if (P.e) drop(P.e); P.e = undefined; fx(dim, "exp_flash", P.but, { taille: 6 }); fx(dim, "coeur_feu", P.but, { taille: 3.4 }); fx(dim, "coeur_onde", P.but, { taille: 8 }); fx(dim, "exp_debris", P.but, { taille: 2 }); for (let i = 0; i < 14; i++) fx(dim, "etincelles", P.but, { direction: { x: rnd(1), y: 0.5 + Math.random(), z: rnd(1) } }); report(dim, P.but, "explosion", "explosion_loin", 1.8, 260, undefined, "basse_enorme"); for (const p of vus) shake(p, 0.7, 0.6, "positional"); }
-    for (const p of vus) quiet(() => { if (!p.isValid) return; suivre(p, cam, 5); p.camera.setCamera("minecraft:free", { location: cam, facingLocation: vise, ...(u < 2 ? {} : { easeOptions: { easeTime: 0.12, easeType: EasingType.Linear } }) }); });
+    for (const p of vus) quiet(() => { if (!p.isValid) return; suivre(p, cam, 5); ecran(p); p.camera.setCamera("minecraft:free", { location: cam, facingLocation: vise, ...(u < 2 ? {} : { easeOptions: { easeTime: 0.12, easeType: EasingType.Linear } }) }); });
   }, 1); return l.length * PLAN_ + 30;
 }
 /** Un titre pour chacun, quand il y a de quoi */
