@@ -12,7 +12,8 @@ const donnees = { "mojang-blocks.json": "metadata/vanilladata_modules/mojang-blo
 fs.mkdirSync(reference, { recursive: true });
 for (const [f, u] of Object.entries(donnees)) {
   const la = path.join(reference, f); if (fs.existsSync(la)) continue;
-  const r = await fetch(SOURCE + u).catch((e) => ({ ok: false, status: e.message })); if (!r.ok) { console.error(`Impossible de télécharger ${u} (${r.status})`); process.exit(2); }
+  let r; for (let k = 0; k < 6; k++) { r = await fetch(SOURCE + u).catch((e) => ({ ok: false, status: e.message })); if (r.ok) break; await new Promise((f) => setTimeout(f, 2000 * (k + 1))); } // le site répond parfois 503 pendant quelques secondes
+  if (!r.ok) { console.error(`Impossible de télécharger ${u} (${r.status})`); process.exit(2); }
   fs.writeFileSync(la, Buffer.from(await r.arrayBuffer()));
 }
 // les scripts, avec un mouchard sur les erreurs avalées
