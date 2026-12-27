@@ -10,7 +10,7 @@ Arsenal est un addon de guerre de missiles pour Minecraft Bedrock, à jouer seul
 
 <p align="center"><a href="../../releases"><b>Télécharger pour Bedrock</b></a> &nbsp;·&nbsp; <a href="java/README.md"><b>Version Java</b></a> &nbsp;·&nbsp; <a href="#installer-et-jouer">Installer</a></p>
 
-> **C'est une bêta.** Il reste des bugs : faites une copie de votre monde avant de l'installer, et [signalez](../../issues/new/choose) ce qui cloche. Des mises à jour vont suivre, et une version Rust arrivera bientôt.
+> **La version Bedrock sort de la bêta avec la v55.1.** Faites quand même une copie de votre monde avant de l'installer, et [signalez](../../issues/new/choose) ce qui cloche. La version Java reste en bêta, et une version Rust arrivera bientôt.
 
 ## Posez un module, le sol s'ouvre
 
@@ -76,6 +76,7 @@ Les images ont été prises dans la version Java, qui a les mêmes modèles et l
 | Minecraft | Bedrock 1.26.30 ou plus récent | Java 1.21.1 avec Fabric |
 | Fichier à prendre | `Arsenal_Bedrock_vXX.mcaddon` | `Arsenal_Java_vXX.jar` |
 | Langues | français et anglais | français et anglais |
+| État | version stable | bêta |
 
 Les deux se téléchargent dans les [versions publiées](../../releases). Elles ne jouent pas ensemble : un joueur Bedrock ou console ne peut pas rejoindre un monde Java.
 
@@ -100,7 +101,7 @@ Tout est dans le même fichier, en français et en anglais. La première fois qu
 
 Fermez le monde, puis ouvrez le nouveau fichier `.mcaddon`. Minecraft remplace l'ancienne version par la nouvelle, et vos mondes la reprennent à leur prochaine ouverture avec leurs bases, leurs batteries et la campagne. Un message dans le chat confirme la mise à jour. Si vous ouvrez deux fois la même version, ou une version plus ancienne, Minecraft la refuse ou l'ignore.
 
-Si l'ancienne version reste affichée, supprimez-la dans Paramètres > Stockage. Gardez toujours une copie du monde avant une mise à jour : Arsenal est en bêta.
+Si l'ancienne version reste affichée, supprimez-la dans Paramètres > Stockage. Gardez toujours une copie du monde avant une mise à jour.
 
 Sur un serveur dédié, il faut aussi mettre le nouveau numéro dans `world_behavior_packs.json` et `world_resource_packs.json`.
 
@@ -158,7 +159,7 @@ Le détail est dans [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Signaler un bug
 
-Ouvrez un [signalement](../../issues/new/choose) en indiquant la version du mod, votre plateforme et ce que vous faisiez juste avant. Une capture ou une vidéo aide beaucoup.
+Ouvrez un [signalement](../../issues/new/choose) en indiquant la version du mod, votre plateforme et ce que vous faisiez juste avant. Tapez aussi `/arsenal:diagnostic` et collez le texte affiché : il contient les dernières erreurs du mod. Une capture ou une vidéo aide beaucoup.
 
 ## Crédits
 

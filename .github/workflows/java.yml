@@ -31,8 +31,10 @@ jobs:
           npm ci --prefix convertir
           V=v$(sed -n 's/^pack_version=//p' gradle.properties)
           mkdir -p build/pack
-          # le pack de cette version s'il est déjà publié, sinon celui du dépôt (prepare.py vérifie le numéro)
-          if git rev-parse -q --verify "refs/tags/$V" >/dev/null; then git -C .. archive "$V" pack | tar -x -C build/pack; else cp -r ../pack build/pack/; fi
+          C=$(sed -n 's/^pack_commit=//p' gradle.properties)
+          # le pack recopié par cette version, pas forcément le dernier (prepare.py vérifie le numéro)
+          if git rev-parse -q --verify "refs/tags/$V" >/dev/null; then C=$V; fi
+          if [ -n "$C" ]; then git -C .. archive "$C" pack | tar -x -C build/pack; else cp -r ../pack build/pack/; fi
           python3 convertir/prepare.py build/pack/pack
       - name: Fabriquer le .jar
         working-directory: java

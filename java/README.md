@@ -211,7 +211,7 @@ python3 convertir/prepare.py ../pack
 Le fichier sort dans `build/libs`. Cette version suit le pack 54.2 (`pack_version` dans `gradle.properties`), et `prepare.py` refuse un pack plus récent. Pour repartir du bon :
 
 ```bash
-mkdir -p build/v54 && git -C .. archive v54.2 pack | tar -x -C build/v54
+mkdir -p build/v54 && git -C .. archive 15871fb pack | tar -x -C build/v54
 python3 convertir/prepare.py build/v54/pack
 ```
 

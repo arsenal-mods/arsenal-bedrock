@@ -10,7 +10,7 @@ Arsenal is a missile warfare add-on for Minecraft Bedrock. Play it alone against
 
 <p align="center"><a href="../../releases"><b>Download for Bedrock</b></a> &nbsp;·&nbsp; <a href="java/README.en.md"><b>Java version</b></a> &nbsp;·&nbsp; <a href="#install-and-play">Install</a></p>
 
-> **This is a beta.** There are bugs left: back up your world before installing it, and [report](../../issues/new/choose) anything that goes wrong. Updates are on the way, and a Rust version is coming soon.
+> **The Bedrock version leaves beta with v55.1.** Still, back up your world before installing it, and [report](../../issues/new/choose) anything that goes wrong. The Java version is still a beta, and a Rust version is coming soon.
 
 ## Place one module and the ground opens
 
@@ -76,6 +76,7 @@ The pictures were taken in the Java version, which has the same models and textu
 | Minecraft | Bedrock 1.26.30 or later | Java 1.21.1 with Fabric |
 | File to get | `Arsenal_Bedrock_vXX.mcaddon` | `Arsenal_Java_vXX.jar` |
 | Languages | English and French | English and French |
+| Status | stable release | beta |
 
 Both are on the [releases](../../releases) page. They don't play together: Bedrock and console players cannot join a Java world.
 
@@ -100,7 +101,7 @@ English and French are in the same file. The first time you open a world with Ar
 
 Close the world, then open the new `.mcaddon` file. Minecraft replaces the old version, and your worlds pick up the new one the next time you open them, with their bases, batteries and campaign. A chat message confirms the update. Opening the same version twice, or an older one, changes nothing: Minecraft refuses or ignores it.
 
-If the old version is still listed, delete it under Settings > Storage. Always back up your world before updating: Arsenal is a beta.
+If the old version is still listed, delete it under Settings > Storage. Always back up your world before updating.
 
 On a dedicated server, also put the new version number in `world_behavior_packs.json` and `world_resource_packs.json`.
 
