@@ -1,3 +1,5 @@
+import { diagnostic } from "./diagnostic.js";
+import { boucles } from "./erreurs.js";
 import { EN, VERSION, bilingue, choisie, choisir, parle, parler, venait } from "./langue.js";
 import { FULL } from "./appui.js";
 import { ART, fiche } from "./pieces.js";
@@ -20,6 +22,7 @@ import { cameraMenu } from "./cameras.js";
 import { panneau } from "./menus.js";
 import { essaiMenu } from "./orbite.js";
 import { operateurMenu } from "./operateur.js";
+const boucle = boucles("confort");
 
 const boss = (p) => quiet(() => p.commandPermissionLevel >= CommandPermissionLevel.GameDirectors) || (creative(p) && gens().length === 1);
 const safe = (p, f) => f().catch(() => { state(p).menu = 0; });
@@ -42,7 +45,7 @@ export async function home(p) {
   M.rubrique((EN ? "Play" : "Jouer")).b((EN ? "§l§4Battle between bases" : "§l§4Bataille entre bases"), (EN ? "two to four teams, or against the computer" : "deux à quatre équipes, ou contre l'ordinateur"), "emetteur", () => batailleMenu(p)).si(hote(p), (EN ? "§6Operator console" : "§6Console d'opérateur"), jeu.b || jeu.t ? (EN ? "manage the current match" : "gérer la partie en cours") : (EN ? "battle with two or three teams, TNT Wars" : "bataille à deux ou à trois, TNT Wars"), "console_operateur", () => operateurMenu(p, () => home(p))).si(c || countAmmo(p, TABLET), (EN ? "Command post" : "Poste de commandement"), (EN ? "radar, attack, defense, base" : "radar, attaque, défense, base"), "tablette", () => command(p));
   if (c) { M.rubrique((EN ? "Creative" : "Créatif")).b((EN ? "Catalog" : "Catalogue"), (EN ? "take an item, already loaded" : "prendre un objet, déjà chargé"), "fusil_assaut", () => catalogue(p)).b((EN ? "Full loadouts" : "Équipements complets"), (EN ? "a complete outfit in one click" : "une tenue en un clic"), "gilet", () => outfits(p)).b((EN ? "Build a base" : "Construire une base"), (EN ? "it digs itself in front of you" : "elle se creuse devant toi"), "module_tour", () => baseMenu(p)).b((EN ? "Attack drill" : "Exercice d'attaque"), (EN ? "test your defenses" : "teste tes défenses"), "drone_kamikaze", () => drillMenu(p)).b((EN ? "Try the orbital strike" : "Essayer la frappe orbitale"), (EN ? "wherever you like, the terrain comes back after" : "où tu veux, le terrain revient après"), "telecommande_orbitale", () => essaiMenu(p, again)); if (flying.length) M.b((EN ? "§4Stop everything" : "§4Tout arrêter"), (EN ? `in flight: ${flying.length}` : `${flying.length} engin${flying.length > 1 ? "s" : ""} en vol`), "brouilleur", () => { const n = stopAll(); drill = undefined; own(p, "menu_ok"); hud(p, (EN ? `§aRemoved from the sky: ${n}` : `§a${n} engin${n > 1 ? "s" : ""} retiré${n > 1 ? "s" : ""}`), 50); }); }
   if (!c && !countAmmo(p, TABLET)) M.b((EN ? "Cameras" : "Caméras"), (EN ? "watch the surroundings and the enemy" : "regarder les alentours et l'ennemi"), "camera", () => cameraMenu(p, again));
-  M.rubrique((EN ? "You and your allies" : "Toi et tes alliés")).b((EN ? "Allies" : "Alliés"), (EN ? "they see your radar and are not targeted" : "voient ton radar, ne sont pas visés"), "designateur", () => allyMenu(p, again)).b((EN ? "My targets" : "Mes cibles"), (EN ? "name, edit, delete" : "nommer, modifier, supprimer"), "jumelles", async () => { await targets(p); return home(p); }).b((EN ? "Langue : passer en français" : "Language: switch to English"), (EN ? "for everyone in this world" : "for everyone in this world / pour tout le monde"), "manuel", () => langueMenu(p, again)).b((EN ? "My options" : "Mes options"), (EN ? "sound, recoil, display" : "son, recul, affichage"), "detonateur", async () => { await myOptions(p); return home(p); }).si(boss(p), (EN ? "World options" : "Options du monde"), (EN ? "damage, explosions, effects" : "dégâts, explosions, effets"), "m_nucleaire", async () => { await worldOptions(p); return home(p); }).b((EN ? "Help" : "Aide"), (EN ? "which weapon for which situation" : "quelle arme pour quelle situation"), "manuel", () => manual(p));
+  M.rubrique((EN ? "You and your allies" : "Toi et tes alliés")).b((EN ? "Allies" : "Alliés"), (EN ? "they see your radar and are not targeted" : "voient ton radar, ne sont pas visés"), "designateur", () => allyMenu(p, again)).b((EN ? "My targets" : "Mes cibles"), (EN ? "name, edit, delete" : "nommer, modifier, supprimer"), "jumelles", async () => { await targets(p); return home(p); }).b((EN ? "Langue : passer en français" : "Language: switch to English"), (EN ? "for everyone in this world" : "for everyone in this world / pour tout le monde"), "manuel", () => langueMenu(p, again)).b("Diagnostic", (EN ? "report a problem: errors, load" : "signaler un problème : erreurs, charge"), "outil", async () => { await diagnostic(p); return home(p); }).b((EN ? "My options" : "Mes options"), (EN ? "sound, recoil, display" : "son, recul, affichage"), "detonateur", async () => { await myOptions(p); return home(p); }).si(boss(p), (EN ? "World options" : "Options du monde"), (EN ? "damage, explosions, effects" : "dégâts, explosions, effets"), "m_nucleaire", async () => { await worldOptions(p); return home(p); }).b((EN ? "Help" : "Aide"), (EN ? "which weapon for which situation" : "quelle arme pour quelle situation"), "manuel", () => manual(p));
   return M.montrer(p);
 }
 /** Français ou anglais, pour tout le monde dans ce monde */
@@ -201,7 +204,7 @@ export function missile(dim, t, dir, blank, v = 1, o = FOE, on = FOE, from_ = /*
   const m = { v, M, dim, owner: undefined, oid: o, on, blank, to, from, pos: from, dir: { x: 0, y: 1, z: 0 }, vel: { x: 0, y: 1, z: 0 }, phase: from_ ? "montee" : "croisiere", age: from_ ? 0 : 20, dist: far, speed: 2, k: 1, fuse: 0, entity: undefined, area: undefined, chased: {}, known: {}, flares: 0, ecm: false };
   m.lane = corridor(dim, from, to); plan(m, 1); addFlying(m); openArea(m); return m;
 }
-system.runInterval(() => {
+boucle(() => {
   const d = drill;
   if (!d) return;
   for (const m of d.list) if (m.phase === "crash") d.down.add(m);
@@ -220,7 +223,7 @@ export function status(b) {
   return (EN ? `§f${b.name || (b.k === "art" ? fiche(b)?.n : KIND[b.k])}${load}${b.inf ? " §8(unlimited)" : ""} §8| ${now}${commanded(b) && b.k !== "cc" ? " §8| §bwired" : b.k === "dca" || b.k === "ciws" ? (linked(b) ? " §8| §alinked" : " §8| no radar") : ""}${(b.k === "lm" || b.k === "lrm" || b.k === "art") && b.cx !== undefined ? ` §8| target ${b.cx} ${b.cz}` : ""}` : `§f${b.name || (b.k === "art" ? fiche(b)?.n : KIND[b.k])}${load}${b.inf ? " §8(infini)" : ""} §8| ${now}${commanded(b) && b.k !== "cc" ? " §8| §bcâblée" : b.k === "dca" || b.k === "ciws" ? (linked(b) ? " §8| §areliée" : " §8| sans radar") : ""}${(b.k === "lm" || b.k === "lrm" || b.k === "art") && b.cx !== undefined ? ` §8| cible ${b.cx} ${b.cz}` : ""}`);
 }
 const QUIET = /^arsenal:(tablette|jumelles|drone_fpv)$/;
-system.runInterval(() => {
+boucle(() => {
   if (!bases.length) return;
   for (const p of gens()) quiet(() => {
     const s = /** @type {any} */ (state(p)), id = held(p)?.typeId ?? "";

@@ -1,0 +1,7 @@
+// La caméra de cinéma du chantier voit-elle le réacteur démarrer ? cine55 [type de base] [orientation]
+const {world,system,S,Player,log,run,FO,RE}=await import('./tete.mjs');const t=process.argv[2]??'tour',r=Number(process.argv[3]??0);
+const p=new Player('Alex',{x:-30.5,y:S.ground(-30,40),z:40.5});p.mode='Creative';S.connect(p);await run(60);FO.begin(p,{t,th:0,r,d:'minecraft:overworld',x:0,y:S.ground(0,40)-1,z:40},undefined,true,true);
+const F=FO.tousForts()[0];let k=0,vu=0,mur=0,n=0,l=[];await run(3000,()=>{const e=[...S.ents.values()].find(e=>e.typeId==='arsenal:reacteur');if(!e||!p.cam)return !(F.ok&&k);if(k++>97)return false;if(k<14)return;const c=p.cam.o.location,g=S.get(Math.floor(c.x),Math.floor(c.y),Math.floor(c.z));n++;if(g!=='minecraft:air')mur++;
+ const bouche=[1.2,3,5].filter(h=>{const v={x:e.pos.x-c.x,y:e.pos.y+h-c.y,z:e.pos.z-c.z},d=Math.hypot(v.x,v.y,v.z);for(let s=.3;s<d-2.2;s+=.2){const b=S.get(Math.floor(c.x+v.x/d*s),Math.floor(c.y+v.y/d*s),Math.floor(c.z+v.z/d*s));if(!/air|light_block|echelle|ladder/.test(b)){l.push(b);return true}}return false}).length;
+ const cuve=[...S.ents.values()].some(q=>/cuve/.test(q.typeId)&&(()=>{const v={x:e.pos.x-c.x,z:e.pos.z-c.z},d=Math.hypot(v.x,v.z),w={x:q.pos.x-c.x,z:q.pos.z-c.z},s=(w.x*v.x+w.z*v.z)/d;return s>0&&s<d&&Math.abs(w.x*v.z-w.z*v.x)/d<1.6})());if(cuve)l.push('cuve');if(!bouche&&!cuve)vu++});
+log(`${t} orientation ${r} : réacteur bien visible ${vu}/${n} images, caméra dans un mur ${mur}`,[...new Set(l)].join(' '));process.exit(0);

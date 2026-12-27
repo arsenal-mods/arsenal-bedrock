@@ -1,3 +1,4 @@
+import { boucles } from "./erreurs.js";
 import { EN, bilingue } from "./langue.js";
 import { PIECES } from "./pieces.js";
 import { world, system, CommandPermissionLevel, CustomCommandStatus, GameMode, InputPermissionCategory } from "@minecraft/server";
@@ -29,6 +30,7 @@ import { accueilOperateur, reglerArmes, reglerEquilibre, reglerEvenements, regle
 import { reglesChangees } from "./partie.js";
 import { toutSouder } from "./reseaux.js";
 import { EVENTS } from "./scenarios.js";
+const boucle = boucles("operateur");
 
 // ===================== CONSOLE D'OPÉRATEUR =====================
 // Un seul objet pour préparer une partie, la lancer et la tenir. Réservé aux opérateurs du monde.
@@ -128,4 +130,4 @@ const ouvrir = (p) => { if (system.currentTick < state(p).menu) return; own(p, "
 world.afterEvents.itemUse.subscribe(({ source: p, itemStack }) => { if (itemStack.typeId === CONSOLE) ouvrir(p); });
 system.beforeEvents.startup.subscribe(({ customCommandRegistry: reg }) => { reg.registerCommand({ name: "arsenal:operateur", description: "Open the operator console: start and manage a match / Ouvrir la console d'opérateur : lancer et gérer une partie", permissionLevel: CommandPermissionLevel.GameDirectors, cheatsRequired: false }, (origin) => { const p = /** @type {any} */ (origin.sourceEntity); if (p?.typeId !== "minecraft:player") return { status: CustomCommandStatus.Failure }; system.run(() => ouvrir(p)); return { status: CustomCommandStatus.Success }; }); });
 /** Console en main : l'état de la partie en une ligne */
-system.runInterval(() => { const B = jeu.b; if (!B || B.phase === "fin") return; for (const p of gens()) { if (system.currentTick < state(p).menu || occupe(p) || held(p)?.typeId !== CONSOLE || !hote(p)) continue; hud(p, (EN ? `${B.pause ? "§6§lPAUSE§r " : ""}${B.eq.map((/** @type {any} */ e) => { const F = fort(e); return `${COUL[e.c].c}${COUL[e.c].n} §f${e.out ? "eliminated" : F ? Math.round(sante(F) * 100) + " %" : "..."}`; }).join(" §8| ")} §8| §7${B.phase === "prep" ? `preparation ${mmss(B.reste)}` : B.phase === "combat" ? mmss(B.ecoule ?? 0) : "setting up"}` : `${B.pause ? "§6§lPAUSE§r " : ""}${B.eq.map((/** @type {any} */ e) => { const F = fort(e); return `${COUL[e.c].c}${COUL[e.c].n} §f${e.out ? "éliminé" : F ? Math.round(sante(F) * 100) + " %" : "..."}`; }).join(" §8| ")} §8| §7${B.phase === "prep" ? `préparation ${mmss(B.reste)}` : B.phase === "combat" ? mmss(B.ecoule ?? 0) : "mise en place"}`), 22); } }, 20);
+boucle(() => { const B = jeu.b; if (!B || B.phase === "fin") return; for (const p of gens()) { if (system.currentTick < state(p).menu || occupe(p) || held(p)?.typeId !== CONSOLE || !hote(p)) continue; hud(p, (EN ? `${B.pause ? "§6§lPAUSE§r " : ""}${B.eq.map((/** @type {any} */ e) => { const F = fort(e); return `${COUL[e.c].c}${COUL[e.c].n} §f${e.out ? "eliminated" : F ? Math.round(sante(F) * 100) + " %" : "..."}`; }).join(" §8| ")} §8| §7${B.phase === "prep" ? `preparation ${mmss(B.reste)}` : B.phase === "combat" ? mmss(B.ecoule ?? 0) : "setting up"}` : `${B.pause ? "§6§lPAUSE§r " : ""}${B.eq.map((/** @type {any} */ e) => { const F = fort(e); return `${COUL[e.c].c}${COUL[e.c].n} §f${e.out ? "éliminé" : F ? Math.round(sante(F) * 100) + " %" : "..."}`; }).join(" §8| ")} §8| §7${B.phase === "prep" ? `préparation ${mmss(B.reste)}` : B.phase === "combat" ? mmss(B.ecoule ?? 0) : "mise en place"}`), 22); } }, 20);

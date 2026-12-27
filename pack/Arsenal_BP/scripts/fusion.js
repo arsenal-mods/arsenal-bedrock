@@ -1,3 +1,4 @@
+import { boucles } from "./erreurs.js";
 import { EN } from "./langue.js";
 import { world, system, EntityDamageCause } from "@minecraft/server";
 import { creative, fx, gens, held, hud, own, quiet, report, rnd, shake, sound, state, destruction, monde } from "./main.js";
@@ -12,6 +13,7 @@ import { irradier } from "./air.js";
 import { dedans, equipe, mortel, noter, prevenir, zones } from "./zones.js";
 import { noyageAuto } from "./eau.js";
 import { exploser } from "./brasier.js";
+const boucle = boucles("fusion");
 
 // ===================== LE CŒUR À LA PIOCHE =====================
 // Le bloc du réacteur se mine, mais ne disparaît pas : chaque minage complet lui arrache un morceau.
@@ -46,7 +48,7 @@ export function rompre(F, quoi) {
 const proches = (F) => gens().filter((p) => p.dimension.id === F.d && flat(p.location, F) < 90);
 function secouer(F, k) { for (const p of proches(F)) quiet(() => shake(p, k * (1 - flat(p.location, F) / 120), 1.2, "positional")); }
 /** Arcs électriques et jets de vapeur dans toute la base, là où il y a quelqu'un */
-function arcs(F, dim, s) { let n = 0; const h = system.runInterval(() => { if (++n > s * 2 || (F.hp > 0 && !F.fus)) { system.clearRun(h); return; } for (const { p } of dedans(F).slice(0, 4)) { const a = Math.random() * 6.283, r = 3 + Math.random() * 6, w = { x: p.location.x + Math.cos(a) * r, y: p.location.y + 0.4 + Math.random() * 2.4, z: p.location.z + Math.sin(a) * r }; if (n % 3 === 0) fx(dim, "purge", w, { direction: { x: rnd(1), y: 0.4, z: rnd(1) } }); if (Math.random() < 0.5) { fx(dim, "etincelles_iem", w, { direction: { x: 0, y: 1, z: 0 } }); fx(dim, "arc_em", w); sound(dim, "brouille_queue", w, 0.7, 1.3); } if (n % 16 === 0) quiet(() => shake(p, 0.25, 0.6, "positional")); } }, 10); }
+function arcs(F, dim, s) { let n = 0; const h = boucle(() => { if (++n > s * 2 || (F.hp > 0 && !F.fus)) { system.clearRun(h); return; } for (const { p } of dedans(F).slice(0, 4)) { const a = Math.random() * 6.283, r = 3 + Math.random() * 6, w = { x: p.location.x + Math.cos(a) * r, y: p.location.y + 0.4 + Math.random() * 2.4, z: p.location.z + Math.sin(a) * r }; if (n % 3 === 0) fx(dim, "purge", w, { direction: { x: rnd(1), y: 0.4, z: rnd(1) } }); if (Math.random() < 0.5) { fx(dim, "etincelles_iem", w, { direction: { x: 0, y: 1, z: 0 } }); fx(dim, "arc_em", w); sound(dim, "brouille_queue", w, 0.7, 1.3); } if (n % 16 === 0) quiet(() => shake(p, 0.25, 0.6, "positional")); } }, 10); }
 /** Une fois par seconde, tant que le cœur menace */
 export function vivreFusion(F, L, dim) {
   if (F.hp > 0) { L.rompu = false; if (F.fus) F.fus = undefined; return; } const M = F.fus; if (!M) { if (Math.random() < 0.5) irradier(F, tour(F) ? REACTEUR : 1, 0.6); return; } if (jeu.b) { F.fus = undefined; return; }

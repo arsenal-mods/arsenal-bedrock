@@ -1,3 +1,5 @@
+import { garderMonde, lireMonde } from "./memoire.js";
+import { boucles, noter } from "./erreurs.js";
 import { EN, bilingue } from "./langue.js";
 import { ART, fiche } from "./pieces.js";
 import { stepObus } from "./artillerie.js";
@@ -39,6 +41,7 @@ import { gene } from "./breche.js";
 import { terre } from "./etat.js";
 import { gardeBase, remonterTir, dessein } from "./ligne.js";
 import { bloque, consommer, famille } from "./partie.js";
+const boucle = boucles("missiles");
 export { bases, flying, save, jammed, flat, top, key, mayUse, launcherMenu, dcaMenu, salvo, nuclear, visual, drop, tell, openArea, closeArea, ready, ground, icon, blockAt, impact, split };
 export const addFlying = (m) => { flying.push(m); };
 export const remove = (m) => { flying = flying.filter((o) => o !== m); };
@@ -75,15 +78,10 @@ const FACE = { x: 0, y: 1, z: 0 };
 
 // ===================== REGISTRE =====================
 let bases = [];
-/** Sauvegarde en plusieurs morceaux : une propriété est limitée à 32 000 caractères */
-const ecrire = () => quiet(() => {
-  const txt = JSON.stringify(bases.slice(-400)), n = Math.ceil(txt.length / 30000);
-  for (let i = 0; i < n; i++) world.setDynamicProperty("arsenal:batteries" + (i || ""), txt.slice(i * 30000, (i + 1) * 30000));
-  world.setDynamicProperty("arsenal:batteries_n", n);
-});
+const ecrire = () => { garderMonde("arsenal:batteries", JSON.stringify(bases.slice(-400))); };
 /** Sauvegarde groupée : au plus une fois toutes les trois secondes */
 let aEcrire = false; const save = () => { if (aEcrire) return; aEcrire = true; system.runTimeout(() => { aEcrire = false; ecrire(); }, 60); };
-const recall = () => { const n = Number(world.getDynamicProperty("arsenal:batteries_n") ?? 1); let t = ""; for (let i = 0; i < n; i++) t += String(world.getDynamicProperty("arsenal:batteries" + (i || "")) ?? (i ? "" : "[]")); return JSON.parse(t); };
+const recall = () => JSON.parse(lireMonde("arsenal:batteries") ?? "[]");
 const blockAt = (b) => quiet(() => monde(b.d).getBlock({ x: b.x, y: b.y, z: b.z }));
 const top = (b, h = 1) => ({ x: b.x + 0.5, y: b.y + h + (b.pit ? lift(b) : 0), z: b.z + 0.5 });
 const nuclear = () => world_("nucleaire") !== false;
@@ -369,7 +367,7 @@ function openArea(m) {
   if (!a) {
     a = { id: "ars_" + serial++, d: m.dim.id, x, z, r, users: 0 }; areas.push(a);
     const id = a.id;
-    quiet(() => { world.tickingAreaManager.createTickingArea(id, { dimension: m.dim, from: { x: x - r, y: 0, z: z - r }, to: { x: x + r, y: 0, z: z + r } }).catch(() => {}); });
+    quiet(() => { world.tickingAreaManager.createTickingArea(id, { dimension: m.dim, from: { x: x - r, y: 0, z: z - r }, to: { x: x + r, y: 0, z: z + r } }).catch((e) => noter(e)); });
   }
   a.users++; m.area = a;
 }
@@ -439,7 +437,7 @@ function burst(m) {
   report(m.dim, m.pos, "explosion_grenade", "explosion_loin", 1.4, 260); fx(m.dim, "exp_flash", m.pos, { taille: 2.4 }); fx(m.dim, "exp_fumee", m.pos, { taille: 0.8 });
   drop(m.entity);
   for (let i = 0; i < 5; i++) {
-    const a = i * 1.257 + rnd(0.5), r = i ? 11 + Math.random() * 7 : 0, x = m.to.x + Math.cos(a) * r, z = m.to.z + Math.sin(a) * r, g = ground(m, x, z, m.to.y), to = g ?? { x, y: m.to.y, z }, dir = norm(sub(to, m.pos));
+    const a = i * 1.257 + rnd(0.5), r = i ? 11 + Math.random() * 7 : 0, x = m.to.x + Math.cos(a) * r, z = m.to.z + Math.sin(a) * r, h = m.to.y ?? m.ty ?? m.pos.y - 60, g = ground(m, x, z, h), to = g ?? { x, y: h, z }, dir = norm(sub(to, m.pos));
     const o = { ...m, warhead: true, lane: undefined, k: 0.72 * (m.k ?? 1), speed: Math.max(1.8, m.speed), to, dir, vel: mul(dir, m.speed), entity: visual(m.dim, "arsenal:balistique", m.pos, 1, dir), chased: {}, tirs: {}, known: { ...m.known }, area: undefined, mute: true, age: 1 };
     system.run(() => { flying.push(o); openArea(o); });
   }
@@ -718,7 +716,7 @@ function marquerCible(p) {
   const ouvrir = () => {
     if (id) quiet(() => world.tickingAreaManager.removeTickingArea(id)); id = "ars_vue_" + (vise = (vise + 1) % 1000); t = 0;
     const a = add(eye, mul(v, de)), b = add(eye, mul(v, Math.min(LONGUE, de + PAS_VUE))), zone = { dimension: dim, from: { x: Math.floor(Math.min(a.x, b.x)) - 2, y: 0, z: Math.floor(Math.min(a.z, b.z)) - 2 }, to: { x: Math.floor(Math.max(a.x, b.x)) + 2, y: 0, z: Math.floor(Math.max(a.z, b.z)) + 2 } };
-    quiet(() => { world.tickingAreaManager.createTickingArea(id, zone).catch(() => {}); });
+    quiet(() => { world.tickingAreaManager.createTickingArea(id, zone).catch((e) => noter(e)); });
   };
   const suite = () => {
     if (!p.isValid) return fin(); if (de >= LONGUE || eye.y + v.y * de < -64) { fin(); own(p, "etabli_erreur"); return hud(p, (EN ? "§cNothing within 900 blocks in this direction" : "§cRien à moins de 900 blocs dans cette direction"), 50); }
@@ -767,7 +765,7 @@ system.runTimeout(() => {
   bases = quiet(recall) ?? [];
   if (!world.getDynamicProperty("arsenal:v23")) { for (const b of bases) b.all = false; quiet(() => world.setDynamicProperty("arsenal:v23", true)); } // nos propres missiles ne sont plus visés
   for (const b of bases) { b.busy = false; delete b.next; if (b.go) { b.m = b.go; b.go = 0; if (b.gk) { b.nk = 1; b.gk = 0; } } } // tir interrompu par la fermeture du monde : le missile est rendu
-  for (const f of quiet(() => JSON.parse(String(world.getDynamicProperty("arsenal:vols") ?? "[]"))) ?? []) { // missiles en vol à la dernière sauvegarde
+  for (const f of quiet(() => JSON.parse(lireMonde("arsenal:vols") ?? "[]")) ?? []) { // missiles en vol à la dernière sauvegarde
     const dim = quiet(() => monde(f.d)), M = MISSILES[f.v];
     if (!dim || !M) continue;
     const m = { ...f, M, dim, owner: undefined, pos: f.from, vel: FACE, dir: FACE, phase: "croisiere", age: 20, speed: 2, entity: undefined, area: undefined, chased: {}, known: {} };
@@ -778,15 +776,15 @@ let kept = "[]";
 /** Sauvegarde des missiles en vol, pour qu'ils arrivent même si le monde est fermé entre-temps */
 function remember() {
   const txt = JSON.stringify(flying.filter((m) => !m.plane && !m.rocket && !m.warhead && !m.spectre && m.phase !== "crash").slice(0, 24).map((m) => ({ nk: m.nk, faux: m.faux, blank: m.blank, vise: m.vise, og: m.og, air: m.air, u: m.u, arc: m.arc, k: m.k, fuse: m.fuse, v: m.v, oid: m.oid, on: m.on, d: m.dim.id, to: m.to, from: m.from, dist: m.dist, flares: m.flares, ecm: m.ecm })));
-  if (txt !== kept) { kept = txt; quiet(() => world.setDynamicProperty("arsenal:vols", txt)); }
+  if (txt !== kept) { kept = txt; quiet(() => garderMonde("arsenal:vols", txt)); }
   snapshot();
 }
-system.runInterval(() => {
+boucle(() => {
   if (jeu.b?.pause) return; // pause de l'arbitre : tout reste suspendu en l'air
   const now = system.currentTick;
-  flying = flying.filter((m) => { try { if (abrite(m)) { retirer(m); return false; } const down = m.phase === "crash" && !m.obus, on = down ? fall(m) : m.obus ? stepObus(m) : m.fpv ? stepFpv(m) : m.rocket ? stepRocket(m) : m.plane ? stepPlane(m) : stepMissile(m); if (on && m.entity && (down || m.plane)) follow(m); return on; } catch { drop(m.entity); closeArea(m, 1); return false; } });
-  sams = sams.filter((s) => { try { return stepSam(s); } catch { drop(s.entity); return false; } });
-  decoys = decoys.filter((o) => { try { return stepDecoy(o); } catch { return false; } });
+  flying = flying.filter((m) => { try { if (!Number.isFinite(m.pos.x + m.pos.y + m.pos.z)) { noter(new Error("position perdue"), "missile " + m.v); drop(m.entity); retirer(m); return false; } if (abrite(m)) { retirer(m); return false; } const down = m.phase === "crash" && !m.obus, on = down ? fall(m) : m.obus ? stepObus(m) : m.fpv ? stepFpv(m) : m.rocket ? stepRocket(m) : m.plane ? stepPlane(m) : stepMissile(m); if (on && m.entity && (down || m.plane)) follow(m); return on; } catch (e) { noter(e); drop(m.entity); closeArea(m, 1); return false; } });
+  sams = sams.filter((s) => { try { return stepSam(s); } catch (e) { noter(e); drop(s.entity); return false; } });
+  decoys = decoys.filter((o) => { try { return stepDecoy(o); } catch (e) { noter(e); return false; } });
   defend(now); record();
   if (now % 40 === 0) { remember(); topUp(); }
   if (fallout.length) radiation(now);

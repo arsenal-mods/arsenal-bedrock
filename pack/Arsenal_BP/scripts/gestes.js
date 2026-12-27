@@ -1,3 +1,4 @@
+import { boucles } from "./erreurs.js";
 import { EN } from "./langue.js";
 import { system } from "@minecraft/server";
 import { held, hud, own, quiet, rnd } from "./main.js";
@@ -8,6 +9,7 @@ import { appeler } from "./soutien.js";
 import { lancerAssaut, salveMulti } from "./assaut.js";
 import { avance } from "./troupes.js";
 import { vrai } from "./calme.js";
+const boucle = boucles("gestes");
 
 // ===================== LES GESTES =====================
 // Ce que l'émetteur propose pendant une mission : un bouton, une action, une réponse. Et les lignes que le bandeau du haut en tire.
@@ -48,7 +50,7 @@ export function faireReparer(X, p) {
   const F = X.F, now = X.B.ecoule, i = urgence(F) ?? etages(F).reduce((/** @type {any} */ k, /** @type {any} */ e, /** @type {number} */ n) => (n < 11 && e.h < 85 && (k === undefined || e.h < etages(F)[k].h) ? n : k), undefined);
   if (now < (X.J.repT ?? 0)) { repond(p, (EN ? `§6The team is back in ${X.J.repT - now} s` : `§6L'équipe revient dans ${X.J.repT - now} s`), false); return; } if (i === undefined) { repond(p, (EN ? "§aNothing to repair" : "§aRien à réparer")); return; }
   X.J.repT = now + 30; repond(p, (EN ? `§aThe team is heading to floor ${i + 1}: ${nomEtage(F, i).toLowerCase()}` : `§aL'équipe part à l'étage ${i + 1} : ${nomEtage(F, i).toLowerCase()}`)); let r = 0;
-  if (F.sab?.[i]) F.sab[i] = 0; const id = system.runInterval(() => { r++; const e = etages(F)[i]; if (!e || r > 48 || X.B.phase !== "combat" || (!e.p && e.h >= 99)) return system.clearRun(id); quiet(() => avancer(F, i, DUREE[i >> 2] / 46)); }, 5);
+  if (F.sab?.[i]) F.sab[i] = 0; const id = boucle(() => { r++; const e = etages(F)[i]; if (!e || r > 48 || X.B.phase !== "combat" || (!e.p && e.h >= 99)) return system.clearRun(id); quiet(() => avancer(F, i, DUREE[i >> 2] / 46)); }, 5);
 }
 /** Réparer : par l'équipe si elle est libre, sinon de ses mains */
 export const vueSoin = (X, p, i) => (equipePrete(X) && !outille(p) ? { l: (EN ? "Command Radio in hand: \"Send repairs\"" : "Émetteur en main : « Faire réparer »"), k: avancement(X.F, i) } : vueReparer(X.F, i, p));

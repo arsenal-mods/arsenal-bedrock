@@ -1,5 +1,7 @@
+import { boucles } from "./erreurs.js";
 import { system } from "@minecraft/server";
 import { fx, len, sub, world_ } from "./main.js";
+const boucle = boucles("trainee");
 
 // ===================== TRAÎNÉE DES MISSILES : QUINZE SECONDES =====================
 // La fumée est posée par segments qui se touchent : aucun trou, même quand l'engin va vite. Elle s'élargit, dérive un peu, puis s'efface.
@@ -25,4 +27,4 @@ export function trainer(m, type = "trainee", pas = 8, vie = 1, fin = false, gros
 }
 /** Dernier morceau, au moment de l'impact ou de l'interception */
 export const achever = (m, type = "trainee", vie = 1) => trainer(m, type, 0, vie, true);
-system.runInterval(() => { const now = system.currentTick; if (posees.length) { posees = posees.filter((o) => { if (o.t > now) return true; total -= o.n; return false; }); if (!posees.length) total = 0; } }, 20);
+boucle(() => { const now = system.currentTick; if (posees.length) { posees = posees.filter((o) => { if (o.t > now) return true; total -= o.n; return false; }); if (!posees.length) total = 0; } }, 20);

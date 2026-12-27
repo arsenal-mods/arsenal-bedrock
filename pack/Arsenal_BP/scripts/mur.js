@@ -1,3 +1,4 @@
+import { boucles } from "./erreurs.js";
 import { world, system } from "@minecraft/server";
 import { beau, gens, quiet, live, monde } from "./main.js";
 import { bases, flat, flying, jammed } from "./missiles.js";
@@ -23,6 +24,7 @@ import { cuves, niveau, percee, portesEtanches } from "./eau.js";
 import { maxDer, maxHaut } from "./defenses.js";
 import { defcon } from "./defcon.js";
 import { decouverts } from "./cyber.js";
+const boucle = boucles("mur");
 
 // ===================== MUR D'ÉCRANS =====================
 // Un grand écran, quatre petits, un radar, un tableau d'état et la table tactique. Tout est vivant dès que quelqu'un est dans la salle.
@@ -140,7 +142,7 @@ function vif(M) {
 
 // ===================== BOUCLE =====================
 const dedans = (F, p) => { if (p.dimension.id !== F.d || absent(p)) return false; const l = local(F, p.location), s = PLANS[F.t].sa ?? [0, 0, 0], x = l.x - s[0], y = l.y - s[1], z = l.z - s[2]; return y < -9 && y > -20 && Math.abs(x) < 13 && z > -8 && z < 15; };
-system.runInterval(() => {
+boucle(() => {
   const now = system.currentTick, all = tousForts();
   if (now % 10 === 0) for (const F of all) {
     if (!F.ok || !neuf(F)) continue;

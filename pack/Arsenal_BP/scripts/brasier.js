@@ -1,3 +1,4 @@
+import { boucles } from "./erreurs.js";
 import { EN } from "./langue.js";
 import { world, system, EasingType } from "@minecraft/server";
 import { destruction, fx, gens, hud, live, own, quiet, report, rnd, shake, sound, state, world_, monde } from "./main.js";
@@ -11,6 +12,7 @@ import { irradier } from "./air.js";
 import { absent, occupe, quitter, rentrer, suivre } from "./corps.js";
 import { dedans, mortel, zones } from "./zones.js";
 import { PLANS } from "./plans.js";
+const boucle = boucles("brasier");
 
 // ===================== L'EXPLOSION DU CŒUR =====================
 // Le plasma s'effondre sur lui-même, une seconde de silence, puis tout part : l'éclair, la boule de feu qui remplit la salle, les ondes,
@@ -52,14 +54,14 @@ export function exploser(F, { casse = false, mortelle = false, feu = 100, filme 
 /** L'herbe au-dessus de la base brûle une minute et demie ; loin des bords, pour ne pas mettre le feu au voisinage */
 function prairie(F, dim) {
   const R = PLANS[F.t].R - 6, pose = /** @type {any[]} */ ([]); for (let k = 0; k < 90 && pose.length < 44; k++) { const a = Math.random() * 6.283, r = Math.sqrt(Math.random()) * R, l = at(F, Math.round(Math.cos(a) * r), 1, Math.round(Math.sin(a) * r)), b = quiet(() => dim.getBlock(l)), s = quiet(() => b?.below()); if (!b?.isAir || !s || s.isAir || s.isLiquid || /trappe|calage/.test(s.typeId)) continue; quiet(() => b.setType("minecraft:fire")); pose.push(l); }
-  const h = system.runInterval(() => { for (const l of pose) { const b = quiet(() => dim.getBlock(l)); if (b?.isAir) quiet(() => b.setType("minecraft:fire")); if (Math.random() < 0.35) fx(dim, "brasier", { x: l.x + 0.5, y: l.y + 0.2, z: l.z + 0.5 }, { taille: 0.9 + Math.random() * 0.8 }); } }, 20); system.runTimeout(() => { system.clearRun(h); for (const l of pose) quiet(() => { const b = dim.getBlock(l); if (b?.typeId === "minecraft:fire") b.setType("minecraft:air"); }); }, 1800);
+  const h = boucle(() => { for (const l of pose) { const b = quiet(() => dim.getBlock(l)); if (b?.isAir) quiet(() => b.setType("minecraft:fire")); if (Math.random() < 0.35) fx(dim, "brasier", { x: l.x + 0.5, y: l.y + 0.2, z: l.z + 0.5 }, { taille: 0.9 + Math.random() * 0.8 }); } }, 20); system.runTimeout(() => { system.clearRun(h); for (const l of pose) quiet(() => { const b = dim.getBlock(l); if (b?.typeId === "minecraft:fire") b.setType("minecraft:air"); }); }, 1800);
 }
 /** Deux plans : dans la salle du cœur, puis dehors, autour de la base qui s'ouvre. Accroupi : on passe */
 function filmer(F, danger) {
   if (world_("loin") === false) return; const dim = monde(F.d), T = tour(F), c = coeur(F), t0 = system.currentTick, bas = dedans(F), l = dans(F, 200).filter((p) => !absent(p) && !occupe(p) && !(/** @type {any} */ (state(p))).scope && !(mortel(p) && bas.some((q) => q.p.id === p.id && q.i >= danger))), N = zones(F).length, coupe_ = IMPLOSE + 8 + N * MONTE, fin = coupe_ + 150, NOIR = { red: 0, green: 0, blue: 0 };
   const vus = /** @type {any[]} */ ([]), lache = (p) => { const k = vus.indexOf(p); if (k < 0) return; vus.splice(k, 1); quiet(() => { if (!p.isValid) return; p.camera.fade({ fadeColor: NOIR, fadeTime: { fadeInTime: 0.05, holdTime: 0.25, fadeOutTime: 0.5 } }); p.camera.clear(); rentrer(p); state(p).menu = system.currentTick + 8; }); };
   for (const p of l) if (quiet(() => quitter(p))) { vus.push(p); state(p).menu = t0 + 100000; quiet(() => p.camera.fade({ fadeColor: NOIR, fadeTime: { fadeInTime: 0, holdTime: 0.15, fadeOutTime: 0.25 } })); } if (!vus.length) return;
-  const M = { x: F.x + 0.5, y: F.y + 5, z: F.z + 0.5 }; let sol_ = F.y; const h = system.runInterval(() => {
+  const M = { x: F.x + 0.5, y: F.y + 5, z: F.z + 0.5 }; let sol_ = F.y; const h = boucle(() => {
     const t = system.currentTick - t0; for (const p of [...vus]) if (!p.isValid || (t > 14 && p.isSneaking) || t > fin) { if (!p.isValid) vus.splice(vus.indexOf(p), 1); else lache(p); } if (!vus.length) { system.clearRun(h); return; }
     let cam, but; if (t < coupe_) { const u = t / coupe_; cam = T ? pt(F, -3.6 + u * 0.8, -83.4 + u * 1.4, -5.6 - u * 0.4) : pt(F, -3.6, -15.4 + u, -7.6 + u * 0.6); but = { x: c.x, y: c.y + 0.3, z: c.z }; }
     else { const u = (t - coupe_) / 150, a = 0.9 + u * 0.8, r = PLANS[F.t].R + 21 + u * 7; cam = { x: M.x + Math.cos(a) * r, y: 0, z: M.z + Math.sin(a) * r }; if (t % 5 === 0 || t === coupe_) sol_ = Math.max(F.y, quiet(() => dim.getTopmostBlock({ x: Math.floor(cam.x), z: Math.floor(cam.z) })?.location.y) ?? sol_); cam.y = sol_ + 13 + u * 5; but = M; if (t === coupe_) for (const p of vus) quiet(() => p.camera.fade({ fadeColor: NOIR, fadeTime: { fadeInTime: 0, holdTime: 0.08, fadeOutTime: 0.2 } })); }

@@ -1,3 +1,4 @@
+import { boucles } from "./erreurs.js";
 import { EN } from "./langue.js";
 import { world, system, EntityDamageCause, WeatherType } from "@minecraft/server";
 import { add, fx, gens, hud, len, norm, own, quiet, rnd, sound, sub, monde } from "./main.js";
@@ -19,6 +20,7 @@ import { absent, occupe } from "./corps.js";
 import { PLANS } from "./plans.js";
 import { balises, de, dit, essaim, evenement, fantome, finir, fort, nom, save, sol, stat, titre, tous, voirFin, zone } from "./bataille.js";
 import { ACTES, ARMES, BUTS, MUTS, RYTHMES } from "./scenarios.js";
+const boucle = boucles("partie");
 
 // ===================== LES RÈGLES D'UNE PARTIE =====================
 // Tout ce que la tablette d'opérateur peut régler est appliqué ici, au même endroit pour les joueurs et pour l'ordinateur.
@@ -191,7 +193,7 @@ export function salvePartie(F) { if (mut("leurres")) system.runTimeout(() => qui
 // ===================== PIÈCES D'ARTILLERIE POSÉES D'OFFICE =====================
 export function poserPieces(B, dim) {
   if (!O().pieces && !O().piecesEq) return; const K = ["art_caesar", "art_pzh2000", "art_himars", "art_grad"];
-  for (const [i, e] of B.eq.entries()) { const F = fort(e), n = Number(O().piecesEq?.[i] ?? O().pieces) || 0; if (!F || !n) continue; const R = PLANS[F.t].R; zone("bat_" + i, dim, F.x, F.z, R + 26); let k = 0, essai = 0; const h = system.runInterval(() => {
+  for (const [i, e] of B.eq.entries()) { const F = fort(e), n = Number(O().piecesEq?.[i] ?? O().pieces) || 0; if (!F || !n) continue; const R = PLANS[F.t].R; zone("bat_" + i, dim, F.x, F.z, R + 26); let k = 0, essai = 0; const h = boucle(() => {
     if (jeu.b !== B || k >= n || essai > 60) { system.clearRun(h); saveBases(); return; } const a = essai++ * 0.75 + k, r = R + 13 + (essai % 3) * 3, x = Math.round(F.x + Math.cos(a) * r), z = Math.round(F.z + Math.sin(a) * r), s = sol(dim, x, z), T = [[7, 0], [-7, 0], [0, 7], [0, -7]].map(([u, v]) => sol(dim, x + u, z + v)); if (!s || s.eau || T.some((q) => !q || q.eau || Math.abs(q.y - s.y) > 1) || bases.some((b) => b.d === B.d && Math.abs(b.x - x) + Math.abs(b.z - z) < 13)) return;
     const bl = quiet(() => dim.getBlock({ x, y: s.y + 1, z })); if (!bl || !(bl.isAir || /grass|fern|flower|snow_layer|bush/.test(bl.typeId))) return; const id = "arsenal:" + K[k % K.length], p = de(e)[0] ?? fantome(F.o, F.on, dim, pt(F, 0, 4, 0)); quiet(() => { bl.setType(id); const b = install(bl, p, undefined, id, F.o, F.on); Object.assign(b, { bat: 1, inf: false, n: 40 }); k++; }); }, 3); }
 }

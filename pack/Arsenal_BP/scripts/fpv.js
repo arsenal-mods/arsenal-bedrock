@@ -1,3 +1,4 @@
+import { boucles, noter } from "./erreurs.js";
 import { EN } from "./langue.js";
 import { world, system, EasingType, InputButton, ButtonState } from "@minecraft/server";
 import { illimite } from "./main.js";
@@ -10,6 +11,7 @@ import { absent, veutSortir, occupe, quitter, rappel, rentrer, suivre } from "./
 import { marquer, vivants } from "./cameras.js";
 import { treve } from "./equipes.js";
 import { bloque } from "./partie.js";
+const boucle = boucles("fpv");
 
 // ===================== DRONE FPV =====================
 // Le joueur reste sur place ; la caméra vole avec le drone, qui va où il regarde.
@@ -102,7 +104,7 @@ export function stepFpv(m) {
 §8forward: throttle - back: brake - §c${absent(p) ? "jump" : "attack"}: detonate` : `${left < 0.2 ? "§c" : "§a"}BAT ${Math.round(left * 100)} %  §8|  ${weak > 0.85 ? "§c" : "§f"}${Math.round(gone)} m §8/ ${max}  |  §f${Math.round(step * 72)} km/h  §8|  ${m.fibre ? "§bFIBRE" : m.jam > 2 ? "§cBROUILLÉ" : "§7RADIO"}\n§8avancer : gaz - reculer : frein - §c${absent(p) ? "sauter" : "frapper"} : exploser`), 4);
   if (len(sub(m.pos, m.home)) > 40 && (!m.zoneAt || len(sub(m.zoneAt, m.pos)) > 18)) { // le terrain autour du drone reste chargé
     const old = m.zone, id = "ars_f" + serial++; m.zone = id; m.zoneAt = m.pos;
-    quiet(() => { world.tickingAreaManager.createTickingArea(id, { dimension: dim, from: { x: Math.floor(m.pos.x) - 28, y: 0, z: Math.floor(m.pos.z) - 28 }, to: { x: Math.floor(m.pos.x) + 28, y: 0, z: Math.floor(m.pos.z) + 28 } }).catch(() => {}); });
+    quiet(() => { world.tickingAreaManager.createTickingArea(id, { dimension: dim, from: { x: Math.floor(m.pos.x) - 28, y: 0, z: Math.floor(m.pos.z) - 28 }, to: { x: Math.floor(m.pos.x) + 28, y: 0, z: Math.floor(m.pos.z) + 28 } }).catch((e) => noter(e)); });
     if (old) system.runTimeout(() => quiet(() => world.tickingAreaManager.removeTickingArea(old)), 30);
   }
   return true;
@@ -124,7 +126,7 @@ function camera(m, p, s, now) {
 §fSneak or left-click: return` : `${m.note && now < m.note[1] ? m.note[0] : foes.length ? `§c${foes.length} ennemi${foes.length > 1 ? "s" : ""} : ${foes[0].n}` : "§7rien à signaler"}\n§a§lDRONE§r §fx${[1, 2, 6][m.z]} §8| §f${far} m §8| §fbatterie ${Math.round((1 - m.age / LIFE_CAM) * 100)} % §8| côtés : zoom - sauter : marquer\n§fMaj (s'accroupir) ou clic gauche : rentrer`), 6);
 }
 /** Abattu, brouillé ou perdu : le pilote récupère sa vue */
-system.runInterval(() => { for (const p of gens()) quiet(() => { const m = /** @type {any} */ (state(p)).fpv; if (m && (m.phase === "crash" || !flying.includes(m))) land(p, m.pris ? (EN ? "§cCaught in the anti-drone net" : "§cPris dans le filet anti-drones") : m.jam > 12 ? (EN ? "§cDrone jammed" : "§cDrone brouillé") : (EN ? "§cDrone lost" : "§cDrone perdu")); }); }, 2);
+boucle(() => { for (const p of gens()) quiet(() => { const m = /** @type {any} */ (state(p)).fpv; if (m && (m.phase === "crash" || !flying.includes(m))) land(p, m.pris ? (EN ? "§cCaught in the anti-drone net" : "§cPris dans le filet anti-drones") : m.jam > 12 ? (EN ? "§cDrone jammed" : "§cDrone brouillé") : (EN ? "§cDrone lost" : "§cDrone perdu")); }); }, 2);
 world.afterEvents.itemUse.subscribe(({ source: p, itemStack }) => {
   const s = /** @type {any} */ (state(p));
   if (s.fpv?.cam) { marque(p, s.fpv); return; }

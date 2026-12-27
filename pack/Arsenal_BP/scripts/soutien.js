@@ -1,3 +1,4 @@
+import { boucles } from "./erreurs.js";
 import { EN, bilingue } from "./langue.js";
 import { world, system } from "@minecraft/server";
 import { ActionFormData } from "@minecraft/server-ui";
@@ -21,6 +22,7 @@ import { hostile, intrusDe } from "./hostile.js";
 import { alim } from "./courant.js";
 import { enMain, espionner, noterTir } from "./ligne.js";
 import { cadence, consommer, familleSoutien, interdit, mut } from "./partie.js";
+const boucle = boucles("soutien");
 
 // ===================== BOUCLIER =====================
 /** @type {any[]} */
@@ -59,7 +61,7 @@ function baisser(Z, casse) {
   system.runTimeout(() => { if (Z.e) { live.delete(Z.e.id); quiet(() => Z.e.remove()); } }, 26);
   for (const p of gens()) if (p.dimension.id === Z.d && flat(p.location, Z.c) < Z.r + 60) hud(p, casse ? (EN ? "§6The shield gave way" : "§6Le bouclier a cédé") : (EN ? "§7Shield down" : "§7Bouclier baissé"), 40);
 }
-system.runInterval(() => {
+boucle(() => {
   if (!domes.length) return; const now = system.currentTick;
   domes = domes.filter((Z) => { const over = now >= Z.fin, casse = Z.pv <= 0; if (over || casse || !tousForts().includes(Z.F)) { baisser(Z, casse); return false; } return true; });
 }, 2);

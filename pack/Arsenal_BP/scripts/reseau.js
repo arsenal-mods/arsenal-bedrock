@@ -1,3 +1,5 @@
+import { garderMonde, lireMonde } from "./memoire.js";
+import { boucles } from "./erreurs.js";
 import { EN, bilingue } from "./langue.js";
 import { world, system } from "@minecraft/server";
 import { gens, quiet, fx, own, rnd, sound, hud, state, creative, countAmmo, takeAmmo, giveItem, monde } from "./main.js";
@@ -6,6 +8,7 @@ import { friend } from "./radar.js";
 import { alert } from "./alarmes.js";
 import { hostile } from "./hostile.js";
 import { jeu } from "./equipes.js";
+const boucle = boucles("reseau");
 
 // ===================== CÂBLES =====================
 export const CABLE = "arsenal:cable", LINK = "arsenal:cable_pose", MAX = 64, PER = 8;
@@ -15,7 +18,7 @@ let cables = [];
 /** @type {Map<string, any>} */
 const seen = new Map();
 const at = (b) => `${b.x},${b.y},${b.z}`, tag = (c) => c.d + c.a + ">" + c.b;
-const keep = () => { stale = true; quiet(() => world.setDynamicProperty("arsenal:cables", JSON.stringify(cables.slice(-400)))); };
+const keep = () => { stale = true; quiet(() => garderMonde("arsenal:cables", JSON.stringify(cables.slice(-400)))); };
 const find = (d, k) => bases.find((b) => b.d === d && at(b) === k);
 /** Longueur de câble à dépenser : une bobine pour 8 blocs */
 export const cost = (a, b) => Math.max(1, Math.ceil(flat(a, b) / PER));
@@ -119,7 +122,7 @@ export function pulse(b) {
 }
 /** @type {Map<any, string>} */
 const before = new Map();
-system.runInterval(() => { // liaison perdue ou rétablie : un seul message par centre
+boucle(() => { // liaison perdue ou rétablie : un seul message par centre
   const change = new Map();
   for (const b of bases) {
     if (b.k === "cc") continue;
@@ -194,7 +197,7 @@ function montrer() {
   }
   if (morceaux.length) debris();
 }
-system.runInterval(() => {
+boucle(() => {
   const now = system.currentTick; montrer();
   for (const p of gens()) {
     const s = /** @type {any} */ (state(p)), b = s.wire && find(s.wire.d, s.wire.k);
@@ -204,5 +207,5 @@ system.runInterval(() => {
   }
 }, 10);
 world.afterEvents.entityLoad.subscribe(({ entity }) => system.runTimeout(() => quiet(() => { if (entity.isValid && entity.typeId === LINK && ![...seen.values()].some((e) => e?.id === entity.id) && !morceaux.some((m) => m.id === entity.id)) entity.remove(); }), 4));
-system.runTimeout(() => { cables = quiet(() => JSON.parse(String(world.getDynamicProperty("arsenal:cables") ?? "[]"))) ?? []; for (const c of cables) c.neuf = undefined; stale = true; }, 2);
+system.runTimeout(() => { cables = quiet(() => JSON.parse(lireMonde("arsenal:cables") ?? "[]")) ?? []; for (const c of cables) c.neuf = undefined; stale = true; }, 2);
 

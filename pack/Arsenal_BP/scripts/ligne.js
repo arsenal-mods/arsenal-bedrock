@@ -1,3 +1,4 @@
+import { boucles, noter } from "./erreurs.js";
 import { EN, bilingue } from "./langue.js";
 import { world, system, EntityDamageCause } from "@minecraft/server";
 import { ModalFormData } from "@minecraft/server-ui";
@@ -11,6 +12,7 @@ import { SOUTIENS } from "./soutien.js";
 import { absent, occupe } from "./corps.js";
 import { PLANS } from "./plans.js";
 import { de, dit, fort, nom, save, sol, stat, titre, tous, zone } from "./bataille.js";
+const boucle = boucles("ligne");
 
 // ===================== LA LIGNE DE FEU =====================
 // Un train blindé entre les bases, trois organes vitaux cachés dans les étages, et un seul toi : au train, en défense, ou à la frappe.
@@ -225,6 +227,6 @@ export const blinde = (F) => enLigne() && F.nu !== "ok";
 /** Baroud réussi : un organe repart */
 export function relance(F) { if (!enLigne()) return; const e = jeu.b.eq.find((/** @type {any} */ q) => q.fort === F.id); if (!e) return; e.chute = false; F.nu = undefined; let n = 0; for (const i of e.vit) { const o = etages(F)[i]; if (o.p && n < 2) { Object.assign(o, { p: 0, r: 0, h: 70, t: null }); n++; } } sauverForts(); save(); }
 system.run(() => { regles.blinde = blinde; });
-system.runInterval(() => { try { rouler(); } catch { /* zone pas encore chargée */ } }, 1);
+boucle(() => { try { rouler(); } catch (e) { noter(e); } }, 1);
 const MIENS = ["arsenal:train", "arsenal:voie", "arsenal:aiguillage", "arsenal:escorte", "arsenal:vital"];
 world.afterEvents.entityLoad.subscribe(({ entity }) => system.runTimeout(() => quiet(() => { if (entity.isValid && MIENS.includes(entity.typeId) && !live.has(entity.id)) entity.remove(); }), 6));

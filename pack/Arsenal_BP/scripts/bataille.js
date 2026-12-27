@@ -1,3 +1,5 @@
+import { garderMonde, lireMonde } from "./memoire.js";
+import { boucles, noter } from "./erreurs.js";
 import { EN, bilingue } from "./langue.js";
 import { world, system, EasingType, GameMode, DisplaySlotId, ObjectiveSortOrder, WeatherType, LocationWaypoint, WaypointTexture, ItemStack, EquipmentSlot } from "@minecraft/server";
 import { ActionFormData, ModalFormData } from "@minecraft/server-ui";
@@ -40,12 +42,13 @@ import { annulerCamp, campagneMenu, combatCamp, debutCamp, fermerCamp, finCamp, 
 import { priseMenu } from "./prise.js";
 import { penserChef } from "./chefs.js";
 import { calme } from "./calme.js";
+const boucle = boucles("bataille");
 
 // ===================== BATAILLE ENTRE BASES =====================
 // Chaque équipe reçoit une base et doit détruire le réacteur de l'autre. Sites, largages et soutiens permettent de revenir dans la partie.
 const STORE = "arsenal:bataille", RADIO = "arsenal:emetteur"; export const TYPES = ["mixte", "defense", "attaque", "ultime", "tour"], CHOIX = [4, 0, 1, 2, 3], DIST = [180, 240, 320, 420], DUREES = [15, 25, 40, 0];
 const joueurs = gens;
-export const save = () => quiet(() => world.setDynamicProperty(STORE, jeu.b ? JSON.stringify(jeu.b) : undefined));
+export const save = () => quiet(() => garderMonde(STORE, jeu.b ? JSON.stringify(jeu.b) : undefined));
 export const fort = (e) => tousForts().find((F) => F.id === e.fort);
 export const de = (e) => joueurs().filter((p) => e.ids.includes(p.id));
 export const nom = (e) => `${COUL[e.c].c}${COUL[e.c].n}§r`;
@@ -184,7 +187,7 @@ export function tableau() { return jeu.b.eq.map((/** @type {any} */ e) => { cons
 // ===================== MISE EN PLACE =====================
 /** Remplace un joueur absent, ou l'ordinateur, pour construire et tirer */
 export const fantome = (id, name, dim, at) => /** @type {any} */ ({ id, name, dimension: dim, location: at, isValid: false, isSneaking: false, typeId: "arsenal:fantome", commandPermissionLevel: 0, getGameMode: () => "Survival", getDynamicProperty: () => undefined, setDynamicProperty() {}, getComponent: () => undefined, getViewDirection: () => ({ x: 0, y: 0, z: 1 }), getRotation: () => ({ x: 0, y: 0 }), getHeadLocation: () => at, playSound() {}, sendMessage() {}, onScreenDisplay: { setActionBar() {}, setTitle() {} }, camera: {}, spawnParticle() {} });
-export function zone(id, dim, x, z, r) { quiet(() => world.tickingAreaManager.removeTickingArea(id)); return quiet(() => { world.tickingAreaManager.createTickingArea(id, { dimension: dim, from: { x: x - r, y: -64, z: z - r }, to: { x: x + r, y: 319, z: z + r } }).catch(() => {}); return true; }); }
+export function zone(id, dim, x, z, r) { quiet(() => world.tickingAreaManager.removeTickingArea(id)); return quiet(() => { world.tickingAreaManager.createTickingArea(id, { dimension: dim, from: { x: x - r, y: -64, z: z - r }, to: { x: x + r, y: 319, z: z + r } }).catch((e) => noter(e)); return true; }); }
 const SOFT = /leaves|_log|_wood|short_grass|tall_grass|fern|snow_layer|vine|flower|bush|mushroom|sapling|bamboo|cactus|sugar_cane|dandelion|poppy|tulip|orchid|allium|daisy|lily/;
 /** Hauteur du terrain naturel ; négatif si c'est de l'eau */
 export function sol(dim, x, z) { let b = quiet(() => dim.getTopmostBlock({ x: Math.floor(x), z: Math.floor(z) })); for (let i = 0; b && i < 40 && (b.isAir || SOFT.test(b.typeId)); i++) b = quiet(() => b.below()); return b ? { y: b.location.y, eau: humide(b) || humide(quiet(() => b.above())) } : undefined; }
@@ -239,7 +242,7 @@ function implanter(e, i) {
     return;
   }
   // neuf emplacements à comparer : un par tick, pour ne pas figer la partie
-  const pret = sondes.get(e); if (!pret) { const l = /** @type {any[]} */ ([]), X = e.x, Z = e.z, cas = [0, -14, 14].flatMap((a) => [0, -14, 14].map((b) => [a, b])); sondes.set(e, l); const h_ = system.runInterval(() => { const c = cas.shift(); if (!c || jeu.b !== B) { system.clearRun(h_); /** @type {any} */ (l).fini = true; return; } l.push(sonder(dim, X, Z, c[0], c[1], R, pas)); }, 1); return; }
+  const pret = sondes.get(e); if (!pret) { const l = /** @type {any[]} */ ([]), X = e.x, Z = e.z, cas = [0, -14, 14].flatMap((a) => [0, -14, 14].map((b) => [a, b])); sondes.set(e, l); const h_ = boucle(() => { const c = cas.shift(); if (!c || jeu.b !== B) { system.clearRun(h_); /** @type {any} */ (l).fini = true; return; } l.push(sonder(dim, X, Z, c[0], c[1], R, pas)); }, 1); return; }
   if (!(/** @type {any} */ (pret)).fini) return; sondes.delete(e); const L = pret; if (!L.length) return;
   L.sort((a, b) => a.note - b.note); let last = ""; const n = e.essais ?? 0;
   if (n < 4 && L[0].note > [11, 16, 22, 30][n]) { // terrain trop accidenté, ou dans l'eau : on regarde un peu plus loin, sans se rapprocher des autres
@@ -302,7 +305,7 @@ async function tenue(p, e) {
 function rappelBase(p, e) {
   if (porteNoyau(p)) { own(p, "etabli_erreur"); hud(p, (EN ? "§6With the power cell, you have to walk home" : "§6Avec le noyau, il faut rentrer à pied"), 60); return; }
   const at = { ...p.location }; let n = 10; hud(p, (EN ? "§6Returning to base in 10 s, don't move" : "§6Retour à la base dans 10 s, ne bouge pas"), 25);
-  const run = system.runInterval(() => { if (!p.isValid || !jeu.b || flat(p.location, at) > 1.2) { system.clearRun(run); if (p.isValid) hud(p, (EN ? "§cReturn cancelled" : "§cRetour annulé"), 30); return; } n--; own(p, "radar_bip", 0.4); if (n > 0) { hud(p, (EN ? `§6Returning to base in ${n} s` : `§6Retour à la base dans ${n} s`), 25); return; } system.clearRun(run); entrer(p, e, false); }, 20);
+  const run = boucle(() => { if (!p.isValid || !jeu.b || flat(p.location, at) > 1.2) { system.clearRun(run); if (p.isValid) hud(p, (EN ? "§cReturn cancelled" : "§cRetour annulé"), 30); return; } n--; own(p, "radar_bip", 0.4); if (n > 0) { hud(p, (EN ? `§6Returning to base in ${n} s` : `§6Retour à la base dans ${n} s`), 25); return; } system.clearRun(run); entrer(p, e, false); }, 20);
 }
 /** Équipe tenue par l'ordinateur depuis le début, et pas seulement pendant une absence */
 const machine = (e) => e.ia && !e.releve;
@@ -379,7 +382,7 @@ export function film(F, sec = 17) {
   for (const p of l) { quiet(() => rappel.get(p.id)?.(" ")); if (absent(p)) rentrer(p); state(p).menu = t0 + 100000; quiet(() => p.camera.fade({ fadeColor: { red: 0, green: 0, blue: 0 }, fadeTime: { fadeInTime: 0.3, holdTime: 1.1, fadeOutTime: 0.8 } })); }
   const vus_ = /** @type {any[]} */ ([]), fini = () => { system.clearRun(run); for (const p of l) quiet(() => { if (!p.isValid) return; p.camera.fade({ fadeColor: { red: 0, green: 0, blue: 0 }, fadeTime: { fadeInTime: 0.05, holdTime: 0.5, fadeOutTime: 0.6 } }); p.camera.clear(); rentrer(p); state(p).menu = system.currentTick + 8; }); };
   system.runTimeout(() => { for (const p of l) if (p.isValid && quitter(p)) vus_.push(p); else state(p).menu = 0; }, 7);
-  const run = system.runInterval(() => {
+  const run = boucle(() => {
     const t = system.currentTick - t0; if (t > sec * 20 || jeu.b !== B) return fini(); if (t < 8) return;
     const a = t * 0.0065 + 0.8, r = 44 - Math.min(8, t * 0.03), at = { x: c.x + Math.cos(a) * r, y: 0, z: c.z + Math.sin(a) * r }; if (t % 5 === 0) sol_ = Math.max(F.y, sol(dim, at.x, at.z)?.y ?? sol_); at.y = sol_ + 17 - Math.min(5, t * 0.015);
     for (const p of vus_) quiet(() => { if (!p.isValid) return; suivre(p, at, 5); p.camera.setCamera("minecraft:free", { location: at, facingLocation: c, easeOptions: { easeTime: 0.15, easeType: EasingType.Linear } }); });
@@ -544,8 +547,8 @@ function scores(B) {
 
 // ===================== BOUCLE =====================
 let tic = 0;
-system.runInterval(() => { if (jeu.b && !jeu.b.pause && caisse) quiet(vieCaisse); }, 1);
-system.runInterval(() => {
+boucle(() => { if (jeu.b && !jeu.b.pause && caisse) quiet(vieCaisse); }, 1);
+boucle(() => {
   const B = jeu.b; if (!B) return; tic++; const dim = quiet(() => monde(B.d)); if (!dim) return;
   if (B.phase === "pose") {
     B.eq.forEach((/** @type {any} */ e, /** @type {number} */ i) => { if (!e.fort) implanter(e, i); }); if (jeu.b !== B) return;
@@ -613,6 +616,6 @@ world.afterEvents.itemUse.subscribe(({ source: p, itemStack }) => {
 });
 world.afterEvents.entityLoad.subscribe(({ entity }) => system.runTimeout(() => quiet(() => { if (entity.isValid && ((entity.typeId === "arsenal:relais" && !jeu.b) || (entity.typeId === "arsenal:largage" && !live.has(entity.id)))) entity.remove(); }), 8));
 system.runTimeout(() => {
-  const B = quiet(() => JSON.parse(String(world.getDynamicProperty(STORE) ?? "null"))); if (!B) return; B.seuils ??= [180, 420]; B.st ??= {}; jeu.b = B; if (B.phase === "fin") { ranger(); return; }
+  const B = quiet(() => JSON.parse(lireMonde(STORE) ?? "null")); if (!B) return; B.seuils ??= [180, 420]; B.st ??= {}; jeu.b = B; if (B.phase === "fin") { ranger(); return; }
   B.eq.forEach((/** @type {any} */ e, /** @type {number} */ i) => { const F = fort(e); if (F) zone("bat_" + i, monde(B.d), F.x, F.z, PLANS[F.t].R + 4); }); zone("bat_c", monde(B.d), B.c.x, B.c.z, 40); if (B.camp) quiet(() => reprendreCamp(B)); if (B.phase === "cine" && B.final) B.final.ph = 2; else if (B.phase === "cine") B.phase = "combat"; reprendreFrappe(); // le monde a été rouvert en pleine bataille
 }, 8);

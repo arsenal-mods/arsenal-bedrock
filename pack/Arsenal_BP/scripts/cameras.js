@@ -1,3 +1,5 @@
+import { garderMonde, lireMonde } from "./memoire.js";
+import { boucles, noter } from "./erreurs.js";
 import { EN, bilingue } from "./langue.js";
 import { world, system, EasingType, InputButton, ButtonState } from "@minecraft/server";
 import { illimite, monde } from "./main.js";
@@ -11,6 +13,7 @@ import { absent, corps, veutSortir, fermetures, occupe, quitter, rappel, rentrer
 import { matsDe } from "./forts.js";
 import { smoky } from "./plus.js";
 import { camerasOk, espionne } from "./cyber.js";
+const boucle = boucles("cameras");
 
 // ===================== CAMÉRAS =====================
 // Dômes posés à la main, mâts des bases, sondes sous parachute et drones : toutes se regardent de la même façon.
@@ -20,7 +23,7 @@ const FACE = { up: { x: 0, y: 1, z: 0 }, down: { x: 0, y: -1, z: 0 }, north: { x
 let domes = [];
 /** @type {any[]} */
 let sondes = [];
-const save = () => quiet(() => world.setDynamicProperty(STORE, JSON.stringify(domes.map(({ id, d, x, y, z, f, o, n }) => ({ id, d, x, y, z, f, o, n })))));
+const save = () => quiet(() => garderMonde(STORE, JSON.stringify(domes.map(({ id, d, x, y, z, f, o, n }) => ({ id, d, x, y, z, f, o, n })))));
 const yawOf = (v) => (Math.atan2(-v.x, v.z) * 180) / Math.PI;
 export const dirOf = (yaw, pitch) => { const a = (yaw * Math.PI) / 180, b = (pitch * Math.PI) / 180; return { x: -Math.sin(a) * Math.cos(b), y: -Math.sin(b), z: Math.cos(a) * Math.cos(b) }; };
 const wrap = (a) => ((((a + 180) % 360) + 360) % 360) - 180, clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -196,7 +199,7 @@ function survol(V, now, jump) {
 §b§lSATELLITE§r §faltitude ${Math.round(cam.haut)} m${at ? ` §8| §f${at.x} ${at.z}` : ""}
 §fmovement keys: move§8 - scroll: altitude - jump: mark - §fSneak or left-click: leave` : `${V.note && now < V.note[1] ? V.note[0] : foes ? `§c${foes} ennemi${foes > 1 ? "s" : ""} en vue` : "§7rien à signaler"}\n§b§lSATELLITE§r §faltitude ${Math.round(cam.haut)} m${at ? ` §8| §f${at.x} ${at.z}` : ""}\n§ftouches de marche : se déplacer§8 - molette : altitude - sauter : marquer - §fMaj ou clic gauche : quitter`), 6);
 }
-system.runInterval(() => { const now = system.currentTick; for (const V of [...vues.values()]) { try { pas(V, now); } catch { fermer(V.p); } } }, 1);
+boucle(() => { const now = system.currentTick; for (const V of [...vues.values()]) { try { pas(V, now); } catch (e) { noter(e); fermer(V.p); } } }, 1);
 world.beforeEvents.itemUse.subscribe((ev) => { const V = vues.get(ev.source.id); if (V) { ev.cancel = true; V.use = true; } });
 world.beforeEvents.playerInteractWithBlock.subscribe((ev) => { const V = vues.get(ev.player.id); if (V) { ev.cancel = true; if (ev.isFirstEvent) V.use = true; } });
 world.beforeEvents.playerBreakBlock.subscribe((ev) => { if (vues.has(ev.player.id)) ev.cancel = true; });
@@ -237,9 +240,9 @@ async function lancerSonde(p) {
 /** Une fusée part, puis la sonde s'ouvre 55 blocs au-dessus de la cible et descend en 70 secondes */
 export function larguer(o, on, dim, t, from, delay, p) {
   sound(dim, "lance_grenades", from, 3); const e = visual(dim, "arsenal:missile_vol", from, undefined, { x: 0, y: 1, z: 0 }); let y = 0;
-  const up = system.runInterval(() => { y += 1.4; if (y > 60) { system.clearRun(up); drop(e); return; } const at = add(from, { x: 0, y, z: 0 }); quiet(() => e?.teleport(at)); fx(dim, "flamme", at, { direction: { x: 0, y: -1, z: 0 } }); fx(dim, "sillage_sam", at); }, 1);
+  const up = boucle(() => { y += 1.4; if (y > 60) { system.clearRun(up); drop(e); return; } const at = add(from, { x: 0, y, z: 0 }); quiet(() => e?.teleport(at)); fx(dim, "flamme", at, { direction: { x: 0, y: -1, z: 0 } }); fx(dim, "sillage_sam", at); }, 1);
   const id = "ars_s" + (serie++), zone = { dimension: dim, from: { x: Math.floor(t.x) - 24, y: 0, z: Math.floor(t.z) - 24 }, to: { x: Math.floor(t.x) + 24, y: 0, z: Math.floor(t.z) + 24 } };
-  quiet(() => { world.tickingAreaManager.createTickingArea(id, zone).catch(() => {}); });
+  quiet(() => { world.tickingAreaManager.createTickingArea(id, zone).catch((e) => noter(e)); });
   if (p) hud(p, (EN ? `§aRocket away §8- the probe opens in ${Math.round(delay / 20)} s` : `§aFusée partie §8- la sonde s'ouvre dans ${Math.round(delay / 20)} s`), 70);
   const c = { id: "S" + id, k: "sonde", d: dim.id, o, n: (EN ? `Probe ${sondes.length + 1}` : `Sonde ${sondes.length + 1}`), yaw: 0, home: 0, pitch: 60, ok: false, pos: { x: t.x + 0.5, y: 200, z: t.z + 0.5 }, zone: id, t: 0, hp: 14, e: /** @type {any} */ (undefined) };
   sondes.push(c);
@@ -266,11 +269,11 @@ export function toucheSonde(dim, from, d, dmg) {
   for (const c of sondes) { if (!c.ok || c.d !== dim.id) continue; const t = sub(c.pos, from), k = clamp(t.x * u.x + t.y * u.y + t.z * u.z, 0, l); if (len(sub(t, mul(u, k))) < 1.6) { c.hp -= dmg; fx(dim, "etincelles", c.pos, { direction: { x: 0, y: 1, z: 0 } }); return true; } }
   return false;
 }
-system.runInterval(() => {
+boucle(() => {
   const now = system.currentTick;
-  if (sondes.length) sondes = sondes.filter((c) => { try { return vieSonde(c, now); } catch { return false; } });
+  if (sondes.length) sondes = sondes.filter((c) => { try { return vieSonde(c, now); } catch (e) { noter(e); return false; } });
   if (now % 20 === 0 && domes.length) { const n = domes.length; domes = domes.filter((c) => { const b = quiet(() => monde(c.d).getBlock({ x: c.x, y: c.y, z: c.z })); const ok = !b || b.typeId === DOME; if (!ok) { c.ok = false; for (const p of gens()) if (p.id === c.o || camarades(c.o, [p]).length) hud(p, (EN ? `§c${c.n} destroyed` : `§c${c.n} détruite`), 40); } return ok; }); if (domes.length !== n) save(); }
 }, 1);
 world.afterEvents.itemUse.subscribe(({ source: p, itemStack }) => { if (itemStack.typeId === FUSEE && system.currentTick >= state(p).menu && !occupe(p)) lancerSonde(p).catch(() => { state(p).menu = 0; }); });
 world.afterEvents.entityLoad.subscribe(({ entity }) => system.runTimeout(() => quiet(() => { if (entity.isValid && entity.typeId === SONDE && !sondes.some((c) => c.e?.id === entity.id)) entity.remove(); }), 5));
-system.runTimeout(() => { domes = quiet(() => JSON.parse(String(world.getDynamicProperty(STORE) ?? "[]"))) ?? []; }, 2);
+system.runTimeout(() => { domes = quiet(() => JSON.parse(lireMonde(STORE) ?? "[]")) ?? []; }, 2);

@@ -1,3 +1,4 @@
+import { boucles } from "./erreurs.js";
 import { EN, bilingue } from "./langue.js";
 import { world, system } from "@minecraft/server";
 import { ActionFormData } from "@minecraft/server-ui";
@@ -10,6 +11,7 @@ import { absent } from "./corps.js";
 import { PLANS } from "./plans.js";
 import { jeu, treve } from "./equipes.js";
 import { hostile, intrusDe } from "./hostile.js";
+const boucle = boucles("equipage");
 
 // ===================== ÉQUIPAGE =====================
 // Trois hommes par grande base. Chacun tient un poste ; ils meurent, et reviennent au bout d'une minute.
@@ -67,5 +69,5 @@ export async function equipageMenu(p, F, back) {
 }
 /** Avant un repli ou la fin : ils quittent la base */
 export function congedier(F) { const L = vie(F); for (const H of L?.hommes ?? []) if (H.e) { live.delete(H.e.id); quiet(() => H.e.remove()); H.e = undefined; } }
-system.runInterval(() => { const now = system.currentTick; for (const F of tousForts()) { if (!F.ok || F.puits || !tour(F) || F.hp <= 0) { if (F.puits) congedier(F); continue; } const L = vie(F); if (L?.la) quiet(() => vivreEquipage(F, L, now)); } }, 2);
+boucle(() => { const now = system.currentTick; for (const F of tousForts()) { if (!F.ok || F.puits || !tour(F) || F.hp <= 0) { if (F.puits) congedier(F); continue; } const L = vie(F); if (L?.la) quiet(() => vivreEquipage(F, L, now)); } }, 2);
 world.afterEvents.entityLoad.subscribe(({ entity }) => system.runTimeout(() => quiet(() => { if (entity.isValid && entity.typeId === "arsenal:equipier" && !live.has(entity.id)) entity.remove(); }), 6));

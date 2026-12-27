@@ -1,3 +1,4 @@
+import { boucles, noter } from "./erreurs.js";
 import { EN, bilingue } from "./langue.js";
 import { world, system, EasingType, InputButton, ButtonState } from "@minecraft/server";
 import { ActionFormData, ModalFormData } from "@minecraft/server-ui";
@@ -24,6 +25,7 @@ import { piratageMenu } from "./cyber.js";
 import { signal } from "./defenses.js";
 import { etiquette, noterTir } from "./ligne.js";
 import { bloque, interdit, salvePartie } from "./partie.js";
+const boucle = boucles("assaut");
 
 // ===================== PRÉPARER UNE SALVE =====================
 const TRAJETS$ = () => ([(EN ? "Normal" : "Normale"), (EN ? "Plunging: falls straight down" : "Plongeante : tombe à la verticale"), (EN ? "Sea-skimming: radar sees it very late" : "Rasante : vue très tard au radar"), (EN ? "From the side: the air defense has to turn" : "Par le côté : la DCA doit pivoter")]);
@@ -133,7 +135,7 @@ export function piloter(p, F) {
 }
 function rendre(p, why) { const I = pilotes.get(p.id); if (!I) return; pilotes.delete(p.id); rappel.delete(p.id); drop(I.e); if (!quiet(() => p.isValid)) return; const s = /** @type {any} */ (state(p)); s.pilote = undefined; quiet(() => p.camera.fade({ fadeColor: { red: 0.6, green: 0.65, blue: 0.65 }, fadeTime: { fadeInTime: 0, holdTime: 0.25, fadeOutTime: 0.35 } })); quiet(() => p.camera.clear()); quiet(() => p.camera.setFov()); rentrer(p); s.menu = system.currentTick + 8; s.next = system.currentTick + 12; own(p, "fpv_statique", 0.6); hud(p, why ?? " ", why ? 70 : 1); }
 function boum(I) { report(I.dim, I.pos, "interception", "interception_loin", 1.4, 380); fx(I.dim, "exp_flash", I.pos, { taille: 2.4 }); fx(I.dim, "exp_boule", I.pos, { taille: 1.2 }); trainer({ dim: I.dim, pos: I.pos, tp: I.tp }, "trainee_fine", 0, 0.5, true); }
-system.runInterval(() => { for (const I of [...pilotes.values()]) { try { voler(I); } catch { rendre(I.p); } } }, 1);
+boucle(() => { for (const I of [...pilotes.values()]) { try { voler(I); } catch (e) { noter(e); rendre(I.p); } } }, 1);
 function voler(I) {
   const p = I.p; if (!p.isValid || (quiet(() => p.getComponent("minecraft:health")?.currentValue) ?? 1) <= 0) return rendre(p); const t = ++I.age, v = p.getViewDirection(), l = flying.filter((m) => m.phase !== "crash" && m.pos && m.dim.id === I.dim.id && (!friend(I.F.o, m.oid) || hostile(I.F, m)) && !m.far && !m.cam).map((m) => ({ m, d: len(sub(m.pos, I.pos)) })).sort((a, b) => a.d - b.d);
   I.speed = Math.min(3.1, I.speed + 0.07); let but = t < 12 ? norm(add(mul(v, 0.35), { x: 0, y: 1, z: 0 })) : v; const pres = l.find((o) => o.d < 70 && dotn(v, sub(o.m.pos, I.pos)) > 0.975); if (pres && t > 12) but = norm(add(mul(v, 0.55), mul(norm(sub(add(pres.m.pos, mul(pres.m.vel, pres.d / I.speed)), I.pos)), 0.45))); // un peu d'aide quand on vise presque juste

@@ -1,3 +1,4 @@
+import { boucles } from "./erreurs.js";
 import { EN } from "./langue.js";
 import { world, system, EasingType, GameMode } from "@minecraft/server";
 import { add, explode, fx, gens, hud, len, live, mul, norm, own, quiet, report, rnd, shake, sound, state, sub, world_, viser, monde } from "./main.js";
@@ -10,6 +11,7 @@ import { lever, ravitailler, toutPret } from "./soutien.js";
 import { absent, occupe, quitter, rentrer, suivre } from "./corps.js";
 import { rappel } from "./corps.js";
 import { de, dit, essaim, fort, nom, save, sol, stat, titre, tous, zone } from "./bataille.js";
+const boucle = boucles("moments");
 
 // ===================== LES MOMENTS FORTS =====================
 // Un départ rapide, un convoi à prendre, une dernière salve quand le réacteur lâche, des dégâts qui montent, et le film des plus beaux coups.
@@ -87,7 +89,7 @@ world.afterEvents.entityHurt.subscribe(({ hurtEntity: e, damage, damageSource })
   if (e.typeId !== "arsenal:convoi") return; if (!e.isValid) return; quiet(() => e.getComponent("minecraft:health")?.resetToMaxValue()); const B = jeu.b, C = B?.conv, p = /** @type {any} */ (damageSource?.damagingEntity); if (!C || (p && C.c && equipeDe(p.id)?.c === C.c)) return; C.pv -= Math.min(70, damage); fx(e.dimension, "etincelles", add(e.location, { x: rnd(2), y: 1.6, z: rnd(2) }), { direction: { x: rnd(1), y: 0.7, z: rnd(1) } }); if (p?.typeId === "minecraft:player") hud(p, (EN ? `§eConvoy ${barre(C.pv / PV_C, 12, "§c")}` : `§eConvoi ${barre(C.pv / PV_C, 12, "§c")}`), 25);
   if (C.pv <= 0) { const dim = e.dimension, w = { ...e.location }; finConvoi(B); explode(dim, add(w, { x: 0, y: 1, z: 0 }), { power: 5, radius: 10, dmg: 40, fire: true, size: 2.6, snd: "explosion" }, undefined); fx(dim, "coeur_feu", w, { taille: 2.4 }); dit((EN ? `§e[CONVOY] §7Destroyed${p?.typeId === "minecraft:player" ? ` by §f${p.name}` : ""}, nobody gets the cargo` : `§e[CONVOI] §7Détruit${p?.typeId === "minecraft:player" ? ` par §f${p.name}` : ""}, personne n'aura la cargaison`)); }
 });
-system.runInterval(() => quiet(rouler), 1);
+boucle(() => quiet(rouler), 1);
 world.afterEvents.entityLoad.subscribe(({ entity }) => system.runTimeout(() => quiet(() => { if (entity.isValid && entity.typeId === "arsenal:convoi" && entity.id !== camion?.id && !live.has(entity.id)) entity.remove(); }), 6));
 
 // ===================== LE FILM DE LA FIN =====================
@@ -97,7 +99,7 @@ export function meilleurs(B) {
   const l = [...(B.beaux ?? [])].slice(0, 3).reverse(), vus = /** @type {any[]} */ ([]), dim = monde(B.d); if (!l.length || world_("loin") === false) return 0; const qui = gens().filter((p) => p.dimension.id === B.d && equipeDe(p.id)); if (!qui.length) return 0;
   const noir = (p, h) => quiet(() => p.camera.fade({ fadeColor: { red: 0, green: 0, blue: 0 }, fadeTime: { fadeInTime: 0.15, holdTime: h, fadeOutTime: 0.35 } })); for (const p of qui) { quiet(() => rappel.get(p.id)?.(" ")); if (absent(p)) rentrer(p); state(p).menu = system.currentTick + 100000; noir(p, 0.5); } system.runTimeout(() => { for (const p of qui) if (p.isValid && (String(quiet(() => p.getGameMode())) === GameMode.Spectator || quitter(p))) vus.push(p); else state(p).menu = 0; }, 5);
   const t0 = system.currentTick; /** @type {any} */ let P; const fini = () => { system.clearRun(run); if (P?.e) drop(P.e); for (const p of qui) quiet(() => { if (!p.isValid) return; noir(p, 0.3); p.camera.clear(); if (absent(p)) rentrer(p); state(p).menu = system.currentTick + 8; }); };
-  const run = system.runInterval(() => {
+  const run = boucle(() => {
     const t = system.currentTick - t0 - 8, k = Math.floor(t / PLAN_), u = t % PLAN_; if (t < 0) return; if (k >= l.length || jeu.b !== B) return fini(); const o = l[k];
     if (u === 0) { const F = B.eq.map((/** @type {any} */ e) => fort(e)).find((/** @type {any} */ G) => G?.id === o.f); if (!F) return; const a = Math.random() * 6.283, c = at(F, 5, 0, 0), s = sol(dim, c.x, c.z), but = { x: c.x + 0.5, y: Math.max(F.y - 3, Math.min(F.y + 2, s?.y ?? F.y)) + 1, z: c.z + 0.5 }, dir = norm({ x: Math.cos(a), y: -1.5, z: Math.sin(a) }); if (P?.e) drop(P.e); P = { but, dir, a: a + 1.9, e: visual(dim, "arsenal:missile_tw", sub(but, mul(dir, 62)), undefined, dir) }; for (const p of vus) { noir(p, 0.12); titre(p, `§l${COUL[o.c].c}N° ${l.length - k}  ${o.qui.toUpperCase()}`, (EN ? `§f${o.quoi}§7${o.i >= 0 ? `, floor ${o.i + 1}, ${nomEtage(F, o.i).toLowerCase()}` : ", reactor"} §8- §7at ${Math.floor(o.t / 60)} min ${o.t % 60} s` : `§f${o.quoi}§7${o.i >= 0 ? `, étage ${o.i + 1}, ${nomEtage(F, o.i).toLowerCase()}` : ", réacteur"} §8- §7à ${Math.floor(o.t / 60)} min ${o.t % 60} s`), 62); own(p, "verrou", 0.7, 0.7); } }
     if (!P) return; const vol = 52, x = Math.min(1, u / vol), pos = sub(P.but, mul(P.dir, 62 * (1 - x))), A = P.a + u * 0.0045, r = 30 - u * 0.05, cam = { x: P.but.x + Math.cos(A) * r, y: P.but.y + 13, z: P.but.z + Math.sin(A) * r }, vise = u < vol ? { x: P.but.x * 0.6 + pos.x * 0.4, y: P.but.y * 0.62 + pos.y * 0.38, z: P.but.z * 0.6 + pos.z * 0.4 } : P.but;

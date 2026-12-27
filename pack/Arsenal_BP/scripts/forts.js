@@ -1,3 +1,5 @@
+import { garderMonde, lireMonde } from "./memoire.js";
+import { boucles } from "./erreurs.js";
 import { EN, bilingue, renommer } from "./langue.js";
 import { FULL } from "./appui.js";
 import { congedier, equipageMenu } from "./equipage.js";
@@ -30,6 +32,7 @@ import { infecte, passe, vivreCyber } from "./cyber.js";
 import { vivreEau } from "./eau.js";
 import { etancher, toutSecher } from "./nappes.js";
 import { eteinte, reseau, rompre, vivreReseaux } from "./reseaux.js";
+const boucle = boucles("forts");
 
 // ===================== BASES QUI SE CONSTRUISENT SEULES =====================
 // x : droite, z : devant (l'entrée est en -z, face au joueur), y 0 : niveau du sol
@@ -64,9 +67,8 @@ const LADDER = "HhIi";
 let forts = [];
 /** @type {Map<string, any>} */
 const live = new Map();
-/** Sauvegarde en plusieurs morceaux : une propriété est limitée à 32 000 caractères, et chaque base retient maintenant son air, ses feux, ses réglages */
-const save = () => quiet(() => { const t = JSON.stringify(forts), n = Math.max(1, Math.ceil(t.length / 30000)); for (let i = 0; i < n; i++) world.setDynamicProperty("arsenal:forts" + (i || ""), t.slice(i * 30000, (i + 1) * 30000)); world.setDynamicProperty("arsenal:forts_n", n); });
-const relire = () => { let t = ""; for (let i = 0; i < Number(world.getDynamicProperty("arsenal:forts_n") ?? 1); i++) t += String(world.getDynamicProperty("arsenal:forts" + (i || "")) ?? (i ? "" : "[]")); return JSON.parse(t); };
+const save = () => { garderMonde("arsenal:forts", JSON.stringify(forts)); };
+const relire = () => JSON.parse(lireMonde("arsenal:forts") ?? "[]");
 export const fortOf = (b) => forts.find((f) => f.id === b.lot);
 export const fortsOf = (p) => forts.filter((f) => f.o === p.id);
 export const at = (F, x, y, z) => { const f = DIRS[F.r]; return { x: F.x + f.x * z - f.z * x, y: F.y + y, z: F.z + f.z * z + f.x * x }; };
@@ -195,12 +197,12 @@ const jobs = new Map();
 export const working = (F) => jobs.has(F.id);
 function run(F, g) {
   jobs.set(F.id, g);
-  const h = system.runInterval(() => { let r; try { r = g.next(); } catch { r = { done: true }; F.fix = true; F.creuser = true; F.ok = true; F.chantier = undefined; ranger(F); save(); } if (r.done) { system.clearRun(h); jobs.delete(F.id); quiet(() => world.tickingAreaManager.removeTickingArea("chantier_" + F.id)); } }, 1);
+  const h = boucle(() => { let r; try { r = g.next(); } catch (e) { noter(e); r = { done: true }; F.fix = true; F.creuser = true; F.ok = true; F.chantier = undefined; ranger(F); save(); } if (r.done) { system.clearRun(h); jobs.delete(F.id); quiet(() => world.tickingAreaManager.removeTickingArea("chantier_" + F.id)); } }, 1);
 }
 /** Garde toute la base chargée pendant le chantier : si le joueur s'éloigne, les blocs du bout ne se poseraient pas */
 function* charger(F, dim) {
   const R = PLANS[F.t].R + 2, coins = () => [[-1, -1], [1, -1], [-1, 1], [1, 1]].every(([a, b]) => quiet(() => dim.getBlock({ x: F.x + a * R, y: F.y + 1, z: F.z + b * R })));
-  quiet(() => { world.tickingAreaManager.createTickingArea("chantier_" + F.id, { dimension: dim, from: { x: F.x - R, y: -64, z: F.z - R }, to: { x: F.x + R, y: 0, z: F.z + R } }).catch(() => {}); }); for (let k = 0; k < 100 && !coins(); k++) yield;
+  quiet(() => { world.tickingAreaManager.createTickingArea("chantier_" + F.id, { dimension: dim, from: { x: F.x - R, y: -64, z: F.z - R }, to: { x: F.x + R, y: 0, z: F.z + R } }).catch((e) => noter(e)); }); for (let k = 0; k < 100 && !coins(); k++) yield;
 }
 /** Blocs du bunker et du sol qui manquent encore, hors trappes et portes */
 const enSurface = (F) => { const P = PLANS[F.t], T = P.trappes ?? []; return cells(F.t).map((q, i) => [q, i]).filter(([q]) => q[1] >= 0 && q[3] !== "A" && q[3] !== "D" && !(q[1] === 0 && T.some((/** @type {number[]} */ t) => Math.abs(q[0] - t[0]) <= Math.abs(t[2]) + 1 && Math.abs(q[2] - t[1]) <= Math.abs(t[2]) + 1))); };
@@ -309,8 +311,10 @@ function* raise(F, p, cine = false) {
   // ---- 4. au fond : le sol se pose, le réacteur tousse et prend
   note((EN ? "§6Starting the reactor..." : "§6Démarrage du réacteur...")); quiet(() => plat?.teleport(W(cx, ici - 0.08, cz))); const bas = N - 1, plafondBas = etages_[bas].top - (grande ? 0 : 1); pose(suites(dedans[bas].filter((q) => q[1] < plafondBas && !accroche(q)), true)); pose(suites(dedans[bas].filter((q) => q[1] < plafondBas && accroche(q)), true)); while (file.length) { travaille(); tic(); yield; }
   quiet(() => plat?.remove()); eclaire(P.bas + 5); const pied = socle(F), rea = quiet(() => dim.spawnEntity(/** @type {any} */ ("arsenal:reacteur"), pied)); quiet(() => { rea?.setRotation({ x: 0, y: 0 }); rea?.setProperty("arsenal:theme", F.th); rea?.setProperty("arsenal:etat", 3); });
-  film?.va(grande ? W(-2.6, P.bas + 6, -7.6) : W(-3.6, P.bas + 7, 3), { x: pied.x, y: pied.y + 2.8, z: pied.z }, 0.07);
-  for (let k = 0; k < 98; k++) { if (k === 12) { quiet(() => rea?.setProperty("arsenal:etat", 0)); eveiller(dim, pied); } tic(); yield; }
+  if (!grande) film?.va(W(-3.6, P.bas + 7, 3), { x: pied.x, y: pied.y + 2.8, z: pied.z }, 0.07);
+  for (let k = 0; k < 98; k++) { // la caméra tourne autour du cœur en s'approchant, du côté où aucune cuve ne le cache
+    if (grande && film) { const u = adouci(k / 97), a = 2.45 - 0.5 * u, r = 8.6 - 2.4 * u; film.va(W(-r * Math.sin(a), P.bas + 6.8 - 2.2 * u, r * 0.55), W(0, P.bas + 4.4, 0), 0.11); }
+    if (k === 12) { quiet(() => rea?.setProperty("arsenal:etat", 0)); eveiller(dim, pied); } tic(); yield; }
   // ---- 5. la lumière remonte et referme les étages
   note((EN ? "§6Lighting and closing the floors..." : "§6Éclairage et fermeture des étages...")); eclaire(); const T5 = grande ? 4 : 11, montee = N * T5 + 6;
   for (let k = 0; k < montee || file.length; k++) {
@@ -584,7 +588,7 @@ const l = gens().filter((p) => p.dimension.id === F.d).map((p) => zoneDe(F, p.lo
     if (!reste) break;
   }
 }
-system.runInterval(() => {
+boucle(() => {
   const now = system.currentTick;
   for (const F of forts) {
     if (!F.ok || working(F) || F.puits) continue;
@@ -632,7 +636,7 @@ world.afterEvents.playerBreakBlock.subscribe(({ player, block }) => {
 });
 world.afterEvents.itemUse.subscribe(({ source: p, itemStack }) => {
   const t = itemStack.typeId.startsWith("arsenal:module_") ? itemStack.typeId.slice(15) : "";
-  if (TELL[t] && !jeu.b) deployMenu(p, t, itemStack).catch(() => {});
+  if (TELL[t] && !jeu.b) deployMenu(p, t, itemStack).catch((e) => noter(e));
 });
 /** Le nom d'une base est enregistré avec elle : il suit la langue du monde */
 const nommer = () => { let n = 0; for (const F of forts) { const t = PLANS[F.t]?.n; if (typeof t === "string" && F.n !== t) { F.n = t; n++; } } if (n) save(); };

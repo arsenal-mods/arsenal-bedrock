@@ -1,6 +1,8 @@
+import { boucles, noter } from "./erreurs.js";
 import { world, system } from "@minecraft/server";
 import { gens, quiet, visee } from "./main.js";
 import { POSES } from "./poses.js";
+const boucle = boucles("vivant");
 
 // ===================== POSES ENVOYÉES PAR LE SERVEUR =====================
 // Le jeu ne sait pas garder une valeur d'une image à l'autre de façon sûre : les tourelles restaient à plat et les tubes couchés.
@@ -38,14 +40,14 @@ export function vivre(s, now) {
 }
 world.afterEvents.entitySpawn.subscribe(({ entity }) => quiet(() => suivre(entity, true)));
 world.afterEvents.entityLoad.subscribe(({ entity }) => quiet(() => suivre(entity, false)));
-system.runInterval(() => {
+boucle(() => {
   const now = system.currentTick;
   if (now % 100 === 1) for (const d of new Set(gens().map((p) => p.dimension))) for (const e of quiet(() => d.getEntities({ families: ["arsenal"] })) ?? []) quiet(() => suivre(e, false));
   if (now % 10 === 0) { const l = gens().map((p) => ({ d: p.dimension.id, l: p.location })); for (const s of suivis.values()) quiet(() => { const a = s.e.location, d = s.e.dimension.id; let m = 1e9; for (const p of l) if (p.d === d) m = Math.min(m, Math.hypot(a.x - p.l.x, a.y - p.l.y, a.z - p.l.z)); const loin = m > LOIN; if (s.loin && !loin) s.pose = false; s.loin = loin; s.moitie = m > PRES; }); }
   for (const s of suivis.values()) {
     if (now % 20 === s.k && !s.e.isValid) { suivis.delete(s.id); continue; }
     if (!s.K.rx) { if (s.loin) continue; if (s.calme > 30 && s.pose && (now + s.k) % s.r) { s.n++; continue; } } // personne ne le voit, ou rien ne bouge
-    try { vivre(s, now); } catch { if (!quiet(() => s.e.isValid)) suivis.delete(s.id); }
+    try { vivre(s, now); } catch (e) { noter(e); if (!quiet(() => s.e.isValid)) suivis.delete(s.id); }
   }
 }, 1);
 export const nombre = () => suivis.size;

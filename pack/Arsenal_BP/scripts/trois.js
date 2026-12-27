@@ -1,3 +1,4 @@
+import { boucles } from "./erreurs.js";
 import { EN, bilingue } from "./langue.js";
 import { routine } from "./ligne.js";
 import { world, system, GameMode } from "@minecraft/server";
@@ -25,6 +26,7 @@ import { balises, de, dit, equiper, essaim, fort, nom, save, sol, stat, tableau,
 import { debutMontee, montee } from "./moments.js";
 import { coefDegats } from "./partie.js";
 import { toutSouder } from "./reseaux.js";
+const boucle = boucles("trois");
 
 // ===================== À TROIS =====================
 // Le premier éliminé ne regarde plus les autres jouer : il devient rebelle. Deux bases peuvent signer un pacte, et le trahir. Et cinq variantes changent la partie.
@@ -183,4 +185,4 @@ export function seconde(B, dim) {
 }
 export function fermerTrois() { if (objet) drop(objet); objet = undefined; for (const o of camps.values()) drop(o); camps.clear(); for (let c = 1; c < 5; c++) quiet(() => world.tickingAreaManager.removeTickingArea("bat_r" + c)); }
 
-system.runInterval(() => { const B = jeu.b; if (!B || B.phase !== "combat" || B.pause || B.opts.v !== "patate") return; const dim = quiet(() => monde(B.d)); if (dim) quiet(() => vivrePatate(B, dim, system.currentTick)); }, 1);
+boucle(() => { const B = jeu.b; if (!B || B.phase !== "combat" || B.pause || B.opts.v !== "patate") return; const dim = quiet(() => monde(B.d)); if (dim) quiet(() => vivrePatate(B, dim, system.currentTick)); }, 1);

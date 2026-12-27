@@ -1,3 +1,4 @@
+import { boucles, noter } from "./erreurs.js";
 import { EN, bilingue } from "./langue.js";
 import { system, world } from "@minecraft/server";
 import { add, countAmmo, explode, fx, gens, giveKit, hud, own, quiet, rnd, shake, sound, monde } from "./main.js";
@@ -19,6 +20,7 @@ import { absent } from "./corps.js";
 import { CHEFS, NOMS_ARMES, parle, preferee } from "./chefs.js";
 import { avance, cible, ciblesDebout, debout, groupe, quandDetruite, retirerCible } from "./troupes.js";
 import { annonce, campagne, central, drapeau, manque, perdre, pointDe } from "./campagne.js";
+const boucle = boucles("missions");
 
 // ===================== LES DOUZE MISSIONS =====================
 // Une mission : lieux (terrains à trouver), plans (film d'ouverture), etapes (objectifs, l'un après l'autre).
@@ -209,7 +211,7 @@ const lancerRoquettes = (X, p) => lancerAssaut(p, X.F, X.G, { etage: 2, tra: 1, 
 const vers = (a, b) => { const x = b.x - a.x, y = b.y - a.y, z = b.z - a.z, d = Math.hypot(x, y, z) || 1; return { x: x / d, y: y / d, z: z / d }; };
 /** La station radio, son mât et son petit radar */
 function poserStation(X, s) { const L = X.J.pl[s.k]; cible("camp_radar", L.x, L.z, { n: s.n, pv: n3(X, [60, 75, 90]), g: s.k, yaw: 30, blinde: 0.35 }); }
-function zoneCamp(X, i, x, z) { quiet(() => world.tickingAreaManager.removeTickingArea("camp_" + i)); quiet(() => world.tickingAreaManager.createTickingArea("camp_" + i, { dimension: X.dim, from: { x: x - 18, y: -64, z: z - 18 }, to: { x: x + 18, y: 319, z: z + 18 } }).catch(() => {})); }
+function zoneCamp(X, i, x, z) { quiet(() => world.tickingAreaManager.removeTickingArea("camp_" + i)); quiet(() => world.tickingAreaManager.createTickingArea("camp_" + i, { dimension: X.dim, from: { x: x - 18, y: -64, z: z - 18 }, to: { x: x + 18, y: 319, z: z + 18 } }).catch((e) => noter(e))); }
 /** Plus de lumière pendant s secondes */
 function noir(X, s) { const L = vie(X.F); if (L) L.noir = Math.max(L.noir ?? 0, system.currentTick + s * 20); for (const p of X.P) { own(p, "iem", 0.6, 0.7); } }
 
@@ -223,7 +225,7 @@ system.run(() => {
   quandNoyau.push((e) => { const J = C_(); if (J?.k === "trois" && e === jeu.b.eq[0]) { e.stock = (e.stock ?? 0) + 2; central((EN ? "Power cell traded for two missiles. I didn't ask where they found them." : "Noyau échangé contre deux missiles. Je n'ai pas demandé où ils les avaient trouvés.")); } });
 });
 /** Ce qui protège les stations et les colonnes : la rafale contre les drones, un intercepteur contre le reste. Les drones usent aussi les intercepteurs */
-system.runInterval(() => {
+boucle(() => {
   const J = C_(); if (!J || jeu.b.pause || (J.k !== "antennes" && J.k !== "route")) return; const dim = monde(jeu.b.d), now = system.currentTick, G = J.k === "antennes" ? (J.sta ?? []).filter((s) => s.t <= 0).map((s) => ({ s, L: J.pl[s.k], n: s.n })) : ciblesDebout().filter((T) => T.dca).map((T) => ({ s: T, L: T, n: T.n }));
   if (J.k === "route") for (const { s } of G) if (s.mun < 1 + (jeu.b.opts.ia ?? 1) && (s.r = (s.r ?? 0) + 1) > 110) { s.r = 0; s.mun++; }
   if (G.length) for (const m of flying) {

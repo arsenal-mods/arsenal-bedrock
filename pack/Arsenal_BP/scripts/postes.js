@@ -1,3 +1,4 @@
+import { boucles, noter } from "./erreurs.js";
 import { EN, bilingue } from "./langue.js";
 import { piloter } from "./assaut.js";
 import { tour } from "./etages.js";
@@ -29,6 +30,7 @@ import { infecte, rancon } from "./cyber.js";
 import { equipageMenu } from "./equipage.js";
 import { piratageMenu } from "./cyber.js";
 import { panneau } from "./menus.js";
+const boucle = boucles("postes");
 
 // ===================== PUPITRES =====================
 const POSTES$ = () => ([(EN ? "Command" : "Commandement"), (EN ? "Fire-control radar" : "Radar de tir"), (EN ? "Cameras" : "Caméras"), (EN ? "Turrets" : "Tourelles"), (EN ? "Attack" : "Attaque"), (EN ? "Network" : "Réseau"), (EN ? "Aircraft and drones" : "Aviation et drones"), (EN ? "Reports" : "Bilans"), "DEFCON", (EN ? "Power and reactor" : "Électricité et réacteur"), (EN ? "Doors and sectors" : "Portes et secteurs"), (EN ? "Air and fire" : "Air et incendie"), "Communications", "Incidents", (EN ? "Base status" : "État de la base"), "Satellite"]);
@@ -96,7 +98,7 @@ system.beforeEvents.startup.subscribe(({ blockComponentRegistry: r }) => {
   } });
 });
 /** Nom du poste quand on le regarde */
-system.runInterval(() => {
+boucle(() => {
   for (const p of gens()) quiet(() => {
     if (occupe(p) || system.currentTick < state(p).menu) return;
     const F = fortEn(p.dimension.id, p.location); if (!F || !neuf(F) || p.location.y > F.y - 9 || p.location.y < F.y + PLANS[F.t].bas) return;
@@ -172,7 +174,7 @@ function viser(T, now) {
   }
   return undefined;
 }
-system.runInterval(() => { const now = system.currentTick; for (const T of [...mains.values()]) { try { viser(T, now); } catch { lacher(T.p); } } }, 1);
+boucle(() => { const now = system.currentTick; for (const T of [...mains.values()]) { try { viser(T, now); } catch (e) { noter(e); lacher(T.p); } } }, 1);
 world.beforeEvents.itemUse.subscribe((ev) => { const T = mains.get(ev.source.id); if (T) { ev.cancel = true; T.use = true; } });
 world.beforeEvents.playerInteractWithBlock.subscribe((ev) => { const T = mains.get(ev.player.id); if (T) { ev.cancel = true; if (ev.isFirstEvent) T.use = true; } });
 world.beforeEvents.playerBreakBlock.subscribe((ev) => { if (mains.has(ev.player.id)) ev.cancel = true; });

@@ -1,3 +1,4 @@
+import { boucles } from "./erreurs.js";
 import { EN } from "./langue.js";
 import { world, system } from "@minecraft/server";
 import { illimite, monde } from "./main.js";
@@ -13,6 +14,7 @@ import { poste } from "./equipage.js";
 import { simple, treve } from "./equipes.js";
 import { confine, dedans, libres, nomZone, noter, prevenir, zoneDe, zones } from "./zones.js";
 import { coupe } from "./reseaux.js";
+const boucle = boucles("feu");
 
 // ===================== INCENDIES =====================
 // Un feu prend quelque part, grandit, enfume, abîme la zone, puis passe à la zone voisine. On l'arrose, on l'étouffe, ou on l'éteint à l'extincteur.
@@ -78,7 +80,7 @@ export function attaquer(F, i, n) { const o = F.feu?.[i]; if (!o) return -1; o.v
 const CHARGE = 260;
 world.afterEvents.itemUse.subscribe(({ source: p, itemStack }) => { if (itemStack.typeId !== EXT) return; const s = /** @type {any} */ (state(p)), now = system.currentTick; if (now < s.menu) return; const neuf_ = now >= (s.extFin ?? 0); s.extFin = now + 12; if (neuf_) jet(p, s); });
 function jet(p, s) {
-  let k = 0; const h = system.runInterval(() => {
+  let k = 0; const h = boucle(() => {
     const now = system.currentTick; if (!p.isValid || now >= s.extFin || held(p)?.typeId !== EXT) { system.clearRun(h); if (p.isValid) sound(p.dimension, "vapeur", p.location, 0.6, 0.8); return; }
     const reste = Number(quiet(() => p.getDynamicProperty("arsenal:ext")) ?? CHARGE); if (reste <= 0 && !illimite(p)) { if (k++ % 10 === 0) { own(p, "clic"); hud(p, (EN ? "§6Extinguisher empty §8- it refills by itself in a base, near water" : "§6Extincteur vide §8- il se remplit seul dans une base, près de l'eau"), 30); } return; }
     if (!illimite(p)) quiet(() => p.setDynamicProperty("arsenal:ext", reste - 1)); const e = p.getHeadLocation(), v = p.getViewDirection(), dim = p.dimension, d = { x: e.x + v.x * 0.7, y: e.y - 0.35 + v.y * 0.7, z: e.z + v.z * 0.7 };
@@ -92,4 +94,4 @@ function jet(p, s) {
   }, 1);
 }
 // l'extincteur se remplit seul dans une base amie, hors du feu
-system.runInterval(() => { for (const p of gens()) { const r = quiet(() => p.getDynamicProperty("arsenal:ext")); if (typeof r !== "number" || r >= CHARGE || system.currentTick < ((/** @type {any} */ (state(p))).extFin ?? 0) + 60) continue; const F = fortEn(p.dimension.id, p.location); if (F && friend(F.o, p.id)) quiet(() => p.setDynamicProperty("arsenal:ext", Math.min(CHARGE, r + 10))); } }, 40);
+boucle(() => { for (const p of gens()) { const r = quiet(() => p.getDynamicProperty("arsenal:ext")); if (typeof r !== "number" || r >= CHARGE || system.currentTick < ((/** @type {any} */ (state(p))).extFin ?? 0) + 60) continue; const F = fortEn(p.dimension.id, p.location); if (F && friend(F.o, p.id)) quiet(() => p.setDynamicProperty("arsenal:ext", Math.min(CHARGE, r + 10))); } }, 40);

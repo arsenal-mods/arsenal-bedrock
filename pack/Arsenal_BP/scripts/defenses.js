@@ -1,3 +1,4 @@
+import { boucles } from "./erreurs.js";
 import { EN } from "./langue.js";
 import { system } from "@minecraft/server";
 import { add, fx, len, mul, norm, quiet, report, rnd, sound, sub, viser } from "./main.js";
@@ -15,6 +16,7 @@ import { noter, prevenir, recente } from "./zones.js";
 import { PLANS } from "./plans.js";
 import { trainer } from "./trainee.js";
 import { COUL, equipeDe, jeu } from "./equipes.js";
+const boucle = boucles("defenses");
 
 // ===================== DÉFENSE EN COUCHES =====================
 // De loin en près : alerte satellite au départ, intercepteurs haute altitude, DCA, laser lourd, micro-ondes contre les nuées, et une dernière charge à bout portant.
@@ -54,13 +56,13 @@ function lancer(F, dim, m) {
   hauts.push({ F, dim, m, pos: from, dir: up, speed: 0.9, age: 0, e: visual(dim, "arsenal:intercepteur_haut", from, undefined, up) });
 }
 const fini = (I) => { drop(I.e); hauts.splice(hauts.indexOf(I), 1); };
-system.runInterval(() => {
+boucle(() => {
   for (const I of [...hauts]) { try {
     const { m, dim } = I; I.age++; if (!flying.includes(m) || m.phase === "crash" || I.age > 320) { fx(dim, "exp_fumee", I.pos, { taille: 0.8 }); sound(dim, "eclat_air", I.pos, 3); fini(I); continue; }
     I.speed = Math.min(8.5, I.speed * 1.09 + 0.05); const d = len(sub(m.pos, I.pos)), but = norm(sub(add(m.pos, mul(m.vel, Math.min(30, d / Math.max(2, I.speed)))), I.pos)), k = I.age < 14 ? 0.04 : 0.24; I.dir = norm(add(mul(I.dir, 1 - k), mul(but, k)));
     if (I.age > 14 && d < I.speed + 5) { arriver(I); fini(I); continue; }
     I.pos = add(I.pos, mul(I.dir, I.speed)); quiet(() => { I.e.clearVelocity(); I.e.teleport(I.pos); }); viser(I.e, I.dir, undefined); fx(dim, "flamme_missile", sub(I.pos, I.dir), { direction: mul(I.dir, -1) }); trainer({ dim, pos: I.pos, tp: I.tp, age: 99 }, "trainee_fine", 0, 1); I.tp = I.pos;
-  } catch { fini(I); } }
+  } catch (e) { noter(e); fini(I); } }
 }, 1);
 function arriver(I) {
   const { m, dim, F } = I, ch = (m.M.hs ? 0.42 : 0.52) * [1.4, 1, 0.8][level()] * (defcon(F) <= 2 ? 1.15 : 1) * (m.ecm ? 0.7 : 1) * (m.flares > 0 ? 0.75 : 1);

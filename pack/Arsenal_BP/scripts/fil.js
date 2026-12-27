@@ -1,3 +1,4 @@
+import { boucles } from "./erreurs.js";
 import { EN } from "./langue.js";
 import { world, system, DisplaySlotId, MolangVariableMap, ObjectiveSortOrder } from "@minecraft/server";
 import { gens, quiet } from "./main.js";
@@ -8,6 +9,7 @@ import { etageDe } from "./etages.js";
 import { PLANS } from "./plans.js";
 import { sol } from "./bataille.js";
 import { live, monde } from "./main.js";
+const boucle = boucles("fil");
 
 // ===================== LE FIL =====================
 // Une ligne en haut de l'écran : le prochain geste, rien d'autre. Un rayon doré : l'endroit où le faire.
@@ -48,6 +50,6 @@ export function prochain(F, p, c) {
   if (c.et !== undefined) { if (i < 0) return { w: pt(F, -20, 1, 3), t: (EN ? "Go back into your base, through the blue pad" : "Rentre dans ta base, par la borne bleue") }; if (i !== c.et) return { w: pt(F, ...P[i].b), t: (EN ? `Blue pad: choose floor ${c.et + 1}` : `Borne bleue : choisis l'étage ${c.et + 1}`), dedans: true }; return { w: c.w ?? pt(F, ...P[c.et].o), dedans: true, la: true }; }
   if (i >= 0) return { w: pt(F, ...P[i].b), t: (EN ? "Blue pad: choose Surface" : "Borne bleue : choisis Surface"), dedans: true }; return { w: c.w, la: true };
 }
-system.runInterval(() => quiet(vivre), 6);
+boucle(() => quiet(vivre), 6);
 world.afterEvents.entityLoad.subscribe(({ entity }) => system.runTimeout(() => quiet(() => { if (entity.isValid && entity.typeId === "arsenal:consigne" && !live.has(entity.id)) entity.remove(); }), 6));
 export const filDe = (p) => fils.get(p.id)?.txt;

@@ -1,9 +1,11 @@
+import { boucles } from "./erreurs.js";
 import { world, system, BlockPermutation } from "@minecraft/server";
 import { gens, quiet, monde } from "./main.js";
 import { at, cells, neuf, tousForts, vie } from "./forts.js";
 import { tour } from "./etages.js";
 import { flat } from "./missiles.js";
 import { PLANS } from "./plans.js";
+const boucle = boucles("habits");
 
 // ===================== HABILLAGE =====================
 // Quatre dessins pour les murs, les sols et les plafonds : une fois la base debout, on change le dessin de certains blocs selon leur place, sans rien poser d'autre.
@@ -29,7 +31,7 @@ const liste = (F) => { let l = listes.get(F.t); if (!l) listes.set(F.t, (l = cel
 /** @type {Map<string, any>} */
 const perms = new Map();
 const perm = (id, th, v) => { const k = id + th + v; let p = perms.get(k); if (!p) perms.set(k, (p = BlockPermutation.resolve("arsenal:" + id, /** @type {any} */ ({ "arsenal:theme": th, ...(VARIE.test(id) ? { "arsenal:var": v } : {}) })))); return p; };
-system.runInterval(() => {
+boucle(() => {
   for (const F of tousForts()) {
     const L = vie(F); if (!F.ok || !L || !neuf(F) || (L.hab ?? 0) > system.currentTick) continue; const l = liste(F); if (!l.length || !gens().some((p) => p.dimension.id === F.d && flat(p.location, F) < 60)) continue;
     const dim = monde(F.d); let n = 34; L.hi ??= 0; while (n-- > 0 && L.hi < l.length) { const [x, y, z, c] = l[L.hi++], w = at(F, x, y, z), id = PLANS.LEG[c][0], v = dessin(id, w, y), th = theme(F, id, y); if (!v && th === F.th) { n += 0.7; continue; } const b = quiet(() => dim.getBlock(w)); if (!b) { L.hi--; return; }

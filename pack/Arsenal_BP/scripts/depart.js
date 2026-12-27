@@ -1,9 +1,11 @@
+import { boucles } from "./erreurs.js";
 import { system } from "@minecraft/server";
 import { add, fx, len, mul, norm, quiet, report, rnd, shake, sound, sub, follow } from "./main.js";
 import { bases, flat, tell, top, visual } from "./missiles.js";
 import { muzzle, surCamion, tuyere } from "./hyper.js";
 import { mount, partOf, put, thud } from "./machines.js";
 import { plan } from "./trajet.js";
+const boucle = boucles("depart");
 
 // ===================== MISES À FEU =====================
 // Trois départs : la rampe retient le missile moteur allumé puis le lâche, le silo et le camion géant le chassent à froid et il s'allume en l'air,
@@ -103,7 +105,7 @@ export const allume = (m) => !m.froid && !(m.gel && m.age <= m.gel);
 
 // ===================== CAMIONS : LEVÉE DU TUBE =====================
 /** Le serveur tient lui-même la course des béquilles et du tube : l'animation ne dépend plus de la mémoire du client, et un joueur qui arrive en cours de route la voit au bon endroit */
-system.runInterval(() => {
+boucle(() => {
   for (const b of bases) {
     if (b.g !== "cam1" && b.g !== "cam2") continue; const s = partOf(b); if (!s) continue; const leve = (s.v.etat ?? 0) > 0, q = s.bq ?? 0, l = s.lvl ?? 0;
     if (leve ? q >= 1 && l >= 1 : !q && !l) { if (s.pose43 === undefined) { s.pose43 = 1; put(s, "bq", q); put(s, "lvl", l); } continue; }

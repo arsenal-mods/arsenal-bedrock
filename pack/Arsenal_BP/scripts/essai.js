@@ -1,3 +1,4 @@
+import { boucles } from "./erreurs.js";
 import { EN, bilingue } from "./langue.js";
 import { world, system, EntitySwingSource, ItemStack } from "@minecraft/server";
 import { ActionFormData, ModalFormData } from "@minecraft/server-ui";
@@ -6,6 +7,7 @@ import { NAMES } from "./donnees.js";
 import { icon } from "./missiles.js";
 import { panneau } from "./menus.js";
 import { jeu } from "./equipes.js";
+const boucle = boucles("essai");
 
 // ===================== LA SALLE D'ESSAI =====================
 // Chaque objet du mod, un par un, dans une seule case de la barre. Bon, ou à revoir : la liste finale tient sur une photo.
@@ -22,7 +24,7 @@ const actifs = new Map();
 const coffre = (p) => quiet(() => p.getComponent("minecraft:inventory")?.container);
 function cible(p, A) {
   if (A.cow?.isValid) return; const v = p.getViewDirection(), l = Math.hypot(v.x, v.z) || 1, b = quiet(() => p.dimension.getTopmostBlock({ x: p.location.x + (v.x / l) * 14, z: p.location.z + (v.z / l) * 14 })); if (!b) return;
-  A.cow = quiet(() => p.dimension.spawnEntity("minecraft:cow", { x: b.location.x + 0.5, y: b.location.y + 1, z: b.location.z + 0.5 })); quiet(() => { A.cow.nameTag = (EN ? "§6Test target" : "§6Cible d'essai"); A.cow.addEffect("slowness", 20000, { amplifier: 10, showParticles: false }); });
+  A.cow = quiet(() => p.dimension.spawnEntity("minecraft:cow", { x: b.location.x + 0.5, y: b.location.y + 1, z: b.location.z + 0.5 })); if (A.cow) quiet(() => { A.cow.nameTag = (EN ? "§6Test target" : "§6Cible d'essai"); A.cow.addEffect("slowness", 20000, { amplifier: 10, showParticles: false }); });
 }
 function poser(p, A) { const L = LISTE(), o = L[A.i], c = coffre(p); if (!o || !c) return; quiet(() => c.setItem(A.slot, new ItemStack(o.id, 1))); quiet(() => { p.selectedSlotIndex = A.slot; }); own(p, "equiper", 0.8); cible(p, A); }
 export function finEssai(p) { const A = actifs.get(p.id); if (!A) return; actifs.delete(p.id); quiet(() => coffre(p)?.setItem(A.slot, undefined)); quiet(() => A.cow?.remove()); }
@@ -54,5 +56,5 @@ export async function essaiMenu(p, back) {
   M.rubrique((EN ? "Result" : "Résultat")).b((EN ? "See my list" : "Voir ma liste"), (EN ? "take a picture of it" : "à prendre en photo"), "enregistreur", () => bilan(p, again)).b((EN ? "Erase everything" : "Tout effacer"), (EN ? "start from zero" : "repartir de zéro"), "brouilleur", () => { garder(p, { i: 0, n: {} }); own(p, "menu_ok"); return again(); }); return M.montrer(p);
 }
 world.afterEvents.playerSwingStart.subscribe(({ player: p, swingSource }) => { if (!actifs.has(p.id) || !p.isSneaking || swingSource === EntitySwingSource.UseItem || system.currentTick < state(p).menu) return; state(p).menu = system.currentTick + 6; system.runTimeout(() => noter(p).catch(() => { state(p).menu = 0; }), 2); });
-system.runInterval(() => { for (const p of gens()) { const A = actifs.get(p.id); if (!A) continue; const o = LISTE()[A.i]; if (jeu.b || jeu.t) { finEssai(p); continue; } if (o && system.currentTick >= state(p).menu && p.isSneaking) hud(p, (EN ? `§6${A.i + 1} §f${o.n} §8- attack to give your opinion` : `§6${A.i + 1} §f${o.n} §8- frappe pour donner ton avis`), 22); } }, 20);
+boucle(() => { for (const p of gens()) { const A = actifs.get(p.id); if (!A) continue; const o = LISTE()[A.i]; if (jeu.b || jeu.t) { finEssai(p); continue; } if (o && system.currentTick >= state(p).menu && p.isSneaking) hud(p, (EN ? `§6${A.i + 1} §f${o.n} §8- attack to give your opinion` : `§6${A.i + 1} §f${o.n} §8- frappe pour donner ton avis`), 22); } }, 20);
 world.beforeEvents.playerLeave.subscribe(({ player }) => { const id = player.id; system.run(() => { const A = actifs.get(id); actifs.delete(id); quiet(() => A?.cow?.remove()); }); });

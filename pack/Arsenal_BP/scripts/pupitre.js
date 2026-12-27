@@ -1,3 +1,4 @@
+import { garderMonde, lireMonde } from "./memoire.js";
 import { EN, bilingue } from "./langue.js";
 import { world, system } from "@minecraft/server";
 import { ModalFormData } from "@minecraft/server-ui";
@@ -35,7 +36,7 @@ const MANCHES$ = () => ([(EN ? "just one" : "une seule"), (EN ? "two wins" : "de
 let MANCHES = MANCHES$(); bilingue(MANCHES$, () => MANCHES, (v) => { MANCHES = v; });
 /** Écrit en fonction : au chargement du mod, BASE_OPTS n'existe pas encore */
 const neutre = () => ({ ...BASE_OPTS, but: "coeur", cible: 0, sans: /** @type {string[]} */ ([]), mut: /** @type {string[]} */ ([]), av: [0, 0, 0, 0], ryt: 1, man: 1, freq: 2, prog: /** @type {any[]} */ ([]), stock: 0, tour: 0, esc: false, roul: false, pieces: 0, commando: false, prep: 2, pal0: 0, nom: "" });
-const copie = (o) => JSON.parse(JSON.stringify(o)), lire = (k) => quiet(() => JSON.parse(String(world.getDynamicProperty(k) ?? "null")));
+const copie = (o) => JSON.parse(JSON.stringify(o)), lire = (k) => quiet(() => JSON.parse(lireMonde(k) ?? "null"));
 async function formulaire(p, form) { state(p).menu = system.currentTick + 100000; const r = await form.show(p).catch(() => undefined); state(p).menu = system.currentTick + 8; return !r || r.canceled || !r.formValues ? undefined : r.formValues.filter((/** @type {any} */ v) => v !== undefined && v !== null); }
 const maj = (t) => t.replace(/^./, (/** @type {string} */ c) => c.toUpperCase());
 
@@ -90,7 +91,7 @@ function hasard(p) { const l = SCENARIOS.filter((s) => !(s.min > 2) || gens().le
 export async function fiche(p, C, back) {
   const m = verifier(C), { o, q } = C, R = resume(o, q.length, q), S = SCENARIOS.find((s) => s.k === o.sc), again = () => fiche(p, C, back);
   const M = panneau(o.nom || (EN ? "Custom match" : "Partie sur mesure"), (EN ? `${S ? `§f${S.d}\n\n` : ""}§6To win: §f${BUTS[o.but].d}${o.but === "coeur" ? "" : ", or destroy the reactor"}.${m.length ? `\n\n§6${m.join("\n")}` : ""}` : `${S ? `§f${S.d}\n\n` : ""}§6Pour gagner : §f${BUTS[o.but].d}${o.but === "coeur" ? "" : ", ou détruire le réacteur"}.${m.length ? `\n\n§6${m.join("\n")}` : ""}`), back);
-  M.b((EN ? "§l§2START THE MATCH" : "§l§2LANCER LA PARTIE"), (EN ? "the bases are built around you" : "les bases se construisent autour de toi"), "detonateur", () => { quiet(() => world.setDynamicProperty(DERNIERE, JSON.stringify({ q, o }))); partir(p, q, o); });
+  M.b((EN ? "§l§2START THE MATCH" : "§l§2LANCER LA PARTIE"), (EN ? "the bases are built around you" : "les bases se construisent autour de toi"), "detonateur", () => { quiet(() => garderMonde(DERNIERE, JSON.stringify({ q, o }))); partir(p, q, o); });
   M.rubrique((EN ? "The essentials" : "L'essentiel")).b((EN ? "Players" : "Joueurs"), R.joueurs, "gilet", () => reglerJoueurs(p, C, again)).b((EN ? "Goal of the match" : "But de la partie"), R.but, BUTS[o.but].i, () => reglerBut(p, o, again)).b("Terrain", R.terrain, "module_tour", () => reglerTerrain(p, o, again));
   M.rubrique((EN ? "For a change" : "Pour varier")).b((EN ? "Pace and progress" : "Rythme et déroulement"), R.rythme, "detonateur", () => reglerRythme(p, o, again)).b((EN ? "Allowed weapons" : "Armes permises"), R.armes, "m_lourd", () => reglerArmes(p, o, again)).b((EN ? "Special rules" : "Règles spéciales"), R.muts, "m_multiple", () => reglerMuts(p, o, again)).b((EN ? "Events" : "Événements"), R.events, "caisson_minigun", () => reglerEvenements(p, o, again)).b((EN ? "Balance" : "Équilibre"), R.equilibre, "gilet_lourd", () => reglerEquilibre(p, o, q.length, again)).b((EN ? "Other settings" : "Autres réglages"), (EN ? "wear, upgrades, survival, duration..." : "usure, améliorations, survie, durée..."), "etabli", () => reglerReste(p, o, again));
   M.rubrique((EN ? "Keep" : "Garder")).b((EN ? "Save this match" : "Enregistrer cette partie"), (EN ? "to start it again later in two clicks" : "pour la relancer plus tard en deux clics"), "enregistreur", () => enregistrer(p, C, again)); return M.montrer(p);
@@ -135,9 +136,9 @@ async function reglerReste(p, o, back) {
 // ===================== PARTIES ENREGISTRÉES =====================
 async function enregistrer(p, C, back) {
   const V = await formulaire(p, new ModalFormData().title((EN ? "Save" : "Enregistrer")).textField((EN ? "Name of the match" : "Nom de la partie"), (EN ? "e.g. Saturday's duel" : "ex. Le duel du samedi"), { defaultValue: C.o.nom || (EN ? "My match" : "Ma partie") }).submitButton((EN ? "Save" : "Enregistrer"))), n = String(V?.[0] ?? "").replace(/§./g, "").trim().slice(0, 28); if (!n) return back();
-  C.o.nom = n; const l = (lire(GARDEES) ?? []).filter((/** @type {any} */ x) => x.o.nom !== n); l.unshift({ q: C.q, o: C.o }); quiet(() => world.setDynamicProperty(GARDEES, JSON.stringify(l.slice(0, 12)))); own(p, "menu_ok"); hud(p, (EN ? `§aMatch "${n}" saved` : `§aPartie « ${n} » enregistrée`), 60); return back();
+  C.o.nom = n; const l = (lire(GARDEES) ?? []).filter((/** @type {any} */ x) => x.o.nom !== n); l.unshift({ q: C.q, o: C.o }); quiet(() => garderMonde(GARDEES, JSON.stringify(l.slice(0, 12)))); own(p, "menu_ok"); hud(p, (EN ? `§aMatch "${n}" saved` : `§aPartie « ${n} » enregistrée`), 60); return back();
 }
 async function gardees(p, back) {
   const l = lire(GARDEES) ?? [], again = () => gardees(p, back), M = panneau((EN ? "My matches" : "Mes parties"), l.length ? "" : (EN ? "§7None yet." : "§7Aucune pour l'instant."), back); for (const d of l) { const C = reprendre(p, d), R = resume(C.o, C.q.length, C.q); M.b(`§l${d.o.nom}`, `${R.but}, ${R.rythme.toLowerCase()}`, BUTS[C.o.but]?.i ?? "enregistreur", () => fiche(p, C, again)); }
-  if (l.length) M.b((EN ? "§4Delete a match" : "§4Supprimer une partie"), (EN ? "choose which one" : "choisir laquelle"), "brouilleur", async () => { const S = panneau((EN ? "Delete which one?" : "Supprimer laquelle ?"), "", again); for (const d of l) S.b(d.o.nom, (EN ? "delete" : "supprimer"), "brouilleur", () => { quiet(() => world.setDynamicProperty(GARDEES, JSON.stringify(l.filter((/** @type {any} */ x) => x !== d)))); return gardees(p, back); }); return S.montrer(p); }); return M.montrer(p);
+  if (l.length) M.b((EN ? "§4Delete a match" : "§4Supprimer une partie"), (EN ? "choose which one" : "choisir laquelle"), "brouilleur", async () => { const S = panneau((EN ? "Delete which one?" : "Supprimer laquelle ?"), "", again); for (const d of l) S.b(d.o.nom, (EN ? "delete" : "supprimer"), "brouilleur", () => { quiet(() => garderMonde(GARDEES, JSON.stringify(l.filter((/** @type {any} */ x) => x !== d)))); return gardees(p, back); }); return S.montrer(p); }); return M.montrer(p);
 }

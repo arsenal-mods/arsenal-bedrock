@@ -1,3 +1,4 @@
+import { boucles, noter } from "./erreurs.js";
 import { EN } from "./langue.js";
 import { vise } from "./etat.js";
 import { tousForts } from "./forts.js";
@@ -14,6 +15,7 @@ import { chef } from "./equipes.js";
 import { hostile } from "./hostile.js";
 import { veutSortir, fermetures } from "./corps.js";
 import { FULL } from "./appui.js";
+const boucle = boucles("console");
 
 // ===================== CONSOLE RADAR =====================
 // Un vrai écran, placé très haut au-dessus du joueur et filmé par une caméra fixe. Le regard déplace le curseur, frapper clique.
@@ -196,7 +198,7 @@ function step(C, now) {
   if ((now - C.born) % SWEEP === 0) own(p, alarm ? "bip" : "radar_bip", 0.3);
   if (now % 3 === 0) { C.text = caption(C, now); hud(p, C.text, 8); }
 }
-system.runInterval(() => { const now = system.currentTick; for (const C of [...open.values()]) { try { step(C, now); } catch { closeConsole(C.p); } } }, 1);
+boucle(() => { const now = system.currentTick; for (const C of [...open.values()]) { try { step(C, now); } catch (e) { noter(e); closeConsole(C.p); } } }, 1);
 system.run(() => { fermetures.push((p) => closeConsole(p)); });
 // tant que la console est ouverte, le bras du joueur ne fait rien d'autre
 world.beforeEvents.itemUse.subscribe((ev) => { const C = open.get(ev.source.id); if (C) { ev.cancel = true; C.use = true; } });

@@ -1,3 +1,4 @@
+import { boucles } from "./erreurs.js";
 import { EN, bilingue } from "./langue.js";
 import { grand } from "./calme.js";
 import { world, system } from "@minecraft/server";
@@ -19,6 +20,7 @@ import { jauge } from "./reacteur.js";
 import { absent, occupe } from "./corps.js";
 import { panneau } from "./menus.js";
 import { equipe, noter, prevenir } from "./zones.js";
+const boucle = boucles("cyber");
 
 // ===================== GUERRE INFORMATIQUE =====================
 // Chaque base a un pare-feu et un antivirus. On attaque un système à la fois, à distance ou avec une clé plantée sur place.
@@ -136,7 +138,7 @@ export function remonter(F, s, p) {
   for (const q of campDe(F.o)) { own(q, "verrou"); hud(q, (EN ? `§aTraced back: §f${nomDe(G)} base §7- you see through their cameras, their firewall is breached` : `§aTrace remontée : §fbase ${nomDe(G)} §7- tu vois par leurs caméras, leur pare-feu est percé`), 100); } for (const q of campDe(G.o)) { own(q, "brouille_queue", 0.6); hud(q, (EN ? "§cThey traced you back: firewall breached" : "§cIls ont remonté ta trace : pare-feu percé"), 80); } return undefined;
 }
 /** Un geste qui prend du temps, sans bouger */
-export function geste(p, sec, texte, fini, rate) { const a = { ...p.location }, n = sec * 5; let k = 0; const run = system.runInterval(() => { if (!p.isValid || absent(p) || Math.hypot(p.location.x - a.x, p.location.y - a.y, p.location.z - a.z) > 1.4) { system.clearRun(run); if (p.isValid) { own(p, "etabli_erreur", 0.6); hud(p, (EN ? "§cInterrupted: don't move" : "§cInterrompu : ne bouge pas"), 40); } rate?.(); return; } k++; if (k % 3 === 0) own(p, "clic", 0.35, 0.8 + (k / n) * 0.6); hud(p, `${texte} ${jauge(k / n, 18, "§5")} §f${Math.round((k / n) * 100)} %`, 8); if (k >= n) { system.clearRun(run); fini(); } }, 4); }
+export function geste(p, sec, texte, fini, rate) { const a = { ...p.location }, n = sec * 5; let k = 0; const run = boucle(() => { if (!p.isValid || absent(p) || Math.hypot(p.location.x - a.x, p.location.y - a.y, p.location.z - a.z) > 1.4) { system.clearRun(run); if (p.isValid) { own(p, "etabli_erreur", 0.6); hud(p, (EN ? "§cInterrupted: don't move" : "§cInterrompu : ne bouge pas"), 40); } rate?.(); return; } k++; if (k % 3 === 0) own(p, "clic", 0.35, 0.8 + (k / n) * 0.6); hud(p, `${texte} ${jauge(k / n, 18, "§5")} §f${Math.round((k / n) * 100)} %`, 8); if (k >= n) { system.clearRun(run); fini(); } }, 4); }
 const sur = (p, F) => { if (flat(p.location, F) < 46) return true; own(p, "etabli_erreur"); hud(p, (EN ? "§cYou have to be in the base" : "§cIl faut être dans la base"), 40); return false; };
 function analyser(p, F) { if (!sur(p, F)) return; geste(p, 8, (EN ? "§5Scan" : "§5Analyse"), () => { let n = 0; for (const s of Object.keys(cyDe(F).s)) if (detecter(F, s)) n++; const t = decouverts(F).length; own(p, t ? "alerte_critique" : "menu_ok", 0.6); hud(p, n ? (EN ? `§5Viruses found: ${n}` : `§5${n} virus trouvé${n > 1 ? "s" : ""}`) : t ? (EN ? "§6Nothing new, there are still viruses to clean" : "§6Rien de nouveau, il reste des virus à nettoyer") : (EN ? "§aNo virus" : "§aAucun virus"), 70); }); }
 

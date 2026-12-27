@@ -2,6 +2,12 @@
 
 Les versions de test d'avant la v40 ne sont pas détaillées.
 
+## v55
+- Sauvegardes : les gros mondes ne perdent plus leurs câbles, leurs missiles en vol, leurs mines ou leur partie en cours quand la liste devient trop longue. Les mondes des versions précédentes sont repris tels quels.
+- `/arsenal:diagnostic` montre les dernières erreurs du mod et sa charge, dans une case à copier pour les signalements.
+- Un missile à têtes multiples lancé très loin ne laisse plus de têtes perdues en vol, qui ralentissaient le monde.
+- Pendant la construction d'une base de douze étages, la caméra tourne autour du réacteur sans être cachée par ses cuves.
+
 ## Java v54, bêta 2
 - Le mod s'appelle maintenant Arsenal Java dans la liste des mods.
 - La touche F1 cache aussi la barre de repères.

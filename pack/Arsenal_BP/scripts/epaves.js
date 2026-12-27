@@ -1,8 +1,10 @@
+import { boucles, noter } from "./erreurs.js";
 import { trainer } from "./trainee.js";
 import { system, ItemStack, BlockVolume } from "@minecraft/server";
 import { beau, follow, add, mul, len, norm, rnd, quiet, fx, sound, own, report, shake, slam, IGNORE, explode, releaseGasSmall, destruction, souffler } from "./main.js";
 import { drop, tell, closeArea, visual, ground } from "./missiles.js";
 import { closeLane } from "./radar.js";
+const boucle = boucles("epaves");
 
 // ===================== TOUCHÉ EN VOL =====================
 /** Morceaux enflammés qui se détachent, simulés sans entité : seule leur fumée se voit */
@@ -196,10 +198,10 @@ export function wounded(m) {
   fx(m.dim, "sillage_noir", m.pos, { taille: 0.25 + (0.6 - k) * 0.9 });
   if (k < 0.3 && m.age % 2) fx(m.dim, "sillage_feu", m.pos, { taille: 0.4, direction: mul(norm(m.vel), -1) });
 }
-system.runInterval(() => {
+boucle(() => {
   const now = system.currentTick;
-  if (debris.length) debris = debris.filter((o) => { try { return stepDebris(o); } catch { return false; } });
-  if (junk.length) junk = junk.filter((o) => { try { return stepJunk(o); } catch { drop(o.entity); return false; } });
+  if (debris.length) debris = debris.filter((o) => { try { return stepDebris(o); } catch (e) { noter(e); return false; } });
+  if (junk.length) junk = junk.filter((o) => { try { return stepJunk(o); } catch (e) { noter(e); drop(o.entity); return false; } });
   if (now % 4 || !wrecks.length) return;
   wrecks = wrecks.filter((w) => w.end > now);
   for (const w of wrecks) {

@@ -1,3 +1,4 @@
+import { boucles } from "./erreurs.js";
 import { EN } from "./langue.js";
 import { world, system, EntityDamageCause } from "@minecraft/server";
 import { gens, add, rnd, quiet, fx, sound, own, hud, state, live, giveKit, monde } from "./main.js";
@@ -12,6 +13,7 @@ import { ravitailler, toutPret } from "./soutien.js";
 import { jauge } from "./reacteur.js";
 import { PLANS } from "./plans.js";
 import { marquer } from "./partie.js";
+const boucle = boucles("terrain");
 
 // ===================== DEHORS : TRACES, LIVRAISONS, OGIVE, PARACHUTE =====================
 /** Vrai sol, sous les arbres */
@@ -25,7 +27,7 @@ const vivant = (p) => p.isValid && !absent(p) && /survival|adventure|creative/i.
 let traces = [];
 /** Un cratère fume et rougeoie pendant trois minutes */
 export function trace(dim, at, force = 1) { if (jeu.b?.phase !== "combat") return; if (traces.some((o) => flat(o, at) < 5)) return; traces.push({ dim, x: at.x, y: at.y, z: at.z, k: force, fin: system.currentTick + 3600 }); if (traces.length > 26) traces.shift(); }
-system.runInterval(() => {
+boucle(() => {
   if (!traces.length) return; const now = system.currentTick; traces = traces.filter((o) => o.fin > now && jeu.b);
   for (const o of traces) { const r = (o.fin - now) / 3600; if (Math.random() > 0.2 + r * 0.5) continue; if (!gens().some((p) => p.dimension.id === o.dim.id && flat(p.location, o) < 170)) continue; const w = { x: o.x + rnd(4), y: o.y + 0.4, z: o.z + rnd(4) }; fx(o.dim, r > 0.55 && o.k > 1 ? "colonne_noire" : "fumee_etage", w); if (r > 0.35 && Math.random() < 0.4) fx(o.dim, "braise_vol", w); }
 }, 14);
@@ -74,7 +76,7 @@ export function parachuter(p, t) {
   if (!p?.isValid || sauts.has(p.id)) return; const dim = p.dimension, a = Math.random() * 6.283, G = tousForts().find((o) => o.d === dim.id && !friend(o.o, p.id) && flat(o, { x: t.cx, z: t.cz }) < PLANS[o.t].R + 34), r = G ? PLANS[G.t].R + 34 : 12, x = t.ici ? t.cx + 0.5 : (G?.x ?? t.cx) + 0.5 + Math.cos(a) * r, z = t.ici ? t.cz + 0.5 : (G?.z ?? t.cz) + 0.5 + Math.sin(a) * r, o_ = t.vise ?? { x: t.cx, z: t.cz }, s = /** @type {any} */ (state(p)); s.menu = system.currentTick + 30; own(p, "jet", 0.8, 0.8); quiet(() => p.camera.fade({ fadeColor: { red: 0, green: 0, blue: 0 }, fadeTime: { fadeInTime: 0.3, holdTime: 0.7, fadeOutTime: 0.5 } }));
   system.runTimeout(() => { if (!p.isValid) return; const y = Math.min(312, (sol(dim, x, z)?.location.y ?? 70) + 96); quiet(() => { p.addEffect("slow_falling", 30, { showParticles: false }); p.teleport({ x, y, z }, { dimension: dim, facingLocation: { x: o_.x, y: y - 60, z: o_.z } }); }); own(p, "tu95_loin", 0.8); sauts.set(p.id, { p, t: system.currentTick, e: undefined }); hud(p, (EN ? "§6Free fall §8- the parachute opens by itself" : "§6Chute libre §8- la voile s'ouvre toute seule"), 60); }, 9);
 }
-system.runInterval(() => {
+boucle(() => {
   const now = system.currentTick; for (const C of [...colis]) quiet(() => (jeu.b ? jeu.b.phase === "combat" && !jeu.b.pause && vieColis(C, now) : retirer(C))); quiet(() => vieOgive(now));
   for (const [id, S] of sauts) { const p = S.p, k = now - S.t, fin = () => { sauts.delete(id); if (S.e) { live.delete(S.e.id); quiet(() => S.e.remove()); } quiet(() => { p.addEffect("slow_falling", 24, { showParticles: false }); p.addEffect("resistance", 30, { amplifier: 4, showParticles: false }); }); }; // la voile se détache une fois au sol, jamais avant if (!p.isValid || (quiet(() => p.getComponent("minecraft:health")?.currentValue) ?? 0) <= 0) { fin(); continue; }
     const h = quiet(() => p.dimension.getBlockFromRay(p.location, { x: 0, y: -1, z: 0 }, { maxDistance: 120, includePassableBlocks: false, includeLiquidBlocks: true })), haut = h ? p.location.y - h.block.location.y - 1 : 120; if (k > 12 && (p.isOnGround || haut < 0.4 || p.isInWater)) { fin(); sound(p.dimension, "impact_terre", p.location, 1.4); continue; }

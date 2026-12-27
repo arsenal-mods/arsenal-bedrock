@@ -1,3 +1,4 @@
+import { boucles } from "./erreurs.js";
 import { EN } from "./langue.js";
 import { grand } from "./calme.js";
 import { world, system, ButtonState, EasingType, InputButton } from "@minecraft/server";
@@ -13,6 +14,7 @@ import { etageDuJoueur, marche, nomEtage, RADAR, SERVEURS, tour, viser } from ".
 import { PLANS } from "./plans.js";
 import { hostile } from "./hostile.js";
 import { alim, surBatteries } from "./courant.js";
+const boucle = boucles("etat");
 
 /** Ce joueur est-il sous terre, dans sa propre base ? Les alertes de surface ne le concernent pas */
 export const terre = (p) => { const F = fortEn(p.dimension.id, p.location); return !!F && friend(F.o, p.id) && p.location.y < F.y - 3; };
@@ -30,7 +32,7 @@ export const contre = (F) => flying.filter((m) => !m.plane && !m.rocket && m.pha
 export function prevu(F, m) { if (!tour(F) || (m.blank && !m.faux) || !marche(F, SERVEURS) || !marche(F, RADAR) || hidden(m)) return -1; return (m.cible ??= viser(F, m)); }
 /** Texte pour la console : ce que vise l'engin suivi */
 export function vise(pid, m) { const F = tousForts().find((o) => o.d === m.dim.id && friend(o.o, pid) && flat(m.to, o) < PLANS[o.t].R + 8); if (!F) return ""; const i = prevu(F, m); return i < 0 ? "" : (EN ? ` §8| §6aiming at floor ${i + 1}, ${nomEtage(F, i).toLowerCase()}` : ` §8| §6vise l'étage ${i + 1}, ${nomEtage(F, i).toLowerCase()}`); }
-system.runInterval(() => {
+boucle(() => {
   if (!flying.length) return;
   for (const F of tousForts()) {
     if (!F.ok || !jeu.b) continue; const l = contre(F).filter((m) => !m.far && !hidden(m) && !m.warhead).map((m) => ({ m, s: Math.ceil(ticks(m) / 20) })).sort((a, b) => a.s - b.s)[0]; if (!l || l.s > 5 || l.s < 1 || l.m.dit === l.s) continue; l.m.dit = l.s; const i = prevu(F, l.m);
@@ -60,7 +62,7 @@ export function gros(p, F, at) {
   if (tour(chez) && etageDuJoueur(chez, p) < 0) return; s.grosT = now + 300; if (!quitter(p)) return; s.menu = now + 100000;
   const a = Math.random() * 6.283, c = { x: at.x, y: F.y + 4, z: at.z }; plans.set(p.id, { p, c, a, t: now }); quiet(() => p.camera.fade({ fadeColor: { red: 0, green: 0, blue: 0 }, fadeTime: { fadeInTime: 0.1, holdTime: 0.25, fadeOutTime: 0.25 } }));
 }
-system.runInterval(() => {
+boucle(() => {
   const now = system.currentTick;
   for (const [id, V] of plans) {
     const t = now - V.t, p = V.p; if (!p.isValid) { plans.delete(id); continue; }

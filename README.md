@@ -119,6 +119,7 @@ Sur un serveur dédié, il faut aussi mettre le nouveau numéro dans `world_beha
 | `/arsenal:recul` | Force du recul, de 0 à 200 % |
 | `/arsenal:destruction` | Autorise ou non la casse des blocs |
 | `/arsenal:quitter` | Sort de force d'une caméra, du radar ou d'une tourelle |
+| `/arsenal:diagnostic` | Montre les dernières erreurs du mod, à copier dans un signalement |
 
 </details>
 

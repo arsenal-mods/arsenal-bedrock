@@ -1,3 +1,4 @@
+import { boucles } from "./erreurs.js";
 import { EN, bilingue } from "./langue.js";
 import { world, system } from "@minecraft/server";
 import { ActionFormData } from "@minecraft/server-ui";
@@ -13,6 +14,7 @@ import { trainer } from "./trainee.js";
 import { intrusDe } from "./hostile.js";
 import { PIECES, fiche } from "./pieces.js";
 import { bloque } from "./partie.js";
+const boucle = boucles("artillerie");
 
 // ===================== ARTILLERIE =====================
 // Le bloc est posé au milieu de la pièce. Le serveur mène lui-même la mise en batterie, le pointage, le recul et le chargement :
@@ -253,7 +255,7 @@ export function ensemble(p, l, t) {
 export function pointer(b, t) { Object.assign(b, { cx: t.cx ?? t.x, cy: t.cy ?? t.y, cz: t.cz ?? t.z }); save(); }
 
 // ===================== BOUCLE =====================
-system.runInterval(() => {
+boucle(() => {
   const now = system.currentTick; if (jeu.b?.pause) return;
   for (const b of bases) {
     if (b.k !== "art") continue; const e = etats.get(b);

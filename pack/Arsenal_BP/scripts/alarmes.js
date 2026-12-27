@@ -1,3 +1,4 @@
+import { boucles } from "./erreurs.js";
 import { world, system } from "@minecraft/server";
 import { gens, own, sound, state, monde } from "./main.js";
 import { bases, flying, jammed, flat, top } from "./missiles.js";
@@ -6,12 +7,13 @@ import { hostile } from "./hostile.js";
 import { cfg } from "./reglages.js";
 import { terre } from "./etat.js";
 import { jeu } from "./equipes.js";
+const boucle = boucles("alarmes");
 
 // ===================== ALARMES =====================
 const SIGNAL = [["sirene", 150], ["alarme_combat", 50], ["corne", 92]];
 /** @type {Map<any, any>} */
 const posts = new Map();
-system.runInterval(() => {
+boucle(() => {
   const now = system.currentTick;
   if (!flying.length && !posts.size) return;
   for (const b of bases) {
@@ -36,7 +38,7 @@ const crew = (b, f) => { for (const p of gens()) if (p.dimension.id === b.d && f
 export const alert = (b) => { for (const [r] of posts) if (r === b || (r.d === b.d && friend(r.o, b.o) && flat(r, b) < 600)) return true; return false; };
 
 /** Compte à rebours sonore pour qui se trouve sous la menace : la cadence suit le temps restant, puis son continu */
-system.runInterval(() => {
+boucle(() => {
   if (!flying.length) return;
   const now = system.currentTick;
   for (const p of gens()) {

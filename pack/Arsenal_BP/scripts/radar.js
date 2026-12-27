@@ -1,3 +1,5 @@
+import { garderMonde, lireMonde } from "./memoire.js";
+import { boucles, noter } from "./erreurs.js";
 import { EN, bilingue } from "./langue.js";
 import { ciblesTir } from "./campagne.js";
 import { fiche } from "./pieces.js";
@@ -25,6 +27,7 @@ import { journalMenu, killed, seen } from "./journal.js";
 import { strike as strikeDown, wounded, scatter } from "./epaves.js";
 import { remonterVers } from "./ligne.js";
 import { bloque } from "./partie.js";
+const boucle = boucles("radar");
 
 // ===================== RÉGLAGES =====================
 export const SWARM = "arsenal:nuee_drones", RADAR = "arsenal:radar", TABLET = "arsenal:tablette";
@@ -193,7 +196,7 @@ export async function allyMenu(p, back) {
   if (i === undefined) return;
   if (i >= cur.length + rest.length) return (back ?? command)(p);
   allies[p.id] = i < cur.length ? cur.filter((_, k) => k !== i) : [...cur, { id: rest[i - cur.length].id, n: rest[i - cur.length].name }];
-  quiet(() => world.setDynamicProperty("arsenal:allies", JSON.stringify(allies)));
+  quiet(() => garderMonde("arsenal:allies", JSON.stringify(allies)));
   return allyMenu(p, back);
 }
 /** Choix d'un point : saisie, désignateur, site de tir ennemi ou batterie repérée */
@@ -346,7 +349,7 @@ function openLane(m) {
     const id = "ars_c" + laneNo++, x = Math.floor(g.pos.x), z = Math.floor(g.pos.z), r = m.pack ? 24 : 15;
     const zone = { dimension: m.dim, from: { x: x - r, y: 0, z: z - r }, to: { x: x + r, y: 0, z: z + r } };
     if (quiet(() => world.tickingAreaManager.hasCapacity(zone)) === false || (quiet(() => world.tickingAreaManager.maxChunkCount - world.tickingAreaManager.chunkCount) ?? 300) < 80) break;
-    quiet(() => { world.tickingAreaManager.createTickingArea(id, zone).catch(() => {}); });
+    quiet(() => { world.tickingAreaManager.createTickingArea(id, zone).catch((e) => noter(e)); });
     lane.ids.push(id);
   }
   return lane;
@@ -523,13 +526,13 @@ world.afterEvents.entityLoad.subscribe(({ entity }) => system.runTimeout(() => q
   if (!entity.isValid) return;
   if ((isAir(entity) || entity.typeId === "arsenal:balistique" || entity.typeId === "arsenal:bombe_lourde" || entity.typeId === "arsenal:roquette_sol_vol") && !bombs.some((o) => o.entity?.id === entity.id) && !flying.some((m) => m.entity?.id === entity.id)) entity.remove();
 }), 5));
-system.runTimeout(() => { allies = quiet(() => JSON.parse(String(world.getDynamicProperty("arsenal:allies") ?? "{}"))) ?? {}; const old = quiet(() => JSON.parse(String(world.getDynamicProperty("arsenal:renseignements")))); if (old) { sites = old.s ?? {}; intel = old.i ?? {}; } }, 1);
+system.runTimeout(() => { allies = quiet(() => JSON.parse(lireMonde("arsenal:allies") ?? "{}")) ?? {}; const old = quiet(() => JSON.parse(lireMonde("arsenal:renseignements") ?? "null")); if (old) { sites = old.s ?? {}; intel = old.i ?? {}; } }, 1);
 let kept = "";
 /** Garde les sites de tir et les repérages d'une partie à l'autre */
-export function snapshot() { const txt = JSON.stringify({ s: sites, i: intel }); if (txt !== kept) { kept = txt; quiet(() => world.setDynamicProperty("arsenal:renseignements", txt)); } }
-system.runInterval(() => {
+export function snapshot() { const txt = JSON.stringify({ s: sites, i: intel }); if (txt !== kept) { kept = txt; quiet(() => garderMonde("arsenal:renseignements", txt)); } }
+boucle(() => {
   const now = system.currentTick;
-  bombs = bombs.filter((o) => { try { return stepBomb(o); } catch { drop(o.entity); return false; } });
+  bombs = bombs.filter((o) => { try { return stepBomb(o); } catch (e) { noter(e); drop(o.entity); return false; } });
   if (now % 5 === 0 && flying.length) scan();
   if (now % 4 === 0) for (const p of gens()) quiet(() => tablet(p, now));
   if (now % 600 === 0) for (const k of Object.keys(intel)) intel[k] = intel[k].filter((e) => e.end > Date.now());

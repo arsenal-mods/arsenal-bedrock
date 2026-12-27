@@ -1,3 +1,4 @@
+import { garderMonde, lireMonde } from "./memoire.js";
 import { EN, bilingue } from "./langue.js";
 import { world, system } from "@minecraft/server";
 import { ActionFormData } from "@minecraft/server-ui";
@@ -94,7 +95,7 @@ function close(B) {
     own(p, "menu_ok", 0.6);
   }
 }
-function keep() { let t = JSON.stringify(past); while (t.length > 30000 && past.length > 1) { past.pop(); t = JSON.stringify(past); } quiet(() => world.setDynamicProperty(STORE, t)); }
+function keep() { let t = JSON.stringify(past); while (t.length > 60000 && past.length > 1) { past.pop(); t = JSON.stringify(past); } quiet(() => garderMonde(STORE, t)); }
 /** Ce que le combat apprend sur la défense, du plus grave au moins grave */
 function advice(B) {
   const out = [], dca = B.start.filter((s) => s[0] === "dca"), gun = B.start.filter((s) => s[0] === "ciws"), G = B.g, hit = (k) => (G[k]?.[2] ?? 0) > 0;
@@ -150,4 +151,4 @@ world.afterEvents.itemUse.subscribe(({ source: p, itemStack }) => {
   if (itemStack.typeId !== LOGGER || system.currentTick < state(p).menu) return;
   own(p, "clic"); latest(p).catch(() => { state(p).menu = 0; });
 });
-system.runTimeout(() => { past = quiet(() => JSON.parse(String(world.getDynamicProperty(STORE) ?? "[]"))) ?? []; }, 2);
+system.runTimeout(() => { past = quiet(() => JSON.parse(lireMonde(STORE) ?? "[]")) ?? []; }, 2);

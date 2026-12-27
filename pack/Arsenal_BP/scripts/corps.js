@@ -1,7 +1,9 @@
+import { boucles } from "./erreurs.js";
 import { EN } from "./langue.js";
 import { world, system, CommandPermissionLevel, CustomCommandStatus, GameMode, InputButton, InputPermissionCategory, ButtonState } from "@minecraft/server";
 import { gens, quiet, own, hud, state, live, len, sub, monde } from "./main.js";
 import { jeu } from "./equipes.js";
+const boucle = boucles("corps");
 
 // ===================== QUITTER SON CORPS =====================
 // Le jeu n'affiche que le terrain proche du joueur. Pour regarder une caméra lointaine, il est emmené là-bas en spectateur,
@@ -95,7 +97,7 @@ function nettoyer(p) { quiet(() => p.camera.clear()); quiet(() => p.camera.setFo
 /** @type {Map<string, number>} */
 const occupes = new Map();
 // l'ordre de rendre la caméra peut se perdre pendant un retour lointain : on le répète deux fois après chaque vue
-system.runInterval(() => { const now = system.currentTick; for (const p of gens()) { if (occupe(p)) { occupes.set(p.id, now); continue; } const t = occupes.get(p.id); if (t === undefined) continue; if (now - t > 30 || out.has(p.id)) { if (out.has(p.id) && now - t > 60 && !(jeu.b?.phase === "cine")) liberer(p); else if (!out.has(p.id)) occupes.delete(p.id); continue; } if (state(p).menu < now + 5000) nettoyer(p); } }, 10);
+boucle(() => { const now = system.currentTick; for (const p of gens()) { if (occupe(p)) { occupes.set(p.id, now); continue; } const t = occupes.get(p.id); if (t === undefined) continue; if (now - t > 30 || out.has(p.id)) { if (out.has(p.id) && now - t > 60 && !(jeu.b?.phase === "cine")) liberer(p); else if (!out.has(p.id)) occupes.delete(p.id); continue; } if (state(p).menu < now + 5000) nettoyer(p); } }, 10);
 system.beforeEvents.startup.subscribe(({ customCommandRegistry: reg }) => { reg.registerCommand({ name: "arsenal:quitter", description: "Force your way out of a camera, the radar or a turret / Sortir de force d'une caméra, du radar ou d'une tourelle", permissionLevel: CommandPermissionLevel.Any, cheatsRequired: false }, (o) => { const p = /** @type {any} */ (o.sourceEntity); if (p?.typeId === "minecraft:player") system.run(() => liberer(p)); return { status: CustomCommandStatus.Success }; }); });
 /** Le joueur appuie-t-il sur la touche s'accroupir, quel que soit son état ? */
 export function descend(p) {

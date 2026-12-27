@@ -1,3 +1,4 @@
+import { boucles } from "./erreurs.js";
 import { EN } from "./langue.js";
 import { world, system, MolangVariableMap } from "@minecraft/server";
 import { add, chargesDe, chercherC4, fx, gens, gesture, hud, mul, norm, own, quiet, sound, state, sub, len, monde } from "./main.js";
@@ -8,6 +9,7 @@ import { fort } from "./bataille.js";
 import { espionner } from "./ligne.js";
 import { friend } from "./radar.js";
 import { absent } from "./corps.js";
+const boucle = boucles("retouches");
 
 const dot = (a, b) => a.x * b.x + a.y * b.y + a.z * b.z;
 
@@ -17,7 +19,7 @@ const enMain = (p) => quiet(() => p.getComponent("minecraft:inventory")?.contain
 const eclat = (q, w, id, k = 1) => quiet(() => { const m = new MolangVariableMap(); m.setFloat("variable.taille", k); q.spawnParticle("arsenal:" + id, w, m); });
 /** @type {Map<string, number>} */
 const fouille = new Map();
-system.runInterval(() => {
+boucle(() => {
   const now = system.currentTick, J = gens();
   for (const p of J) quiet(() => {
     const s = /** @type {any} */ (state(p)), id = enMain(p), eye = p.getHeadLocation(), v = p.getViewDirection();

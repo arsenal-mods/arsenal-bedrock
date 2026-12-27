@@ -1,3 +1,5 @@
+import { garderMonde, lireMonde } from "./memoire.js";
+import { boucles, noter } from "./erreurs.js";
 import { EN, bilingue } from "./langue.js";
 import { ART } from "./pieces.js";
 import { calme, laisse } from "./calme.js";
@@ -31,6 +33,7 @@ import "./essai.js";
 import "./retouches.js";
 import { SLOTS, CRAFTS, NAMES, EXPO } from "./donnees.js";
 import { RECHARGE } from "./recharges.js";
+const boucle = boucles("main");
 
 // ===================== RÉGLAGES =====================
 // every / reload : ticks (20 = 1 s) · spread : degrés · speed : blocs/tick · zoom : champ de vision en visée
@@ -151,7 +154,7 @@ const len = (a) => Math.hypot(a.x, a.y, a.z);
 const norm = (a) => mul(a, 1 / (len(a) || 1));
 const dot = (a, b) => a.x * b.x + a.y * b.y + a.z * b.z;
 const rnd = (k) => (Math.random() - 0.5) * k;
-const quiet = (f) => { try { return f(); } catch { return undefined; } };
+const quiet = (f) => { try { return f(); } catch (e) { noter(e); return undefined; } };
 const short = (id) => id.slice(8);
 const NORMAL = { Up: [0, 1, 0], Down: [0, -1, 0], North: [0, 0, -1], South: [0, 0, 1], East: [1, 0, 0], West: [-1, 0, 0] };
 const axisOf = (face) => (face === "Up" || face === "Down" ? "y" : face === "East" || face === "West" ? "x" : "z");
@@ -1039,7 +1042,7 @@ function throwGrenade(p, item = "arsenal:grenade", kind = "grenade") {
   if (system.currentTick < s.next) return;
   if (kind === "grenade" && p.isSneaking && !s.cuire) { // dégoupillée, gardée en main
     s.next = system.currentTick + 6; s.cuire = system.currentTick; sound(p.dimension, "goupille", p.location, 1); const t0 = s.cuire;
-    const run = system.runInterval(() => { const a = system.currentTick - t0; if (!p.isValid || s.cuire !== t0) return system.clearRun(run); if (held(p)?.typeId !== item || a >= FLIGHT.grenade.life) { system.clearRun(run); s.cuire = 0; consume(p, item); explode(p.dimension, add(p.location, { x: 0, y: 1, z: 0 }), "grenade", p); return; } if (a % 10 === 0) { own(p, "bip", 0.6, 1 + a / 90); hud(p, (EN ? `§6Pin pulled §f${((FLIGHT.grenade.life - a) / 20).toFixed(1)} s §8- use to throw` : `§6Dégoupillée §f${((FLIGHT.grenade.life - a) / 20).toFixed(1)} s §8- utilise pour lancer`), 12); } }, 2); return;
+    const run = boucle(() => { const a = system.currentTick - t0; if (!p.isValid || s.cuire !== t0) return system.clearRun(run); if (held(p)?.typeId !== item || a >= FLIGHT.grenade.life) { system.clearRun(run); s.cuire = 0; consume(p, item); explode(p.dimension, add(p.location, { x: 0, y: 1, z: 0 }), "grenade", p); return; } if (a % 10 === 0) { own(p, "bip", 0.6, 1 + a / 90); hud(p, (EN ? `§6Pin pulled §f${((FLIGHT.grenade.life - a) / 20).toFixed(1)} s §8- use to throw` : `§6Dégoupillée §f${((FLIGHT.grenade.life - a) / 20).toFixed(1)} s §8- utilise pour lancer`), 12); } }, 2); return;
   }
   const deja = kind === "grenade" && s.cuire ? system.currentTick - s.cuire : 0; s.cuire = 0;
   s.next = system.currentTick + 18;
@@ -1059,7 +1062,7 @@ let charges = [];
 const packs = new Map();
 const C4_TYPE = "arsenal:c4_colle", FACES = { Up: 1, Down: 2, North: 3, South: 4, West: 5, East: 6 };
 const center = (c) => ({ x: c.x, y: c.y, z: c.z });
-const save = () => quiet(() => world.setDynamicProperty("arsenal:charges", JSON.stringify(charges.filter((c) => !c.fired).slice(-200).map(({ id, dim, x, y, z, f, o }) => ({ id, dim, x, y, z, f, o })))));
+const save = () => quiet(() => garderMonde("arsenal:charges", JSON.stringify(charges.filter((c) => !c.fired).slice(-200).map(({ id, dim, x, y, z, f, o }) => ({ id, dim, x, y, z, f, o })))));
 const nearC4 = (p, r) => charges.filter((c) => c.o === p.id && !c.fired && c.dim === p.dimension.id && len(sub(center(c), p.location)) < r);
 const dropPack = (c) => { const e = packs.get(c.id); packs.delete(c.id); quiet(() => e?.remove()); };
 function packAt(c) {
@@ -1425,7 +1428,7 @@ async function assemble(p, at, front, id, before, after, up) {
   const eye = add(add(top, mul(front, 2.1)), { x: front.z * 0.7, y: 0.55, z: -front.x * 0.7 });
   quiet(() => p.camera.setCamera("minecraft:free", { location: eye, facingLocation: top, easeOptions: { easeTime: 0.45, easeType: EasingType.InOutQuad } }));
   sound(dim, "etabli_poser", at, 1);
-  const pin = system.runInterval(() => quiet(() => { if (len(sub(e.location, top)) > 0.05) e.teleport(top); }), 1);
+  const pin = boucle(() => quiet(() => { if (len(sub(e.location, top)) > 0.05) e.teleport(top); }), 1);
   try {
     await wait(14);
     set(after);
@@ -1487,9 +1490,9 @@ world.afterEvents.entityLoad.subscribe(({ entity }) => system.run(() => quiet(()
   else if (entity.typeId === C4_TYPE && !live.has(entity.id) && !charges.some((c) => len(sub(center(c), entity.location)) < 0.6)) entity.remove();
   else if (FLYING.includes(entity.typeId) && !live.has(entity.id)) entity.remove(); // reste d'une partie précédente
 })));
-system.runTimeout(() => { charges = quiet(() => JSON.parse(String(world.getDynamicProperty("arsenal:charges") ?? "[]"))) ?? []; charges = charges.filter((c) => c.id); }, 1);
+system.runTimeout(() => { charges = quiet(() => JSON.parse(lireMonde("arsenal:charges") ?? "[]")) ?? []; charges = charges.filter((c) => c.id); }, 1);
 
-system.runInterval(() => {
+boucle(() => {
   const now = system.currentTick;
   for (const p of gens()) quiet(() => {
     const s = state(p); molette(p, s); const item = held(p), id = item?.typeId ?? "";
@@ -1510,12 +1513,12 @@ system.runInterval(() => {
     if (s.firing) { if (id !== s.firing) release(p, s); else fireLoop(p, s, now); }
     else if (GUNS[id] && now % 5 === 0) showAmmo(p, id);
   });
-  bullets = bullets.filter((b) => { try { return stepBullet(b); } catch { return false; } });
-  shots = shots.filter((o) => { try { return stepShot(o); } catch { if (o.entity) { live.delete(o.entity.id); quiet(() => o.entity.remove()); } return false; } }); // zone non chargée
+  bullets = bullets.filter((b) => { try { return stepBullet(b); } catch (e) { noter(e); return false; } });
+  shots = shots.filter((o) => { try { return stepShot(o); } catch (e) { noter(e); if (o.entity) { live.delete(o.entity.id); quiet(() => o.entity.remove()); } return false; } }); // zone non chargée
   healWindow(now);
-  comets = comets.filter((c) => { try { return stepComet(c); } catch { return false; } });
+  comets = comets.filter((c) => { try { return stepComet(c); } catch (e) { noter(e); return false; } });
   tendClouds(now);
-  tossed = tossed.filter((o) => { try { return stepToss(o); } catch { quiet(() => o.entity?.remove()); return false; } });
+  tossed = tossed.filter((o) => { try { return stepToss(o); } catch (e) { noter(e); quiet(() => o.entity?.remove()); return false; } });
   rideCharges();
   if (now % 10 === 0) tendCharges(now);
 }, 1);

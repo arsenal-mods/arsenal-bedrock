@@ -1,3 +1,5 @@
+import { garderMonde, lireMonde } from "./memoire.js";
+import { boucles } from "./erreurs.js";
 import { EN, bilingue } from "./langue.js";
 import { world, system, EasingType, WeatherType } from "@minecraft/server";
 import { equipageSeul } from "./gestes.js";
@@ -26,6 +28,7 @@ import { CHEFS, NOMS_ARMES, noterHabitudes, preferee } from "./chefs.js";
 import { avance, ciblesDebout, debout, fermerTroupes, soldat } from "./troupes.js";
 import { CHAPITRES, MISSIONS } from "./missions.js";
 import { PRISE, priseMenu } from "./prise.js";
+const boucle = boucles("campagne");
 
 // ===================== LA CAMPAGNE SOLO =====================
 // Ta base te suit d'une mission à l'autre. Chaque mission pose une situation différente, chaque victoire donne un renfort, et ce que tu laisses de côté revient à la fin.
@@ -35,8 +38,8 @@ let DIFS = DIFS$(); bilingue(DIFS$, () => DIFS, (v) => { DIFS = v; });
 /** @type {any} */
 let C;
 const neuve = (dif = 1, renf = []) => ({ v: 1, dif, fait: {}, renf, hab: {}, flags: {}, echec: {}, base: undefined, cap: Math.random() * 6.283, vus: [], temps: 0 });
-export const campagne = () => (C ??= quiet(() => JSON.parse(String(world.getDynamicProperty(STORE) ?? "null"))) ?? undefined);
-const garder = () => quiet(() => world.setDynamicProperty(STORE, C ? JSON.stringify(C) : undefined));
+export const campagne = () => (C ??= quiet(() => JSON.parse(lireMonde(STORE) ?? "null")) ?? undefined);
+const garder = () => quiet(() => garderMonde(STORE, C ? JSON.stringify(C) : undefined));
 /** Une mission de la campagne, ou un mode à part qui se sert du même moteur */
 export const M_ = (k) => (k === "prise" ? PRISE : MISSIONS.find((m) => m.k === k));
 const horsJeu = () => !!mission()?.hors;
@@ -203,7 +206,7 @@ function pourquoi(B, M) {
 ` : ""}§fTo try: §7${M.conseil}` : `${r ? `§fPourquoi : §7${r}\n\n` : ""}§fÀ essayer : §7${M.conseil}`);
 }
 /** Quatre fois par seconde : la ligne et le rayon */
-system.runInterval(() => {
+boucle(() => {
   const B = jeu.b; if (!B?.camp || B.phase !== "combat" || B.pause || film) return; for (const p of nous(B)) quiet(() => {
     const v = maintenant(B, p); if (!v?.l) return; consigne(p, `${v.or ? "§e§l" : v.chemin ? "§b" : "§f"}${v.l}`, v.k); if (!v.w || absent(p) || occupe(p) || p.dimension.id !== B.d) return; const d = Math.hypot(v.w.x - p.location.x, v.w.z - p.location.z); if (d > (v.dedans ? 1.2 : 3)) montrer(p, v.w, v.dedans);
   });
@@ -243,7 +246,7 @@ export function travelling(P, l, fini) {
   system.runTimeout(() => { for (const p of P) if (p.isValid && quitter(p)) { rappel.set(p.id, () => sortir(p)); qui.push({ p, V: {} }); } else if (p.isValid) state(p).menu = system.currentTick + 8; if (!qui.length) finir_(); }, 5);
   const rendre = (p) => quiet(() => { rappel.delete(p.id); if (!p.isValid) return; noir(p, 0.3); p.camera.clear(); if (absent(p)) rentrer(p); state(p).menu = system.currentTick + 8; }), sortir = (p) => { const i = qui.findIndex((q) => q.p === p); if (i >= 0) { qui.splice(i, 1); rendre(p); } };
   let k = 0, u = -8, y = /** @type {number | undefined} */ (undefined); const finir_ = () => { system.clearRun(run); for (const q of [...qui]) rendre(q.p); film = undefined; fini(); };
-  const run = system.runInterval(() => {
+  const run = boucle(() => {
     if (jeu.b !== B) return finir_(); u++; if (u < 0) return; const o = l[k]; if (!o || (!qui.length && u > 2)) return finir_(); const n = o.s * 20, a = o.a + (o.da * u) / n, x = o.c.x + Math.cos(a) * o.r, z = o.c.z + Math.sin(a) * o.r, dim = monde(B.d);
     if (u % 5 === 0) { const s = sol(dim, x, z); if (s) y = y === undefined ? s.y : y + (s.y - y) * 0.3; } const cam = { x, y: Math.max((o.c.y ?? 66) + o.h * 0.6, (y ?? o.c.y ?? 66) + 5) + o.h * 0.4, z }, vise = { x: o.c.x, y: (o.c.y ?? 66) + (o.v ?? 2), z: o.c.z };
     for (const q of [...qui]) { const p = q.p; if (!p.isValid) { qui.splice(qui.indexOf(q), 1); continue; } if (u === 0) { noir(p, k ? 0.35 : 0.1); quiet(() => vrai(() => p.onScreenDisplay.setTitle(o.t, { subtitle: o.d ?? "", fadeInDuration: 8, stayDuration: n - 24, fadeOutDuration: 12 }))); } quiet(() => suivre(p, cam, 5)); quiet(() => p.camera.setCamera("minecraft:free", { location: cam, facingLocation: vise, ...(u < 2 ? {} : { easeOptions: { easeTime: 0.15, easeType: EasingType.Linear } }) })); if (u % 40 === 20 && !k) vrai(() => hud(p, (EN ? "§8sneak to skip" : "§8accroupis-toi pour passer"), 40)); if (veutSortir(q.V, p, 14)) sortir(p); }
@@ -263,7 +266,7 @@ let rangement = 0;
 /** Les bases ennemies disparaissent et le terrain revient ; la tienne est réparée */
 function replierEux(ids, p, deb = 1) {
   combler(); const F0 = maBase_(); if (F0) { F0.fix = true; F0.hp = PV; F0.et = F0.sab = undefined; sauverForts(); }
-  ids.forEach((/** @type {string} */ id, /** @type {number} */ k) => { const F = tousForts().find((o) => o.id === id); if (!F) return; rangement++; zone("bat_" + (k + deb), monde(F.d), F.x, F.z, PLANS[F.t].R + 4); let t = 0, fait = false; const h = system.runInterval(() => { t++; const G = tousForts().find((o) => o.id === id); if (G && !fait && !working(G) && (!G.puits || t > 60) && p?.isValid) { fait = true; replier(G, p); } if (G && t < 150) return; system.clearRun(h); rangement--; quiet(() => world.tickingAreaManager.removeTickingArea("bat_" + (k + deb))); }, 20); });
+  ids.forEach((/** @type {string} */ id, /** @type {number} */ k) => { const F = tousForts().find((o) => o.id === id); if (!F) return; rangement++; zone("bat_" + (k + deb), monde(F.d), F.x, F.z, PLANS[F.t].R + 4); let t = 0, fait = false; const h = boucle(() => { t++; const G = tousForts().find((o) => o.id === id); if (G && !fait && !working(G) && (!G.puits || t > 60) && p?.isValid) { fait = true; replier(G, p); } if (G && t < 150) return; system.clearRun(h); rangement--; quiet(() => world.tickingAreaManager.removeTickingArea("bat_" + (k + deb))); }, 20); });
 }
 /** Pas de place pour une des bases : celles déjà bâties pour cette partie s'en vont, celle de la campagne reste */
 export const annulerCamp = (B) => { if (!B?.camp) return; const l = B.eq.map((/** @type {any} */ e) => e.fort).filter((/** @type {any} */ id) => id && id !== campagne()?.base), p = gens().find((q) => q.id === B.hote) ?? gens()[0]; if (l.length && p) replierEux(l, p); };

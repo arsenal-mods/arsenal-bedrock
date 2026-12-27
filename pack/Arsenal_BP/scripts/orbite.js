@@ -1,3 +1,5 @@
+import { garderMonde, lireMonde } from "./memoire.js";
+import { boucles, noter } from "./erreurs.js";
 import { EN } from "./langue.js";
 import { world, system, BlockVolume, CommandPermissionLevel, EasingType, StructureSaveMode } from "@minecraft/server";
 import { ActionFormData } from "@minecraft/server-ui";
@@ -16,6 +18,7 @@ import { faisceau } from "./canon.js";
 import { PLANS } from "./plans.js";
 import { baroud, vivreBaroud } from "./moments.js";
 import { relance } from "./ligne.js";
+const boucle = boucles("orbite");
 
 // ===================== L'ANTENNE DE GUIDAGE =====================
 // Réacteur détruit : l'attaquant a cent secondes pour poser une antenne près de la base ennemie, puis il la protège soixante secondes.
@@ -75,7 +78,7 @@ world.afterEvents.entityHurt.subscribe(({ hurtEntity: e, damage, damageSource })
   N.pv -= Math.min(55, damage); fx(e.dimension, "etincelles", add(e.location, { x: 0, y: 1, z: 0 }), { direction: { x: rnd(1), y: 0.6, z: rnd(1) } }); sound(e.dimension, "impact_metal", e.location, 1.6);
   if (p?.typeId === "minecraft:player") hud(p, (EN ? `§6Antenna: ${Math.max(0, Math.round((N.pv / PV) * 100))}%` : `§6Antenne : ${Math.max(0, Math.round((N.pv / PV) * 100))} %`), 25); if (N.pv <= 0) { if (p?.typeId === "minecraft:player") { const s = jeu.b.st[p.id]; if (s) s.ant = (s.ant ?? 0) + 1; } reprise((EN ? "antenna destroyed" : "antenne détruite")); }
 });
-system.runInterval(() => {
+boucle(() => {
   const B = jeu.b, N = B?.final; if (!N) { if (ant) oter(); if (B?.phase === "combat" && B.file?.length) suivante(); return; } if (N.ph === 2) return; if (B.phase !== "combat" || B.pause) return; for (const o of B.file ?? []) { const G = laBase(o.f); if (G) couper(G); }
   const F = laBase(N.f), e = equipe(N.e), a = equipe(N.a); if (!F || !e || !a || e.out) { B.final = undefined; return; } if (a.out) { reprise((EN ? "the attacking team is eliminated" : "l'équipe attaquante est éliminée")); return; } const dim = monde(B.d); if (vivreBaroud(F, e, N, reprise)) return; if (enLigne()) { N.ph = 2; oter(); cinema(F, e, a); return; } couper(F); N.t--;
   if (N.ph === 0) {
@@ -118,10 +121,10 @@ export const enChoix = new Set();
 /** @type {Map<string, number>} */
 const chantiers = new Map();
 // Un puits oublié (monde fermé, bataille arrêtée) se rebouche tout seul, dès que son terrain est chargé
-system.runInterval(() => {
+boucle(() => {
   for (const F of tousForts()) {
     if (!F.puits || working(F) || jeu.b?.eq.some((/** @type {any} */ e) => e.fort === F.id) || enChoix.has(F.id)) continue; const dim = quiet(() => monde(F.d)), R = PLANS[F.t].R, id = "puits_" + F.id; if (!dim) continue;
-    if (!chantiers.has(F.id)) { chantiers.set(F.id, 0); quiet(() => { world.tickingAreaManager.createTickingArea(id, { dimension: dim, from: { x: F.x - R - 2, y: 0, z: F.z - R - 2 }, to: { x: F.x + R + 2, y: 0, z: F.z + R + 2 } }).catch(() => {}); }); continue; }
+    if (!chantiers.has(F.id)) { chantiers.set(F.id, 0); quiet(() => { world.tickingAreaManager.createTickingArea(id, { dimension: dim, from: { x: F.x - R - 2, y: 0, z: F.z - R - 2 }, to: { x: F.x + R + 2, y: 0, z: F.z + R + 2 } }).catch((e) => noter(e)); }); continue; }
     if (![-1, 0, 1].every((a) => [-1, 0, 1].every((b) => quiet(() => dim.getBlock({ x: F.x + a * R, y: F.y, z: F.z + b * R }))))) continue;
     reboucher(F); chantiers.delete(F.id); system.runTimeout(() => quiet(() => world.tickingAreaManager.removeTickingArea(id)), 1200); for (const p of gens()) if (p.dimension.id === F.d && flat(p.location, F) < 200) hud(p, (EN ? "§aThe orbital strike shaft is filled in, the base is being rebuilt" : "§aLe puits de la frappe orbitale est rebouché, la base se reconstruit"), 100);
   }
@@ -149,7 +152,7 @@ export function cinema(F, e, a, essai) {
     const dos = dehors(PLANS[F.t].R + 9, 1.2); for (const p of l) quiet(() => { if (!p.isValid) return; const c = absent(p); if (c && Math.max(Math.abs(c.loc.x - F.x), Math.abs(c.loc.z - F.z)) <= PLANS[F.t].R + 2) c.loc = { x: dos.x + rnd(3), y: dos.y, z: dos.z + rnd(3) }; else if (!c && Math.max(Math.abs(p.location.x - F.x), Math.abs(p.location.z - F.z)) <= PLANS[F.t].R + 2) p.teleport(dos); p.camera.fade({ fadeColor: NOIR, fadeTime: { fadeInTime: 0.1, holdTime: 0.7, fadeOutTime: 0.6 } }); p.camera.clear(); p.camera.setFov(); rentrer(p); state(p).menu = system.currentTick + 8; });
     if (essai) { essai.fin(); return; }
     if (jeu.b === B) { B.final = undefined; B.phase = "combat"; F.puits = 1; sauverForts(); suites.frappe(F, e, a); } };
-  const run = system.runInterval(() => { try { plan(); } catch { finir(); } }, 1);
+  const run = boucle(() => { try { plan(); } catch (e) { noter(e); finir(); } }, 1);
   function plan() {
     const t = system.currentTick - t0; if (t > T.bout || (essai ? !!jeu.b : jeu.b !== B)) return finir(); if (t < T.espace - 8) return; let cam, but, fov = 60;
     retombe(leves);
@@ -215,11 +218,11 @@ function tirerEssai(p, c) {
 function lancerEssai(p, F) {
   enEssai = "film"; const v = { c: { x: p.location.x, z: p.location.z }, phase: "cine", fin: () => {
     if (!F.essai) { enEssai = undefined; F.puits = 1; F.feu = {}; sauverForts(); hud(p, (EN ? "§aYour base is being rebuilt in a few seconds" : "§aTa base se reconstruit dans quelques secondes"), 80); return; }
-    enEssai = F; quiet(() => world.setDynamicProperty(NOTE, JSON.stringify(F))); system.runTimeout(() => { if (p.isValid) remettreMenu(p).catch(() => { state(p).menu = 0; }); }, 50); hud(p, (EN ? "§7The terrain comes back by itself in two minutes, unless you keep the hole" : "§7Le terrain revient seul dans deux minutes, sauf si tu gardes le trou"), 90); system.runTimeout(() => { if (enEssai === F) rendre(); }, 2400);
+    enEssai = F; quiet(() => garderMonde(NOTE, JSON.stringify(F))); system.runTimeout(() => { if (p.isValid) remettreMenu(p).catch(() => { state(p).menu = 0; }); }, 50); hud(p, (EN ? "§7The terrain comes back by itself in two minutes, unless you keep the hole" : "§7Le terrain revient seul dans deux minutes, sauf si tu gardes le trou"), 90); system.runTimeout(() => { if (enEssai === F) rendre(); }, 2400);
   } };
   own(p, "detonateur"); hud(p, (EN ? "§4§lORBITAL STRIKE" : "§4§lFRAPPE ORBITALE"), 40); system.runTimeout(() => { if (jeu.b) { enEssai = undefined; return; } cinema(F, { c: 2 }, { c: 1 }, v); }, 20);
 }
-function rendre() { const F = enEssai; if (!F || F === "film") return; enEssai = undefined; reboucher(F); quiet(() => world.setDynamicProperty(NOTE, undefined)); for (const p of gens()) if (p.dimension.id === F.d && flat(p.location, F) < 200) hud(p, (EN ? "§aTerrain back to how it was" : "§aTerrain remis comme avant"), 60); }
-async function remettreMenu(p) { const F = enEssai; if (!F || F === "film") return; return panneau((EN ? "Orbital strike: test" : "Frappe orbitale : essai"), (EN ? "§7The hole is 23 blocks wide and 80 deep." : "§7Le trou fait 23 blocs de large et 80 de profondeur.")).b((EN ? "§2Restore the terrain" : "§2Remettre le terrain"), (EN ? "exactly as before" : "exactement comme avant"), "etabli", () => rendre()).b((EN ? "§6Keep the hole" : "§6Garder le trou"), (EN ? "permanent" : "définitif"), "textures/ui/cancel", () => { if (enEssai === F) { enEssai = undefined; oublier(F); quiet(() => world.setDynamicProperty(NOTE, undefined)); } }).b((EN ? "Later" : "Plus tard"), (EN ? "it comes back by itself after two minutes" : "il revient seul au bout de deux minutes"), "telecommande_orbitale", () => {}).montrer(p); }
+function rendre() { const F = enEssai; if (!F || F === "film") return; enEssai = undefined; reboucher(F); quiet(() => garderMonde(NOTE, undefined)); for (const p of gens()) if (p.dimension.id === F.d && flat(p.location, F) < 200) hud(p, (EN ? "§aTerrain back to how it was" : "§aTerrain remis comme avant"), 60); }
+async function remettreMenu(p) { const F = enEssai; if (!F || F === "film") return; return panneau((EN ? "Orbital strike: test" : "Frappe orbitale : essai"), (EN ? "§7The hole is 23 blocks wide and 80 deep." : "§7Le trou fait 23 blocs de large et 80 de profondeur.")).b((EN ? "§2Restore the terrain" : "§2Remettre le terrain"), (EN ? "exactly as before" : "exactement comme avant"), "etabli", () => rendre()).b((EN ? "§6Keep the hole" : "§6Garder le trou"), (EN ? "permanent" : "définitif"), "textures/ui/cancel", () => { if (enEssai === F) { enEssai = undefined; oublier(F); quiet(() => garderMonde(NOTE, undefined)); } }).b((EN ? "Later" : "Plus tard"), (EN ? "it comes back by itself after two minutes" : "il revient seul au bout de deux minutes"), "telecommande_orbitale", () => {}).montrer(p); }
 // monde fermé avant la remise en état : on la fait dès que le terrain est chargé
-system.runTimeout(() => { const F = quiet(() => JSON.parse(String(world.getDynamicProperty(NOTE) ?? "null"))); if (!F) return; enEssai = F; const h = system.runInterval(() => { if (enEssai !== F) { system.clearRun(h); return; } const dim = monde(F.d); if ([-14, 14].every((a) => [-14, 14].every((b) => quiet(() => dim.getBlock({ x: F.x + 5 + a, y: F.y, z: F.z + b }))))) { system.clearRun(h); rendre(); } }, 60); }, 60);
+system.runTimeout(() => { const F = quiet(() => JSON.parse(lireMonde(NOTE) ?? "null")); if (!F) return; enEssai = F; const h = boucle(() => { if (enEssai !== F) { system.clearRun(h); return; } const dim = monde(F.d); if ([-14, 14].every((a) => [-14, 14].every((b) => quiet(() => dim.getBlock({ x: F.x + 5 + a, y: F.y, z: F.z + b }))))) { system.clearRun(h); rendre(); } }, 60); }, 60);

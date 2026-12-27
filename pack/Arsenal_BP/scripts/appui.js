@@ -1,3 +1,4 @@
+import { boucles } from "./erreurs.js";
 import { EN, bilingue } from "./langue.js";
 import { artMenu } from "./artillerie.js";
 import { fortOf } from "./forts.js";
@@ -20,6 +21,7 @@ import { GUERRE, discret, enGuerre } from "./equipes.js";
 import { hostile, intrusDe } from "./hostile.js";
 import { gardeBase } from "./ligne.js";
 import { bloque } from "./partie.js";
+const boucle = boucles("appui");
 
 // ===================== BATTERIE ENDOMMAGÉE =====================
 /** Coups portés à une installation ; à 4, elle saute (la boucle des missiles voit le socle disparaître) */
@@ -173,7 +175,7 @@ export function volley(p, b, n) {
   b.busy = true; quiet(() => p.isValid && hud(p, (EN ? `§6Aiming... §7${n} rocket${n > 1 ? "s" : ""}` : `§6Pointage... §7${n} roquette${n > 1 ? "s" : ""}`), 50));
   const lane = corridor(dim, top(b), { x: b.cx, y: 0, z: b.cz }); lane.users += n - 1;
   let t = 0, sent = 0, hush = 0;
-  const run = system.runInterval(() => {
+  const run = boucle(() => {
     if (!alive() || !b.n || jammed(b) || sent >= n) {
       system.clearRun(run); b.busy = false; save();
       if (sent < n) { lane.users -= n - sent - 1; leave({ lane }, 1); }
@@ -225,7 +227,7 @@ function smokeTrail(m) { const back = mul(m.dir, -1); fx(m.dim, "flamme", add(m.
 
 /** @type {Record<string, any>} */
 export const menuOf = { ciws: ciwsMenu, lrm: lrmMenu, art: (p, b) => artMenu(p, b) };
-system.runInterval(() => {
+boucle(() => {
   const now = system.currentTick;
   for (const b of bases) if (b.k === "ciws") quiet(() => tendCiws(b, now)); else if (b.k === "lrm" && !b.busy && now % 20 === 0) put(partOf(b), "tubes", Math.min(12, b.n));
   if (now % 40) return;

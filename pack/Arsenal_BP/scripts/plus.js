@@ -1,3 +1,5 @@
+import { garderMonde, lireMonde } from "./memoire.js";
+import { boucles } from "./erreurs.js";
 import { EN } from "./langue.js";
 import { flamber } from "./feu.js";
 import { illimite, monde } from "./main.js";
@@ -139,7 +141,7 @@ const MINE = "arsenal:mine_posee", BOOM_MINE = { power: 3, radius: 6, dmg: 46, f
 let mines = [];
 /** @type {Map<string, any>} */
 const shells = new Map();
-const keep = () => quiet(() => world.setDynamicProperty("arsenal:mines", JSON.stringify(mines.filter((m) => !m.off).slice(-150).map(({ id, d, x, y, z, o, lot }) => ({ id, lot, d, x: +x.toFixed(2), y: +y.toFixed(2), z: +z.toFixed(2), o })))));
+const keep = () => quiet(() => garderMonde("arsenal:mines", JSON.stringify(mines.filter((m) => !m.off).slice(-150).map(({ id, d, x, y, z, o, lot }) => ({ id, lot, d, x: +x.toFixed(2), y: +y.toFixed(2), z: +z.toFixed(2), o })))));
 function shellOf(m, dim) {
   let e = shells.get(m.id);
   if (e?.isValid) return;
@@ -181,7 +183,7 @@ function tendMines(now) {
   }
 }
 world.afterEvents.entityLoad.subscribe(({ entity }) => system.runTimeout(() => quiet(() => { if (entity.isValid && entity.typeId === MINE && !mines.some((m) => len(sub(m, entity.location)) < 0.6)) entity.remove(); }), 6));
-system.runTimeout(() => { mines = quiet(() => JSON.parse(String(world.getDynamicProperty("arsenal:mines") ?? "[]"))) ?? []; }, 1);
+system.runTimeout(() => { mines = quiet(() => JSON.parse(lireMonde("arsenal:mines") ?? "[]")) ?? []; }, 1);
 
 // ===================== TROUSSE DE SOIN =====================
 function heal(p) {
@@ -221,6 +223,7 @@ function thermal(p, now) {
   }
 }
 import { MolangVariableMap } from "@minecraft/server";
+const boucle = boucles("plus");
 const mark = (p, at, c) => quiet(() => { const m = new MolangVariableMap(); m.setVector3("variable.couleur", c); p.spawnParticle("arsenal:chaleur", at, m); });
 
 // ===================== MANUEL =====================
@@ -283,7 +286,7 @@ world.afterEvents.itemUse.subscribe(({ source: p, itemStack }) => {
   if (id === "arsenal:mine") useMine(p);
   else if (id === "arsenal:trousse") heal(p);
 });
-system.runInterval(() => {
+boucle(() => {
   const now = system.currentTick;
   if (screens.length) tendSmoke(now);
   if (burns.length) tendBurns(now);

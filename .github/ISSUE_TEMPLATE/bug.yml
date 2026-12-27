@@ -4,7 +4,7 @@ labels: [bug]
 body:
   - type: input
     id: version
-    attributes: { label: Version du mod, placeholder: "Bedrock v54.2, ou Java v54 bêta 2" }
+    attributes: { label: Version du mod, placeholder: "Bedrock v55, ou Java v54 bêta 2" }
     validations: { required: true }
   - type: dropdown
     id: plateforme
@@ -20,6 +20,9 @@ body:
     id: etapes
     attributes: { label: "Que faisiez-vous juste avant ?" }
     validations: { required: true }
+  - type: textarea
+    id: diagnostic
+    attributes: { label: "Diagnostic (Bedrock, à partir de la v55)", description: "Tapez /arsenal:diagnostic en jeu, cliquez dans la case, Ctrl+A, Ctrl+C, et collez ici." }
   - type: textarea
     id: autres
     attributes: { label: "Autres addons ou mods installés, captures ou vidéo", description: "Sur Java, joignez aussi le fichier latest.log du dossier .minecraft/logs." }

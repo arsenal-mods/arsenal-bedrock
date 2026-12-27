@@ -1,3 +1,4 @@
+import { noter } from "./erreurs.js";
 import { EN, bilingue } from "./langue.js";
 import { world, system } from "@minecraft/server";
 import { add, gens, sub, mul, len, norm, quiet, sound, follow } from "./main.js";
@@ -187,7 +188,7 @@ export function corridor(dim, from, to) {
     const x = Math.floor(from.x + w.x * s), z = Math.floor(from.z + w.z * s), id = "ars_t" + no++, zone = { dimension: dim, from: { x: x - 13, y: 0, z: z - 13 }, to: { x: x + 13, y: 0, z: z + 13 } };
     const T = world.tickingAreaManager;
     if (quiet(() => T.hasCapacity(zone)) === false || (quiet(() => T.maxChunkCount - T.chunkCount) ?? 300) < 100) break; // le reste est gardé pour la zone visée : sans elle, la défense de la base dormirait
-    quiet(() => { T.createTickingArea(id, zone).catch(() => {}); lane.ids.push(id); });
+    quiet(() => { T.createTickingArea(id, zone).catch((e) => noter(e)); lane.ids.push(id); });
   }
   lignes.set(cle, lane); return lane;
 }

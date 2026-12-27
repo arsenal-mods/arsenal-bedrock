@@ -1,3 +1,4 @@
+import { boucles, noter } from "./erreurs.js";
 import { EN } from "./langue.js";
 import { ART, fiche } from "./pieces.js";
 import { world, system, EasingType, EntityDamageCause } from "@minecraft/server";
@@ -13,6 +14,7 @@ import { corridor, leave, plan, remains, ticks } from "./trajet.js";
 import { frappe } from "./reacteur.js";
 import { mount, partOf, thud } from "./machines.js";
 import { cfg } from "./reglages.js";
+const boucle = boucles("hyper");
 
 // ===================== MISSILES HYPERSONIQUES =====================
 export const DAGUE = 11, ZIRCON = 12, NOISETIER = 13;
@@ -171,7 +173,7 @@ function rain(m) {
 function fallOne(m, goal, y0, lean, i, j, k) {
   const dim = m.dim, N = 12, from = { x: goal.x - lean.x * 26, y: y0, z: goal.z - lean.z * 26 }, d = norm(sub(goal, from)), e = visual(dim, "arsenal:ogive", from, undefined, d), o = { entity: e, pos: from, dir: d, vel: mul(d, len(sub(goal, from)) / N) };
   let n = 0; const pas = len(o.vel);
-  const run = system.runInterval(() => {
+  const run = boucle(() => {
     n++; const old = o.pos, h = quiet(() => dim.getBlockFromRay(old, d, { maxDistance: pas, includePassableBlocks: false }));
     o.pos = h ? add(add(h.block.location, h.faceLocation), mul(d, -0.4)) : add(old, o.vel); place(o);
     for (let q = 0; q < 5; q++) fx(dim, "ogive_feu", add(old, mul(sub(o.pos, old), q / 5)));
@@ -244,7 +246,7 @@ export function send(p, t, nk, eye) {
   const o = { entity: /** @type {any} */ (undefined), pos: { x: l.x - w.x * 118 + side.x * 12, y: H, z: l.z - w.z * 118 + side.z * 12 }, dir: w, vel: mul(w, S) }, to = { x: t.cx + 0.5, y: t.cy, z: t.cz + 0.5 }, lane = corridor(dim, l, to);
   o.entity = visual(dim, "arsenal:porteur", o.pos, undefined, w); own(p, "verrou"); hud(p, (EN ? "§6The interceptor is coming, drop in 2 s" : "§6L'intercepteur arrive, largage dans 2 s"), 60);
   let n = 0;
-  const run = system.runInterval(() => {
+  const run = boucle(() => {
     n++;
     if (n > 46) { const b = Math.min(1, (n - 46) / 30); o.vel = add(mul(norm(add(w, mul(side, b * 0.9))), S * 1.15), { x: 0, y: b * 0.9, z: 0 }); }
     o.pos = add(o.pos, o.vel); o.dir = norm(o.vel); if (o.entity?.isValid) place(o);
@@ -261,8 +263,8 @@ function release_(p, dim, oid, from, w, to, lane, nk, eye) {
   if (eye) ride(p, m);
   quiet(() => p.isValid && !eye && hud(p, (EN ? `§3Dagger §7dropped, impact in about §f${Math.round(ticks(m) / 20)} s` : `§3Dague §7larguée, impact dans environ §f${Math.round(ticks(m) / 20)} s`), 80));
 }
-system.runInterval(() => {
-  waste = waste.filter((o) => { try { return stepWaste(o); } catch { drop(o.entity); return false; } });
+boucle(() => {
+  waste = waste.filter((o) => { try { return stepWaste(o); } catch (e) { noter(e); drop(o.entity); return false; } });
   for (const [id, E] of eyes) quiet(() => stepEye(id, E));
 }, 1);
 /** Vapeur au pied du camion pendant que le tube se dresse */

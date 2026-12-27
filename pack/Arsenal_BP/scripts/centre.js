@@ -1,3 +1,4 @@
+import { boucles } from "./erreurs.js";
 import { EN, bilingue } from "./langue.js";
 import { delai, feu, prete } from "./artillerie.js";
 import { fiche } from "./pieces.js";
@@ -23,6 +24,7 @@ import { openConsole } from "./console.js";
 import { soutienMenu } from "./soutien.js";
 import { cameraMenu } from "./cameras.js";
 import { journalMenu } from "./journal.js";
+const boucle = boucles("centre");
 
 // ===================== CENTRE DE COMMANDE =====================
 const POST$ = () => ([{ n: (EN ? "Peace" : "Paix"), d: (EN ? "nobody fires" : "personne ne tire"), c: "§b" }, { n: (EN ? "Standby" : "Veille"), d: (EN ? "automatic defense against flying threats and monsters" : "défense automatique contre ce qui vole et les monstres"), c: "§a" }, { n: "Combat", d: (EN ? "Gatlings also fire at non-allied players, two interceptors per target" : "Gatling aussi sur les joueurs non alliés, deux intercepteurs par cible"), c: "§6" }]);
@@ -119,5 +121,5 @@ export function avenge(owner, dim, x, z) {
   }
 }
 system.run(() => { menuOf.cc = accueil; });
-system.runInterval(() => { for (const b of bases) if (b.k === "cc" && !jammed(b) && cfg(b, "soute")) quiet(() => supply(b)); }, 100);
+boucle(() => { for (const b of bases) if (b.k === "cc" && !jammed(b) && cfg(b, "soute")) quiet(() => supply(b)); }, 100);
 

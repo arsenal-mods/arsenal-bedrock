@@ -110,7 +110,7 @@ On a dedicated server, also put the new version number in `world_behavior_packs.
 <summary><b>Before you play</b></summary>
 
 - The mod changes the player entity, so it can conflict with other add-ons that do the same.
-- Command names are French in both languages: `/arsenal:langue` is the language, `/arsenal:quitter` gets you out of a stuck camera.
+- Command names are French in both languages: `/arsenal:langue` is the language, `/arsenal:quitter` gets you out of a stuck camera, `/arsenal:diagnostic` shows the latest errors to paste into a report.
 - Explosions really break blocks. `/arsenal:destruction` turns this off.
 
 </details>

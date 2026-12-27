@@ -1,3 +1,4 @@
+import { boucles } from "./erreurs.js";
 import { EN, bilingue } from "./langue.js";
 import { grand } from "./calme.js";
 import { world, system } from "@minecraft/server";
@@ -15,6 +16,7 @@ import { absent, occupe } from "./corps.js";
 import { PLANS } from "./plans.js";
 import { renaitre } from "./trois.js";
 import { interdit, noyauVole } from "./partie.js";
+const boucle = boucles("breche");
 
 // ===================== LA BRÈCHE =====================
 // Couper le radar ou le courant de l'ennemi, par un missile, un virus ou un sabotage, ouvre une brèche :
@@ -85,7 +87,7 @@ export function arracherPetit(p, F, now, spark) {
 const perdre = (p, V, t) => { porteurs.delete(p.id); annoncer(V.G, (EN ? "§l§7POWER CELL LOST" : "§l§7NOYAU PERDU"), t, "fin_alerte"); };
 world.afterEvents.entityDie.subscribe(({ deadEntity: p }) => { const V = porteurs.get(p.id); if (V) perdre(V.p, V, (EN ? `§7it goes back to the ${nomDe(V.G)} base` : `§7il retourne dans la base ${nomDe(V.G)}`)); });
 world.beforeEvents.playerLeave.subscribe(({ player }) => { porteurs.delete(player.id); });
-system.runInterval(() => {
+boucle(() => {
   const B = jeu.b; if (!B) { porteurs.clear(); return; } if (B.phase !== "combat" || B.pause) return;
   for (const [, V] of porteurs) {
     const { p, G } = V, e = p.isValid && equipeDe(p.id), F = e && tousForts().find((o) => o.id === e.fort); if (!e || !F || !(G.hp > 0)) { porteurs.delete(p.id); continue; } V.t++;
@@ -97,7 +99,7 @@ system.runInterval(() => {
   }
 }, 20);
 /** L'observatoire : toutes les trois secondes, les ennemis apparaissent à travers les murs */
-system.runInterval(() => {
+boucle(() => {
   const B = jeu.b; if (B?.phase !== "combat" || B.pause) return; const z = B.zones?.find((/** @type {any} */ o) => o.k === "oeil" && o.e), e = z && B.eq.find((/** @type {any} */ o) => o.c === z.e); if (!e) return;
   const moi = gens().filter((p) => e.ids.includes(p.id) && !absent(p)), eux = gens().filter((p) => p.dimension.id === B.d && equipeDe(p.id) && !e.ids.includes(p.id)); for (const p of moi) for (const q of eux) quiet(() => p.spawnParticle("arsenal:cible", add(q.location, { x: 0, y: 1, z: 0 })));
 }, 12);

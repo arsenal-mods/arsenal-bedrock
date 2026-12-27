@@ -1,5 +1,7 @@
+import { boucles } from "./erreurs.js";
 import { world, system, BlockPermutation } from "@minecraft/server";
 import { fx, gens, norm, quiet, rnd, sound } from "./main.js";
+const boucle = boucles("soudure");
 
 // ===================== RÉPARATION SOUDÉE =====================
 // Un bloc remis en place arrive brûlant, passe au rouge sombre, puis prend son aspect normal. Trois petits drones tournent autour du trou et soudent.
@@ -45,6 +47,6 @@ function voler(id, E, now) {
   }
   if (now - E.t > 74) { for (const D of E.l) quiet(() => D?.e?.remove()); equipes.delete(id); }
 }
-system.runInterval(() => { const now = system.currentTick; if (chauds.length) refroidir(now); for (const [id, E] of equipes) voler(id, E, now); }, 1);
+boucle(() => { const now = system.currentTick; if (chauds.length) refroidir(now); for (const [id, E] of equipes) voler(id, E, now); }, 1);
 /** Un drone oublié par une partie précédente disparaît */
 world.afterEvents.entityLoad.subscribe(({ entity }) => system.runTimeout(() => quiet(() => { if (entity.isValid && entity.typeId === "arsenal:soudeur" && ![...equipes.values()].some((E) => E.l.some((D) => D?.e?.id === entity.id))) entity.remove(); }), 4));

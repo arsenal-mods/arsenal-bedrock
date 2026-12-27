@@ -1,3 +1,4 @@
+import { boucles } from "./erreurs.js";
 import { EN } from "./langue.js";
 import { world, system, EntityDamageCause } from "@minecraft/server";
 import { add, explode, fx, gens, hud, len, live, norm, own, quiet, rnd, shake, sound, state, sub, surExplosion, monde } from "./main.js";
@@ -8,6 +9,7 @@ import { absent, occupe } from "./corps.js";
 import { sol, stat } from "./bataille.js";
 import { vrai } from "./calme.js";
 import { discretion, sombre } from "./infiltration.js";
+const boucle = boucles("troupes");
 
 // ===================== LES TROUPES DE LA CAMPAGNE =====================
 // Des soldats qui patrouillent, donnent l'alerte, se déplacent sous le feu et lancent des grenades. Des camions, des radars et des mâts que l'on peut détruire.
@@ -131,7 +133,7 @@ function vivreCibles(B, dim, now) {
     if (T.route) { const roule = T.k < T.route.length && !(T.arr > now); quiet(() => e.teleport({ x: T.x, y: T.y, z: T.z }, { rotation: { x: 0, y: T.yaw } })); if (T.r !== roule) { T.r = roule; quiet(() => e.setProperty("arsenal:roule", roule ? 1 : 0)); } if (roule && now % 6 < PAS) fx(dim, "gerbe_terre", { x: T.x - (T.ux ?? 0) * 4 + rnd(2), y: T.y + 0.2, z: T.z - (T.uz ?? 0) * 4 + rnd(2) }); if (roule && now % 24 < PAS) sound(dim, "art_moteur", { x: T.x, y: T.y, z: T.z }, 2, 0.8); }
   }
 }
-system.runInterval(() => { const B = jeu.b; if (!B?.camp || B.pause || (B.phase !== "combat" && B.phase !== "prep")) return; const dim = quiet(() => monde(B.d)), now = system.currentTick; if (!dim) return; quiet(() => vivreCibles(B, dim, now)); if (B.phase === "combat") { quiet(() => vivreSoldats(B, dim, now)); quiet(vivreLancees); } }, PAS);
+boucle(() => { const B = jeu.b; if (!B?.camp || B.pause || (B.phase !== "combat" && B.phase !== "prep")) return; const dim = quiet(() => monde(B.d)), now = system.currentTick; if (!dim) return; quiet(() => vivreCibles(B, dim, now)); if (B.phase === "combat") { quiet(() => vivreSoldats(B, dim, now)); quiet(vivreLancees); } }, PAS);
 /** Ceux de l'intérieur s'en vont */
 export function vider() { const C = J(); if (!C?.tr) return; for (const s of C.tr) if (s.et !== undefined) oter(s); C.tr = C.tr.filter((/** @type {any} */ s) => s.et === undefined); }
 /** Fait disparaître tout le monde */

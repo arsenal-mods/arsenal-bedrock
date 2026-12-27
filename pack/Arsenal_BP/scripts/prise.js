@@ -1,3 +1,4 @@
+import { garderMonde, lireMonde } from "./memoire.js";
 import { EN, bilingue } from "./langue.js";
 import { system, world } from "@minecraft/server";
 import { own, quiet } from "./main.js";
@@ -21,8 +22,8 @@ import { panneau } from "./menus.js";
 // ===================== LA PRISE DE LA BASE =====================
 // Un mode à part : toi, tu attaques ; la base d'en face ne fait que se défendre. D'abord on ouvre la brèche de loin, puis on saute dessus, on descend douze étages et on fait sauter le cœur.
 const STORE = "arsenal:prise", CIBLES = [0, 1], COEUR = 11, DEMOLI = 240;
-const lire = () => quiet(() => JSON.parse(String(world.getDynamicProperty(STORE) ?? "null"))) ?? {};
-const ecrire = (o) => quiet(() => world.setDynamicProperty(STORE, JSON.stringify(o)));
+const lire = () => quiet(() => JSON.parse(lireMonde(STORE) ?? "null")) ?? {};
+const ecrire = (o) => quiet(() => garderMonde(STORE, JSON.stringify(o)));
 const NIV$ = () => ([(EN ? "Easy" : "Facile"), "Normal", (EN ? "Hard" : "Difficile")]);
 let NIV = NIV$(); bilingue(NIV$, () => NIV, (v) => { NIV = v; });
 const VIES = [0, 8, 4];

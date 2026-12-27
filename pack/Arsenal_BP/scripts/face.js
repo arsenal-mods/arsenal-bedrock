@@ -1,3 +1,4 @@
+import { boucles, noter } from "./erreurs.js";
 import { EN } from "./langue.js";
 import { world, system, EasingType } from "@minecraft/server";
 import { add, explode, fx, gens, hud, len, mul, norm, own, quiet, report, rnd, shake, sound, state, sub, viser } from "./main.js";
@@ -10,6 +11,7 @@ import { absent, occupe, quitter, rappel, rentrer, suivre } from "./corps.js";
 import { PLANS } from "./plans.js";
 import { fort, titre } from "./bataille.js";
 import { remonterTir } from "./ligne.js";
+const boucle = boucles("face");
 
 // ===================== LE FACE-À-FACE =====================
 // Un gros missile arrive : l'attaquant prend les commandes, le défenseur saute dans la tourelle. Quatre secondes, chacun regarde à gauche ou à droite.
@@ -59,5 +61,5 @@ function finir(passe, muet = false) {
   system.runTimeout(() => { for (const p of [A, G]) if (p) quitterDuel(p); if (muet) return; for (const p of [A, G]) if (p?.isValid) { const gagne = (p === A) === passe; titre(p, gagne ? (EN ? "§l§aWON" : "§l§aGAGNÉ") : (EN ? "§l§cLOST" : "§l§cPERDU"), passe ? (EN ? "§7the missile got through, extra damage" : "§7le missile est passé, dégâts renforcés") : (EN ? "§7the missile is shot down" : "§7le missile est abattu"), 46); own(p, gagne ? "elimine" : "etabli_erreur"); } }, 14);
 }
 export const enDuel = () => D;
-system.runInterval(() => { try { if (D) avancer(); else if (I) inviter(); else if (system.currentTick % 4 === 0) proposer(); } catch { quiet(() => finir(false, true)); D = I = undefined; } }, 1);
+boucle(() => { try { if (D) avancer(); else if (I) inviter(); else if (system.currentTick % 4 === 0) proposer(); } catch (e) { noter(e); quiet(() => finir(false, true)); D = I = undefined; } }, 1);
 void world;

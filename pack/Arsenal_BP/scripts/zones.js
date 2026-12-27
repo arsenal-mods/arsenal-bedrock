@@ -1,3 +1,4 @@
+import { garderMonde, lireMonde } from "./memoire.js";
 import { EN, bilingue } from "./langue.js";
 import { world, system } from "@minecraft/server";
 import { gens, hud, own, quiet } from "./main.js";
@@ -45,11 +46,11 @@ export const recente = (F) => neuf(F) && !!PLANS[F.t].bouches;
 // ===================== JOURNAL DES INCIDENTS =====================
 /** @type {Map<string, any[]>} */
 const cahiers = new Map();
-export function incidents(F) { let l = /** @type {any} */ (cahiers.get(F.id)); if (!l) { l = quiet(() => JSON.parse(String(world.getDynamicProperty("arsenal:inc_" + F.id) ?? "[]"))) ?? []; cahiers.set(F.id, l); } return l; }
+export function incidents(F) { let l = /** @type {any} */ (cahiers.get(F.id)); if (!l) { l = quiet(() => JSON.parse(lireMonde("arsenal:inc_" + F.id) ?? "[]")) ?? []; cahiers.set(F.id, l); } return l; }
 /** Ajoute une ligne ; la même ligne répétée dans la minute n'est comptée qu'une fois */
 export function noter(F, txt, c = "§7") {
   const l = incidents(F), T = Date.now(), d = l[0]; if (d && d.x === txt && T - d.t < 60000) { d.n = (d.n ?? 1) + 1; d.t = T; } else l.unshift({ t: T, x: txt, c }); if (l.length > 40) l.length = 40;
-  if (!sales.has(F.id)) { sales.add(F.id); system.runTimeout(() => { sales.delete(F.id); quiet(() => world.setDynamicProperty("arsenal:inc_" + F.id, JSON.stringify(l))); }, 40); }
+  if (!sales.has(F.id)) { sales.add(F.id); system.runTimeout(() => { sales.delete(F.id); quiet(() => garderMonde("arsenal:inc_" + F.id, JSON.stringify(l))); }, 40); }
 }
 const sales = new Set();
-export function oublier(F) { cahiers.delete(F.id); quiet(() => world.setDynamicProperty("arsenal:inc_" + F.id, undefined)); }
+export function oublier(F) { cahiers.delete(F.id); quiet(() => garderMonde("arsenal:inc_" + F.id, undefined)); }

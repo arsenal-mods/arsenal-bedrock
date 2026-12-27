@@ -1,3 +1,4 @@
+import { boucles } from "./erreurs.js";
 import { ART } from "./pieces.js";
 import { world, system } from "@minecraft/server";
 import { gens, add, sub, len, norm, quiet, sound, fx, rnd, shake, monde } from "./main.js";
@@ -5,6 +6,7 @@ import { bases, blockAt, top, jammed, key, flat } from "./missiles.js";
 import { alert } from "./alarmes.js";
 import { hostile } from "./hostile.js";
 import { reveil } from "./vivant.js";
+const boucle = boucles("machines");
 
 // ===================== PARTIES MOBILES =====================
 // Le bloc est le socle ; ce qui bouge (rampe, tourelle, antenne) est une entité posée dessus, recréée si elle manque.
@@ -153,7 +155,7 @@ export function ahead(b, m) {
 }
 /** Vie des machines au repos : vapeur du missile chargé, ronronnement de l'antenne */
 let beat = 0;
-system.runInterval(() => {
+boucle(() => {
   beat++;
   for (const b of bases) {
     if (jammed(b) || !partOf(b)) continue;
@@ -163,4 +165,4 @@ system.runInterval(() => {
   }
 }, 10);
 // chacune son tour, sur dix ticks : jamais toutes dans la même image
-system.runInterval(() => { const l = [...bases]; for (let i = system.currentTick % 10; i < l.length; i += 10) mount(l[i]); }, 1);
+boucle(() => { const l = [...bases]; for (let i = system.currentTick % 10; i < l.length; i += 10) mount(l[i]); }, 1);

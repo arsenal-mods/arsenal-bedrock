@@ -1,3 +1,4 @@
+import { boucles } from "./erreurs.js";
 import { EN, bilingue } from "./langue.js";
 import { blindage } from "./chefs.js";
 import { coeurPris } from "./prise.js";
@@ -24,6 +25,7 @@ import { noter, prevenir } from "./zones.js";
 import { lift } from "./machines.js";
 import { amorti, colmater, heurter } from "./eau.js";
 import { debrancher, rebrancher } from "./reseaux.js";
+const boucle = boucles("reacteur");
 
 // ===================== RÉACTEUR =====================
 // Le cœur de chaque base. Les frappes en surface l'ébranlent, un sabotage dans sa salle lui fait très mal.
@@ -165,7 +167,7 @@ function travailler(p, at, v) {
   const s = /** @type {any} */ (state(p)), dim = p.dimension; s.outilAt = at; s.outilDir = v; const suite = (s.outilFin ?? 0) > system.currentTick; s.outilFin = system.currentTick + 14;
   if (suite) return;
   s.effort = 0; quiet(() => p.setProperty("arsenal:geste", 1)); let k = 0;
-  const h = system.runInterval(() => {
+  const h = boucle(() => {
     const q = s.outilAt, d = s.outilDir, fini = !p.isValid || system.currentTick >= s.outilFin || held(p)?.typeId !== OUTIL;
     if (!fini) { fx(dim, "etincelles", q, { direction: { x: -d.x + rnd(0.9), y: 0.2 + rnd(0.6), z: -d.z + rnd(0.9) } }); if (k % 2 === 0) fx(dim, "lueur", q, { taille: 0.22 + Math.random() * 0.16 }); if (++k % 5 === 0) fx(dim, "vapeur", q, { direction: { x: -d.x * 0.3, y: 1, z: -d.z * 0.3 } }); return; }
     system.clearRun(h); s.outilFin = 0; if (!p.isValid) return; quiet(() => p.setProperty("arsenal:geste", 0)); sound(dim, "tube_verrou", q, 0.7, 1.2); fx(dim, "lueur", q, { taille: 0.7 });
