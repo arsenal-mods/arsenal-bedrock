@@ -135,6 +135,8 @@ Pour la vue en coupe, le terrain a été enlevé devant la base. Le reste est pr
 
 `/arsenal:faction` crée une faction et invite des joueurs. Ses membres partagent leurs bases : commandes, tirs, réparations et portes. Seul le joueur qui a posé une base peut la replier, et elle reste à la faction s'il s'en va.
 
+Les pays, les territoires et les guerres d'Arsenal Bedrock 58 ne sont pas encore dans la version Java.
+
 ## Les modes de jeu
 
 - **Bataille entre bases**, à deux, trois ou quatre équipes. Le dernier réacteur debout gagne. L'ordinateur peut tenir les places vides.

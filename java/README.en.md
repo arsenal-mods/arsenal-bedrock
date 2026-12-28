@@ -79,6 +79,8 @@ Game modes: battles between two to four bases, a raid on an enemy base, a twelve
 
 `/arsenal:faction` creates a faction and invites players. Its members share their bases: commands, firing, repairs and doors. Only the player who placed a base can fold it, and it stays with the faction if they leave.
 
+The countries, territory and wars of Arsenal Bedrock 58 are not in the Java version yet.
+
 ## What has been tried
 
 It has been tried in Minecraft 1.21.1: guns, explosives, FPV drone, menus, base building and a long battle against the computer.

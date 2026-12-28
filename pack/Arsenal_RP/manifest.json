@@ -2,9 +2,9 @@
  "format_version": 2,
  "header": {
   "name": "Arsenal Bedrock (ressources)",
-  "description": "v56.5 - Modèles, textures et sons / Models, textures and sounds",
+  "description": "v58.0 - Modèles, textures et sons / Models, textures and sounds",
   "uuid": "57c14c30-a382-52a8-b738-b60accb231ae",
-  "version": [56, 5, 0],
+  "version": [58, 0, 0],
   "min_engine_version": [
    1,
    26,
@@ -15,13 +15,13 @@
   {
    "type": "resources",
    "uuid": "6dbd1a58-6a4e-5fef-bf20-c1ca3d19fd1d",
-   "version": [56, 5, 0]
+   "version": [58, 0, 0]
   }
  ],
  "dependencies": [
   {
    "uuid": "9aa02069-68f5-5b4f-b8a4-d2420386e700",
-   "version": [56, 5, 0]
+   "version": [58, 0, 0]
   }
  ],
  "metadata": {

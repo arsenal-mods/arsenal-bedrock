@@ -13,7 +13,9 @@ let liste = [];
 /** identifiant de joueur → sa faction (chef est consulté très souvent) @type {Map<string, Faction>} */
 const index = new Map();
 function ranger() { index.clear(); for (const F of liste) for (const q of F.m) index.set(q.id, F); }
-function garder() { ranger(); garderMonde(CLE, liste.length ? JSON.stringify(liste) : undefined); }
+/** Branché par pays.js : une faction dissoute quitte son pays @type {{ suite: () => void }} */
+export const apresChangement = { suite: () => {} };
+function garder() { ranger(); garderMonde(CLE, liste.length ? JSON.stringify(liste) : undefined); apresChangement.suite(); }
 system.runTimeout(() => { try { const l = JSON.parse(lireMonde(CLE) ?? "[]"); if (Array.isArray(l)) liste = l; } catch { liste = []; } ranger(); }, 1);
 
 export const factions = () => liste;

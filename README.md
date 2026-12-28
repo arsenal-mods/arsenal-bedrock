@@ -4,13 +4,27 @@
 
 # Arsenal Bedrock
 
-**Creusez une base de douze étages, armez-la, et faites sauter celle d'en face.**
+**Fondez un pays, creusez une base de douze étages, et faites sauter celle d'en face.**
 
-Arsenal est un addon de guerre de missiles pour Minecraft Bedrock, à jouer seul contre l'ordinateur ou entre amis.
+Arsenal est une alternative à NationsGlory pour Minecraft Bedrock, sous forme d'addon : pays, territoires, diplomatie, guerres et missiles, directement dans votre monde. Il se joue entre amis, ou seul contre l'ordinateur.
 
 <p align="center"><a href="../../releases"><b>Télécharger pour Bedrock</b></a> &nbsp;·&nbsp; <a href="java/README.md"><b>Version Java</b></a> &nbsp;·&nbsp; <a href="#installer-et-jouer">Installer</a></p>
 
-> **La version Bedrock sort de la bêta avec la v55.1.** Faites quand même une copie de votre monde avant de l'installer, et [signalez](../../issues/new/choose) ce qui cloche. Une version Rust arrivera bientôt.
+> **Nouveau dans la v58 : les pays, les territoires et les guerres.** Faites une copie de votre monde avant de l'installer, et [signalez](../../issues/new/choose) ce qui cloche. Une version Rust arrivera bientôt.
+
+## Un pays, des terres, des guerres
+
+L'idée vient des serveurs de nations comme NationsGlory. Ici, tout tient dans un addon : pas de serveur à rejoindre, le monde est le vôtre.
+
+- **Factions** (`/arsenal:faction`) : les membres partagent leurs bases. Chacun peut les commander, tirer, réparer et passer les portes.
+- **Pays** (`/arsenal:pays`) : plusieurs factions réunies, avec un président, des officiers et un coffre commun. Chaque faction garde le commandement de ses bases.
+- **Territoires** (`/arsenal:carte`) : on revendique des chunks sur une carte. Les autres pays ne peuvent plus y casser, poser ni ouvrir.
+- **Puissance** : elle limite le nombre de claims, monte avec le temps de jeu et baisse à chaque mort. Un pays trop étendu peut perdre ses bords.
+- **Diplomatie** : alliances, trêves, colonies, guerres déclarées et paix négociée.
+- **Assauts** : une zone à tenir chez l'adversaire, puis une chez soi. Si l'attaquant gagne, il prend du terrain.
+- **Recherche** en cinq domaines, payée avec le coffre du pays.
+
+Il n'y a ni monnaie ni marché. Les pays sont tout récents et n'existent que sur Bedrock pour l'instant : gardez une copie de votre monde.
 
 ## Posez un module, le sol s'ouvre
 
@@ -65,10 +79,6 @@ Il y a aussi dix-sept pièces d'artillerie, des avions, des nuées de drones et 
 - **TNT Wars**, entre des forteresses qui flottent dans le ciel.
 - **Console d'opérateur** : des parties toutes prêtes, et des règles qu'on change en cours de jeu.
 
-## Jouer en faction
-
-Créez une faction avec `/arsenal:faction`, ou le bouton « Faction » de `/arsenal:menu`, puis invitez vos amis. Les bases se partagent : chaque membre peut les commander, tirer, réparer et passer les portes. Seul le joueur qui a posé une base peut la replier, et elle reste à la faction s'il s'en va.
-
 ![Une forteresse de TNT Wars](docs/images/java-tnt-wars.jpg)
 
 Les animations ont été filmées dans la version Bedrock, sur PC, avec les graphismes au maximum. Celle de la construction est accélérée. Les images fixes viennent de la version Java, qui a les mêmes modèles et les mêmes textures. Pour la vue en coupe, le terrain a été enlevé devant la base.
@@ -118,6 +128,8 @@ Sur un serveur dédié, il faut aussi mettre le nouveau numéro dans `world_beha
 |---|---|
 | `/arsenal:menu` | Aide, options, cibles, catalogue en créatif |
 | `/arsenal:faction` | Créer ou rejoindre une faction, inviter, gérer les membres |
+| `/arsenal:pays` | Fonder ou rejoindre un pays, ouvrir son coffre |
+| `/arsenal:carte` | Voir la carte des territoires et revendiquer des terres |
 | `/arsenal:langue` | Français ou anglais, pour tout le monde |
 | `/arsenal:kit` | Donne toutes les armes et leurs munitions |
 | `/arsenal:operateur` | Console d'opérateur : préparer et gérer une partie |
@@ -173,5 +185,7 @@ Une partie des sons vient d'enregistrements libres, listés dans [CREDITS.md](CR
 Arsenal n'est pas un produit officiel Minecraft. Il n'est ni approuvé par Mojang ou Microsoft, ni associé à eux.
 
 ## Licence
+
+Arsenal est un projet indépendant, sans lien avec NationsGlory et sans aucun de ses fichiers.
 
 Tous droits réservés : vous pouvez jouer avec le mod, mais pas le copier ni le republier. Le détail est dans [LICENSE](LICENSE).

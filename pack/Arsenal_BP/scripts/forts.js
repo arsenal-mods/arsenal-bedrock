@@ -1,3 +1,4 @@
+import { interdit } from "./pays.js";
 import { garderMonde, lireMonde } from "./memoire.js";
 import { boucles } from "./erreurs.js";
 import { EN, bilingue, renommer } from "./langue.js";
@@ -148,6 +149,7 @@ export const humide = (b) => !!b && (b.isLiquid || !!quiet(() => b.isWaterlogged
 export function refuse(p, F) {
   const dim = p.dimension, { from, to } = box(F), H = quiet(() => dim.heightRange) ?? { min: -64, max: 320 };
   if (from.y <= H.min || to.y >= H.max) return (EN ? "too close to the top or bottom of the world" : "trop près du haut ou du fond du monde");
+  const terre = interdit.base(p, F, PLANS[F.t].R); if (terre) return terre;
   if (forts.some((o) => o.d === F.d && Math.max(Math.abs(o.x - F.x), Math.abs(o.z - F.z)) <= PLANS[o.t].R + PLANS[F.t].R + 3)) return (EN ? "another base is too close" : "une autre base est trop proche");
   if (bases.some((b) => b.d === F.d && b.x >= from.x - 2 && b.x <= to.x + 2 && b.z >= from.z - 2 && b.z <= to.z + 2 && b.y > from.y - 4 && b.y < to.y)) return (EN ? "there is already a battery here" : "il y a déjà une batterie à cet endroit");
   for (const x of [from.x, to.x]) for (const z of [from.z, to.z]) if (!quiet(() => dim.getBlock({ x, y: F.y, z }))) return (EN ? "terrain not loaded yet, move forward a little" : "terrain pas encore chargé, avance un peu");

@@ -19,7 +19,7 @@ import { LIEN, linkOf, membersOf, scrambled, netOf } from "./reseau.js";
 import { avenge } from "./centre.js";
 import { carrier, hidden, hot } from "./hyper.js";
 import { openConsole } from "./console.js";
-import { chef, confrere, jeu, lies, treve } from "./equipes.js";
+import { chef, compatriote, confrere, jeu, lies, treve } from "./equipes.js";
 import { factionDe } from "./factions.js";
 import { cameraMenu, toucheSonde } from "./cameras.js";
 import { hostile } from "./hostile.js";
@@ -61,7 +61,7 @@ const RANGE_AIR = 3000, VIEW = 250, OUT = 150, DASH = 2.6;
 /** @type {Record<string, {id: string, n: string}[]>} */
 let allies = {};
 /** a considère b comme un allié */
-export const friend = (a, b) => a === b || (lies(a, b) ?? (confrere(a, b) || !!allies[a]?.some((o) => o.id === b)));
+export const friend = (a, b) => a === b || (lies(a, b) ?? (confrere(a, b) || compatriote(a, b) || !!allies[a]?.some((o) => o.id === b)));
 export const net = (pid, dim) => bases.filter((b) => b.k === "radar" && b.d === dim && friend(b.o, pid) && !jammed(b));
 /** Une batterie reliée à un radar ami tire plus loin et plus juste */
 let linkTick = -1;

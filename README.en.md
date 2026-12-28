@@ -4,13 +4,27 @@
 
 # Arsenal Bedrock
 
-**Dig a twelve-floor base, arm it, and blow up the one across the map.**
+**Found a country, dig a twelve-floor base, and blow up the one across the map.**
 
-Arsenal is a missile warfare add-on for Minecraft Bedrock. Play it alone against the computer or with friends.
+Arsenal is an alternative to NationsGlory for Minecraft Bedrock, as an add-on: countries, territory, diplomacy, wars and missiles, right inside your own world. Play it with friends, or alone against the computer.
 
 <p align="center"><a href="../../releases"><b>Download for Bedrock</b></a> &nbsp;·&nbsp; <a href="java/README.en.md"><b>Java version</b></a> &nbsp;·&nbsp; <a href="#install-and-play">Install</a></p>
 
-> **The Bedrock version leaves beta with v55.1.** Still, back up your world before installing it, and [report](../../issues/new/choose) anything that goes wrong. A Rust version is coming soon.
+> **New in v58: countries, territory and wars.** Back up your world before installing it, and [report](../../issues/new/choose) anything that goes wrong. A Rust version is coming soon.
+
+## A country, its land, its wars
+
+The idea comes from nation servers such as NationsGlory. Here it all fits in an add-on: there is no server to join, and the world is yours.
+
+- **Factions** (`/arsenal:faction`): members share their bases. Each one can command them, fire, repair and go through the doors.
+- **Countries** (`/arsenal:pays`): several factions together, with a president, officers and a shared chest. Each faction keeps command of its own bases.
+- **Territory** (`/arsenal:carte`): claim chunks on a map. Other countries can no longer break, place or open anything there.
+- **Power**: it limits the number of claims, grows with play time and drops with each death. A country that spreads too far can lose its borders.
+- **Diplomacy**: alliances, truces, colonies, declared wars and negotiated peace.
+- **Assaults**: hold a zone on the enemy's land, then one on yours. If the attacker wins, it takes land.
+- **Research** in five fields, paid from the country chest.
+
+There is no currency and no market. Countries are brand new and only exist on Bedrock for now, so keep a backup of your world.
 
 ## Place one module and the ground opens
 
@@ -64,10 +78,6 @@ There are also seventeen artillery pieces, planes, drone swarms and an FPV drone
 - **Solo campaign** of twelve missions, against commanders who each fight their own way.
 - **TNT Wars**, between fortresses floating in the sky.
 - **Operator console**: ready-made matches, and rules you can change while playing.
-
-## Playing as a faction
-
-Create a faction with `/arsenal:faction`, or the "Faction" button in `/arsenal:menu`, then invite your friends. Bases are shared: every member can command them, fire, repair and go through the doors. Only the player who placed a base can fold it, and it stays with the faction if they leave.
 
 ![A TNT Wars fortress](docs/images/java-tnt-wars.jpg)
 
@@ -127,5 +137,7 @@ Some sounds come from free recordings, all listed in [CREDITS.md](CREDITS.md).
 NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.
 
 ## License
+
+Arsenal is an independent project. It is not affiliated with NationsGlory and contains none of its files.
 
 All rights reserved: you can play the mod, but not copy or republish it. See [LICENSE](LICENSE).

@@ -1,5 +1,7 @@
 import { EN, bilingue } from "./langue.js";
 import { memeFaction } from "./factions.js";
+import { memePays } from "./pays.js";
+import { amis } from "./diplomatie.js";
 // ===================== ÉQUIPES =====================
 // Partagé par toutes les fonctions : qui est avec qui pendant une bataille.
 /** @type {{ b: any, t: any }} b : bataille entre bases ; t : TNT Wars */
@@ -12,6 +14,8 @@ export const equipeT = (id) => (jeu.t ? jeu.t.eq.find((/** @type {any} */ e) => 
 export function lies(a, b) { if (jeu.t) { const x = equipeT(a), y = equipeT(b); return x && y ? x === y : undefined; } if (!jeu.b) return undefined; const x = equipeDe(a), y = equipeDe(b); return x && y ? x === y : undefined; }
 /** Même faction, hors partie : pendant une bataille, seules les équipes de la bataille comptent */
 export const confrere = (a, b) => a === b || (memeFaction(a, b) && !equipeDe(a) && !equipeDe(b) && !equipeT(a) && !equipeT(b));
+/** Même pays, pays allié ou colonie, hors partie : alliés, mais chaque faction commande ses propres bases */
+export const compatriote = (a, b) => (memePays(a, b) || amis(a, b)) && !equipeDe(a) && !equipeDe(b) && !equipeT(a) && !equipeT(b);
 /** Peut donner des ordres à ce qui appartient à o */
 export const chef = (p, o) => o === p.id || (lies(o, p.id) ?? confrere(o, p.id)) === true;
 /** Pendant la préparation ou une pause, personne n'attaque */

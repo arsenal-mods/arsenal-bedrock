@@ -2,6 +2,20 @@
 
 Les versions de test d'avant la v40 ne sont pas détaillées.
 
+## v58
+- Territoires : un pays revendique des chunks avec `/arsenal:carte`, ou en marchant. Chez un autre pays, on ne casse, ne pose et n'ouvre rien, et les explosions épargnent les blocs.
+- Carte des territoires dans un menu : on déplace un curseur, on revendique, on rend, et on peut afficher les frontières au sol.
+- Puissance : elle limite le nombre de claims, monte avec le temps de jeu et baisse à chaque mort. Un pays trop étendu peut perdre ses bords. Le responsable du monde peut lever cette limite.
+- Diplomatie : alliances, trêves, colonies, guerres avec motif, paix négociée.
+- Assauts : zones à tenir chez l'un puis chez l'autre, en format court ou complet. Le gagnant prend des claims.
+- Recherche en cinq domaines, payée avec le coffre du pays.
+- Officiers, droits des alliés, point de capitale, classement des pays.
+
+## v57
+- Pays : `/arsenal:pays`, ou le bouton « Pays » de `/arsenal:menu`. Un pays réunit plusieurs factions ; un chef de faction le fonde, les autres chefs acceptent son invitation.
+- Les factions d'un même pays sont alliées : leurs défenses ne se visent pas. Chacune garde le commandement de ses bases.
+- Coffre du pays : 54 places, ouvert de partout, avec un historique. Le président choisit qui peut retirer.
+
 ## v56.5
 
 - Base : le rideau du filet anti-drones ne se superpose plus au mur intérieur du sas d'entrée.
