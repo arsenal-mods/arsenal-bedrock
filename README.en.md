@@ -10,7 +10,7 @@ Arsenal is a missile warfare add-on for Minecraft Bedrock. Play it alone against
 
 <p align="center"><a href="../../releases"><b>Download for Bedrock</b></a> &nbsp;·&nbsp; <a href="java/README.en.md"><b>Java version</b></a> &nbsp;·&nbsp; <a href="#install-and-play">Install</a></p>
 
-> **The Bedrock version leaves beta with v55.1.** Still, back up your world before installing it, and [report](../../issues/new/choose) anything that goes wrong. The Java version is still a beta, and a Rust version is coming soon.
+> **The Bedrock version leaves beta with v55.1.** Still, back up your world before installing it, and [report](../../issues/new/choose) anything that goes wrong. A Rust version is coming soon.
 
 ## Place one module and the ground opens
 
@@ -80,7 +80,7 @@ The animations were filmed in the Bedrock version, on PC, with graphics at maxim
 | Minecraft | Bedrock 1.26.30 or later | Java 1.21.1 with Fabric |
 | File to get | `Arsenal_Bedrock_vXX.mcaddon` | `Arsenal_Java_vXX.jar` |
 | Languages | English and French | English and French |
-| Status | stable release | beta |
+| Status | stable release | stable release |
 
 Both are on the [releases](../../releases) page. They don't play together: Bedrock and console players cannot join a Java world.
 

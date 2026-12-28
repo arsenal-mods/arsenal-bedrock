@@ -6,7 +6,7 @@ Les versions de test d'avant la v40 ne sont pas détaillées.
 
 - Base : le rideau du filet anti-drones ne se superpose plus au mur intérieur du sas d'entrée.
 - Ascenseur : le trajet est filmé (caméra dans la cabine, fondu au noir, retour à la vue du joueur).
-- Version Java (bêta 3) : elle passe du contenu 54.2 au contenu 56.5, factions et cinématique de l'ascenseur comprises.
+- Version Java : elle sort de la bêta et passe du contenu 54.2 au contenu 56.5, factions et cinématique de l'ascenseur comprises.
 
 ## v56.4
 - Ascenseur de la base de douze étages : les lumières de la cabine défilent beaucoup plus lentement, sans effet stroboscopique.

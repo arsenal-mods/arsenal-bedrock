@@ -10,7 +10,7 @@ Arsenal est un addon de guerre de missiles pour Minecraft Bedrock, à jouer seul
 
 <p align="center"><a href="../../releases"><b>Télécharger pour Bedrock</b></a> &nbsp;·&nbsp; <a href="java/README.md"><b>Version Java</b></a> &nbsp;·&nbsp; <a href="#installer-et-jouer">Installer</a></p>
 
-> **La version Bedrock sort de la bêta avec la v55.1.** Faites quand même une copie de votre monde avant de l'installer, et [signalez](../../issues/new/choose) ce qui cloche. La version Java reste en bêta, et une version Rust arrivera bientôt.
+> **La version Bedrock sort de la bêta avec la v55.1.** Faites quand même une copie de votre monde avant de l'installer, et [signalez](../../issues/new/choose) ce qui cloche. Une version Rust arrivera bientôt.
 
 ## Posez un module, le sol s'ouvre
 
@@ -80,7 +80,7 @@ Les animations ont été filmées dans la version Bedrock, sur PC, avec les grap
 | Minecraft | Bedrock 1.26.30 ou plus récent | Java 1.21.1 avec Fabric |
 | Fichier à prendre | `Arsenal_Bedrock_vXX.mcaddon` | `Arsenal_Java_vXX.jar` |
 | Langues | français et anglais | français et anglais |
-| État | version stable | bêta |
+| État | version stable | version stable |
 
 Les deux se téléchargent dans les [versions publiées](../../releases). Elles ne jouent pas ensemble : un joueur Bedrock ou console ne peut pas rejoindre un monde Java.
 
@@ -147,7 +147,7 @@ fabrication/  les programmes Python et C qui créent modèles, textures et anima
 simulateur/   un faux serveur Bedrock pour essayer le mod sans Minecraft
 outils/       contrôle du pack et création du .mcaddon
 docs/         explications techniques et images
-java/         la version Java, en bêta
+java/         la version Java
 ```
 
 Pour changer le comportement, modifiez `pack/Arsenal_BP/scripts`, puis lancez :

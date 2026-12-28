@@ -2,7 +2,7 @@
 
 <p align="center"><a href="README.md">Français</a> · <b>English</b></p>
 
-# Arsenal Java (beta)
+# Arsenal Java
 
 **Dig a twelve-floor base, arm it, and blow up the one across the map.**
 
@@ -10,7 +10,7 @@ Arsenal is a modern warfare mod. You dig a twelve-floor base, fill it with missi
 
 This page is about the Minecraft Java version. It is a copy of [Arsenal Bedrock](../README.en.md) 56.5, the original add-on.
 
-> **This is a beta, and it has bugs.** Back up your world before installing it. Updates are on the way, and every [bug report](../../../issues/new/choose) helps.
+> Back up your world before installing it. Updates are on the way, and every [bug report](../../../issues/new/choose) helps.
 
 English and French are in the same file. The first time you open a world, the game asks which one to use. The choice applies to everyone in that world, and `/arsenal:langue` changes it later, outside a match. Item names follow each player's own Minecraft language.
 
@@ -27,7 +27,7 @@ The animations come from the game, sped up or shortened.
 You need Minecraft Java 1.21.1 and Fabric 0.16 or later.
 
 1. Install [Fabric](https://fabricmc.net/use/installer/) for Minecraft 1.21.1.
-2. Download `Arsenal_Java_v56.5_beta3.jar` from the [releases](../../../releases).
+2. Download `Arsenal_Java_v56.5.jar` from the [releases](../../../releases).
 3. Put it in your `mods` folder (`%appdata%\.minecraft\mods` on Windows).
 4. Start the Fabric profile.
 
@@ -79,7 +79,7 @@ Game modes: battles between two to four bases, a raid on an enemy base, a twelve
 
 `/arsenal:faction` creates a faction and invites players. Its members share their bases: commands, firing, repairs and doors. Only the player who placed a base can fold it, and it stays with the faction if they leave.
 
-## State of the beta
+## What has been tried
 
 It has been tried in Minecraft 1.21.1: guns, explosives, FPV drone, menus, base building and a long battle against the computer.
 

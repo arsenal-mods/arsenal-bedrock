@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "id": "arsenal",
   "version": "${version}",
-  "name": "Arsenal Java (bêta)",
-  "description": "Version bêta, en français et en anglais. Copie Java de l'addon Bedrock Arsenal : armes, missiles, bases souterraines, batailles et campagne.\n\nBeta, in English and French. Java copy of the Arsenal Bedrock add-on: weapons, missiles, underground bases, battles and a campaign.",
+  "name": "Arsenal Java",
+  "description": "En français et en anglais. Copie Java de l'addon Bedrock Arsenal : armes, missiles, bases souterraines, batailles et campagne.\n\nIn English and French. Java copy of the Arsenal Bedrock add-on: weapons, missiles, underground bases, battles and a campaign.",
   "authors": ["rototoplan-dotcom"],
   "contact": {
     "homepage": "https://github.com/rototoplan-dotcom/arsenal-bedrock",

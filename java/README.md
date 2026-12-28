@@ -2,7 +2,7 @@
 
 <p align="center"><b>Français</b> · <a href="README.en.md">English</a></p>
 
-# Arsenal Java (bêta)
+# Arsenal Java
 
 **Creusez une base de douze étages, armez-la, et faites sauter celle d'en face.**
 
@@ -10,17 +10,17 @@ Arsenal est un mod de guerre moderne : on creuse une base de douze étages, on l
 
 Cette page concerne la version pour Minecraft Java. Elle recopie [Arsenal Bedrock](../README.md) 56.5, l'addon d'origine.
 
-> **C'est une bêta, avec des bugs dedans.** Faites une copie de votre monde avant d'installer le mod. Des mises à jour vont suivre, et chaque [bug signalé](../../../issues/new/choose) aide.
+> Faites une copie de votre monde avant d'installer le mod. Des mises à jour vont suivre, et chaque [bug signalé](../../../issues/new/choose) aide.
 
 | | |
 |---|---|
-| Version | bêta 3 de la version 56, contenu d'Arsenal Bedrock 56.5 |
+| Version | version 56.5, contenu d'Arsenal Bedrock 56.5 |
 | Minecraft | Java Edition 1.21.1 uniquement |
 | Chargeur | Fabric 0.16 ou plus récent |
-| Fichier | [`Arsenal_Java_v56.5_beta3.jar`](../../../releases), environ 59 Mo |
+| Fichier | [`Arsenal_Java_v56.5.jar`](../../../releases), environ 59 Mo |
 | Langue | français et anglais, dans le même fichier |
 
-[Installation](#installation) · [Premiers pas](#premiers-pas) · [Les armes](#les-armes) · [Missiles et artillerie](#missiles-et-artillerie) · [La défense](#la-défense) · [La base](#la-base) · [Les modes de jeu](#les-modes-de-jeu) · [Commandes](#commandes) · [État de la bêta](#état-de-la-bêta) · [En cas de problème](#en-cas-de-problème) · [Pour les développeurs](#pour-les-développeurs)
+[Installation](#installation) · [Premiers pas](#premiers-pas) · [Les armes](#les-armes) · [Missiles et artillerie](#missiles-et-artillerie) · [La défense](#la-défense) · [La base](#la-base) · [Les modes de jeu](#les-modes-de-jeu) · [Commandes](#commandes) · [Ce qui a été essayé](#ce-qui-a-été-essayé) · [En cas de problème](#en-cas-de-problème) · [Pour les développeurs](#pour-les-développeurs)
 
 ![Le sol s'ouvre et les douze étages se montent](../docs/images/construction.webp)
 
@@ -33,7 +33,7 @@ Les animations viennent du jeu, accélérées ou raccourcies.
 ## Installation
 
 1. Installez [Fabric](https://fabricmc.net/use/installer/) en choisissant Minecraft 1.21.1.
-2. Téléchargez `Arsenal_Java_v56.5_beta3.jar` dans les [versions publiées](../../../releases).
+2. Téléchargez `Arsenal_Java_v56.5.jar` dans les [versions publiées](../../../releases).
 3. Déposez-le dans le dossier `mods` de Minecraft. Sous Windows : touche Windows + R, puis `%appdata%\.minecraft\mods`. S'il n'existe pas, créez-le.
 4. Dans le lanceur, choisissez le profil Fabric et jouez.
 
@@ -164,7 +164,7 @@ Pour la vue en coupe, le terrain a été enlevé devant la base. Le reste est pr
 
 Les trois premières sont ouvertes à tout le monde. Les autres demandent d'être opérateur, ou d'être le propriétaire du monde en solo.
 
-## État de la bêta
+## Ce qui a été essayé
 
 Le mod a été essayé dans Minecraft 1.21.1 : armes, explosifs, drone FPV, menus, construction des bases, longue bataille contre l'ordinateur. Les objets et les blocs ont tous été affichés un par un.
 
