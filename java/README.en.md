@@ -8,7 +8,7 @@
 
 Arsenal is a modern warfare mod. You dig a twelve-floor base, fill it with missiles and defences, and try to blow up the reactor of the one across the map. Around that, there are firearms, artillery, drones and a solo campaign.
 
-This page is about the Minecraft Java version. It is a copy of [Arsenal Bedrock](../README.en.md) 54.2, the original add-on.
+This page is about the Minecraft Java version. It is a copy of [Arsenal Bedrock](../README.en.md) 56.5, the original add-on.
 
 > **This is a beta, and it has bugs.** Back up your world before installing it. Updates are on the way, and every [bug report](../../../issues/new/choose) helps.
 
@@ -27,7 +27,7 @@ The animations come from the game, sped up or shortened.
 You need Minecraft Java 1.21.1 and Fabric 0.16 or later.
 
 1. Install [Fabric](https://fabricmc.net/use/installer/) for Minecraft 1.21.1.
-2. Download `Arsenal_Java_v54_beta2.jar` from the [releases](../../../releases).
+2. Download `Arsenal_Java_v56.5_beta3.jar` from the [releases](../../../releases).
 3. Put it in your `mods` folder (`%appdata%\.minecraft\mods` on Windows).
 4. Start the Fabric profile.
 
@@ -74,6 +74,10 @@ To stop all that, you layer radar, anti-air batteries, Gatling turrets, lasers a
 The largest base has twelve floors, each with a job. Lose the third and your radar screens go blank. Lose the seventh and the power goes, one system after another. Cables, air ducts and pipes can really be cut, fire spreads from room to room, and computers can be hacked.
 
 Game modes: battles between two to four bases, a raid on an enemy base, a twelve-mission solo campaign, TNT Wars, and an operator console with ready-made scenarios.
+
+## Factions
+
+`/arsenal:faction` creates a faction and invites players. Its members share their bases: commands, firing, repairs and doors. Only the player who placed a base can fold it, and it stays with the faction if they leave.
 
 ## State of the beta
 

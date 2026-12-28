@@ -8,16 +8,16 @@
 
 Arsenal est un mod de guerre moderne : on creuse une base de douze étages, on l'équipe de missiles et de défenses, et on essaie de faire sauter le réacteur de celle d'en face. Autour de ça, il y a des armes à feu, de l'artillerie, des drones et une campagne solo.
 
-Cette page concerne la version pour Minecraft Java. Elle recopie [Arsenal Bedrock](../README.md) 54.2, l'addon d'origine.
+Cette page concerne la version pour Minecraft Java. Elle recopie [Arsenal Bedrock](../README.md) 56.5, l'addon d'origine.
 
 > **C'est une bêta, avec des bugs dedans.** Faites une copie de votre monde avant d'installer le mod. Des mises à jour vont suivre, et chaque [bug signalé](../../../issues/new/choose) aide.
 
 | | |
 |---|---|
-| Version | bêta 2 de la version 54, contenu d'Arsenal Bedrock 54.2 |
+| Version | bêta 3 de la version 56, contenu d'Arsenal Bedrock 56.5 |
 | Minecraft | Java Edition 1.21.1 uniquement |
 | Chargeur | Fabric 0.16 ou plus récent |
-| Fichier | [`Arsenal_Java_v54_beta2.jar`](../../../releases), environ 59 Mo |
+| Fichier | [`Arsenal_Java_v56.5_beta3.jar`](../../../releases), environ 59 Mo |
 | Langue | français et anglais, dans le même fichier |
 
 [Installation](#installation) · [Premiers pas](#premiers-pas) · [Les armes](#les-armes) · [Missiles et artillerie](#missiles-et-artillerie) · [La défense](#la-défense) · [La base](#la-base) · [Les modes de jeu](#les-modes-de-jeu) · [Commandes](#commandes) · [État de la bêta](#état-de-la-bêta) · [En cas de problème](#en-cas-de-problème) · [Pour les développeurs](#pour-les-développeurs)
@@ -33,7 +33,7 @@ Les animations viennent du jeu, accélérées ou raccourcies.
 ## Installation
 
 1. Installez [Fabric](https://fabricmc.net/use/installer/) en choisissant Minecraft 1.21.1.
-2. Téléchargez `Arsenal_Java_v54_beta2.jar` dans les [versions publiées](../../../releases).
+2. Téléchargez `Arsenal_Java_v56.5_beta3.jar` dans les [versions publiées](../../../releases).
 3. Déposez-le dans le dossier `mods` de Minecraft. Sous Windows : touche Windows + R, puis `%appdata%\.minecraft\mods`. S'il n'existe pas, créez-le.
 4. Dans le lanceur, choisissez le profil Fabric et jouez.
 
@@ -131,6 +131,10 @@ Le feu se propage d'une pièce à l'autre, une conduite crevée inonde l'étage,
 
 Pour la vue en coupe, le terrain a été enlevé devant la base. Le reste est pris tel quel dans le jeu.
 
+## Les factions
+
+`/arsenal:faction` crée une faction et invite des joueurs. Ses membres partagent leurs bases : commandes, tirs, réparations et portes. Seul le joueur qui a posé une base peut la replier, et elle reste à la faction s'il s'en va.
+
 ## Les modes de jeu
 
 - **Bataille entre bases**, à deux, trois ou quatre équipes. Le dernier réacteur debout gagne. L'ordinateur peut tenir les places vides.
@@ -146,6 +150,7 @@ Pour la vue en coupe, le terrain a été enlevé devant la base. Le reste est pr
 | Commande | Effet |
 |---|---|
 | `/arsenal:menu` | aide, options, cibles, et catalogue en créatif |
+| `/arsenal:faction` | créer ou rejoindre une faction, inviter, gérer les membres |
 | `/arsenal:langue` | français ou anglais, pour tout le monde |
 | `/arsenal:quitter` | sort de force d'une caméra, du radar ou d'une tourelle |
 | `/arsenal:munition` | change la munition de l'arme en main |
@@ -208,11 +213,11 @@ python3 convertir/prepare.py ../pack
 ./gradlew build
 ```
 
-Le fichier sort dans `build/libs`. Cette version suit le pack 54.2 (`pack_version` dans `gradle.properties`), et `prepare.py` refuse un pack plus récent. Pour repartir du bon :
+Le fichier sort dans `build/libs`. Cette version suit le pack 56.5 (`pack_version` dans `gradle.properties`), et `prepare.py` refuse un pack plus récent. Pour repartir du bon, prenez le commit noté dans `pack_commit` :
 
 ```bash
-mkdir -p build/v54 && git -C .. archive 15871fb pack | tar -x -C build/v54
-python3 convertir/prepare.py build/v54/pack
+mkdir -p build/pack && git -C .. archive "$(sed -n 's/^pack_commit=//p' gradle.properties)" pack | tar -x -C build/pack
+python3 convertir/prepare.py build/pack/pack
 ```
 
 ## Crédits et licence
