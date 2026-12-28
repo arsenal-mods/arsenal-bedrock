@@ -15,6 +15,7 @@ import { plug } from "./reseau.js";
 import { PLANS } from "./plans.js";
 import { drop as forgetNet, tendBase, wake as wakeBase, retire } from "./bastion.js";
 import { chef, enGuerre, jeu } from "./equipes.js";
+import { apresDepart } from "./factions.js";
 import { lueur } from "./infiltration.js";
 import { eteindre } from "./mur.js";
 import { absent, descend, rentrer, ecran } from "./corps.js";
@@ -403,8 +404,10 @@ function* fold(F, p, libre = false) {
 export function abandonner(F) { const dim = monde(F.d); congedier(F); retire(F, dim); eteindre(F); for (const b of [...bases]) if (b.lot === F.id) raze(b); unbury(F.id); forgetNet(F); quiet(() => world.structureManager.delete("arsenal:" + F.id)); forts = forts.filter((o) => o !== F); live.delete(F.id); save(); }
 /** Repli sans question, pour la fin d'une bataille */
 export function replier(F, p) { if (forts.includes(F) && !working(F)) run(F, fold(F, p, true)); }
+export const repliable = (p, F) => F.o === p.id || (creative(p) && !jeu.b);
 export async function pack(p, F) {
   if (working(F)) { hud(p, (EN ? "§6Construction in progress" : "§6Chantier en cours"), 40); return; }
+  if (!repliable(p, F)) { own(p, "etabli_erreur"); hud(p, (EN ? `§6Only ${F.on} can fold this base` : `§6Seul ${F.on} peut replier cette base`), 50); return; }
   if (jeu.b?.eq.some((e) => e.fort === F.id)) { hud(p, (EN ? "§6Not possible during a battle" : "§6Impossible pendant une bataille"), 50); return; }
   const i = await ask(p, new ActionFormData().title((EN ? "Fold the base" : "Replier la base")).body((EN ? `§f${F.n}
 
@@ -413,7 +416,7 @@ export async function pack(p, F) {
 §6Anything you built yourself inside the walls disappears.` : `§f${F.n}\n\n§7Le terrain d'avant revient et le module t'est rendu, avec ses munitions. Le contenu des coffres est déposé devant l'entrée.\n\n§6Ce que tu as construit toi-même dans l'enceinte disparaît.`)).button((EN ? "§4Fold" : "§4Replier")).button((EN ? "Cancel" : "Annuler")));
   if (i === 0) run(F, fold(F, p));
 }
-const GATES$ = () => ([(EN ? "automatic" : "automatiques"), (EN ? "locked (only you)" : "verrouillées (toi seul)"), (EN ? "always open" : "toujours ouvertes")]);
+const GATES$ = () => ([(EN ? "automatic" : "automatiques"), (EN ? "locked (your faction)" : "verrouillées (ta faction)"), (EN ? "always open" : "toujours ouvertes")]);
 export let GATES = GATES$(); bilingue(GATES$, () => GATES, (v) => { GATES = v; });
 /** Menu des toutes premières bases, sans salle de contrôle */
 export async function moderne(p, F, back) {
@@ -654,6 +657,18 @@ system.runTimeout(() => {
 /** Repeint les marques d'équipe : chiffre, bandeaux */
 export function marquerEquipe(F) { const dim = monde(F.d); for (const q of cells(F.t)) { const c = q[3].charCodeAt(0); if (q[3] === "E" || (c >= 0x100 && c < 0x110)) quiet(() => dim.getBlock(at(F, q[0], q[1], q[2]))?.setPermutation(perm(F, q[3]))); } }
 export const tousForts = () => forts;
+// un membre s'en va : ses bases et leurs machines restent à la faction, au nom du chef
+apresDepart.suite = (id, q) => {
+  const passees = new Set();
+  for (const F of forts) {
+    if (/** @type {any} */ (F).av?.o === id) Object.assign(/** @type {any} */ (F).av, { o: q.id, on: q.n }); // base prêtée à une bataille : elle reviendra au chef
+    if (F.o !== id || jeu.b?.eq.some((e) => e.fort === F.id)) continue;
+    F.o = q.id; F.on = q.n; passees.add(F.id);
+  }
+  for (const b of bases) if (b.o === id && passees.has(b.lot)) { b.o = q.id; b.on = q.n; }
+  if (passees.size) saveBases();
+  save();
+};
 /** Sauvegarde groupée : au plus une fois toutes les cinq secondes, quoi qu'il arrive entre-temps */
 let aSauver = false; export const sauverForts = () => { if (aSauver) return; aSauver = true; system.runTimeout(() => { aSauver = false; save(); }, 100); };
 export const vie = (F) => live.get(F.id);

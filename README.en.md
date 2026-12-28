@@ -65,6 +65,10 @@ There are also seventeen artillery pieces, planes, drone swarms and an FPV drone
 - **TNT Wars**, between fortresses floating in the sky.
 - **Operator console**: ready-made matches, and rules you can change while playing.
 
+## Playing as a faction
+
+Create a faction with `/arsenal:faction`, or the "Faction" button in `/arsenal:menu`, then invite your friends. Bases are shared: every member can command them, fire, repair and go through the doors. Only the player who placed a base can fold it, and it stays with the faction if they leave.
+
 ![A TNT Wars fortress](docs/images/java-tnt-wars.jpg)
 
 The animations were filmed in the Bedrock version, on PC, with graphics at maximum. The construction one is sped up. The still pictures come from the Java version, which has the same models and textures. For the cutaway, the ground in front of the base was removed.

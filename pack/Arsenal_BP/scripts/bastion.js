@@ -15,7 +15,7 @@ import { salleOccupee } from "./mur.js";
 import { tour, vivreEtages } from "./etages.js";
 import { vivreCanon } from "./canon.js";
 import { laser } from "./assaut.js";
-import { discret, jeu } from "./equipes.js";
+import { chef, discret, jeu } from "./equipes.js";
 import { hostile, intrusDe, retour } from "./hostile.js";
 import { alim } from "./courant.js";
 import { defcon } from "./defcon.js";
@@ -87,7 +87,7 @@ function hatches(F, L, dim, now, P, at, perm, hotNow) {
     if (!mu && i !== -1) { if (H.s === 1 || H.s === 3) H.t++; return; } // sans courant, tout reste où il est
     let want;
     if (i === -2) want = !!L.canon?.haut; // puits du canon électromagnétique
-    else if (i < 0) want = F.entr === 2 ? now < (L.pirate?.[99] ?? 0) : F.evac || F.entr === 1 || F.gate === 2 || now < (L.pirate?.[99] ?? 0) || gens().some((p) => p.dimension.id === F.d && (F.gate === 1 && !infecte(F, "portes") ? p.id === F.o : passe(F, p)) && flat(p.location, c) < (p.location.y < F.y ? 1.8 : tour(F) && alim(F, "bornes") && !p.isSneaking ? 0 : 3) && p.location.y > F.y - 11 && p.location.y < F.y + 5);
+    else if (i < 0) want = F.entr === 2 ? now < (L.pirate?.[99] ?? 0) : F.evac || F.entr === 1 || F.gate === 2 || now < (L.pirate?.[99] ?? 0) || gens().some((p) => p.dimension.id === F.d && (F.gate === 1 && !infecte(F, "portes") ? chef(p, F.o) : passe(F, p)) && flat(p.location, c) < (p.location.y < F.y ? 1.8 : tour(F) && alim(F, "bornes") && !p.isSneaking ? 0 : 3) && p.location.y > F.y - 11 && p.location.y < F.y + 5);
     else if (!b) want = false;
     else if (b.pit) want = F.mode === 1 || (F.mode !== 2 && ((hotNow && b.k !== "lm") || now < (b.want ?? 0) || b.busy || (b.k === "ciws" && L.mobs)));
     else { want = !!b.busy || now < (b.shut ?? 0); if (F.mode === 1) want = true; }

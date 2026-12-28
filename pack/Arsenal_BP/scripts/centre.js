@@ -5,7 +5,7 @@ import { fiche } from "./pieces.js";
 import { accueil } from "./menus.js";
 import { assautMenu } from "./assaut.js";
 import { tour } from "./etages.js";
-import { enGuerre, jeu } from "./equipes.js";
+import { confrere, enGuerre, jeu } from "./equipes.js";
 import { world, system } from "@minecraft/server";
 import { ActionFormData } from "@minecraft/server-ui";
 import { gens, quiet, own, sound, hud, creative, ask, monde } from "./main.js";
@@ -111,9 +111,9 @@ let calm = 0;
 export function avenge(owner, dim, x, z) {
   const now = system.currentTick;
   if (now < calm) return;
-  for (const hub of bases.filter((b) => b.k === "cc" && b.d === dim && b.o === owner && !jammed(b) && cfg(b, "riposte"))) {
-    const p = gens().find((o) => o.id === owner);
-    if (!p) return;
+  for (const hub of bases.filter((b) => b.k === "cc" && b.d === dim && confrere(owner, b.o) && !jammed(b) && cfg(b, "riposte"))) {
+    const p = gens().find((o) => o.id === hub.o) ?? gens().find((o) => confrere(o.id, hub.o));
+    if (!p) continue;
     const t = { cx: x, cz: z, exact: true }, lms = strikers(hub, t).lms.filter((b) => !hot(b) && inSector(b, { x, z })).slice(0, cfg(hub, "riposte_n"));
     if (!lms.length) continue;
     calm = now + 400; volleyTogether(p, hub, t, lms, []); sound(monde(hub.d), "klaxon", top(hub, 3), 5);

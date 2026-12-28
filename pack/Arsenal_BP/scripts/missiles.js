@@ -19,7 +19,7 @@ import { cracked, first, hidden, hot, muzzle, NOISETIER, ride, RIGS, second, sma
 import { dessous, lacher_, perdu, plonger, advance, blocked, corridor, duree, leave, plan, remains, roar, ticks, ARCS, swift } from "./trajet.js";
 import { cfg, extras, inSector, restock, retours, sort } from "./reglages.js";
 import { stepFpv } from "./fpv.js";
-import { GUERRE, enGuerre, equipeDe, discret, chef, jeu, treve } from "./equipes.js";
+import { GUERRE, enGuerre, equipeDe, discret, chef, confrere, jeu, treve } from "./equipes.js";
 import { recharge } from "./quota.js";
 import { illimite } from "./main.js";
 import { energie, frappe } from "./reacteur.js";
@@ -222,7 +222,7 @@ async function openBase(p, block, kind) {
   return kind === "radar" ? command(p) : kind === "dca" ? dcaMenu(p, b) : launcherMenu(p, b);
 }
 async function launcherMenu(p, b) {
-  const M = MISSILES[b.m], open_ = b.cx !== undefined && !b.busy, mine = bases.filter((o) => o.k === "lm" && o.o === b.o && o.d === b.d && o.m), dist = b.cx === undefined ? 0 : flat({ x: b.cx, z: b.cz }, b);
+  const M = MISSILES[b.m], open_ = b.cx !== undefined && !b.busy, mine = bases.filter((o) => o.k === "lm" && confrere(o.o, b.o) && o.d === b.d && o.m), dist = b.cx === undefined ? 0 : flat({ x: b.cx, z: b.cz }, b);
   const reach = rangeOf(b), far = M && dist > reach;
   const form = new ActionFormData().title(b.name || { cam1: (EN ? "Heavy Launcher Truck" : "Camion-lanceur géant"), cam2: (EN ? "Twin-Tube Launcher Truck" : "Camion-lanceur à deux tubes"), silo: (EN ? "Launch Silo" : "Silo de lancement") }[b.g] || (EN ? "Missile Battery" : "Batterie de missiles")).body(
     (EN ? `§7Missile: ${M ? `${M.c}${M.n} §8(tier ${M.t})` : "§8none"}

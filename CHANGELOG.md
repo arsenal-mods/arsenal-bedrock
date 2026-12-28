@@ -2,6 +2,23 @@
 
 Les versions de test d'avant la v40 ne sont pas détaillées.
 
+## v56.5
+
+- Base : le rideau du filet anti-drones ne se superpose plus au mur intérieur du sas d'entrée.
+- Ascenseur : le trajet est filmé (caméra dans la cabine, fondu au noir, retour à la vue du joueur).
+- Version Java (bêta 3) : elle passe du contenu 54.2 au contenu 56.5, factions et cinématique de l'ascenseur comprises.
+
+## v56.4
+- Ascenseur de la base de douze étages : les lumières de la cabine défilent beaucoup plus lentement, sans effet stroboscopique.
+
+## v56.3
+- Modules de base tenus en main : le haut de la boîte et la poignée ne scintillent plus.
+- Factions : `/arsenal:faction`, ou le bouton « Faction » de `/arsenal:menu`. Le chef invite, chacun accepte depuis son menu.
+- Les bases sont partagées : tous les membres d'une faction peuvent les commander, tirer, réparer et passer les portes, et les radars les traitent en amis.
+- Seul le joueur qui a posé une base peut la replier. S'il quitte la faction ou en est exclu, la base reste à la faction et passe au nom du chef.
+- Pendant une bataille, seules les équipes de la bataille comptent.
+- La riposte automatique ne vise plus les tirs d'un allié.
+
 ## v55.2
 - Pendant les cinématiques, la barre d'objets et le reste de l'affichage se cachent, puis reviennent.
 - « Lancer et suivre » : la caméra attend le missile dehors au lieu de démarrer dans la terre du silo.

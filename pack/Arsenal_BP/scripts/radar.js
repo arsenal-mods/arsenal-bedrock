@@ -19,7 +19,8 @@ import { LIEN, linkOf, membersOf, scrambled, netOf } from "./reseau.js";
 import { avenge } from "./centre.js";
 import { carrier, hidden, hot } from "./hyper.js";
 import { openConsole } from "./console.js";
-import { chef, jeu, lies, treve } from "./equipes.js";
+import { chef, confrere, jeu, lies, treve } from "./equipes.js";
+import { factionDe } from "./factions.js";
 import { cameraMenu, toucheSonde } from "./cameras.js";
 import { hostile } from "./hostile.js";
 import { energie } from "./reacteur.js";
@@ -60,7 +61,7 @@ const RANGE_AIR = 3000, VIEW = 250, OUT = 150, DASH = 2.6;
 /** @type {Record<string, {id: string, n: string}[]>} */
 let allies = {};
 /** a considère b comme un allié */
-export const friend = (a, b) => a === b || (lies(a, b) ?? !!allies[a]?.some((o) => o.id === b));
+export const friend = (a, b) => a === b || (lies(a, b) ?? (confrere(a, b) || !!allies[a]?.some((o) => o.id === b)));
 export const net = (pid, dim) => bases.filter((b) => b.k === "radar" && b.d === dim && friend(b.o, pid) && !jammed(b));
 /** Une batterie reliée à un radar ami tire plus loin et plus juste */
 let linkTick = -1;
@@ -108,7 +109,8 @@ export function noRadar(p) {
 /** @type {Record<string, any[]>} */
 let sites = {}, intel = {};
 /** Garde le point de départ d'un tir parmi les cibles de son camp */
-export function noterDepart(id, m, x, z, d) { sites[id] = [{ x, y: Math.floor(m.from.y), z, n: m.M.n, on: m.oid === id ? (EN ? "you" : "toi") : m.owner?.isValid ? m.owner.name : m.on || (EN ? "unknown" : "inconnu"), d, t: Date.now() }, ...(sites[id] ?? []).filter((o) => Math.abs(o.x - x) > 2 || Math.abs(o.z - z) > 2)].slice(0, 6); }
+function noterUn(id, m, x, z, d) { sites[id] = [{ x, y: Math.floor(m.from.y), z, n: m.M.n, on: m.oid === id ? (EN ? "you" : "toi") : m.owner?.isValid ? m.owner.name : m.on || (EN ? "unknown" : "inconnu"), d, t: Date.now() }, ...(sites[id] ?? []).filter((o) => Math.abs(o.x - x) > 2 || Math.abs(o.z - z) > 2)].slice(0, 6); }
+export function noterDepart(id, m, x, z, d) { for (const q of factionDe(id)?.m.map((o) => o.id).filter((o) => confrere(id, o)) ?? [id]) noterUn(q, m, x, z, d); }
 /** Une base est touchée : dit d'où le tir est parti si un radar l'a vu, et l'ajoute aux cibles */
 const dits = new Map();
 export function signaler(F, m) {
@@ -121,11 +123,11 @@ function scan() {
     if (r.k !== "radar" || jammed(r)) continue;
     for (const m of flying) {
       if (m.phase === "crash" || m.known[r.o] || !hostile(r, m) || !sees(r, m)) continue;
-      m.known[r.o] = true; seen(m); if (m.obus) quiet(() => reperer(r, m));
+      for (const q of factionDe(r.o)?.m ?? [{ id: r.o }]) if (confrere(r.o, q.id)) m.known[q.id] = true; seen(m); if (m.obus) quiet(() => reperer(r, m));
       if (m.mute) continue; // un seul message pour toute la nuée
       const s = Math.round(eta(m)), near = flat(m.to, r) < 260, x = Math.floor(m.from.x), z = Math.floor(m.from.z);
-      const note = m.oid !== FOE && !m.plane && !m.rocket && !m.faux; if (note) noterDepart(r.o, m, x, z, r.d);
-      if (m.oid !== r.o && m.oid !== FOE && !m.plane && !m.rocket) avenge(r.o, r.d, x, z);
+      const note = m.oid !== FOE && !m.plane && !m.rocket && !m.faux && !friend(r.o, m.oid); if (note) noterDepart(r.o, m, x, z, r.d);
+      if (m.oid !== FOE && !m.plane && !m.rocket && !friend(r.o, m.oid)) avenge(r.o, r.d, x, z);
       for (const p of gens()) {
         if (!friend(r.o, p.id)) continue;
         if (!jeu.b) quiet(() => p.sendMessage((EN ? `§4[RADAR] §c${label(m)} §7detected, ${m.plane ? "coming" : "fired"} from §f${x} ${z}§7, heading to §f${Math.floor(m.to.x)} ${Math.floor(m.to.z)}§7, arriving in §f${s} s${note ? "§7. Launch point added to your targets" : ""}` : `§4[RADAR] §c${label(m)} §7détecté ${m.plane ? "venant" : "tiré"} de §f${x} ${z}§7, cap sur §f${Math.floor(m.to.x)} ${Math.floor(m.to.z)}§7, arrivée dans §f${s} s${note ? "§7. Départ noté dans tes cibles" : ""}`)));

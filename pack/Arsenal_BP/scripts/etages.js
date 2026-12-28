@@ -1,5 +1,5 @@
 import { EN, bilingue } from "./langue.js";
-import { world, system, BlockPermutation, EntityDamageCause } from "@minecraft/server";
+import { world, system, BlockPermutation, EntityDamageCause, EasingType } from "@minecraft/server";
 import { arracher, volable } from "./breche.js";
 import { ActionFormData } from "@minecraft/server-ui";
 import { gens, quiet, fx, sound, own, hud, state, ask, shake, rnd, destruction, creative, live, monde } from "./main.js";
@@ -9,8 +9,8 @@ import { alim } from "./courant.js";
 import { confine, nomZone, noter } from "./zones.js";
 import { bases, flat, icon } from "./missiles.js";
 import { friend } from "./radar.js";
-import { enGuerre, jeu, palier, regles, simple, treve } from "./equipes.js";
-import { absent } from "./corps.js";
+import { chef, enGuerre, jeu, palier, regles, simple, treve } from "./equipes.js";
+import { absent, ecran } from "./corps.js";
 import { abimer, at, camp, fortEn, local, permDe, plansDe, pt, sauverForts, vie } from "./forts.js";
 import { blesser } from "./reacteur.js";
 import { CHAUD, encours, souder } from "./soudure.js";
@@ -195,7 +195,7 @@ const amisPar = new WeakMap();
 /** Ceux qui peuvent passer les portes de cette base, avec leur position : calculé une fois par tick pour toutes les portes */
 function amisDe(F) {
   let c = amisPar.get(F); if (c && c.t === system.currentTick) return c.l; const seul = F.gate === 1 && !infecte(F, "portes");
-  c = { t: system.currentTick, l: gens().filter((p) => p.dimension.id === F.d && !absent(p) && (seul ? p.id === F.o : passe(F, p))).map((p) => ({ p, l: p.location })) }; amisPar.set(F, c); return c.l;
+  c = { t: system.currentTick, l: gens().filter((p) => p.dimension.id === F.d && !absent(p) && (seul ? chef(p, F.o) : passe(F, p))).map((p) => ({ p, l: p.location })) }; amisPar.set(F, c); return c.l;
 }
 export function porteTour(F, L, k, mid, now) {
   if (!tour(F)) return undefined; const P = PLANS[F.t], D = P.portes[k], amis = amisDe(F).filter((a) => Math.abs(a.l.y - mid.y) < 3), pres = (r) => amis.some((a) => flat(a.l, mid) < r);
@@ -233,16 +233,37 @@ const HAUT_ = [-20, 1, 3];
 const arret = (P, k) => (k < 0 ? HAUT_ : P.et[k].b);
 /** @type {Set<string>} */
 const enCabine = new Set();
+/** La cinématique du trajet : la caméra dans un angle de la cabine, un fondu au noir pendant le saut, puis elle revient dans les yeux quand les parois s'ouvrent */
+function filmer(q, A, B, milieu, fin) {
+  const yaw = (q.getRotation().y * Math.PI) / 180, f = { x: -Math.sin(yaw), z: Math.cos(yaw) }, d = { x: -f.z, z: f.x };
+  // av : vers l'avant du joueur, cote : sur sa droite ; la cabine fait 2,4 blocs de large à l'intérieur
+  const pt_ = (C, av, cote, h) => ({ x: C.x + f.x * av + d.x * cote, y: C.y + h, z: C.z + f.z * av + d.z * cote });
+  const doux = (u) => { const v = Math.max(0, Math.min(1, u)); return v * v * (3 - 2 * v); }, mel = (a, b, u) => ({ x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u, z: a.z + (b.z - a.z) * u });
+  const NOIR = { red: 0, green: 0, blue: 0 }, retour = fin + 4, rendu = fin + 16;
+  const pose = (location, facingLocation, ease) => q.camera.setCamera("minecraft:free", { location, facingLocation, ...(ease ? { easeOptions: { easeTime: 0.12, easeType: EasingType.Linear } } : {}) });
+  const image = (t) => quiet(() => {
+    if (!q.isValid) return;
+    if (t >= rendu) { q.camera.clear(); return; }
+    ecran(q);
+    if (t < milieu + 2) { const u = doux(t / milieu); pose(pt_(A, 0.95 - 0.1 * u, 0.95 - 1.9 * u, 2.45 - 0.85 * u), pt_(A, 0, 0, 1.15), t > 0); } // de face, elle glisse d'un angle à l'autre
+    else if (t < retour) { const u = doux((t - milieu - 2) / (retour - milieu - 2)); pose(pt_(B, -0.95, -0.95 + 0.6 * u, 2.45 - 0.45 * u), pt_(B, 0.3 + u, 0, 1.1 + 0.4 * u), t > milieu + 2); } // derrière l'épaule, face à la sortie
+    else { const u = doux((t - retour) / (rendu - retour - 1)), yeux = q.getHeadLocation(), v = q.getViewDirection(); pose(mel(pt_(B, -0.95, -0.35, 2), yeux, u), mel(pt_(B, 1.3, 0, 1.5), { x: yeux.x + v.x * 4, y: yeux.y + v.y * 4, z: yeux.z + v.z * 4 }, u), true); }
+    system.runTimeout(() => image(t + 2), 2);
+  });
+  system.runTimeout(() => quiet(() => q.camera.fade({ fadeColor: NOIR, fadeTime: { fadeInTime: 0.25, holdTime: 0.25, fadeOutTime: 0.4 } })), milieu - 5);
+  image(0);
+}
 /** Ascenseur : les parois se referment, les lumières défilent, on arrive. Ceux qui sont sur la même plaque montent ensemble */
 export function passer(p, F, k) {
   const P = PLANS[F.t], dim = monde(F.d), i = P.et.findIndex((/** @type {any} */ e) => Math.abs(local(F, p.location).y - e.b[1]) < 2.4), de = arret(P, i), dehors = k < 0 && F.entr === 2, vers = dehors ? [0, 1, 0] : arret(P, k), A = pt(F, de[0], de[1], de[2]), B = pt(F, vers[0], vers[1] + 0.05, vers[2]);
-  if (enCabine.has(p.id)) return; const l = gens().filter((q) => q.id === p.id || (q.dimension.id === F.d && !absent(q) && !enCabine.has(q.id) && friend(F.o, q.id) && Math.hypot(q.location.x - A.x, q.location.z - A.z) < 1.3 && Math.abs(q.location.y - A.y) < 2)), n = Math.abs((k < 0 ? -1 : k) - i), duree = 14 + Math.min(34, n * 5), sens = k > i ? 1 : -1;
+  if (enCabine.has(p.id)) return; const l = gens().filter((q) => q.id === p.id || (q.dimension.id === F.d && !absent(q) && !enCabine.has(q.id) && friend(F.o, q.id) && Math.hypot(q.location.x - A.x, q.location.z - A.z) < 1.3 && Math.abs(q.location.y - A.y) < 2)), n = Math.abs((k < 0 ? -1 : k) - i), duree = 34 + Math.min(40, n * 5), sens = k > i ? 1 : -1;
   const cab = (w) => { const e = quiet(() => dim.spawnEntity("arsenal:cabine", w)); if (e) { live.add(e.id); quiet(() => e.setRotation({ x: 0, y: 0 })); } return e; }, ote_ = (e) => { if (e) { live.delete(e.id); quiet(() => e.remove()); } };
   for (const q of l) { enCabine.add(q.id); /** @type {any} */ (state(q)).borne = 1; quiet(() => { q.addEffect("slowness", duree + 24, { amplifier: 250, showParticles: false }); q.teleport({ x: A.x + Math.max(-0.45, Math.min(0.45, q.location.x - A.x)), y: Math.max(A.y, q.location.y), z: A.z + Math.max(-0.45, Math.min(0.45, q.location.z - A.z)) }, { rotation: q.getRotation() }); }); }
   const a = cab(A); let b; sound(dim, "trappe", A, 1.6, 1.2); system.runTimeout(() => { quiet(() => a?.setProperty("arsenal:sens", sens)); sound(dim, "monte_charge", A, 1.6, 1.1); sound(dim, "tube_verrou", A, 1.2, 0.8); b = cab(B); }, 9); system.runTimeout(() => quiet(() => b?.setProperty("arsenal:sens", sens)), 18);
-  const milieu = 20 + Math.floor(duree / 2);
+  const milieu = 20 + Math.floor(duree / 2), fin = 20 + duree;
+  for (const q of l) if (!absent(q)) filmer(q, A, B, milieu, fin);
   system.runTimeout(() => { for (const q of l) quiet(() => { if (!q.isValid) return; q.teleport({ x: B.x + Math.max(-0.5, Math.min(0.5, q.location.x - A.x)), y: B.y, z: B.z + Math.max(-0.5, Math.min(0.5, q.location.z - A.z)) }, { dimension: dim, rotation: q.getRotation() }); }); passages.set(F.id + k, system.currentTick + 20); sound(dim, "monte_charge", B, 1.2, 1.25); }, milieu); system.runTimeout(() => ote_(a), milieu + 6);
-  for (let t = 10; t < 20 + duree; t += 3) system.runTimeout(() => { const u = Math.max(0, Math.min(1, (t - 14) / duree)), e = Math.round(i + ((k < 0 ? -1 : k) - i) * u); for (const q of l) quiet(() => { shake(q, 0.05, 0.15, "positional"); hud(q, (EN ? `${sens > 0 ? "§8v" : "§8^"} §f§l${e < 0 ? "SURFACE" : `FLOOR ${e + 1}`} ${sens > 0 ? "§8v" : "§8^"}` : `${sens > 0 ? "§8v" : "§8^"} §f§l${e < 0 ? "SURFACE" : `ÉTAGE ${e + 1}`} ${sens > 0 ? "§8v" : "§8^"}`), 6); }); }, t);
+  for (let t = 10; t < 20 + duree; t += 3) system.runTimeout(() => { const u = Math.max(0, Math.min(1, (t - 14) / duree)), e = Math.round(i + ((k < 0 ? -1 : k) - i) * u); for (const q of l) quiet(() => { hud(q, (EN ? `${sens > 0 ? "§8v" : "§8^"} §f§l${e < 0 ? "SURFACE" : `FLOOR ${e + 1}`} ${sens > 0 ? "§8v" : "§8^"}` : `${sens > 0 ? "§8v" : "§8^"} §f§l${e < 0 ? "SURFACE" : `ÉTAGE ${e + 1}`} ${sens > 0 ? "§8v" : "§8^"}`), 6); }); }, t);
   system.runTimeout(() => { quiet(() => { b?.setProperty("arsenal:sens", 0); b?.setProperty("arsenal:ouvre", 1); }); sound(dim, "trappe", B, 1.4, 1.3); sound(dim, "menu_ok", B, 0.6, 0.8); fx(dim, "purge", B, { direction: { x: 1, y: 0.2, z: 0 } }); fx(dim, "purge", B, { direction: { x: -1, y: 0.2, z: 0 } }); for (const q of l) { enCabine.delete(q.id); /** @type {any} */ (state(q)).borne = 1; quiet(() => { q.removeEffect("slowness"); }); hud(q, k < 0 ? "§f§lSURFACE" : (EN ? `§f§lFLOOR ${k + 1} §r§7- ${P.et[k].n}` : `§f§lÉTAGE ${k + 1} §r§7- ${P.et[k].n}`), 50); } }, 20 + duree);
   system.runTimeout(() => { ote_(a); ote_(b); }, 32 + duree);
 }

@@ -7,7 +7,7 @@ import { bases, flat, flying, top, jammed, blockAt } from "./missiles.js";
 import { friend } from "./radar.js";
 import { alert } from "./alarmes.js";
 import { hostile } from "./hostile.js";
-import { jeu } from "./equipes.js";
+import { confrere, jeu } from "./equipes.js";
 const boucle = boucles("reseau");
 
 // ===================== CÂBLES =====================
@@ -131,7 +131,7 @@ boucle(() => { // liaison perdue ou rétablie : un seul message par centre
     const k = L.hub, c = change.get(k) ?? [0, 0]; c[L.t === "coupee" ? 0 : 1]++; change.set(k, c);
   }
   for (const b of before.keys()) if (!bases.includes(b)) before.delete(b);
-  for (const [hub, [off, on]] of change) for (const p of gens()) if (p.id === hub.o) quiet(() => {
+  for (const [hub, [off, on]] of change) for (const p of gens()) if (confrere(hub.o, p.id)) quiet(() => {
     if (off) { if (!jeu.b) p.sendMessage((EN ? `§6[NETWORK] §cLink lost with batteries: ${off}§7. Reason: ${jammed(hub) ? "center offline" : "jamming or EMP"}. They defend themselves.` : `§6[RÉSEAU] §cLiaison coupée avec ${off} batterie${off > 1 ? "s" : ""}§7 : ${jammed(hub) ? "centre hors service" : "brouillage ou IEM"}. Elles se défendent seules.`)); own(p, "bip", 0.6, 0.7); }
     if (on) { if (!jeu.b) p.sendMessage((EN ? `§6[NETWORK] §aLink restored with batteries: ${on}.` : `§6[RÉSEAU] §aLiaison rétablie avec ${on} batterie${on > 1 ? "s" : ""}.`)); own(p, "menu_ok", 0.5); }
   });

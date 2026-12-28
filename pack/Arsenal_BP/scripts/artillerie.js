@@ -9,7 +9,7 @@ import { charge, loading, partOf, thud } from "./machines.js";
 import { frappe } from "./reacteur.js";
 import { advance, blocked, corridor, dessous, lacher_, leave, perdu, plan, ticks, PITCH } from "./trajet.js";
 import { cfg, extras, restock } from "./reglages.js";
-import { jeu, treve } from "./equipes.js";
+import { confrere, jeu, treve } from "./equipes.js";
 import { trainer } from "./trainee.js";
 import { intrusDe } from "./hostile.js";
 import { PIECES, fiche } from "./pieces.js";
@@ -212,7 +212,7 @@ export function reperer(r, m) {
 // ===================== MENUS =====================
 export async function artMenu(p, b) {
   const F = fiche(b); if (!F) return; const ob = obusDe(b), md = Math.min(cfg(b, "md"), 4), have = illimite(p) ? PLEIN : countAmmo(p, MUN), at = { x: b.cx, z: b.cz }, d = b.cx === undefined ? 0 : Math.round(flat(at, b)), bon = d >= PRES && d <= F.por, ok = bon && b.n > 0 && !b.busy && !jammed(b), e = etat(b), again = () => artMenu(p, b);
-  const amis = b.cx === undefined ? [] : bases.filter((o) => o !== b && o.d === b.d && o.o === b.o && prete(o, at)), nb = md === 0 || md === 4 ? 1 : Math.min(b.n, md === 2 ? F.mr : cfg(b, "nb") || F.sal);
+  const amis = b.cx === undefined ? [] : bases.filter((o) => o !== b && o.d === b.d && confrere(o.o, b.o) && prete(o, at)), nb = md === 0 || md === 4 ? 1 : Math.min(b.n, md === 2 ? F.mr : cfg(b, "nb") || F.sal);
   const etat_ = jammed(b) ? (EN ? "§bjammed by an EMP" : "§bbrouillée par une IEM") : b.harc ? (EN ? "§charassment under way" : "§charcèlement en cours") : b.busy ? (EN ? `§cfiring, ${e.file.length} left` : `§ctir en cours, encore ${e.file.length}`) : loading(b) ? (EN ? "§6reloading" : "§6rechargement") : b.n ? (EN ? "§aready" : "§aprête") : (EN ? "§cempty" : "§cvide");
   const f = new ActionFormData().title(b.name || F.n).body((EN ? `§8${F.p}
 §7${F.d}

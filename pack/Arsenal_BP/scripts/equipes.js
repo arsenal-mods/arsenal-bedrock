@@ -1,4 +1,5 @@
 import { EN, bilingue } from "./langue.js";
+import { memeFaction } from "./factions.js";
 // ===================== ÉQUIPES =====================
 // Partagé par toutes les fonctions : qui est avec qui pendant une bataille.
 /** @type {{ b: any, t: any }} b : bataille entre bases ; t : TNT Wars */
@@ -9,8 +10,10 @@ export const equipeDe = (id) => (jeu.b ? jeu.b.eq.find((/** @type {any} */ e) =>
 /** Vrai ou faux si les deux sont dans la bataille ; indéfini sinon */
 export const equipeT = (id) => (jeu.t ? jeu.t.eq.find((/** @type {any} */ e) => e.ids.includes(id)) : undefined);
 export function lies(a, b) { if (jeu.t) { const x = equipeT(a), y = equipeT(b); return x && y ? x === y : undefined; } if (!jeu.b) return undefined; const x = equipeDe(a), y = equipeDe(b); return x && y ? x === y : undefined; }
+/** Même faction, hors partie : pendant une bataille, seules les équipes de la bataille comptent */
+export const confrere = (a, b) => a === b || (memeFaction(a, b) && !equipeDe(a) && !equipeDe(b) && !equipeT(a) && !equipeT(b));
 /** Peut donner des ordres à ce qui appartient à o */
-export const chef = (p, o) => o === p.id || lies(o, p.id) === true;
+export const chef = (p, o) => o === p.id || (lies(o, p.id) ?? confrere(o, p.id)) === true;
 /** Pendant la préparation ou une pause, personne n'attaque */
 export const treve = () => !!jeu.b && (jeu.b.phase !== "combat" || !!jeu.b.pause);
 /** Un drone caméra ne se fait repérer que de près, et jamais avant le combat */

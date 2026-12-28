@@ -8,7 +8,7 @@ import { gens, add, sub, mul, len, norm, quiet, fx, sound, own, hud, state, ask,
 import { bases, flat, flying, icon, visual, drop } from "./missiles.js";
 import { friend, label, pickTarget } from "./radar.js";
 import { remember } from "./cibles.js";
-import { camarades, equipeDe, jeu } from "./equipes.js";
+import { camarades, chef, equipeDe, jeu } from "./equipes.js";
 import { absent, corps, veutSortir, fermetures, occupe, quitter, rappel, rentrer, suivre } from "./corps.js";
 import { matsDe } from "./forts.js";
 import { smoky } from "./plus.js";
@@ -272,7 +272,7 @@ export function toucheSonde(dim, from, d, dmg) {
 boucle(() => {
   const now = system.currentTick;
   if (sondes.length) sondes = sondes.filter((c) => { try { return vieSonde(c, now); } catch (e) { noter(e); return false; } });
-  if (now % 20 === 0 && domes.length) { const n = domes.length; domes = domes.filter((c) => { const b = quiet(() => monde(c.d).getBlock({ x: c.x, y: c.y, z: c.z })); const ok = !b || b.typeId === DOME; if (!ok) { c.ok = false; for (const p of gens()) if (p.id === c.o || camarades(c.o, [p]).length) hud(p, (EN ? `§c${c.n} destroyed` : `§c${c.n} détruite`), 40); } return ok; }); if (domes.length !== n) save(); }
+  if (now % 20 === 0 && domes.length) { const n = domes.length; domes = domes.filter((c) => { const b = quiet(() => monde(c.d).getBlock({ x: c.x, y: c.y, z: c.z })); const ok = !b || b.typeId === DOME; if (!ok) { c.ok = false; for (const p of gens()) if (p.id === c.o || chef(p, c.o)) hud(p, (EN ? `§c${c.n} destroyed` : `§c${c.n} détruite`), 40); } return ok; }); if (domes.length !== n) save(); }
 }, 1);
 world.afterEvents.itemUse.subscribe(({ source: p, itemStack }) => { if (itemStack.typeId === FUSEE && system.currentTick >= state(p).menu && !occupe(p)) lancerSonde(p).catch(() => { state(p).menu = 0; }); });
 world.afterEvents.entityLoad.subscribe(({ entity }) => system.runTimeout(() => quiet(() => { if (entity.isValid && entity.typeId === SONDE && !sondes.some((c) => c.e?.id === entity.id)) entity.remove(); }), 5));

@@ -65,6 +65,10 @@ Il y a aussi dix-sept pièces d'artillerie, des avions, des nuées de drones et 
 - **TNT Wars**, entre des forteresses qui flottent dans le ciel.
 - **Console d'opérateur** : des parties toutes prêtes, et des règles qu'on change en cours de jeu.
 
+## Jouer en faction
+
+Créez une faction avec `/arsenal:faction`, ou le bouton « Faction » de `/arsenal:menu`, puis invitez vos amis. Les bases se partagent : chaque membre peut les commander, tirer, réparer et passer les portes. Seul le joueur qui a posé une base peut la replier, et elle reste à la faction s'il s'en va.
+
 ![Une forteresse de TNT Wars](docs/images/java-tnt-wars.jpg)
 
 Les animations ont été filmées dans la version Bedrock, sur PC, avec les graphismes au maximum. Celle de la construction est accélérée. Les images fixes viennent de la version Java, qui a les mêmes modèles et les mêmes textures. Pour la vue en coupe, le terrain a été enlevé devant la base.
@@ -113,6 +117,7 @@ Sur un serveur dédié, il faut aussi mettre le nouveau numéro dans `world_beha
 | Commande | Effet |
 |---|---|
 | `/arsenal:menu` | Aide, options, cibles, catalogue en créatif |
+| `/arsenal:faction` | Créer ou rejoindre une faction, inviter, gérer les membres |
 | `/arsenal:langue` | Français ou anglais, pour tout le monde |
 | `/arsenal:kit` | Donne toutes les armes et leurs munitions |
 | `/arsenal:operateur` | Console d'opérateur : préparer et gérer une partie |
