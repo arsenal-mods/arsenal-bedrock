@@ -1,9 +1,10 @@
+import { rayBloc, rayEntites } from "./rayons.js";
 import { boucles, noter } from "./erreurs.js";
 import { EN, bilingue } from "./langue.js";
 import { piloter } from "./assaut.js";
 import { tour } from "./etages.js";
 import { world, system, EasingType, InputButton, ButtonState, InputPermissionCategory } from "@minecraft/server";
-import { ActionFormData } from "@minecraft/server-ui";
+import { ActionFormData } from "./ecrans.js";
 import { gens, add, sub, mul, len, norm, rnd, quiet, fx, sound, own, report, hud, state, ask, creative, hurt, shake, IGNORE, monde } from "./main.js";
 import { bases, flying, icon, jammed, save, top } from "./missiles.js";
 import { friend, hitAir, label } from "./radar.js";
@@ -102,7 +103,7 @@ boucle(() => {
   for (const p of gens()) quiet(() => {
     if (occupe(p) || system.currentTick < state(p).menu) return;
     const F = fortEn(p.dimension.id, p.location); if (!F || !neuf(F) || p.location.y > F.y - 9 || p.location.y < F.y + PLANS[F.t].bas) return;
-    const h = p.dimension.getBlockFromRay(p.getHeadLocation(), p.getViewDirection(), { maxDistance: 4.5, includePassableBlocks: false }); if (h?.block.typeId === "arsenal:pupitre_cyber") { hud(p, h.block.permutation.getState(/** @type {any} */ ("arsenal:cote")) ? (EN ? "§5§lHacking§r §7- viruses, enemy cameras" : "§5§lPiratage§r §7- virus, caméras ennemies") : (EN ? "§a§lAntivirus§r §7- firewall, cleaning, isolation" : "§a§lAntivirus§r §7- pare-feu, nettoyage, isolement"), 7); return; } if (h?.block.typeId !== "arsenal:pupitre") return;
+    const h = rayBloc(p.dimension, p.getHeadLocation(), p.getViewDirection(), { maxDistance: 4.5, includePassableBlocks: false }); if (h?.block.typeId === "arsenal:pupitre_cyber") { hud(p, h.block.permutation.getState(/** @type {any} */ ("arsenal:cote")) ? (EN ? "§5§lHacking§r §7- viruses, enemy cameras" : "§5§lPiratage§r §7- virus, caméras ennemies") : (EN ? "§a§lAntivirus§r §7- firewall, cleaning, isolation" : "§a§lAntivirus§r §7- pare-feu, nettoyage, isolement"), 7); return; } if (h?.block.typeId !== "arsenal:pupitre") return;
     const n = Number(h.block.permutation.getState(/** @type {any} */ ("arsenal:poste"))); hud(p, `${quatre(n)[1]}§l${String(quatre(n)[0]).toUpperCase()} §r§f${POSTES[n]} §7- ${AIDE[n]}`, 7);
   });
 }, 5);
@@ -157,11 +158,11 @@ function viser(T, now) {
   if (feu !== !!T.tire) { T.tire = feu; put(P, "tir", feu ? 1 : 0); if (!feu) { if (!gronde(b)) quiet(() => dim.runCommand("stopsound @a arsenal.ciws_tir")); sound(dim, "ciws_fin", base, 3); T.snd = 0; } }
   if (feu) {
     if (now >= T.snd) { T.snd = now + 19; report(dim, base, "ciws_tir", "ciws_tir_loin", 1.2, 200); }
-    if (!b.inf && now % 2 === 0) b.n--; const nose = add(base, mul(u, 2.3)), d = norm(add(u, { x: rnd(0.012), y: rnd(0.012), z: rnd(0.012) })), wall = quiet(() => dim.getBlockFromRay(nose, d, { maxDistance: 180, includePassableBlocks: false })), reach = wall ? len(sub(add(wall.block.location, wall.faceLocation), nose)) : 180;
+    if (!b.inf && now % 2 === 0) b.n--; const nose = add(base, mul(u, 2.3)), d = norm(add(u, { x: rnd(0.012), y: rnd(0.012), z: rnd(0.012) })), wall = quiet(() => rayBloc(dim, nose, d, { maxDistance: 180, includePassableBlocks: false })), reach = wall ? len(sub(add(wall.block.location, wall.faceLocation), nose)) : 180;
     fx(dim, "tracante", nose, { direction: d, vitesse: 170, duree: Math.min(0.9, reach / 170) }); fx(dim, "exp_flash", nose, { taille: 0.3 }); if (now % 3 === 0) fx(dim, "douille_grosse", base, { direction: { x: side.x, y: 0.4, z: side.z } });
     if (now % 4 === 0) quiet(() => shake(p, 0.12, 0.15, "rotational"));
     if (!hitAir(dim, nose, mul(d, reach), 7, p, 1.3)) {
-      const h = quiet(() => dim.getEntitiesFromRay(nose, d, { maxDistance: reach, excludeTypes: IGNORE }))?.find((q) => q.entity.id !== p.id && q.entity.getComponent("minecraft:health"));
+      const h = quiet(() => rayEntites(dim, nose, d, { maxDistance: reach, excludeTypes: IGNORE }))?.find((q) => q.entity.id !== p.id && q.entity.getComponent("minecraft:health"));
       if (h) { hurt(h.entity, 3.4, p, false); fx(dim, "sang", h.entity.location, { direction: mul(d, -1) }); } else if (wall) { const at = add(wall.block.location, wall.faceLocation); fx(dim, "exp_etincelles", at, { taille: 0.4 }); fx(dim, "exp_poussiere", at, { taille: 0.3 }); }
     }
   }

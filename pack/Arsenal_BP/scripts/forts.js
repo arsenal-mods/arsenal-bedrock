@@ -1,3 +1,4 @@
+import { rayBloc } from "./rayons.js";
 import { interdit } from "./pays.js";
 import { garderMonde, lireMonde } from "./memoire.js";
 import { boucles } from "./erreurs.js";
@@ -5,7 +6,7 @@ import { EN, bilingue, renommer } from "./langue.js";
 import { FULL } from "./appui.js";
 import { congedier, equipageMenu } from "./equipage.js";
 import { world, system, BlockTypes, EasingType, ItemStack, BlockPermutation, BlockVolume, StructureSaveMode } from "@minecraft/server";
-import { ActionFormData } from "@minecraft/server-ui";
+import { ActionFormData } from "./ecrans.js";
 import { gens, add, quiet, fx, own, sound, hud, state, creative, takeAmmo, ask, shake, rnd, world_, monde } from "./main.js";
 import { bases, flat, flying, icon, install, raze, save as saveBases, top } from "./missiles.js";
 import { friend } from "./radar.js";
@@ -159,7 +160,7 @@ export function refuse(p, F) {
 }
 /** Sol naturel de l'endroit : il recouvre la base */
 const SOILS = /^minecraft:(grass_block|sand|red_sand|snow|podzol|dirt|coarse_dirt|mycelium|stone|moss_block|gravel|netherrack|end_stone|dirt_with_roots)$/;
-const soil = (p) => { const l = p.location, id = quiet(() => p.dimension.getBlockFromRay({ x: l.x, y: l.y + 0.5, z: l.z }, { x: 0, y: -1, z: 0 }, { maxDistance: 5, includePassableBlocks: false })?.block.typeId) ?? ""; return SOILS.test(id) ? id.slice(10) : "grass_block"; };
+const soil = (p) => { const l = p.location, id = quiet(() => rayBloc(p.dimension, { x: l.x, y: l.y + 0.5, z: l.z }, { x: 0, y: -1, z: 0 }, { maxDistance: 5, includePassableBlocks: false })?.block.typeId) ?? ""; return SOILS.test(id) ? id.slice(10) : "grass_block"; };
 /** Contour lumineux de l'emprise */
 function outline(p, F, time = 160) {
   const P = PLANS[F.t], edge = /** @type {number[][]} */ ([]);
@@ -344,7 +345,7 @@ function* raise(F, p, cine = false) {
   let n = 0; for (const q of haut.sort((a, b) => (accroche(a) ? 1 : 0) - (accroche(b) ? 1 : 0) || a[1] - b[1])) { quiet(() => dim.getBlock(at(F, q[0], q[1], q[2]))?.setPermutation(perm(F, q[3]))); if (++n % 40 === 0) { tic(); yield; } }
   // ---- 8. câblage, mines, mise en service
   note((EN ? "§6Wiring the network..." : "§6Câblage du réseau...")); for (const _ of wires(F)) void _;
-  for (const [x, y, z] of P.mines) { const l = at(F, x, y, z), h = quiet(() => dim.getBlockFromRay({ x: l.x + 0.5, y: l.y + 6, z: l.z + 0.5 }, { x: 0, y: -1, z: 0 }, { maxDistance: 14, includePassableBlocks: false })); if (h) bury(dim, add(h.block.location, h.faceLocation), F.o, F.id); if (Math.random() < 0.4) { tic(); yield; } }
+  for (const [x, y, z] of P.mines) { const l = at(F, x, y, z), h = quiet(() => rayBloc(dim, { x: l.x + 0.5, y: l.y + 6, z: l.z + 0.5 }, { x: 0, y: -1, z: 0 }, { maxDistance: 14, includePassableBlocks: false })); if (h) bury(dim, add(h.block.location, h.faceLocation), F.o, F.id); if (Math.random() < 0.4) { tic(); yield; } }
   for (let k = 0; k < 14; k++) { for (const b of puits) hoist(b, false); tic(); yield; }
   for (let tour_ = 0, S = enSurface(F); tour_ < 12; tour_++) { // contrôle final : le bunker est bien là, en entier
     let manque = 0, k = 0; for (const [q] of S) { const t = troue(F, dim, q); if (t !== false) { manque++; if (t) quiet(() => dim.getBlock(at(F, q[0], q[1], q[2]))?.setPermutation(perm(F, q[3]))); } if (++k % 300 === 0) { tic(); yield; } }

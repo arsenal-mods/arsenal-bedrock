@@ -1,3 +1,4 @@
+import { camion, duo, mono } from "./gabarits.js";
 import { boucles } from "./erreurs.js";
 import { system } from "@minecraft/server";
 import { add, fx, len, mul, norm, quiet, report, rnd, shake, sound, sub, follow } from "./main.js";
@@ -11,13 +12,13 @@ const boucle = boucles("depart");
 // Trois départs : la rampe retient le missile moteur allumé puis le lâche, le silo et le camion géant le chassent à froid et il s'allume en l'air,
 // le camion à deux tubes l'éjecte, le couche vers sa cible, et l'allume.
 const TOUR = 6.2832, HAUT = { x: 0, y: 1, z: 0 };
-export const genre = (b) => (b.g === "cam2" ? "tube" : b.g ? "silo" : "rampe");
+export const genre = (b) => (duo(b) ? "tube" : b.g ? "silo" : "rampe");
 /** Côté de la rampe, pour envoyer la fumée des deux côtés comme un déflecteur */
 const cote = (b) => { const y = ((mount(b)?.face ?? 180) * Math.PI) / 180; return { x: Math.cos(y), y: 0, z: Math.sin(y) }; };
 const rond = (n, f) => { for (let i = 0; i < n; i++) f((i / n) * TOUR, i); };
 /** Tout ce qui se voit et s'entend avant la mise à feu ; delay : ticks avant le départ */
 export function preparer(b, dim, delay, still) {
-  const G = genre(b), a = (t, f) => system.runTimeout(() => { if (still()) quiet(f); }, Math.max(1, delay - t)), pied = () => (b.g === "cam1" || b.g === "cam2" ? surCamion(b, b.g === "cam2" ? -6.6 : -9, 0, 0.2) : top(b, 0.5));
+  const G = genre(b), a = (t, f) => system.runTimeout(() => { if (still()) quiet(f); }, Math.max(1, delay - t)), pied = () => (camion(b) ? surCamion(b, duo(b) ? -6.6 : -9, 0, 0.2) : top(b, 0.5));
   if (G === "rampe") {
     a(55, () => { put(partOf(b), "etat", 1); sound(dim, "tube_verrou", top(b), 2.4, 0.8); const c = cote(b); for (const s of [-1, 1]) fx(dim, "etincelles", add(top(b, 4.4), mul(c, s * 0.8)), { direction: { x: c.x * s, y: 0.3, z: c.z * s } }); });
     a(45, () => sound(dim, "mat_ouvert", top(b), 3, 0.9));
@@ -38,8 +39,8 @@ export function preparer(b, dim, delay, still) {
     }), Math.max(1, delay - 12 + k));
   } else {
     const rig = b.g !== "silo";
-    a(rig ? 108 : 58, () => { put(partOf(b), "etat", 1); if (b.g === "cam2") put(partOf(b), "caps", b.r2 ? 2 : 1); if (!rig) { sound(dim, "tube_verrou", top(b), 2.6, 0.75); sound(dim, "corne", top(b, 10), 2); return; }
-      sound(dim, "servo", top(b), 2.6, 0.55); const L = b.g === "cam2" ? [-5.5, 2.1] : [-7.5, 4.2]; system.runTimeout(() => quiet(() => { for (const s of [-1.3, 1.3]) for (const v of L) { const w = surCamion(b, v, s, 0.1); thud(dim, w, 0.35); fx(dim, "purge", add(w, { x: 0, y: 0.4, z: 0 }), { direction: { x: rnd(1), y: 0.2, z: rnd(1) } }); } sound(dim, "mat_ouvert", top(b), 2.6, 0.6); }), 13); }); // les quatre béquilles touchent le sol
+    a(rig ? 108 : 58, () => { put(partOf(b), "etat", 1); if (duo(b)) put(partOf(b), "caps", b.r2 ? 2 : 1); if (!rig) { sound(dim, "tube_verrou", top(b), 2.6, 0.75); sound(dim, "corne", top(b, 10), 2); return; }
+      sound(dim, "servo", top(b), 2.6, 0.55); const L = duo(b) ? [-5.5, 2.1] : [-7.5, 4.2]; system.runTimeout(() => quiet(() => { for (const s of [-1.3, 1.3]) for (const v of L) { const w = surCamion(b, v, s, 0.1); thud(dim, w, 0.35); fx(dim, "purge", add(w, { x: 0, y: 0.4, z: 0 }), { direction: { x: rnd(1), y: 0.2, z: rnd(1) } }); } sound(dim, "mat_ouvert", top(b), 2.6, 0.6); }), 13); }); // les quatre béquilles touchent le sol
     if (rig) {
       for (const t of [92, 66, 44]) a(t, () => sound(dim, "monte_charge", pied(), 3, 0.8)); for (let k = 0; k < 14; k++) a(90 - k * 4, () => { const w = surCamion(b, -1, k % 2 ? 1.2 : -1.2, 1.6); fx(dim, "purge", w, { direction: { x: rnd(1), y: 0.3, z: rnd(1) } }); }); // le tube se dresse
       a(28, () => { sound(dim, "crash", pied(), 1.4, 1.7); sound(dim, "tube_verrou", pied(), 2.6, 0.75); thud(dim, pied(), 0.8); rond(14, (t) => fx(dim, "onde_sol", pied(), { direction: { x: Math.cos(t), y: 0.08, z: Math.sin(t) } })); });
@@ -51,7 +52,7 @@ export function preparer(b, dim, delay, still) {
 }
 /** L'instant du départ : le bruit, le souffle, et ce qui reste ensuite sur place */
 export function lacher(b, dim, M) {
-  const G = genre(b), go = M.go ?? "missile_depart", pied = G === "rampe" ? top(b, 0.5) : b.g === "silo" ? top(b, 9.4) : surCamion(b, b.g === "cam2" ? -6.6 : -9, 0, 0.2);
+  const G = genre(b), go = M.go ?? "missile_depart", pied = G === "rampe" ? top(b, 0.5) : b.g === "silo" ? top(b, 9.4) : surCamion(b, duo(b) ? -6.6 : -9, 0, 0.2);
   if (G === "rampe") {
     sound(dim, "coquilles", top(b), 2.6, 0.8); for (let i = 0; i < 26; i++) { const t = Math.random() * TOUR; fx(dim, "souffle", add(top(b, 0.9 + Math.random() * 4), { x: Math.cos(t) * 0.7, y: 0, z: Math.sin(t) * 0.7 }), { direction: { x: Math.cos(t) * 0.4, y: -0.8, z: Math.sin(t) * 0.4 } }); } // la glace se détache
     fx(dim, "exp_braises", pied, { taille: 0.6 }); tell(dim, pied, 30, (o, d) => shake(o, 0.7 * (1 - d / 32), 1.8, "positional"));
@@ -67,12 +68,12 @@ export function lacher(b, dim, M) {
 /** Bruit et coup de feu à l'instant où le moteur prend */
 export function gronder(dim, at, M) { const go = M.go ?? "missile_depart"; report(dim, at, go, M.go ? go + "_loin" : "missile_loin", 1.7, 340, undefined, "basse_enorme"); }
 /** D'où part le missile : au fond du tube pour les camions */
-export const bouche = (b) => (b.g === "cam1" || b.g === "cam2" ? add(muzzle(b), { x: 0, y: b.g === "cam2" ? -4.5 : -8.2, z: 0 }) : top(b, 2.08));
+export const bouche = (b) => (camion(b) ? add(muzzle(b), { x: 0, y: duo(b) ? -4.5 : -8.2, z: 0 }) : top(b, 2.08));
 
 // ===================== PREMIERS INSTANTS DU VOL =====================
 const EJECT = 22, FEU = 28;
 /** Donne à un missile son départ */
-export function profil(m, b) { const G = genre(b); m.prof = G; m.D = { allure, attente, ejecter }; m.pk = b.g === "cam1" ? 1.06 : 1; if (G === "tube") { m.froid = { t: 0, de: m.from }; } else if (G === "silo") m.gel = FEU; }
+export function profil(m, b) { const G = genre(b); m.prof = G; m.D = { allure, attente, ejecter }; m.pk = mono(b) ? 1.06 : 1; if (G === "tube") { m.froid = { t: 0, de: m.from }; } else if (G === "silo") m.gel = FEU; }
 /** Ticks à ajouter au temps de vol affiché */
 export const attente = (m) => (m.froid ? EJECT - m.froid.t : m.gel && m.age < m.gel ? m.gel - m.age : 0);
 /** Vitesse de ce tick */
@@ -107,7 +108,7 @@ export const allume = (m) => !m.froid && !(m.gel && m.age <= m.gel);
 /** Le serveur tient lui-même la course des béquilles et du tube : l'animation ne dépend plus de la mémoire du client, et un joueur qui arrive en cours de route la voit au bon endroit */
 boucle(() => {
   for (const b of bases) {
-    if (b.g !== "cam1" && b.g !== "cam2") continue; const s = partOf(b); if (!s) continue; const leve = (s.v.etat ?? 0) > 0, q = s.bq ?? 0, l = s.lvl ?? 0;
+    if (!camion(b)) continue; const s = partOf(b); if (!s) continue; const leve = (s.v.etat ?? 0) > 0, q = s.bq ?? 0, l = s.lvl ?? 0;
     if (leve ? q >= 1 && l >= 1 : !q && !l) { if (s.pose43 === undefined) { s.pose43 = 1; put(s, "bq", q); put(s, "lvl", l); } continue; }
     s.pose43 = 1; if (leve) { if (q < 1) s.bq = Math.min(1, q + 0.085); else s.lvl = Math.min(1, l + 0.0155); } else if (l > 0) s.lvl = Math.max(0, l - 0.0145); else s.bq = Math.max(0, q - 0.05);
     put(s, "bq", Math.round((s.bq ?? 0) * 1000) / 1000); put(s, "lvl", Math.round((s.lvl ?? 0) * 10000) / 10000);

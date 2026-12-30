@@ -14,3 +14,6 @@ export const fin=()=>{log('--- sons',Object.keys(S.snd).length,'particules',Obje
 export const vus=(p,n=3)=>{for(const f of p.vus.slice(-n))log(`   [${f.t}] `+(f.k==='action'?f.b.map(b=>b.replace(/§./g,'').split('\n')[0]).join(' / '):f.f.map(x=>x.l+'='+x.v).join(', ')))};
 // carte ASCII d'une coupe
 export const carte=(x0,x1,z0,z1,y)=>{const C={'minecraft:air':' ','minecraft:grass_block':'"','minecraft:dirt':':','minecraft:stone':'.'};for(let z=z0;z<=z1;z++){let s='';for(let x=x0;x<=x1;x++){const t=S.get(x,y,z);s+=C[t]??t.split(':')[1][0]}log(s)}};
+
+// les cadeaux des premiers pas dérangeraient les inventaires des essais
+{const c=S.connect;S.connect=(p,...a)=>{if(!globalThis.PAS)p.dyn['arsenal:pas']??=99;return c(p,...a)}}

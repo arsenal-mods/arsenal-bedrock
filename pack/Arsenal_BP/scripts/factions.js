@@ -22,7 +22,7 @@ export const factions = () => liste;
 export const factionDe = (/** @type {string} */ id) => index.get(id);
 export const memeFaction = (/** @type {string} */ a, /** @type {string} */ b) => { const F = index.get(a); return !!F && F === index.get(b); };
 export const invitations = (/** @type {string} */ id) => liste.filter((F) => F.inv.includes(id));
-export const nomColore = (/** @type {Faction} */ F) => `${TEINTES[F.c % TEINTES.length]}${F.n}§r`;
+export const nomColore = (/** @type {{ n: string, c: number } | undefined} */ F) => (F ? `${TEINTES[F.c % TEINTES.length]}${F.n}§r` : "?");
 
 export const nettoyer = (/** @type {any} */ t) => String(t ?? "").replace(/§./g, "").replace(/§/g, "").replace(/\s+/g, " ").trim().slice(0, NOM_MAX);
 /** "court", "pris" ou "" si le nom convient */

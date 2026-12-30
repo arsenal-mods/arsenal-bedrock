@@ -4,14 +4,15 @@ import { EN, VERSION, bilingue, choisie, choisir, parle, parler, venait } from "
 import { FULL } from "./appui.js";
 import { ART, fiche } from "./pieces.js";
 import { world, system, ItemStack, BlockPermutation, CommandPermissionLevel, CustomCommandStatus, EquipmentSlot } from "@minecraft/server";
-import { ActionFormData, ModalFormData } from "@minecraft/server-ui";
+import { ActionFormData, ModalFormData } from "./ecrans.js";
 import { gens, quiet, own, hud, state, creative, countAmmo, held, ask, opt, setOpt, OPT, world_, setWorld, WORLD, giveKit, setRecoil } from "./main.js";
 import { CRAFTS, NAMES } from "./donnees.js";
 import { bases, flying, addFlying, flat, top, icon, jammed, install, raze, MISSILES, openArea, stopAll, lockName } from "./missiles.js";
 import { allyMenu, command, sendPlane, sendSwarm, linked, TABLET } from "./radar.js";
 import { KIND } from "./reglages.js";
 import { corridor, plan } from "./trajet.js";
-import { manual } from "./plus.js";
+import { manual } from "./manuel.js";
+import { etape } from "./pas.js";
 import { targets } from "./cibles.js";
 import { commanded, netOf } from "./reseau.js";
 import { deployMenu, fortOf, fortsOf, pack, TYPES } from "./forts.js";
@@ -25,6 +26,8 @@ import { paysMenu, reglesPays } from "./pays_menu.js";
 import { invitationsPays, paysDe } from "./pays.js";
 import { carteMenu } from "./carte_pays.js";
 import "./frontieres.js";
+import "./commandes.js";
+import { classique } from "./ecrans.js";
 import { factionDe, invitations, nomColore } from "./factions.js";
 import { essaiMenu } from "./orbite.js";
 import { operateurMenu } from "./operateur.js";
@@ -48,6 +51,7 @@ const BACK = "textures/ui/arrow_left";
 // ===================== MENU GÉNÉRAL =====================
 export async function home(p) {
   const c = creative(p), again = () => home(p), M = panneau("Arsenal", c ? (EN ? "§7Creative mode: everything is available here, no crafting." : "§7Mode créatif : tout est disponible ici, sans fabrication.") : (EN ? "§7Battle, settings and help." : "§7Bataille, réglages et aide."));
+  { const e = etape(p); if (e) M.b(EN ? `§l§6First steps ${e.n}/${e.sur}` : `§l§6Premiers pas ${e.n}/${e.sur}`, e.t, "manuel", () => manual(p)); }
   M.rubrique((EN ? "Play" : "Jouer")).b((EN ? "§l§4Battle between bases" : "§l§4Bataille entre bases"), (EN ? "two to four teams, or against the computer" : "deux à quatre équipes, ou contre l'ordinateur"), "emetteur", () => batailleMenu(p)).si(hote(p), (EN ? "§6Operator console" : "§6Console d'opérateur"), jeu.b || jeu.t ? (EN ? "manage the current match" : "gérer la partie en cours") : (EN ? "battle with two or three teams, TNT Wars" : "bataille à deux ou à trois, TNT Wars"), "console_operateur", () => operateurMenu(p, () => home(p))).si(c || countAmmo(p, TABLET), (EN ? "Command post" : "Poste de commandement"), (EN ? "radar, attack, defense, base" : "radar, attaque, défense, base"), "tablette", () => command(p));
   if (c) { M.rubrique((EN ? "Creative" : "Créatif")).b((EN ? "Catalog" : "Catalogue"), (EN ? "take an item, already loaded" : "prendre un objet, déjà chargé"), "fusil_assaut", () => catalogue(p)).b((EN ? "Full loadouts" : "Équipements complets"), (EN ? "a complete outfit in one click" : "une tenue en un clic"), "gilet", () => outfits(p)).b((EN ? "Build a base" : "Construire une base"), (EN ? "it digs itself in front of you" : "elle se creuse devant toi"), "module_tour", () => baseMenu(p)).b((EN ? "Attack drill" : "Exercice d'attaque"), (EN ? "test your defenses" : "teste tes défenses"), "drone_kamikaze", () => drillMenu(p)).b((EN ? "Try the orbital strike" : "Essayer la frappe orbitale"), (EN ? "wherever you like, the terrain comes back after" : "où tu veux, le terrain revient après"), "telecommande_orbitale", () => essaiMenu(p, again)); if (flying.length) M.b((EN ? "§4Stop everything" : "§4Tout arrêter"), (EN ? `in flight: ${flying.length}` : `${flying.length} engin${flying.length > 1 ? "s" : ""} en vol`), "brouilleur", () => { const n = stopAll(); drill = undefined; own(p, "menu_ok"); hud(p, (EN ? `§aRemoved from the sky: ${n}` : `§a${n} engin${n > 1 ? "s" : ""} retiré${n > 1 ? "s" : ""}`), 50); }); }
   if (!c && !countAmmo(p, TABLET)) M.b((EN ? "Cameras" : "Caméras"), (EN ? "watch the surroundings and the enemy" : "regarder les alentours et l'ennemi"), "camera", () => cameraMenu(p, again));
@@ -86,11 +90,11 @@ async function worldOptions(p) {
 }
 
 // ===================== CATALOGUE ET TENUES (CRÉATIF) =====================
-const MACHINES = ["emetteur", "camera", "fusee_camera", "drone_camera", "outil", "extincteur", "cartouche_filtre", "cle_virus", "cle_antivirus", "console_operateur", "telecommande_orbitale", "camion_zircon", "camion_lourd", "silo", ...Object.values(ART), "obus_artillerie", "centre", "cable", "module_tour", "module_defense", "module_attaque", "module_mixte", "module_ultime", "radar", "lanceur", "dca", "ciws", "lrm", "etabli", "avion_porteur"].map((id) => ({ id: "arsenal:" + id }));
+const MACHINES = ["emetteur", "camera", "fusee_camera", "drone_camera", "outil", "extincteur", "cartouche_filtre", "cle_virus", "cle_antivirus", "console_operateur", "telecommande_orbitale", "jeep", "helico", "vedette", "bulldozer", "chantier", "foreuse", "generatrice", "raffinerie", "presse", "export", "camion_zircon", "camion_lourd", "camion_iskander", "camion_conteneur", "camion_yars", "silo", ...Object.values(ART), "obus_artillerie", "centre", "cable", "module_tour", "module_defense", "module_attaque", "module_mixte", "module_ultime", "radar", "lanceur", "dca", "ciws", "lrm", "etabli", "avion_porteur"].map((id) => ({ id: "arsenal:" + id }));
 const most = (id) => quiet(() => new ItemStack(id, 1).maxAmount) ?? 1;
 async function catalogue(p) {
   const m = menu((EN ? "Catalog" : "Catalogue"), (EN ? "§7Each click adds the item to your inventory." : "§7Chaque clic ajoute l'objet à ton inventaire."));
-  m.put((EN ? "Batteries and bench" : "Batteries et établi"), "radar", () => shelf(p, (EN ? "Batteries and bench" : "Batteries et établi"), MACHINES));
+  m.put((EN ? "Vehicles and batteries" : "Véhicules et batteries"), "radar", () => shelf(p, (EN ? "Vehicles and batteries" : "Véhicules et batteries"), MACHINES));
   for (const c of Object.values(CRAFTS)) { const list = c.list.filter((x) => !MACHINES.some((o) => o.id === x.id)); m.put(c.label.replace(/^./, (x) => x.toUpperCase()).replace((EN ? " and batteries" : " et batteries"), (EN ? ", aircraft and drones" : ", avions et drones")), c.icon, () => shelf(p, c.label, list)); }
   m.put((EN ? "Clear my Arsenal items\n§8keeps the rest of your inventory" : "Vider mes objets Arsenal\n§8garde le reste de l'inventaire"), "textures/ui/cancel", async () => { const n = clearArsenal(p); hud(p, (EN ? `§aSlots cleared: ${n}` : `§a${n} emplacement${n > 1 ? "s" : ""} vidé${n > 1 ? "s" : ""}`), 40); own(p, "menu_ok"); return catalogue(p); });
   m.put((EN ? "Back" : "Retour"), BACK, () => home(p));
@@ -177,9 +181,9 @@ function build(p, P) {
 // ===================== EXERCICE (CRÉATIF) =====================
 export const FOE = "exercice";
 let drill;
-const THREATS$ = () => (["Missiles", (EN ? "Bombers" : "Bombardiers"), (EN ? "Drone swarm" : "Nuée de drones"), (EN ? "Mixed assault" : "Assaut mixte"), (EN ? "Dagger (hypersonic)" : "Dague (hypersonique)"), (EN ? "Zircon (hypersonic)" : "Zircon (hypersonique)"), (EN ? "Hazel (hypersonic)" : "Noisetier (hypersonique)"), (EN ? "All-out assault, with hypersonics" : "Assaut total, avec hypersoniques"), (EN ? "SCALP (stealth cruise)" : "SCALP (croisière furtif)"), "Iskander", (EN ? "Avangard (glider)" : "Avangard (planeur)"), (EN ? "Sarmat (ten warheads)" : "Sarmat (dix ogives)"), (EN ? "Stealth bomber" : "Bombardier furtif"), (EN ? "BrahMos (sea-skimming)" : "BrahMos (au ras du sol)"), (EN ? "Dark Eagle (hypersonic)" : "Dark Eagle (hypersonique)"), (EN ? "M51 (six warheads)" : "M51 (six ogives)")]);
+const THREATS$ = () => (["Missiles", (EN ? "Bombers" : "Bombardiers"), (EN ? "Drone swarm" : "Nuée de drones"), (EN ? "Mixed assault" : "Assaut mixte"), (EN ? "Dagger (hypersonic)" : "Dague (hypersonique)"), (EN ? "Zircon (hypersonic)" : "Zircon (hypersonique)"), (EN ? "Hazel (hypersonic)" : "Noisetier (hypersonique)"), (EN ? "All-out assault, with hypersonics" : "Assaut total, avec hypersoniques"), (EN ? "SCALP (stealth cruise)" : "SCALP (croisière furtif)"), "Iskander", (EN ? "Avangard (glider)" : "Avangard (planeur)"), (EN ? "Sarmat (ten warheads)" : "Sarmat (dix ogives)"), (EN ? "Stealth bomber" : "Bombardier furtif"), (EN ? "BrahMos (sea-skimming)" : "BrahMos (au ras du sol)"), (EN ? "Dark Eagle (hypersonic)" : "Dark Eagle (hypersonique)"), (EN ? "M51 (six warheads)" : "M51 (six ogives)"), (EN ? "Yars (four warheads)" : "Yars (quatre ogives)"), (EN ? "Kalibr (final sprint)" : "Kalibr (bond final)"), (EN ? "NSM (small and agile)" : "NSM (petit et agile)"), (EN ? "Tomahawk (trail of bomblets)" : "Tomahawk (chapelet de bombes)"), (EN ? "Burevestnik (contaminates)" : "Bourevestnik (contamine)")]);
 let THREATS = THREATS$(); bilingue(THREATS$, () => THREATS, (v) => { THREATS = v; });
-const HS = { 4: 11, 5: 12, 6: 13, 8: 14, 9: 15, 10: 16, 11: 17, 13: 18, 14: 19, 15: 20 };
+const HS = { 4: 11, 5: 12, 6: 13, 8: 14, 9: 15, 10: 16, 11: 17, 13: 18, 14: 19, 15: 20, 16: 21, 17: 22, 18: 23, 19: 24, 20: 25 };
 async function drillMenu(p) {
   const near = bases.filter((b) => b.d === p.dimension.id && chef(p, b.o) && b.k === "radar").sort((a, b) => flat(a, p.location) - flat(b, p.location))[0], close = near && flat(near, p.location) < 400;
   const V = await fields(p, new ModalFormData().title((EN ? "Attack drill" : "Exercice d'attaque"))
@@ -242,7 +246,15 @@ boucle(() => {
 }, 8);
 
 // ===================== ACCÈS =====================
+classique.non = (p) => !opt(p, "menus");
 system.beforeEvents.startup.subscribe(({ customCommandRegistry: reg }) => {
+  // secours : si l'habillage gêne (autre pack de menus, petit écran), une commande suffit pour retrouver les menus du jeu
+  reg.registerCommand({ name: "arsenal:menus", description: "Arsenal menus or game menus / Menus de l'Arsenal ou menus du jeu", permissionLevel: CommandPermissionLevel.Any, cheatsRequired: false }, (origin) => {
+    const p = /** @type {any} */ (origin.sourceEntity);
+    if (p?.typeId !== "minecraft:player") return { status: CustomCommandStatus.Failure };
+    system.run(() => safe(p, async () => { setOpt(p, { ...Object.fromEntries(Object.keys(OPT).map((k) => [k, opt(p, k)])), menus: !opt(p, "menus") }); hud(p, opt(p, "menus") ? (EN ? "§aArsenal menus" : "§aMenus de l'Arsenal") : (EN ? "§aGame menus" : "§aMenus du jeu"), 50); }));
+    return { status: CustomCommandStatus.Success };
+  });
   reg.registerCommand({ name: "arsenal:langue", description: "Français / English", permissionLevel: CommandPermissionLevel.Any, cheatsRequired: false }, (origin) => {
     const p = /** @type {any} */ (origin.sourceEntity);
     if (p?.typeId !== "minecraft:player") return { status: CustomCommandStatus.Failure };

@@ -1,7 +1,7 @@
 import { EN, bilingue } from "./langue.js";
 import { world, system, BlockPermutation, EntityDamageCause, EasingType } from "@minecraft/server";
 import { arracher, volable } from "./breche.js";
-import { ActionFormData } from "@minecraft/server-ui";
+import { ActionFormData } from "./ecrans.js";
 import { gens, quiet, fx, sound, own, hud, state, ask, shake, rnd, destruction, creative, live, monde } from "./main.js";
 import { allumer } from "./feu.js";
 import { gazer, irradier, user } from "./air.js";
@@ -70,7 +70,7 @@ function ote(F, dim, x, y, z, n) { const c = grille(F).get(cle(x, y, z)); if (!S
 
 // ===================== PERCÉE =====================
 /** Dégâts à un étage d'un impact en surface, et palier de l'engin : 1 perce quatre étages, 2 huit, 3 douze */
-const FORCE = { 1: 80, 2: 46, 3: 26, 4: 52, 5: 100, 6: 0, 7: 80, 8: 180, 9: 84, 10: 38, 11: 90, 12: 98, 13: 118, 14: 115, 15: 148, 16: 188, 17: 63, 18: 112, 19: 132, 20: 58, 30: 212, r: 7, orb: 110 };
+const FORCE = { 1: 80, 2: 46, 3: 26, 4: 52, 5: 100, 6: 0, 7: 80, 8: 180, 9: 84, 10: 38, 11: 90, 12: 98, 13: 118, 14: 115, 15: 148, 16: 188, 17: 63, 18: 112, 19: 132, 20: 58, 21: 72, 22: 118, 23: 84, 24: 96, 25: 120, 30: 212, r: 7, orb: 110 };
 const rang = (m, type) => (jeu.b?.opts?.v === "ligne" ? 3 : 0) || (seule() ? palier() : 0) || Math.min(palier(), type === "orb" ? 3 : m.rocket || m.plane === "drone" ? 1 : m.plane ? 2 : m.M?.t ?? 1), portee = (m, type) => (m.og ? 3 : rang(m, type)); // une ogive lourde perce tout
 /** Étage visé : celui choisi par le tireur s'il est à portée de l'engin, sinon au hasard, plutôt en profondeur */
 export function viser(F, m, type = m.v) {
@@ -101,7 +101,7 @@ export function percer(F, m, pos, type, k) {
   pas();
 }
 /** Ce que l'ogive laisse derrière elle : feu, gaz, ou un simple départ de flammes */
-const FEU = { 2: 72, 7: 44, 9: 16, 5: 14, 8: 70, 10: 10, 11: 14, 12: 14, 13: 10, 14: 14, 15: 26, 16: 22, 17: 12, 18: 18, 19: 8, 20: 12, 30: 20, orb: 60 };
+const FEU = { 2: 72, 7: 44, 9: 16, 5: 14, 8: 70, 10: 10, 11: 14, 12: 14, 13: 10, 14: 14, 15: 26, 16: 22, 17: 12, 18: 18, 19: 8, 20: 12, 21: 14, 22: 16, 23: 10, 24: 20, 25: 26, 30: 20, orb: 60 };
 function suite(F, i, type, k, w) {
   if (type === 3) { gazer(F, i, 60 * k); user(F, 45 * k, (EN ? "corrosive gas" : "gaz corrosif")); noter(F, (EN ? `Gas warhead, ${nomZone(F, i)}` : `Ogive à gaz, ${nomZone(F, i)}`), "§c"); return; }
   if (type === 2 || type === 7 || type === 8 || mut("feu") || Math.random() < 0.3) allumer(F, i, (FEU[type] ?? 14) * (mut("feu") ? 2.2 : 1) * Math.min(1.3, k), "impact", w); if (type === 8) for (let j = i - 2; j <= i + 2; j++) irradier(F, j, 60);

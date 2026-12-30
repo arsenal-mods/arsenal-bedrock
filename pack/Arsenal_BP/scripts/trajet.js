@@ -1,3 +1,4 @@
+import { rayBloc } from "./rayons.js";
 import { noter } from "./erreurs.js";
 import { EN, bilingue } from "./langue.js";
 import { world, system } from "@minecraft/server";
@@ -59,13 +60,20 @@ const VOLS = {
   19: { g: 0.5, f: (d) => { const H = clamp(d * 0.55, 78, 190); return mele(d, [0, 0.48, 0.86, 1.02, 0.98, 0.92, 0.84, 0.76, 0.56, 0.22, 0].map((k) => k * H), [[0, 0], [0, H * 0.5], [0.05, H * 1.02], [0.19, H * 1.3], [0.35, H * 0.82], [0.5, H * 0.6], [0.7, H * 0.53], [0.87, H * 0.47], [0.965, H * 0.4], [0.998, H * 0.16], [1, 0]]); } },
   // M51 : poudre, départ vif, arc haut
   20: { g: 0.8, fixe: true, f: (d) => { const H = clamp(d * 0.8, 120, 225); return [[0, 0], [0, H * 0.46], [0.05, H * 0.95], [0.27, H * 1.22], [0.62, H * 1.18], [0.92, H * 0.8], [1, 0]]; } },
+  // Yars : poudre, départ vif, arc très haut
+  21: { g: 0.8, fixe: true, f: (d) => { const H = clamp(d * 0.9, 130, 245); return [[0, 0], [0, H * 0.48], [0.04, H * 0.96], [0.25, H * 1.24], [0.6, H * 1.2], [0.92, H * 0.8], [1, 0]]; } },
+  // Kalibr et NSM : ils sautent, se couchent, filent au ras du relief ; le NSM serpente à la fin
+  22: { g: 0.05, bas: true, f: (d) => d < 115 ? [[0, 0], [0, 17], [0.05, 29], [0.2, 31], [0.45, 19], [0.7, 7], [0.9, 5], [1, 1]] : [[0, 0], [0, 18], [0.015, 32], [0.08, 36], [0.2, 18], [0.36, 7], [0.6, 6], [0.82, 5], [0.94, 5], [1, 1]] },
+  23: { g: 0.05, bas: true, f: (d) => d < 115 ? [[0, 0], [0, 17], [0.05, 27], [0.2, 27], [0.45, 16], [0.7, 6], [0.9, 5], [1, 1]] : [[0, 0], [0, 18], [0.015, 30], [0.08, 33], [0.2, 15], [0.4, 4], [0.6, 4, 9], [0.74, 4, -9], [0.87, 4, 6], [1, 1]] },
+  // Bourevestnik : il part de travers et fait un grand détour au ras du sol
+  25: { g: 0.05, bas: true, f: (d) => d < 115 ? [[0, 0], [0, 17], [0.05, 29], [0.2, 31], [0.45, 19], [0.7, 7], [0.9, 5], [1, 1]] : [[0, 0], [0, 20], [0.02, 36], [0.09, 40], [0.2, 24], [0.36, 12], [0.6, 11], [0.82, 9], [0.94, 6], [1, 1]] },
 };
 const LARGUE = { g: 0.8, f: (d) => [[0, 0, 0, 0], [Math.min(0.12, 26 / d), -5, 0, 0], [0.26, 4, 0, 0], [0.5, 40, 0, 0], [0.78, 58, 0, 0], [0.965, 52, 0, 0.05], [0.998, 24, 0, 0.6], [1, 0, 0, 1]] }; // Dague larguée : elle tombe, s'allume, monte, puis plonge à pic
 /** Prépare la courbe ; up : départ vertical (missile) ou dans l'axe du tube (roquette) */
 export function plan(m, arc = 1) {
   const d = Math.max(1, flat(m.to, m.from)), way = { x: (m.to.x - m.from.x) / d, y: 0, z: (m.to.z - m.from.z) / d };
   m.arc = arc; m.way = way; m.dist = d; m.u ??= 0; m.ty = m.to.y ?? m.from.y;
-  const V = m.rocket ? undefined : m.air ? (m.v === 11 ? LARGUE : undefined) : VOLS[m.v] ?? { g: 0.7, f: (/** @type {number} */ x) => arcs(clamp(x * 0.44, 50, 165)) }; m.g = V?.g ?? 0;
+  const V = m.rocket ? undefined : m.air ? (m.v === 11 ? LARGUE : undefined) : VOLS[m.v] ?? (m.v === 24 ? VOLS[14] : undefined) ?? { g: 0.7, f: (/** @type {number} */ x) => arcs(clamp(x * 0.44, 50, 165)) }; m.g = V?.g ?? 0;
   if (V) {
     const e = V.fixe || V.bas || m.air ? 1 : [0.78, 1, 1.25, 0.62, 1][arc]; m.f = V.f(d).map(([f, y, s = 0, k = f]) => [f, y * e, s, k]);
     if (arc === 4 && !m.air) { m.side ??= Math.random() < 0.5 ? -1 : 1; const s = clamp(d * 0.45, 30, 130) * m.side; for (const q of m.f) q[2] += s * Math.sin(Math.PI * q[0]); } // par le côté : tout le vol fait le tour
@@ -126,7 +134,7 @@ export function lacher_(m) { m.libre = 1; m.speed = Math.max(1.8, Math.min(4, m.
 /** Il n'y a rien sous lui jusqu'au fond du monde */
 export const perdu = (m) => m.libre > 160 || m.pos.y < fond(m.dim);
 /** Du solide (ou de l'eau) à moins de n blocs sous l'engin */
-export const dessous = (m, n) => !!quiet(() => m.dim.getBlockFromRay(m.pos, { x: 0, y: -1, z: 0 }, { maxDistance: n, includePassableBlocks: false, includeLiquidBlocks: true, excludeTypes: FILET }));
+export const dessous = (m, n) => !!quiet(() => rayBloc(m.dim, m.pos, { x: 0, y: -1, z: 0 }, { maxDistance: n, includePassableBlocks: false, includeLiquidBlocks: true, excludeTypes: FILET }));
 /** Avance d'un tick ; renvoie "arrive" au bout de la courbe, "libre" une fois le point visé dépassé */
 export function advance(m, type, look) {
   if (m.libre) { // ce tronçon a été sondé au tick précédent : aucun bloc ne peut être traversé
@@ -151,7 +159,7 @@ export function advance(m, type, look) {
     m.es ??= m.age; const n = m.age - m.es, e = Math.min(1, n / 20), w = Math.sin(n * S.w) * e * Math.min(S.a, remains(m) * 0.05), h = Math.sin(n * S.w * 0.7) * e * Math.min(S.h, remains(m) * 0.03); p = { x: p.x - m.way.z * w, y: p.y + h, z: p.z + m.way.x * w }; }
   if (m.M?.ras && !far) { // suit le relief, quelques blocs au-dessus
     let want = 0;
-    if (m.u > 0.2 && remains(m) > (m.v === 14 ? 110 : 26)) for (const k of [0, 9, 20, 32]) { const g = quiet(() => m.dim.getTopmostBlock({ x: Math.floor(p.x + T.x * k), z: Math.floor(p.z + T.z * k) })?.location.y); if (g !== undefined) want = Math.max(want, g + 7 - p.y); }
+    if (m.u > 0.2 && remains(m) > (m.v === 14 || m.v === 24 ? 110 : 26)) for (const k of [0, 9, 20, 32]) { const g = quiet(() => m.dim.getTopmostBlock({ x: Math.floor(p.x + T.x * k), z: Math.floor(p.z + T.z * k) })?.location.y); if (g !== undefined) want = Math.max(want, g + 7 - p.y); }
     const veut = clamp((want - (m.lift ?? 0)) * 0.3, -0.35, 1.5); m.lv = (m.lv ?? 0) + clamp(veut - (m.lv ?? 0), -0.12, 0.3); m.lift = (m.lift ?? 0) + m.lv; p = { x: p.x, y: p.y + m.lift, z: p.z };
   }
   m.vel = far ? mul(T, 1) : sub(p, old); m.dir = len(m.vel) > 0.01 ? norm(m.vel) : T; m.pos = p;
@@ -161,7 +169,7 @@ export function advance(m, type, look) {
   return m.u >= 0.9995 ? "arrive" : far ? "loin" : "vol";
 }
 /** Obstacle sur le chemin (colline, immeuble) */
-export const blocked = (m, ahead = 0) => (m.age < (m.prof === "rampe" ? 30 : m.prof === "obus" ? 3 : 14) || m.froid || m.couche && m.age - m.couche < 12 || m.far || len(m.vel) < 0.05 ? undefined : quiet(() => m.dim.getBlockFromRay(m.pos, m.dir, { maxDistance: len(m.vel) + ahead, includePassableBlocks: false, includeLiquidBlocks: !!m.libre, excludeTypes: FILET })));
+export const blocked = (m, ahead = 0) => (m.age < (m.prof === "rampe" ? 30 : m.prof === "obus" ? 3 : 14) || m.froid || m.couche && m.age - m.couche < 12 || m.far || len(m.vel) < 0.05 ? undefined : quiet(() => rayBloc(m.dim, m.pos, m.dir, { maxDistance: len(m.vel) + ahead, includePassableBlocks: false, includeLiquidBlocks: !!m.libre, excludeTypes: FILET })));
 
 // ===================== BRUIT DE L'ENGIN EN VOL =====================
 export function roar(m) {

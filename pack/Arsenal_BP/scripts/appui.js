@@ -1,3 +1,4 @@
+import { rayBloc } from "./rayons.js";
 import { boucles } from "./erreurs.js";
 import { EN, bilingue } from "./langue.js";
 import { artMenu } from "./artillerie.js";
@@ -6,7 +7,7 @@ import { illimite, monde } from "./main.js";
 import { defcon } from "./defcon.js";
 import { trainer } from "./trainee.js";
 import { world, system } from "@minecraft/server";
-import { ActionFormData } from "@minecraft/server-ui";
+import { ActionFormData } from "./ecrans.js";
 import { gens, add, sub, mul, len, norm, rnd, quiet, fx, sound, own, report, shake, hud, creative, countAmmo, takeAmmo, ask, explode, hurt, dropBomb, destruction, souffler, IGNORE } from "./main.js";
 import { flying, addFlying, bases, save, jammed, flat, top, visual, drop, tell, openArea, closeArea, ready, ground, icon, blockAt } from "./missiles.js";
 import { friend, level, shoot, pickTarget, linked } from "./radar.js";
@@ -82,7 +83,7 @@ function seek(b, from, dim, now) {
     .filter((e) => inSector(b, e.location))
     .filter((e) => (quiet(() => e.getComponent("minecraft:health")?.currentValue) ?? 0) > 0).sort((a, c) => len(sub(a.location, from)) - len(sub(c.location, from))).slice(0, 8).find((e) => open(dim, from, e));
 }
-const open = (dim, from, e) => { const at = add(e.location, { x: 0, y: 1, z: 0 }), t = sub(at, from), d = len(t); return !smoky(dim, from, at) && !quiet(() => dim.getBlockFromRay(add(from, mul(norm(t), 1)), norm(t), { maxDistance: Math.max(0.1, d - 1.8), includePassableBlocks: false })); };
+const open = (dim, from, e) => { const at = add(e.location, { x: 0, y: 1, z: 0 }), t = sub(at, from), d = len(t); return !smoky(dim, from, at) && !quiet(() => rayBloc(dim, add(from, mul(norm(t), 1)), norm(t), { maxDistance: Math.max(0.1, d - 1.8), includePassableBlocks: false })); };
 /** Une autre Gatling tire-t-elle encore ? Couper le son couperait aussi le sien */
 export const gronde = (b) => { for (const [o, x] of guns) if (o !== b && x.on && bases.includes(o)) return true; return bases.some((o) => o !== b && o.k === "ciws" && pilotee(o, true)); };
 function cease(b, g) { if (!g.on) return; g.on = false; put(partOf(b), "tir", 0); if (!gronde(b)) quiet(() => monde(b.d).runCommand("stopsound @a arsenal.ciws_tir")); sound(monde(b.d), "ciws_fin", top(b, 1.4), 3); }

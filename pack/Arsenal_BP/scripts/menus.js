@@ -4,7 +4,7 @@ import { essayer, etatFilets } from "./filets.js";
 import { fiche } from "./pieces.js";
 import { world, system } from "@minecraft/server";
 import { illimite } from "./main.js";
-import { ActionFormData, ModalFormData } from "@minecraft/server-ui";
+import { ActionFormData, ModalFormData } from "./ecrans.js";
 import { ask, creative, countAmmo, gens, hud, own, quiet, state } from "./main.js";
 import { bases, flat, flying, icon, jammed, save as saveBases } from "./missiles.js";
 import { airMenu, allyMenu, batteries, contacts, eta, friend, label, linked, net, noRadar, pickTarget, salve, siteTir, swarmMenu, threat } from "./radar.js";

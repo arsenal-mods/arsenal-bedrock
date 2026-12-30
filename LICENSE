@@ -14,7 +14,9 @@ copie (fork) sur GitHub.
 
 Elle ne s'applique pas aux éléments qui appartiennent à d'autres : les sons
 listés dans CREDITS.md gardent leur propre licence (CC0 ou CC BY 4.0), les
-bibliothèques jointes à la version Java aussi (Apache 2.0 et MPL 2.0), et les
+bibliothèques jointes à la version Java aussi (Apache 2.0 et MPL 2.0), la
+conduite des véhicules (scripts/conduite.js) est adaptée d'un projet sous
+licence MIT, dont le texte est dans CREDITS.md, et les
 éléments issus de Minecraft restent la propriété de Mojang et de Microsoft.
 
 ----
@@ -22,4 +24,4 @@ bibliothèques jointes à la version Java aussi (Apache 2.0 et MPL 2.0), et les
 All rights reserved. You may download the mod from this repository's releases
 and play it. Copying, modifying, republishing or selling it, in whole or in
 part, requires the author's written permission. Third-party sounds,
-libraries and Minecraft material keep their own terms (see CREDITS.md).
+code, libraries and Minecraft material keep their own terms (see CREDITS.md).

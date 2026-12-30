@@ -1,7 +1,7 @@
 import { EN, bilingue } from "./langue.js";
 import { world, system } from "@minecraft/server";
 import { jeu } from "./equipes.js";
-import { ActionFormData, ModalFormData } from "@minecraft/server-ui";
+import { ActionFormData, ModalFormData } from "./ecrans.js";
 import { add, quiet, fx, own, sound, hud, state, ask, creative, monde } from "./main.js";
 import { bases, save, top, icon } from "./missiles.js";
 import { ARCS, ARCS_M } from "./trajet.js";

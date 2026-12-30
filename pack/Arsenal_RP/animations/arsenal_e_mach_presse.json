@@ -1,0 +1,1 @@
+{"format_version":"1.8.0","animations":{"animation.arsenal.entite.mach_presse":{"loop":true,"bones":{"mobile":{"position":["0.0","(math.clamp(math.sin(v.a*1.5)*2.2,-1.0,1.0)-1.0)*3.4*v.w","0.0"]},"rot":{"rotation":["v.a*1.5","0.0","0.0"]},"tapis":{"position":["math.mod(v.a*0.0112,2.7)*-1.0","0.0","0.0"]},"racine":{"position":["0.0","-1.52","0.0"]}}}}}

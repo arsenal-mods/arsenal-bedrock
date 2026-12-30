@@ -10,7 +10,7 @@ const L=F_.creer(a,'Loups',1),O=F_.creer(s,'Ours',2),X=F_.creer(z,'Aigles',3);F_
 // fonder et inviter par les menus
 const nom=T('Nom (2 à 20 caractères)','Name (2 to 20 characters)');
 b.script=[];PM.paysMenu(b);await run(20);v('Bea, simple membre, ne peut pas fonder',!dernier(b).some(x=>/Fonder|Found/.test(x)));
-a.script=[T('Fonder un pays','Found a country'),{[nom]:'Nordland',[T('Couleur','Colour')]:0},T('Gouverner','Govern'),T('Inviter une faction','Invite a faction'),'Ours'];PM.paysMenu(a);await run(80);
+a.script=[T('Fonder un pays','Found a country'),{[nom]:'Nordland',[T('Couleur','Colour')]:0},T('Membres','Members'),T('Gouverner','Govern'),T('Inviter une faction','Invite a faction'),'Ours'];PM.paysMenu(a);await run(80);
 const P=PA.paysDe(a.id);v('pays fondé, Alex président',P?.n==='Nordland'&&PA.president(P,a.id)&&!PA.president(P,b.id));v('Ours invités, pas encore dedans',!!P?.inv.includes(O.i)&&!PA.paysDe(s.id));
 s.script=[T('Rejoindre','Join')];PM.paysMenu(s);await run(40);v('Ours dans le pays',PA.paysDe(s.id)===P&&P.f.length===2);
 v('nom de pays déjà pris',PA.refusNomPays('nordland')==='pris');
@@ -20,7 +20,7 @@ v('alliés entre factions',RA.friend(a.id,s.id)&&RA.friend(s.id,b.id)&&!RA.frien
 for(const p of[a,b,s,z])vide(p);
 const arme=new ItemStack('arsenal:fusil_assaut',1);arme.setDynamicProperty('uid','u7');arme.setDynamicProperty('mods','x2');arme.setLore(['rare']);if(arme.dur)arme.dur.damage=5;
 inv(a).setItem(0,new ItemStack('arsenal:balle_556',40));inv(a).setItem(1,arme);inv(a).setItem(2,new ItemStack('minecraft:diamond',30));inv(a).setItem(3,new ItemStack('minecraft:diamond_chestplate',1));
-const casq=T('Coffre du pays','Country chest'),dep=T('Déposer','Deposit');
+const casq=T('Trésor','Treasury'),dep=T('Déposer','Deposit');
 a.script=[casq,dep,'balle_556','fusil_assaut','diamond} x30','diamond_chestplate'];PM.paysMenu(a);await run(120);
 v('trois objets rangés',PA.coffre(P).l.length===3&&compte(a,'arsenal:balle_556')===0&&compte(a,'minecraft:diamond')===0,JSON.stringify(PA.coffre(P).l));
 v('armure du jeu refusée et gardée',compte(a,'minecraft:diamond_chestplate')===1);
@@ -39,7 +39,7 @@ for(let i=0;i<inv(b).size;i++)inv(b).setItem(i,new ItemStack('minecraft:dirt',64
 // changement d'inventaire pendant le menu
 inv(b).setItem(0,new ItemStack('minecraft:emerald',10));b.script=[casq,dep,()=>{inv(b).setItem(0,new ItemStack('minecraft:emerald',3));return 0}];PM.paysMenu(b);await run(60);v('inventaire changé : dépôt refusé',compte(b,'minecraft:emerald')===3&&!PA.coffre(P).l.some(c=>c.t==='minecraft:emerald'));vide(b);
 // droits
-a.script=[T('Gouverner','Govern'),T('Coffre : qui peut retirer','Chest: who can take')];PM.paysMenu(a);await run(30);vide(b);b.script=[casq,'diamond'];PM.paysMenu(b);await run(40);v('chefs seulement : Bea ne retire pas, Sacha oui',compte(b,'minecraft:diamond')===0&&PA.peutRetirer(P,s.id)&&!PA.peutRetirer(P,b.id));
+a.script=[T('Membres','Members'),T('Gouverner','Govern'),T('Coffre : qui peut retirer','Chest: who can take')];PM.paysMenu(a);await run(30);vide(b);b.script=[casq,'diamond'];PM.paysMenu(b);await run(40);v('chefs seulement : Bea ne retire pas, Sacha oui',compte(b,'minecraft:diamond')===0&&PA.peutRetirer(P,s.id)&&!PA.peutRetirer(P,b.id));
 v('Zoe n\'a aucun droit',!PA.peutRetirer(P,z.id));
 // coffre plein
 for(let i=PA.coffre(P).l.length;i<PA.places(P);i++)PA.deposer(P,{t:'arsenal:pistolet',a:1,n:'P'+i},1,'essai');v('54 places, pas une de plus',PA.coffre(P).l.length===54&&PA.deposer(P,{t:'arsenal:pistolet',a:1},1,'essai')===0);
@@ -49,7 +49,7 @@ const brut=(await im('memoire')).lireMonde('arsenal:coffre_'+P.i);v('sauvegardé
 {const w=world.setDynamicProperty;const c0=PA.coffre(P).l.find(c=>c.t==='minecraft:diamond');const n0=c0.a;world.setDynamicProperty=()=>{throw Error('plein')};const ok=PA.sortirCase(P,c0.u,1,'essai');world.setDynamicProperty=w;v('sauvegarde refusée : retrait annulé',!ok&&PA.coffre(P).l.find(c=>c.u===c0.u).a===n0);S.errs.clear?.()}
 // quitter, dissoudre
 s.script=[T('Quitter le pays','Leave the country'),0];PM.paysMenu(s);await run(40);v('Ours partis : plus alliés, plus de coffre',!PA.paysDe(s.id)&&!RA.friend(a.id,s.id)&&!PA.peutRetirer(P,s.id));
-a.script=[T('Gouverner','Govern'),T('Dissoudre','Dissolve')];PM.paysMenu(a);await run(40);v('coffre plein : pays gardé',PA.paysDe(a.id)===P);
+a.script=[T('Membres','Members'),T('Gouverner','Govern'),T('Dissoudre','Dissolve')];PM.paysMenu(a);await run(40);v('coffre plein : pays gardé',PA.paysDe(a.id)===P);
 a.script=[T('Dissoudre la faction','Disband the faction')];FM.factionMenu(a);await run(40);v('coffre plein : dernière faction gardée',F_.factionDe(a.id)===L);
 for(const c of[...PA.coffre(P).l])PA.sortirCase(P,c.u,c.a,'essai');
 F_.dissoudre(L);v('faction dissoute, coffre vide : le pays disparaît',PA.tousPays().length===0&&world.getDynamicProperty('arsenal:pays')===undefined&&world.getDynamicProperty('arsenal:coffre_'+P.i)===undefined);

@@ -1,7 +1,7 @@
 import { garderMonde, lireMonde } from "./memoire.js";
 import { EN, bilingue } from "./langue.js";
 import { world, system } from "@minecraft/server";
-import { ModalFormData } from "@minecraft/server-ui";
+import { ModalFormData } from "./ecrans.js";
 import { gens, hud, own, quiet, state } from "./main.js";
 import { COUL } from "./equipes.js";
 import { panneau } from "./menus.js";

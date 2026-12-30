@@ -1,6 +1,6 @@
 import { EN, VERSION } from "./langue.js";
 import { world, system, CommandPermissionLevel, CustomCommandStatus } from "@minecraft/server";
-import { ModalFormData } from "@minecraft/server-ui";
+import { ModalFormData } from "./ecrans.js";
 import { erreurs, charge } from "./erreurs.js";
 import { gens, quiet, state, hud } from "./main.js";
 import { jeu } from "./equipes.js";

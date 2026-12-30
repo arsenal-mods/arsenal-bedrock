@@ -1,8 +1,9 @@
+import { rayBloc } from "./rayons.js";
 import { garderMonde, lireMonde } from "./memoire.js";
 import { boucles, noter } from "./erreurs.js";
 import { EN, bilingue } from "./langue.js";
 import { world, system, BlockPermutation, BlockVolume, DisplaySlotId, EntityDamageCause, EquipmentSlot, GameMode, ItemStack, ObjectiveSortOrder, StructureSaveMode, InputButton, ButtonState } from "@minecraft/server";
-import { ActionFormData, ModalFormData } from "@minecraft/server-ui";
+import { ActionFormData, ModalFormData } from "./ecrans.js";
 import { add, ask, explode, fx, gens, GUNS, held, hud, len, live, mul, norm, own, quiet, report, rnd, shake, sound, state, sub, viser as orienter, monde } from "./main.js";
 import { COUL, equipeT, jeu } from "./equipes.js";
 import { drop, visual } from "./missiles.js";
@@ -198,7 +199,7 @@ function casser(e, C, w, dim) { C.hs = system.currentTick + 700; fx(dim, "exp_fl
 function monCanon(p, e) { let r = -1, d = 3.7; CANONS.forEach((q, i) => { const w = pt(e, ...q), k = Math.hypot(p.location.x - w.x, p.location.z - w.z); if (Math.abs(p.location.y - w.y) < 2.4 && k < d) { d = k; r = i; } }); return r; }
 const choixDe = (p) => { let c = choix.get(p.id); if (!c) choix.set(p.id, (c = { s: 0, ch: 2 })); return c; };
 /** Courbe d'un obus : [points, impact] */
-function courbe(dim, w, u, v, pas = 120) { const l = []; let a = w, b = mul(u, v); for (let k = 0; k < pas; k++) { const n = add(a, b); if (k % 2 === 0) { const h = quiet(() => dim.getBlockFromRay(a, norm(b), { maxDistance: len(b) * 2 + 0.1, includePassableBlocks: false })); if (h) { l.push(add(h.block.location, h.faceLocation)); return [l, l[l.length - 1]]; } } a = n; b = { x: b.x * FREIN, y: b.y * FREIN - GRAV, z: b.z * FREIN }; if (k % 3 === 0) l.push(a); if (a.y < jeu.t.Y - 24) break; } return [l, undefined]; }
+function courbe(dim, w, u, v, pas = 120) { const l = []; let a = w, b = mul(u, v); for (let k = 0; k < pas; k++) { const n = add(a, b); if (k % 2 === 0) { const h = quiet(() => rayBloc(dim, a, norm(b), { maxDistance: len(b) * 2 + 0.1, includePassableBlocks: false })); if (h) { l.push(add(h.block.location, h.faceLocation)); return [l, l[l.length - 1]]; } } a = n; b = { x: b.x * FREIN, y: b.y * FREIN - GRAV, z: b.z * FREIN }; if (k % 3 === 0) l.push(a); if (a.y < jeu.t.Y - 24) break; } return [l, undefined]; }
 function tirer(e, i, u, ch, sorte, qui, dim) {
   const C = e.canons[i], w = bouche(e, i, u), lourd = e.lourd > 0; if (lourd) e.lourd--; C.pret = system.currentTick + RECH; C.n = ((C.n ?? 0) + 1) % 16; regler(C, "tir", C.n); regler(C, "pret", 0);
   envoyer(dim, w, mul(u, VIT[ch]), sorte, e, qui, lourd ? 1.45 : 1); fx(dim, "exp_flash", w, { taille: 1.8 }); fx(dim, "coeur_feu", w, { taille: 0.7 }); for (let k = 0; k < 5; k++) fx(dim, "flamme", w, { direction: add(u, { x: rnd(0.3), y: rnd(0.3), z: rnd(0.3) }) }); report(dim, w, "mortier", "explosion_loin", 1.8, 260, undefined, "basse_enorme"); sound(dim, "tube_verrou", w, 1.6, 0.6);
@@ -220,7 +221,7 @@ function impact(o, w, dir) {
 function volerObus() {
   const T = jeu.t; for (const o of [...obus]) {
     if (!T) { fini(o); continue; } o.age++; if (o.colle !== undefined) { if (o.colle % Math.max(4, Math.floor(o.colle / 6)) === 0) { sound(o.dim, "bip", o.pos, 2, 1 + (60 - o.colle) / 60); fx(o.dim, "voyant", add(o.pos, { x: 0, y: 0.6, z: 0 })); } if (--o.colle <= 0) { const S = OBUS[4]; boum(o.dim, o.pos, { ...S, p: S.p * o.k, z: 2 }, o.qui); fini(o); } continue; }
-    const v = len(o.vel), d = norm(o.vel), h = quiet(() => o.dim.getBlockFromRay(o.pos, d, { maxDistance: v + 0.2, includePassableBlocks: false })); if (h) { impact(o, add(h.block.location, h.faceLocation), d); continue; }
+    const v = len(o.vel), d = norm(o.vel), h = quiet(() => rayBloc(o.dim, o.pos, d, { maxDistance: v + 0.2, includePassableBlocks: false })); if (h) { impact(o, add(h.block.location, h.faceLocation), d); continue; }
     o.pos = add(o.pos, o.vel); o.vel = { x: o.vel.x * FREIN + T.vent.x, y: o.vel.y * FREIN - GRAV, z: o.vel.z * FREIN + T.vent.z }; quiet(() => o.E?.teleport(o.pos)); if (o.age % 2 === 0) fx(o.dim, "sillage_feu", o.pos, { direction: mul(d, -1) });
     if (o.s === 3 && !o.eclat && o.vel.y < 0 && o.age > 14 && o.pos.y < T.Y + 26) { fx(o.dim, "exp_flash", o.pos, { taille: 1.2 }); sound(o.dim, "explosion_grenade", o.pos, 3, 1.4); for (let i = 0; i < 6; i++) envoyer(o.dim, o.pos, add(o.vel, { x: rnd(0.34), y: rnd(0.16), z: rnd(0.34) }), 3, o.e, o.qui, o.k, true); fini(o); continue; }
     if (o.pos.y < T.Y - 30 || o.age > 260 || Math.max(Math.abs(o.pos.x - T.c.x), Math.abs(o.pos.z - T.c.z)) > T.R + 2) fini(o);
@@ -236,7 +237,7 @@ function lancer(e, but, qui, dim) {
 function volerMissiles() {
   const T = jeu.t; for (const m of [...engins]) {
     const fin = () => { drop(m.E); engins = engins.filter((x) => x !== m); }; if (!T || T.ph === "fin" || m.age++ > 500) { fin(); continue; }
-    const but = m.age < 16 ? add(m.pos, { x: 0, y: 10, z: 0 }) : m.but, veut = norm(sub(but, m.pos)), v = Math.min(1.5, len(m.vel) + 0.06), d = norm(add(mul(norm(m.vel), 1), mul(veut, m.age < 16 ? 0.3 : 0.16 + m.age * 0.002))), h = quiet(() => m.dim.getBlockFromRay(m.pos, d, { maxDistance: v + 0.3, includePassableBlocks: false }));
+    const but = m.age < 16 ? add(m.pos, { x: 0, y: 10, z: 0 }) : m.but, veut = norm(sub(but, m.pos)), v = Math.min(1.5, len(m.vel) + 0.06), d = norm(add(mul(norm(m.vel), 1), mul(veut, m.age < 16 ? 0.3 : 0.16 + m.age * 0.002))), h = quiet(() => rayBloc(m.dim, m.pos, d, { maxDistance: v + 0.3, includePassableBlocks: false }));
     if (h && m.age > 6) { const w = add(h.block.location, h.faceLocation); fin(); boum(m.dim, w, { p: 8.4, r: 10, dmg: 62, z: 2.4 }, m.qui); fx(m.dim, "coeur_onde", w, { taille: 5 }); continue; }
     m.vel = mul(d, v); m.pos = add(m.pos, m.vel); quiet(() => m.E?.teleport(m.pos)); orienter(m.E, d, sub(m.but, m.pos)); const q = sub(m.pos, mul(d, 1.8)); fx(m.dim, "flamme_missile", q, { direction: mul(d, -1) }); if (m.age % 2) fx(m.dim, "sillage_feu", q, { direction: mul(d, -1) }); if (m.age % 9 === 0) sound(m.dim, "rotation", m.pos, 1.6, 1.4);
   }
@@ -261,7 +262,7 @@ world.afterEvents.itemUse.subscribe(({ source: p, itemStack }) => {
   if (itemStack.typeId !== TIR) return; const T = jeu.t, e = T && equipeT(p.id), s = /** @type {any} */ (state(p)), now = system.currentTick; if (now < s.menu || now < (s.tirT ?? 0)) return; if (!e || e.out) { hud(p, (EN ? "§7The firing control is used in TNT Wars §8- operator console" : "§7La commande de tir sert dans TNT Wars §8- console d'opérateur"), 60); return; }
   s.tirT = now + 5; const i = monCanon(p, e), K = choixDe(p); if (p.isSneaking) { K.s = (K.s + 1) % OBUS.length; own(p, "clic"); hud(p, `${OBUS[K.s].c}§l${OBUS[K.s].n} §r§7${OBUS[K.s].d}`, 50); s.menu = now + 6; return; }
   if (T.ph !== "combat") { own(p, "clic", 0.5); hud(p, (EN ? "§6Firing starts when combat starts" : "§6Les tirs commencent au début du combat"), 40); return; } const dim = dimT(); if (i >= 0) { const C = e.canons[i]; if (C.hs || now < C.pret || !C.u) { own(p, "clic", 0.5); return; } tirer(e, i, C.u, K.ch, K.s, p.id, dim); return; }
-  if (!T.o.missiles) return; if (now < e.mis) { own(p, "etabli_erreur", 0.5); return; } const D = p.getViewDirection(), voit = (/** @type {any} */ o) => quiet(() => p.dimension.getBlockFromRay(o, D, { maxDistance: 220, includePassableBlocks: false })); let h = voit(p.getHeadLocation()); if (h && Math.hypot(h.block.location.x - e.x, h.block.location.z - e.z) < 19) h = voit(add(p.getHeadLocation(), mul(D, 24))) /* ses propres créneaux ne gênent pas la visée */; const w = h && add(h.block.location, h.faceLocation); if (!w || T.eq.every((/** @type {any} */ o) => o === e || Math.hypot(o.x - w.x, o.z - w.z) > 24) || w.y < T.Y - 20) { own(p, "etabli_erreur"); hud(p, (EN ? "§cLook at an enemy fortress" : "§cRegarde une forteresse ennemie"), 40); return; } lancer(e, w, p.id, dim); own(p, "menu_ok"); hud(p, (EN ? "§aMissile away" : "§aMissile parti"), 40);
+  if (!T.o.missiles) return; if (now < e.mis) { own(p, "etabli_erreur", 0.5); return; } const D = p.getViewDirection(), voit = (/** @type {any} */ o) => quiet(() => rayBloc(p.dimension, o, D, { maxDistance: 220, includePassableBlocks: false })); let h = voit(p.getHeadLocation()); if (h && Math.hypot(h.block.location.x - e.x, h.block.location.z - e.z) < 19) h = voit(add(p.getHeadLocation(), mul(D, 24))) /* ses propres créneaux ne gênent pas la visée */; const w = h && add(h.block.location, h.faceLocation); if (!w || T.eq.every((/** @type {any} */ o) => o === e || Math.hypot(o.x - w.x, o.z - w.z) > 24) || w.y < T.Y - 20) { own(p, "etabli_erreur"); hud(p, (EN ? "§cLook at an enemy fortress" : "§cRegarde une forteresse ennemie"), 40); return; } lancer(e, w, p.id, dim); own(p, "menu_ok"); hud(p, (EN ? "§aMissile away" : "§aMissile parti"), 40);
 });
 world.afterEvents.playerButtonInput.subscribe(({ player: p, button, newButtonState }) => { if (!jeu.t || button !== InputButton.Jump || newButtonState !== ButtonState.Pressed || held(p)?.typeId !== TIR) return; const e = equipeT(p.id); if (!e || monCanon(p, e) < 0) return; const K = choixDe(p); K.ch = (K.ch % 3) + 1; own(p, "servo", 0.6, 0.8 + K.ch * 0.2); });
 

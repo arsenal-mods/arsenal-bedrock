@@ -1,3 +1,4 @@
+import { rayBloc } from "./rayons.js";
 import { boucles } from "./erreurs.js";
 import { EN } from "./langue.js";
 import { world, system, EntityDamageCause } from "@minecraft/server";
@@ -15,7 +16,12 @@ const boucle = boucles("troupes");
 // Des soldats qui patrouillent, donnent l'alerte, se déplacent sous le feu et lancent des grenades. Des camions, des radars et des mâts que l'on peut détruire.
 // Tout ce qui compte est dans B.camp, donc sauvegardé avec la partie. Les entités ne sont que l'image : elles reviennent toutes seules.
 const PAS = 2, VOIR = 36, PRES = 84;
-const J = () => jeu.b?.camp, dif = () => jeu.b?.opts.ia ?? 1;
+/** Les soldats qui vivent dans le monde, hors de toute partie : mêmes règles, même cerveau. Leurs numéros ne croisent jamais ceux d'une campagne */
+export const LIBRE = /** @type {any} */ ({ libre: true, d: "minecraft:overworld", eq: [{ ids: [] }], camp: { id: 1000000, grp: 1000000, tr: [], cib: [], grT: 0 } });
+/** @type {any} */
+let contexte;
+export function avec(C, f) { const v = contexte; contexte = C; try { return f(); } finally { contexte = v; } }
+const J = () => contexte ?? jeu.b?.camp, dif = () => (contexte ? 1 : jeu.b?.opts.ia ?? 1);
 /** @type {Map<number, any>} */
 const corpsDe = new Map();
 /** @type {Map<number, any>} */
@@ -23,7 +29,7 @@ const cibleDe = new Map();
 /** @type {any[]} */
 let lancees = [];
 const vivant = (p) => p.isValid && !absent(p) && /survival|adventure/i.test(String(quiet(() => p.getGameMode()))) && (quiet(() => p.getComponent("minecraft:health")?.currentValue) ?? 0) > 0;
-const joueurs = (B) => gens().filter((p) => p.dimension.id === B.d && vivant(p) && equipeDe(p.id) === B.eq[0]);
+const joueurs = (B) => B.libre ? gens().filter((p) => p.dimension.id === B.d && vivant(p) && !equipeDe(p.id)) : gens().filter((p) => p.dimension.id === B.d && vivant(p) && equipeDe(p.id) === B.eq[0]);
 const nuit = () => { const h = quiet(() => world.getTimeOfDay()) ?? 0; return h > 13000 && h < 23000; };
 
 // ===================== SOLDATS =====================
@@ -38,11 +44,11 @@ const texteVie = (s) => (s.n ? `${COUL[s.c].c}${s.n}` : s.c === 1 ? (EN ? "§9Sq
 function oter(s) { const r = corpsDe.get(s.i); if (r?.e) drop(r.e); corpsDe.delete(s.i); }
 const blesse = (s, n, p) => {
   if (s.pv <= 0) return; s.pv -= n; const r = corpsDe.get(s.i); alerter(s.g, s.c, p?.location); if (s.pv > 0) { if (s.gros && p?.typeId === "minecraft:player") { const k = Math.ceil((s.pv / (s.max ??= s.pv + n)) * 12); vrai(() => hud(p, `§c${s.n} §f${"■".repeat(k)}§8${"□".repeat(12 - k)}`, 40)); } return; } s.fin = 60; if (r?.e) quiet(() => { r.e.setProperty("arsenal:mort", 1); r.e.setProperty("arsenal:marche", 0); r.e.nameTag = ""; });
-  if (p?.typeId === "minecraft:player") { own(p, "elimine", 0.8); hud(p, s.n ? (EN ? `§a${s.n} eliminated` : `§a${s.n} éliminé`) : (EN ? "§aSoldier eliminated" : "§aSoldat éliminé"), 40); quiet(() => stat(p).k++); } else if (s.c === 1) for (const q of gens()) if (equipeDe(q.id)) hud(q, (EN ? "§6One of your squadmates is down" : "§6Un de tes équipiers est à terre"), 60);
+  if (p?.typeId === "minecraft:player") { own(p, "elimine", 0.8); hud(p, s.n ? (EN ? `§a${s.n} eliminated` : `§a${s.n} éliminé`) : (EN ? "§aSoldier eliminated" : "§aSoldat éliminé"), 40); if (jeu.b) quiet(() => stat(p).k++); } else if (s.c === 1) for (const q of gens()) if (equipeDe(q.id)) hud(q, (EN ? "§6One of your squadmates is down" : "§6Un de tes équipiers est à terre"), 60);
 };
 /** Tout le groupe sait qu'il y a quelqu'un */
 export function alerter(g, c, w) { const now = system.currentTick; for (const s of J()?.tr ?? []) if (s.g === g && s.c === c) { const r = corpsDe.get(s.i); if (r) { r.alerte = now + 260; if (w) r.vuA = { x: w.x, y: w.y, z: w.z }; } } }
-const libre = (dim, a, b) => { const v = sub(b, a), d = len(v); return d < 1.2 || !quiet(() => dim.getBlockFromRay(a, norm(v), { maxDistance: Math.max(0.5, d - 0.6), includePassableBlocks: false })); };
+const libre = (dim, a, b) => { const v = sub(b, a), d = len(v); return d < 1.2 || !quiet(() => rayBloc(dim, a, norm(v), { maxDistance: Math.max(0.5, d - 0.6), includePassableBlocks: false })); };
 const oeil = (s, b = false) => ({ x: s.x, y: s.y + (b ? 1.1 : 1.5), z: s.z });
 /** Ce que ce soldat peut attaquer, du plus proche au plus loin */
 /** Un soldat à l'intérieur ne voit que son étage */
@@ -87,10 +93,10 @@ function vivreLancees() {
   if (!lancees.length) return; lancees = lancees.filter((g) => { g.t += PAS; const k = Math.min(1, g.t / 30), w = { x: g.de.x + (g.v.x - g.de.x) * k, y: g.de.y + (g.v.y - g.de.y) * k + Math.sin(k * 3.1416) * (g.h ?? 5), z: g.de.z + (g.v.z - g.de.z) * k }; quiet(() => g.e?.teleport(w)); if (g.t === 30) sound(g.dim, "rebond", w, 1); if (g.t < 52) return true; drop(g.e); explode(g.dim, add(g.v, { x: 0, y: 0.4, z: 0 }), { power: 0, radius: 4.6, dmg: 11, fire: false, size: 0.7, snd: "explosion_grenade" }, undefined); return false; });
 }
 function vivreSoldats(B, dim, now) {
-  const C = B.camp; if (!C.tr?.length) return; const P = joueurs(B), noir = nuit();
+  const C = B.camp; if (!C.tr?.length) return; const P = joueurs(B), vus = B.libre ? gens().filter((p) => p.dimension.id === B.d) : P, noir = nuit();
   C.tr = C.tr.filter((/** @type {any} */ s) => { if (s.pv > 0) return true; s.fin -= PAS; if (s.fin > 0) return true; oter(s); return false; });
   for (const s of C.tr) {
-    if (s.pv <= 0) continue; const pres = P.some((p) => (s.et === undefined || Math.abs(p.location.y - s.y) < 9) && Math.hypot(p.location.x - s.x, p.location.z - s.z) < PRES); let r = corpsDe.get(s.i); if (!r) corpsDe.set(s.i, (r = { alerte: 0, k: 0, ph: s.i % 10 }));
+    if (s.pv <= 0) continue; const pres = vus.some((p) => (s.et === undefined || Math.abs(p.location.y - s.y) < 9) && Math.hypot(p.location.x - s.x, p.location.z - s.z) < PRES); let r = corpsDe.get(s.i); if (!r) corpsDe.set(s.i, (r = { alerte: 0, k: 0, ph: s.i % 10 }));
     if (s.o.t !== undefined && now < s.o.t) continue; if (!pres) { if (r.e) { drop(r.e); r.e = undefined; } if (s.o.k === "assaut" || s.o.k === "suit") { const g = s.o.k === "assaut" ? s.o : P[0]?.location; if (g) { const d = Math.hypot(g.x - s.x, g.z - s.z) || 1, v = 0.2 * PAS; if (d > 3) { s.x += ((g.x - s.x) / d) * v; s.z += ((g.z - s.z) / d) * v; } } } continue; }
     if (s.et !== undefined) r.y0 = r.yv ??= s.y; else if (s.y === undefined || r.y0 === undefined) { const h = sol(dim, s.x, s.z); if (!h) continue; if (!s.dedans) s.y = h.y + 1; r.y0 = r.yv = s.y; }
     if (!r.e?.isValid) { if (r.e) drop(r.e); r.e = visual(dim, "arsenal:escorte", s); quiet(() => { r.e?.setProperty("arsenal:equipe", s.c); if (r.e) r.e.nameTag = texteVie(s); }); r.m = r.v = undefined; if (!r.e) continue; }
@@ -102,7 +108,8 @@ function vivreSoldats(B, dim, now) {
   }
 }
 world.afterEvents.entityHurt.subscribe(({ hurtEntity: e, damage, damageSource }) => {
-  const C = J(); if (!C || !e.isValid) return; const p = /** @type {any} */ (damageSource?.damagingEntity);
+  if (!e.isValid) return; if (e.typeId === "arsenal:escorte" && !contexte && LIBRE.camp.tr.some((/** @type {any} */ x) => corpsDe.get(x.i)?.e?.id === e.id)) { avec(LIBRE.camp, () => { const s = LIBRE.camp.tr.find((/** @type {any} */ x) => corpsDe.get(x.i)?.e?.id === e.id); quiet(() => e.getComponent("minecraft:health")?.resetToMaxValue()); blesse(s, damage, damageSource?.damagingEntity); }); return; }
+  const C = J(); if (!C) return; const p = /** @type {any} */ (damageSource?.damagingEntity);
   if (e.typeId === "arsenal:escorte") { const s = C.tr?.find((/** @type {any} */ x) => corpsDe.get(x.i)?.e?.id === e.id); if (!s) return; quiet(() => e.getComponent("minecraft:health")?.resetToMaxValue()); if (p && s.c === 1 && equipeDe(p.id)) return; blesse(s, damage, p); return; }
   const T = C.cib?.find((/** @type {any} */ x) => cibleDe.get(x.i)?.id === e.id); if (!T) return; quiet(() => e.getComponent("minecraft:health")?.resetToMaxValue()); if (String(damageSource?.cause) === "entityExplosion" || (p && !equipeDe(p.id) && p.typeId !== "minecraft:player")) return; toucher(T, damage, p); // le souffle est compté une seule fois, plus bas
 });
@@ -139,5 +146,9 @@ export function vider() { const C = J(); if (!C?.tr) return; for (const s of C.t
 /** Fait disparaître tout le monde */
 export function fermerTroupes() { for (const r of corpsDe.values()) if (r.e) drop(r.e); corpsDe.clear(); for (const e of cibleDe.values()) drop(e); cibleDe.clear(); for (const g of lancees) drop(g.e); lancees = []; }
 // une image restée dans un morceau de terrain déchargé disparaît dès qu'il revient
-const IMAGES = new Set(["arsenal:escorte", "arsenal:camp_mat", "arsenal:camp_radar"]);
+const IMAGES = new Set(["arsenal:escorte", "arsenal:convoi", "arsenal:camp_mat", "arsenal:camp_radar"]);
 world.afterEvents.entityLoad.subscribe(({ entity }) => system.runTimeout(() => quiet(() => { if (entity.isValid && IMAGES.has(entity.typeId) && !live.has(entity.id)) entity.remove(); }), 6));
+
+/** Fait vivre les soldats libres ; appelé par aventure.js un battement sur deux */
+export function vivreLibres() { const C = LIBRE.camp; if (C.tr.length) { const dim = quiet(() => monde(LIBRE.d)); if (dim) avec(C, () => quiet(() => vivreSoldats(LIBRE, dim, system.currentTick))); } if (lancees.length && !(jeu.b?.camp && jeu.b.phase === "combat")) quiet(vivreLancees); }
+export function oublierGroupe(g) { avec(LIBRE.camp, () => { for (const s of LIBRE.camp.tr) if (s.g === g) oter(s); LIBRE.camp.tr = LIBRE.camp.tr.filter((/** @type {any} */ s) => s.g !== g); }); }

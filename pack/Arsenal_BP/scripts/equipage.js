@@ -1,7 +1,8 @@
+import { rayBloc } from "./rayons.js";
 import { boucles } from "./erreurs.js";
 import { EN, bilingue } from "./langue.js";
 import { world, system } from "@minecraft/server";
-import { ActionFormData } from "@minecraft/server-ui";
+import { ActionFormData } from "./ecrans.js";
 import { gens, quiet, fx, sound, own, hud, ask, live, rnd, report, monde } from "./main.js";
 import { flat, flying, icon } from "./missiles.js";
 import { friend } from "./radar.js";
@@ -56,7 +57,7 @@ function travailler(F, M, H, L, dim) {
     (m.ignore ??= new Set()).add(F.id); for (const p of gens()) if (friend(F.o, p.id)) { own(p, "menu_onglet", 0.4); hud(p, (EN ? `§e${M.n} recognized a decoy §8- the air defense ignores it` : `§e${M.n} a reconnu un leurre §8- la DCA l'ignore`), 40); }
   }
   if (M.m === 1 && H.i >= 0) { const e = etages(F)[H.i]; if (H.i < 11 && (e.p || forme(F, H.i) < 99.9)) { avancer(F, H.i, e.p ? 3.5 : 2); if (H.e?.isValid && Math.random() < 0.7) { fx(dim, "etincelles", pt(F, H.x, PLANS[F.t].et[H.i].b[1] + 1.1, H.z), { direction: { x: rnd(1), y: 0.6, z: rnd(1) } }); sound(dim, "etabli_visser", pt(F, H.x, PLANS[F.t].et[H.i].b[1] + 1, H.z), 0.7); } } }
-  if (M.m === 3 && L.cible?.isValid && H.e?.isValid && !treve()) { const a = { x: H.e.location.x, y: H.e.location.y + 1.45, z: H.e.location.z }, b = { x: L.cible.location.x, y: L.cible.location.y + 1.1, z: L.cible.location.z }, d = Math.hypot(b.x - a.x, b.y - a.y, b.z - a.z), u = { x: (b.x - a.x) / d, y: (b.y - a.y) / d, z: (b.z - a.z) / d }; if (d < 22 && !quiet(() => dim.getBlockFromRay(a, u, { maxDistance: d - 0.6, includePassableBlocks: false }))) for (let k = 0; k < 4; k++) system.runTimeout(() => { fx(dim, "tracante", a, { direction: u, vitesse: 150, duree: d / 150 }); report(dim, a, "smg", "smg_loin", 0.6, 60); if (Math.random() < 0.55) quiet(() => L.cible.applyDamage(3)); }, k * 3); }
+  if (M.m === 3 && L.cible?.isValid && H.e?.isValid && !treve()) { const a = { x: H.e.location.x, y: H.e.location.y + 1.45, z: H.e.location.z }, b = { x: L.cible.location.x, y: L.cible.location.y + 1.1, z: L.cible.location.z }, d = Math.hypot(b.x - a.x, b.y - a.y, b.z - a.z), u = { x: (b.x - a.x) / d, y: (b.y - a.y) / d, z: (b.z - a.z) / d }; if (d < 22 && !quiet(() => rayBloc(dim, a, u, { maxDistance: d - 0.6, includePassableBlocks: false }))) for (let k = 0; k < 4; k++) system.runTimeout(() => { fx(dim, "tracante", a, { direction: u, vitesse: 150, duree: d / 150 }); report(dim, a, "smg", "smg_loin", 0.6, 60); if (Math.random() < 0.55) quiet(() => L.cible.applyDamage(3)); }, k * 3); }
 }
 world.afterEvents.entityHurt.subscribe(({ hurtEntity: e, damage, damageSource }) => {
   if (e.typeId !== "arsenal:equipier") return; quiet(() => e.getComponent("minecraft:health")?.resetToMaxValue()); const p = /** @type {any} */ (damageSource?.damagingEntity);

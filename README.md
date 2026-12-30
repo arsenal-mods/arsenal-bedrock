@@ -10,7 +10,7 @@ Arsenal est une alternative à NationsGlory pour Minecraft Bedrock, sous forme d
 
 <p align="center"><a href="../../releases"><b>Télécharger pour Bedrock</b></a> &nbsp;·&nbsp; <a href="java/README.md"><b>Version Java</b></a> &nbsp;·&nbsp; <a href="#installer-et-jouer">Installer</a></p>
 
-> **Nouveau dans la v58 : les pays, les territoires et les guerres.** Faites une copie de votre monde avant de l'installer, et [signalez](../../issues/new/choose) ce qui cloche. Une version Rust arrivera bientôt.
+> **Nouveau dans la v72 : des véhicules à conduire, une industrie, une économie et des menus redessinés.** Faites une copie de votre monde avant de l'installer, et [signalez](../../issues/new/choose) ce qui cloche. Tout est dans l'[historique](CHANGELOG.md).
 
 ## Un pays, des terres, des guerres
 
@@ -23,8 +23,29 @@ L'idée vient des serveurs de nations comme NationsGlory. Ici, tout tient dans u
 - **Diplomatie** : alliances, trêves, colonies, guerres déclarées et paix négociée.
 - **Assauts** : une zone à tenir chez l'adversaire, puis une chez soi. Si l'attaquant gagne, il prend du terrain.
 - **Recherche** en cinq domaines, payée avec le coffre du pays.
+- **Conseil des nations** : les pays votent des embargos ou l'interdiction du nucléaire.
 
-Il n'y a ni monnaie ni marché. Les pays sont tout récents et n'existent que sur Bedrock pour l'instant : gardez une copie de votre monde.
+Les pays n'existent que sur Bedrock pour l'instant.
+
+![Les menus : le pays, ses missions, un véhicule au garage, une machine](docs/images/menus.jpg)
+
+## Une industrie et une économie
+
+![Foreuse, raffinerie, presse à munitions, génératrice et quai d'export](docs/images/machines.jpg)
+
+Le sous-sol cache du pétrole, du métal et du titane. On creuse des puits, puis on pose des machines à taille réelle sur ses terres : foreuse, raffinerie, presse à munitions, génératrice, quai d'export. Elles remplissent les réserves, le coffre et la banque du pays, et l'usine en fait des munitions et des missiles.
+
+Chacun a son compte. On vend ses récoltes, on met ses objets à l'hôtel des ventes, et le président règle les taxes et les salaires. Trois missions par jour, des camps ennemis à piller et un classement chaque semaine donnent de quoi s'occuper entre deux guerres.
+
+## Prenez le volant
+
+![Hélicoptère, jeep, bulldozer et vedette](docs/images/vehicules.jpg)
+
+- **Jeep** et **hélicoptère** armés, quatre places chacun. L'hélicoptère peut se faire abattre par la défense aérienne.
+- **Vedette rapide**, avec un canon lourd à l'avant.
+- **Bulldozer blindé** : sa lame ouvre un passage de cinq blocs de large.
+
+Ils se conduisent à la manette ou au clavier, consomment du carburant, s'abîment, se réparent et se repeignent.
 
 ## Posez un module, le sol s'ouvre
 
@@ -69,7 +90,7 @@ Tout se dirige depuis la salle de contrôle. Les écrans montrent l'état réel 
 <tr><td width="50%" valign="top"><img src="docs/images/camion.jpg" alt="Une vingtaine de missiles" width="100%"><br><b>Une vingtaine de missiles</b><br>De croisière, balistiques ou hypersoniques, depuis un silo, une rampe ou un camion.</td><td width="50%" valign="top"><img src="docs/images/arme.jpg" alt="Des armes qui ont du recul" width="100%"><br><b>Des armes qui ont du recul</b><br>Du pistolet au minigun, avec chargeurs, établi et lunette de x4 à x24.</td></tr>
 </table>
 
-Il y a aussi dix-sept pièces d'artillerie, des avions, des nuées de drones et un drone FPV que l'on pilote soi-même. Pour s'en protéger : radar, DCA, lasers, filets anti-drones et leurres.
+Les armes se peignent à l'établi. Il y a aussi dix-sept pièces d'artillerie, des avions, des nuées de drones et un drone FPV que l'on pilote soi-même. Pour s'en protéger : radar, DCA, lasers, filets anti-drones et leurres.
 
 ## Comment on y joue
 
@@ -81,7 +102,7 @@ Il y a aussi dix-sept pièces d'artillerie, des avions, des nuées de drones et 
 
 ![Une forteresse de TNT Wars](docs/images/java-tnt-wars.jpg)
 
-Les animations ont été filmées dans la version Bedrock, sur PC, avec les graphismes au maximum. Celle de la construction est accélérée. Les images fixes viennent de la version Java, qui a les mêmes modèles et les mêmes textures. Pour la vue en coupe, le terrain a été enlevé devant la base.
+Les animations ont été filmées dans la version Bedrock, sur PC, avec les graphismes au maximum. Celle de la construction est accélérée. Les images fixes viennent de la version Java, qui a les mêmes modèles et les mêmes textures. Pour la vue en coupe, le terrain a été enlevé devant la base. Les véhicules, les machines et les menus sont des images calculées à partir des fichiers du mod.
 
 ## Installer et jouer
 
@@ -130,6 +151,9 @@ Sur un serveur dédié, il faut aussi mettre le nouveau numéro dans `world_beha
 | `/arsenal:faction` | Créer ou rejoindre une faction, inviter, gérer les membres |
 | `/arsenal:pays` | Fonder ou rejoindre un pays, ouvrir son coffre |
 | `/arsenal:carte` | Voir la carte des territoires et revendiquer des terres |
+| `/arsenal:f` | La même chose que le menu du pays, en une ligne : `/f map`, `/f claim`, `/f home` |
+| `/arsenal:ff`, `/arsenal:fa` | Parler à son pays, ou à ses alliés |
+| `/arsenal:menus` | Passer des menus d'Arsenal à ceux du jeu, et inversement |
 | `/arsenal:langue` | Français ou anglais, pour tout le monde |
 | `/arsenal:kit` | Donne toutes les armes et leurs munitions |
 | `/arsenal:operateur` | Console d'opérateur : préparer et gérer une partie |
@@ -180,7 +204,7 @@ Ouvrez un [signalement](../../issues/new/choose) en indiquant la version du mod,
 
 ## Crédits
 
-Une partie des sons vient d'enregistrements libres, listés dans [CREDITS.md](CREDITS.md).
+Une partie des sons vient d'enregistrements libres, et la conduite des véhicules est adaptée de Yasuflatland Ride (licence MIT). Tout est listé dans [CREDITS.md](CREDITS.md).
 
 Arsenal n'est pas un produit officiel Minecraft. Il n'est ni approuvé par Mojang ou Microsoft, ni associé à eux.
 

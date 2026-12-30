@@ -1,10 +1,12 @@
+import { camion, duo } from "./gabarits.js";
+import { rayBloc } from "./rayons.js";
 import { boucles, noter } from "./erreurs.js";
 import { EN } from "./langue.js";
 import { ART, fiche } from "./pieces.js";
 import { world, system, EasingType, EntityDamageCause } from "@minecraft/server";
 import { illimite, pour, monde } from "./main.js";
 import { effacer } from "./calme.js";
-import { ActionFormData } from "@minecraft/server-ui";
+import { ActionFormData } from "./ecrans.js";
 import { descend, ecran } from "./corps.js";
 import { fendre } from "./blindage.js";
 import { gens, add, sub, mul, len, norm, rnd, quiet, fx, sound, own, report, shake, hud, state, creative, countAmmo, takeAmmo, giveItem, ask, explode, destruction, souffler, follow as place, IGNORE } from "./main.js";
@@ -19,18 +21,18 @@ const boucle = boucles("hyper");
 // ===================== MISSILES HYPERSONIQUES =====================
 export const DAGUE = 11, ZIRCON = 12, NOISETIER = 13;
 /** Lanceurs particuliers : camions et silo sont des batteries « lm » avec un gabarit */
-export const RIGS = { ...ART, "arsenal:table_holo": "table", "arsenal:camion_zircon": "cam2", "arsenal:camion_lourd": "cam1", "arsenal:silo": "silo" };
+export const RIGS = { ...ART, "arsenal:table_holo": "table", "arsenal:camion_zircon": "cam2", "arsenal:camion_lourd": "cam1", "arsenal:camion_yars": "cam3", "arsenal:camion_iskander": "cam4", "arsenal:camion_conteneur": "cam5", "arsenal:silo": "silo" };
 /** Quel engin va dans quel lanceur */
-export const suits = (b, v) => (b.g === "cam2" ? v === ZIRCON : b.g === "cam1" ? v === NOISETIER : b.g === "silo" ? v !== ZIRCON : v <= DAGUE || v === 14 || v === 15 || v === 18);
-export const first = (b) => (b.last && suits(b, b.last) ? b.last : b.g === "cam2" ? ZIRCON : b.g === "cam1" ? NOISETIER : 1);
+export const suits = (b, v) => (camion(b) ? camion(b).v.includes(v) : b.g === "silo" ? v !== ZIRCON : v <= DAGUE || [14, 15, 18, 22, 23, 24].includes(v));
+export const first = (b) => (b.last && suits(b, b.last) ? b.last : camion(b)?.v[0] ?? 1);
 /** Tête nucléaire dans la batterie, missile nucléaire ou Dague modifiée */
 export const hot = (b) => !!b.m && (MISSILES[b.m].t === 4 || (b.m === DAGUE && !!b.nk));
 /** Le radar ne voit un engin furtif que dans les dernières secondes */
 export const hidden = (m) => !!m.M?.furtif && (m.plane ? !m.open && m.phase === "vol" && m.rem > 74 : !!m.P && ticks(m) > 110);
 /** Bouche du tube : le camion dresse le sien derrière la cabine */
 export function muzzle(b) {
-  if (b.g !== "cam1" && b.g !== "cam2") return top(b, 2.08);
-  const d = b.g === "cam2", side = d ? (b.r2 ? 0.56 : -0.56) : 0, [arriere, haut] = d ? [6.62, 9.9] : [9, 19.1];
+  if (!camion(b)) return top(b, 2.08);
+  const d = duo(b), side = d ? (b.r2 ? 0.56 : -0.56) : 0, [arriere, haut] = d ? [6.62, 9.9] : [9, 19.1];
   return surCamion(b, -arriere, side, haut);
 }
 /** Un point du camion : avant (+) ou arrière (-), côté, hauteur */
@@ -40,15 +42,15 @@ export function surCamion(b, av, side, h) {
 }
 /** Ce bloc est-il sous le camion, ou juste à côté ? */
 export function sousCamion(b, l, marge = 0) {
-  const F = fiche(b); if (!F && b.g !== "cam1" && b.g !== "cam2") return false;
+  const F = fiche(b); if (!F && !camion(b)) return false;
   if (F) { const y = ((partOf(b)?.face ?? 180) * Math.PI) / 180, x = l.x - b.x, z = l.z - b.z, a = -Math.sin(y) * x + Math.cos(y) * z, c = Math.cos(y) * x + Math.sin(y) * z; return a <= F.av + marge && a >= -F.ar - marge && Math.abs(c) <= F.la + marge; }
-  const y = ((partOf(b)?.face ?? 180) * Math.PI) / 180, fx_ = Math.round(-Math.sin(y)), fz = Math.round(Math.cos(y)), dx = l.x - b.x, dz = l.z - b.z, L = b.g === "cam2" ? 7 : 9;
+  const y = ((partOf(b)?.face ?? 180) * Math.PI) / 180, fx_ = Math.round(-Math.sin(y)), fz = Math.round(Math.cos(y)), dx = l.x - b.x, dz = l.z - b.z, L = duo(b) ? 7 : 9;
   return Math.abs(dx * fx_ + dz * fz) <= L + marge && Math.abs(dx * fz - dz * fx_) <= 2 + marge;
 }
 /** Clic avec un second Zircon : il va dans l'autre tube */
 export function second(p, b) {
-  if (b.g !== "cam2" || b.m !== ZIRCON || b.r2) return false;
-  if (!illimite(p)) takeAmmo(p, MISSILES[ZIRCON].id, 1);
+  if (!duo(b) || !b.m || b.r2) return false;
+  if (!illimite(p)) takeAmmo(p, MISSILES[b.m].id, 1);
   b.r2 = 1; save(); sound(monde(b.d), "chargement_missile", top(b), 3); hud(p, (EN ? "§aSecond tube loaded" : "§aSecond tube chargé"), 50); return true;
 }
 /** Tête de la Dague : classique ou nucléaire (un missile nucléaire est consommé, rendu si on change d'avis) */
@@ -69,7 +71,7 @@ export function shed(m, etage, slow) {
 }
 function stepWaste(o) {
   o.vel = { x: o.vel.x * 0.985, y: o.vel.y - 0.045, z: o.vel.z * 0.985 };
-  const hit = quiet(() => o.dim.getBlockFromRay(o.pos, norm(o.vel), { maxDistance: len(o.vel) + 0.2, includePassableBlocks: false }));
+  const hit = quiet(() => rayBloc(o.dim, o.pos, norm(o.vel), { maxDistance: len(o.vel) + 0.2, includePassableBlocks: false }));
   o.pos = add(o.pos, o.vel); place(o);
   if (o.age % 2 === 0) fx(o.dim, "sillage_noir", o.pos, { taille: 0.3 });
   if (!hit && ++o.age < 160) return true;
@@ -86,7 +88,7 @@ export function ring(m, r = 1) {
 
 // ===================== EN VOL =====================
 /** Distance du centre à la tuyère, avant et après chaque étage largué ; et du centre au nez */
-const TUYERE = { 11: [1.85], 12: [4.1, 1.7], 13: [5.8, 5.8, -0.7], 14: [1.9], 15: [2.7], 16: [2.8, -0.2], 17: [5, 0.5], 18: [2.4], 19: [3, -1.4], 20: [4, -0.5] }, NEZ = { 11: 2.4, 12: 3.8, 13: 7.8, 14: 2.3, 15: 2.8, 16: 2.6, 17: 5, 18: 2.5, 19: 3.1, 20: 4 };
+const TUYERE = { 11: [1.85], 12: [4.1, 1.7], 13: [5.8, 5.8, -0.7], 14: [1.9], 15: [2.7], 16: [2.8, -0.2], 17: [5, 0.5], 18: [2.4], 19: [3, -1.4], 20: [4, -0.5] , 21: [4.6, 0.3], 22: [2.7], 23: [1.9], 24: [2.8], 25: [3] }, NEZ = { 11: 2.4, 12: 3.8, 13: 7.8, 14: 2.3, 15: 2.8, 16: 2.6, 17: 5, 18: 2.5, 19: 3.1, 20: 4 , 21: 5, 22: 2.6, 23: 2, 24: 2.8, 25: 3.6 };
 export const tuyere = (m) => { const l = TUYERE[m.v]; return l ? l[Math.min(m.sep ?? 0, l.length - 1)] : 1.6; };
 export const nez = (m) => NEZ[m.v] ?? 2.4;
 /** Appelé à chaque tick par la boucle des missiles ; renvoie vrai si l'engin s'est divisé et n'existe plus */
@@ -120,7 +122,7 @@ function siffler(m) {
 }
 /** Onde du BrahMos au ras du sol : poussière, et tout ce qui est dessous est jeté de côté */
 export function wake(m) {
-  const g = quiet(() => m.dim.getBlockFromRay(m.pos, { x: 0, y: -1, z: 0 }, { maxDistance: 16, includePassableBlocks: false }));
+  const g = quiet(() => rayBloc(m.dim, m.pos, { x: 0, y: -1, z: 0 }, { maxDistance: 16, includePassableBlocks: false }));
   if (!g) return;
   const y = g.block.location.y + 1.1, side = norm({ x: -m.dir.z, y: 0, z: m.dir.x });
   for (const s of [-1, 1]) for (let i = 0; i < 2; i++) fx(m.dim, i ? "exp_poussiere" : "onde_sol", add({ x: m.pos.x, y, z: m.pos.z }, mul(m.vel, -Math.random())), i ? { taille: 0.7 } : { direction: { x: side.x * s, y: 0.12, z: side.z * s } });
@@ -174,7 +176,7 @@ function fallOne(m, goal, y0, lean, i, j, k) {
   const dim = m.dim, N = 12, from = { x: goal.x - lean.x * 26, y: y0, z: goal.z - lean.z * 26 }, d = norm(sub(goal, from)), e = visual(dim, "arsenal:ogive", from, undefined, d), o = { entity: e, pos: from, dir: d, vel: mul(d, len(sub(goal, from)) / N) };
   let n = 0; const pas = len(o.vel);
   const run = boucle(() => {
-    n++; const old = o.pos, h = quiet(() => dim.getBlockFromRay(old, d, { maxDistance: pas, includePassableBlocks: false }));
+    n++; const old = o.pos, h = quiet(() => rayBloc(dim, old, d, { maxDistance: pas, includePassableBlocks: false }));
     o.pos = h ? add(add(h.block.location, h.faceLocation), mul(d, -0.4)) : add(old, o.vel); place(o);
     for (let q = 0; q < 5; q++) fx(dim, "ogive_feu", add(old, mul(sub(o.pos, old), q / 5)));
     fx(dim, "lueur", o.pos, { taille: 2.2 });

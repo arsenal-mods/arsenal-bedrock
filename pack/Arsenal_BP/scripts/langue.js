@@ -3,7 +3,7 @@ import { system, world } from "@minecraft/server";
 // Chaque texte est écrit dans les deux langues, à l'endroit où il sert : EN ? "english" : "français".
 // Les tables de textes, elles, sont calculées au chargement : bilingue() les remet dans la bonne langue sans recharger le monde.
 export let EN = false;
-export const VERSION = 58;
+export const VERSION = 72;
 /** @type {any[]} */
 const tables = [];
 /** @param {() => any} calcul @param {() => any} lire @param {(v: any) => void} ecrire */

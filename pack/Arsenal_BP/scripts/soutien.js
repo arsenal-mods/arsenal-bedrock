@@ -1,7 +1,7 @@
 import { boucles } from "./erreurs.js";
 import { EN, bilingue } from "./langue.js";
 import { world, system } from "@minecraft/server";
-import { ActionFormData } from "@minecraft/server-ui";
+import { ActionFormData } from "./ecrans.js";
 import { gens, add, sub, len, norm, rnd, quiet, fx, sound, own, hud, ask, live, creative, explode, report, shake, giveKit, monde } from "./main.js";
 import { bases, blockAt, flat, icon, save as saveBases, tell, visual, addFlying, openArea, MISSILES, nuclear, flying } from "./missiles.js";
 import { FULL } from "./appui.js";

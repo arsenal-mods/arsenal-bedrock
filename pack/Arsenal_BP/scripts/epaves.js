@@ -1,3 +1,4 @@
+import { rayBloc } from "./rayons.js";
 import { boucles, noter } from "./erreurs.js";
 import { trainer } from "./trainee.js";
 import { system, ItemStack, BlockVolume } from "@minecraft/server";
@@ -33,12 +34,12 @@ function stepJunk(o) {
     if (junk.length > 26 && !o.fade && o.age - o.rest > 240) o.rest = o.age - 561; if (o.age - o.rest > 560 && !o.fade) { o.fade = true; quiet(() => o.entity.setProperty("arsenal:sol", 2)); }
     if (o.age - o.rest > 590) { drop(o.entity); return false; }
     if (o.hot && o.age - o.rest < 420 && o.age % 14 === 0) { fx(o.dim, "sillage_noir", o.pos, { taille: 0.16 + o.big * 0.09 }); if (o.age - o.rest < 200) fx(o.dim, "epave_feu", o.pos, { taille: 0.22 + o.big * 0.1 }); }
-    if (o.age % 60 === 0 && !quiet(() => o.dim.getBlockFromRay(add(o.pos, { x: 0, y: 0.2, z: 0 }), { x: 0, y: -1, z: 0 }, { maxDistance: 0.8, includePassableBlocks: false, includeLiquidBlocks: true }))) { o.rest = 0; o.vel = { x: 0, y: 0, z: 0 }; quiet(() => o.entity.setProperty("arsenal:sol", 0)); } // le sol a disparu
+    if (o.age % 60 === 0 && !quiet(() => rayBloc(o.dim, add(o.pos, { x: 0, y: 0.2, z: 0 }), { x: 0, y: -1, z: 0 }, { maxDistance: 0.8, includePassableBlocks: false, includeLiquidBlocks: true }))) { o.rest = 0; o.vel = { x: 0, y: 0, z: 0 }; quiet(() => o.entity.setProperty("arsenal:sol", 0)); } // le sol a disparu
     if (!o.entity?.isValid) { drop(o.entity); return false; }
     return true;
   }
   o.vel = { x: o.vel.x * 0.985, y: Math.max(-2, o.vel.y - 0.05), z: o.vel.z * 0.985 };
-  const s = len(o.vel), hit = o.age % 2 || s < 0.12 ? quiet(() => o.dim.getBlockFromRay(o.pos, norm(o.vel), { maxDistance: s * 2.1 + 0.05, includePassableBlocks: false, includeLiquidBlocks: true })) : undefined;
+  const s = len(o.vel), hit = o.age % 2 || s < 0.12 ? quiet(() => rayBloc(o.dim, o.pos, norm(o.vel), { maxDistance: s * 2.1 + 0.05, includePassableBlocks: false, includeLiquidBlocks: true })) : undefined;
   if (hit) {
     const at = add(hit.block.location, hit.faceLocation);
     if (hit.face === "Up") {
@@ -80,7 +81,7 @@ export function fall(m) {
   if (m.slide) return skid(m);
   const plane = !!m.plane, big = plane ? 0.7 + m.size * 0.16 : m.v === 8 ? 1.3 : 0.9, a = (m.spin * Math.PI) / 180, v = m.vel;
   m.vel = { x: (v.x * Math.cos(a) - v.z * Math.sin(a)) * 0.994, y: Math.max(-2.4, v.y - (plane ? 0.03 : 0.045)), z: (v.x * Math.sin(a) + v.z * Math.cos(a)) * 0.994 };
-  const s = len(m.vel), hit = quiet(() => m.dim.getBlockFromRay(m.pos, norm(m.vel), { maxDistance: s, includePassableBlocks: false, includeLiquidBlocks: true }));
+  const s = len(m.vel), hit = quiet(() => rayBloc(m.dim, m.pos, norm(m.vel), { maxDistance: s, includePassableBlocks: false, includeLiquidBlocks: true }));
   if (hit && HEAVY[m.plane] && !hit.block.isLiquid && hit.face === "Up" && Math.hypot(m.vel.x, m.vel.z) > 0.45) { touchdown(m, add(hit.block.location, { x: 0.5, y: 1, z: 0.5 }), big); return true; }
   if (hit || m.pos.y < -64 || m.age > 420) { falling = Math.max(0, falling - 1); drop(m.entity); if (hit) crash(m, add(hit.block.location, { x: 0.5, y: 1, z: 0.5 }), big); closeArea(m, hit ? 420 : 1); closeLane(m, 420); return false; }
   const from = m.pos;
@@ -110,7 +111,7 @@ function touchdown(m, at, big) {
 /** Glissade : sillon creusé, gerbes de terre et d'étincelles, tout ce qui est devant est fauché */
 function skid(m) {
   const dim = m.dim, big = 0.7 + m.size * 0.16, s = Math.hypot(m.vel.x, m.vel.z), d = norm({ x: m.vel.x, y: 0, z: m.vel.z }), side = { x: -d.z, y: 0, z: d.x };
-  const ray = (p, q, l) => quiet(() => dim.getBlockFromRay(p, q, { maxDistance: l, includePassableBlocks: false, includeLiquidBlocks: true }));
+  const ray = (p, q, l) => quiet(() => rayBloc(dim, p, q, { maxDistance: l, includePassableBlocks: false, includeLiquidBlocks: true }));
   const wall = ray(add(m.pos, { x: 0, y: 1.3, z: 0 }), d, s + 1.6), next = add(m.pos, { x: m.vel.x, y: 0, z: m.vel.z }), low = ray(add(next, { x: 0, y: 2.2, z: 0 }), { x: 0, y: -1, z: 0 }, 9);
   if (wall || s < 0.28 || ++m.slide > HEAVY[m.plane] || low?.block.isLiquid) {
     falling = Math.max(0, falling - 1); drop(m.entity); stopScream(dim);
@@ -184,7 +185,7 @@ function crash(m, at, big) {
 }
 function stepDebris(o) {
   o.age++; o.vel = { x: o.vel.x * 0.985, y: o.vel.y - 0.045, z: o.vel.z * 0.985 };
-  const s = len(o.vel), hit = o.age % 2 ? quiet(() => o.dim.getBlockFromRay(o.pos, norm(o.vel), { maxDistance: s * 2.05, includePassableBlocks: false })) : undefined; // un regard sur deux, mais deux fois plus loin
+  const s = len(o.vel), hit = o.age % 2 ? quiet(() => rayBloc(o.dim, o.pos, norm(o.vel), { maxDistance: s * 2.05, includePassableBlocks: false })) : undefined; // un regard sur deux, mais deux fois plus loin
   if (hit) { fx(o.dim, "exp_etincelles", o.pos, { taille: 0.35 }); fx(o.dim, "sillage_noir", o.pos, { taille: 0.35 }); return false; }
   o.pos = add(o.pos, o.vel);
   fx(o.dim, "sillage_feu", o.pos, { taille: 0.22, direction: mul(norm(o.vel), -1) });

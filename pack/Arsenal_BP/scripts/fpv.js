@@ -1,3 +1,4 @@
+import { rayBloc, rayEntites } from "./rayons.js";
 import { boucles, noter } from "./erreurs.js";
 import { EN } from "./langue.js";
 import { world, system, EasingType, InputButton, ButtonState } from "@minecraft/server";
@@ -27,7 +28,7 @@ export function pilot(p, o = {}) {
   if (treve() && !o.cam) { hud(p, (EN ? "§6Not before the battle starts" : "§6Pas avant le début de la bataille"), 40); return; }
   if (!o.cam && bloque(p.id, "drones", p)) return;
   const v = p.getViewDirection(), eye = p.getHeadLocation(), pos = o.from ?? add(eye, mul(norm({ x: v.x, y: 0.15, z: v.z }), 1.4)), fibre = !o.cam && !o.from && p.isSneaking;
-  if (!o.from && quiet(() => p.dimension.getBlockFromRay(eye, norm(sub(pos, eye)), { maxDistance: 1.8, includePassableBlocks: false }))) { hud(p, (EN ? "§cNot enough room to take off" : "§cPas assez de place pour décoller"), 40); return; }
+  if (!o.from && quiet(() => rayBloc(p.dimension, eye, norm(sub(pos, eye)), { maxDistance: 1.8, includePassableBlocks: false }))) { hud(p, (EN ? "§cNot enough room to take off" : "§cPas assez de place pour décoller"), 40); return; }
   if (!illimite(p) && !o.libre) takeAmmo(p, o.cam ? CAM : FPV, 1);
   const m = { plane: "drone", fpv: true, fibre, v: 1, k: 1, M: { ...PLANES.drone, type: o.cam ? "arsenal:drone_cam" : "arsenal:fpv", n: o.cam ? (EN ? "Camera Drone" : "Drone caméra") : (EN ? "FPV Drone" : "Drone FPV"), speed: 0.9, hp: 9, size: 0.9, dca: 0.4 }, cam: !!o.cam, z: 0, blank: !!o.cam, sneak: true, dim: p.dimension, owner: p, oid: p.id, on: p.name, pos, from: pos, to: pos, home: pos, dir: v, vel: { x: 0, y: 0.12, z: 0 }, rem: 60, phase: "vol", age: 0, hp: 9, size: 0.9, chased: {}, known: {}, flares: 0, ecm: false, spot: now, entity: visual(p.dimension, o.cam ? "arsenal:drone_cam" : "arsenal:fpv", pos, undefined, v) };
   if (!m.entity) { hud(p, (EN ? "§cCannot take off here" : "§cDécollage impossible ici"), 40); return; }
@@ -76,8 +77,8 @@ export function stepFpv(m) {
   m.vel = add(m.vel, mul(sub(want, m.vel), push < -0.1 || m.cam ? 0.2 : 0.13)); m.dir = view;
   const step = len(m.vel), d = norm(m.vel);
   if (step > 0.02) {
-    const wall = quiet(() => dim.getBlockFromRay(m.pos, d, { maxDistance: step + 0.35, includePassableBlocks: false, includeLiquidBlocks: true }));
-    const body = quiet(() => dim.getEntitiesFromRay(m.pos, d, { maxDistance: step + 0.4, excludeTypes: IGNORE }))?.find((h) => h.entity.id !== p.id && h.entity.getComponent("minecraft:health"));
+    const wall = quiet(() => rayBloc(dim, m.pos, d, { maxDistance: step + 0.35, includePassableBlocks: false, includeLiquidBlocks: true }));
+    const body = quiet(() => rayEntites(dim, m.pos, d, { maxDistance: step + 0.4, excludeTypes: IGNORE }))?.find((h) => h.entity.id !== p.id && h.entity.getComponent("minecraft:health"));
     if (m.cam) { if (wall) m.vel = { x: 0, y: 0, z: 0 }; } else if (wall || body) { detonate(p, body ? add(m.pos, mul(d, body.distance)) : add(add(wall.block.location, wall.faceLocation), mul(d, -0.3))); return false; }
     if (!m.cam) for (const o of flying) if (o !== m && o.entity && o.phase === "vol" && o.dim.id === dim.id && len(sub(o.pos, m.pos)) < o.size + 0.8) { o.hp = 0; shoot(o, "joueur"); detonate(p); hud(p, (EN ? `§a${o.M.n} rammed in flight!` : `§a${o.M.n} percuté en vol !`), 60); return false; } // drone intercepteur
   }
@@ -97,7 +98,7 @@ export function stepFpv(m) {
   }
   quiet(() => p.camera.setCamera("minecraft:free", { location: add(m.pos, mul(view, 0.55 + (m.av ?? 0))), rotation: p.getRotation(), easeOptions: { easeTime: 0.1, easeType: EasingType.Linear } }));
   if (now % 21 === 0 || m.age === 2) { own(p, "fpv_moteur", 0.5, 0.82 + step * 0.42); for (const o of gens()) if (o.id !== p.id && o.dimension.id === dim.id && len(sub(o.location, m.pos)) < 60) quiet(() => o.playSound("arsenal.fpv_moteur", { location: m.pos, volume: 3, pitch: 0.82 + step * 0.42 })); }
-  if (m.cam) { if (now % 5 === 0) { const h = m.z === 2 ? quiet(() => dim.getBlockFromRay(m.pos, view, { maxDistance: 150, includePassableBlocks: false })) : undefined; m.loin = m.z === 2 ? Math.min(80, (h ? len(sub(h.block.location, m.pos)) : 110) * 0.6) : 0; } m.av = (m.av ?? 0) + ((m.loin ?? 0) - (m.av ?? 0)) * 0.25; }
+  if (m.cam) { if (now % 5 === 0) { const h = m.z === 2 ? quiet(() => rayBloc(dim, m.pos, view, { maxDistance: 150, includePassableBlocks: false })) : undefined; m.loin = m.z === 2 ? Math.min(80, (h ? len(sub(h.block.location, m.pos)) : 110) * 0.6) : 0; } m.av = (m.av ?? 0) + ((m.loin ?? 0) - (m.av ?? 0)) * 0.25; }
   if (m.fibre && step > 0.1) fx(dim, "fibre", m.pos);
   if (!m.fibre && weak > 0.85 && now % 24 === 0) { own(p, "fpv_statique", 0.5); quiet(() => p.camera.fade({ fadeColor: { red: 0.5, green: 0.5, blue: 0.5 }, fadeTime: { fadeInTime: 0, holdTime: 0.03, fadeOutTime: 0.18 } })); }
   if (now % 3 === 0 && !m.cam) hud(p, (EN ? `${left < 0.2 ? "§c" : "§a"}BAT ${Math.round(left * 100)}%  §8|  ${weak > 0.85 ? "§c" : "§f"}${Math.round(gone)} m §8/ ${max}  |  §f${Math.round(step * 72)} km/h  §8|  ${m.fibre ? "§bFIBER" : m.jam > 2 ? "§cJAMMED" : "§7RADIO"}
@@ -109,7 +110,7 @@ export function stepFpv(m) {
   }
   return true;
 }
-function marque(p, m) { const h = quiet(() => p.dimension.getBlockFromRay(m.pos, p.getViewDirection(), { maxDistance: 300, includePassableBlocks: false })); if (!h || system.currentTick < (m.mark ?? 0)) return; const l = h.block.location; m.mark = system.currentTick + 10; marquer(p, { x: l.x, y: l.y + 1, z: l.z }, p.dimension.id); m.note = [(EN ? `§aTarget marked: §f${l.x} ${l.y + 1} ${l.z}` : `§aCible marquée : §f${l.x} ${l.y + 1} ${l.z}`), system.currentTick + 50]; }
+function marque(p, m) { const h = quiet(() => rayBloc(p.dimension, m.pos, p.getViewDirection(), { maxDistance: 300, includePassableBlocks: false })); if (!h || system.currentTick < (m.mark ?? 0)) return; const l = h.block.location; m.mark = system.currentTick + 10; marquer(p, { x: l.x, y: l.y + 1, z: l.z }, p.dimension.id); m.note = [(EN ? `§aTarget marked: §f${l.x} ${l.y + 1} ${l.z}` : `§aCible marquée : §f${l.x} ${l.y + 1} ${l.z}`), system.currentTick + 50]; }
 /** Drone d'observation : repères sur ce qui vit, marquage, retour en s'accroupissant */
 function camera(m, p, s, now) {
   const eye = { d: m.dim.id, pos: m.pos, o: p.id };

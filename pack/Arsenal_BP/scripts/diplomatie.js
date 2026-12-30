@@ -9,7 +9,7 @@ const CLE = "arsenal:diplomatie";
  * @typedef {{ a: number, b: number, t: "allie" | "treve" | "colonie" | "guerre", d: number, w?: number, k?: number[], v?: number[] }} Lien */
 /** Demande en attente ; paix0 : paix blanche ; paix1 : le demandeur se soumet ; paix2 : il exige la soumission
  * @typedef {{ de: number, a: number, t: "allie" | "treve" | "colonie" | "paix0" | "paix1" | "paix2" }} Demande */
-/** @type {{ l: Lien[], q: Demande[], s: Record<string, { v: number, d: number, k: number }> }} */
+/** @type {{ l: Lien[], q: Demande[], s: Record<string, { v: number, d: number, k: number, m?: number, x?: number }> }} */
 let D = { l: [], q: [], s: {} };
 /** @type {Map<string, Lien>} */
 const index = new Map();
@@ -30,7 +30,8 @@ export const empireDe = (i) => D.l.find((r) => r.t === "colonie" && r.b === i)?.
 export const coloniesDe = (i) => D.l.filter((r) => r.t === "colonie" && r.a === i).map((r) => r.b);
 export const demandes = (i) => D.q.filter((q) => q.a === i);
 export const demandeEntre = (a, b, t) => D.q.find((q) => q.de === a && q.a === b && q.t === t);
-export const palmares = (i) => D.s[i] ?? { v: 0, d: 0, k: 0 };
+/** v victoires, d défaites, k éliminations, x morts, m points MMR @returns {{ v: number, d: number, k: number, m: number, x: number }} */
+export const palmares = (i) => { const s = D.s[i]; return { v: s?.v ?? 0, d: s?.d ?? 0, k: s?.k ?? 0, m: s?.m ?? 0, x: s?.x ?? 0 }; };
 const stat = (i) => (D.s[i] ??= { v: 0, d: 0, k: 0 });
 const oter = (a, b) => { D.l = D.l.filter((r) => cle(r.a, r.b) !== cle(a, b)); D.q = D.q.filter((q) => cle(q.de, q.a) !== cle(a, b)); };
 const poser = (r) => { oter(r.a, r.b); D.l.push(r); };
@@ -63,5 +64,13 @@ export function declarer(a, b, w) {
   if (E && E !== a && !lien(a, E)) { D.l.push({ a, b: E, t: "guerre", d: Date.now(), w, k: [0, 0], v: [0, 0] }); l.push(E); }
   garder(); return l;
 }
-export function mort(a, b) { const r = lien(a, b); if (r?.t !== "guerre") return false; (r.k ??= [0, 0])[r.a === a ? 0 : 1]++; stat(a).k++; garder(); return true; }
-export function assautFini(gagnant, perdant) { const r = lien(gagnant, perdant); if (r) (r.v ??= [0, 0])[r.a === gagnant ? 0 : 1]++; stat(gagnant).v++; stat(perdant).d++; garder(); }
+/** Un joueur du pays a en éliminé un du pays b ; vrai s'ils sont en guerre */
+export function mort(a, b) { const r = lien(a, b), g = r?.t === "guerre"; stat(a).k++; const S = stat(b); S.x = (S.x ?? 0) + 1; if (r && g) (r.k ??= [0, 0])[r.a === a ? 0 : 1]++; garder(); return g; }
+export const MMR = 25, MMR_SOUTIEN = 5;
+const points = (i, n) => { const S = stat(i); S.m = Math.max(0, (S.m ?? 0) + n); };
+/** Branché par objectifs.js @type {{ suite: (P: any) => void }} */
+export const assautGagne = { suite: () => {} };
+export function assautFini(gagnant, perdant, avec = [], contre = []) {
+  const r = lien(gagnant, perdant); if (r) (r.v ??= [0, 0])[r.a === gagnant ? 0 : 1]++; stat(gagnant).v++; stat(perdant).d++;
+  points(gagnant, MMR); points(perdant, -MMR); for (const i of avec) points(i, MMR_SOUTIEN); for (const i of contre) points(i, -MMR_SOUTIEN); garder(); const P = paysNo(gagnant); if (P) assautGagne.suite(P);
+}

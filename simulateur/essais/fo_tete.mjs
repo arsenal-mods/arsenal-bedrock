@@ -1,4 +1,4 @@
-export let sd=11;Math.random=()=>{sd=(sd*1103515245+12345)%2147483648;return sd/2147483648};
+export let sd=37;Math.random=()=>{sd=(sd*1103515245+12345)%2147483648;return sd/2147483648};
 const T=await import('./tete.mjs');export const {world,system,S,Player,ItemStack,log,run,FO,BA,EQ,MI,PL}=T;export const im=n=>import('./src/'+n+'.js');export const MM=await im('main');
 export const P=['Alex','Sacha'].map((n,i)=>new Player(n,{x:.5,y:S.ground(0,i*8),z:i*8+.5}));export const [p,q]=P;p.commandPermissionLevel=2;P.forEach(x=>{x.mode='Survival';S.connect(x)});await run(80);
 export const dim=p.dimension,Y=S.ground(0,0)+14,inv=p.getComponent('minecraft:inventory').container;

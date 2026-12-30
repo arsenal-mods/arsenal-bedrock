@@ -1,7 +1,8 @@
+import { rayBloc } from "./rayons.js";
 import { boucles, noter } from "./erreurs.js";
 import { EN, bilingue } from "./langue.js";
 import { world, system, EasingType, InputButton, ButtonState } from "@minecraft/server";
-import { ActionFormData, ModalFormData } from "@minecraft/server-ui";
+import { ActionFormData, ModalFormData } from "./ecrans.js";
 import { gens, add, sub, mul, len, norm, rnd, quiet, fx, sound, own, report, hud, state, ask, viser, monde } from "./main.js";
 import { MISSILES, bases, drop, flat, flying, icon, jammed, launch, save as saveBases, top, visual, addFlying, openArea } from "./missiles.js";
 import { cfg } from "./reglages.js";
@@ -111,7 +112,7 @@ export function fausseAlerte(F, G = proie(F)) { if (!G) return; const i = 1 + Ma
 export function laser(F, L, now) {
   F.jus = Math.min(100, (F.jus ?? 100) + (F.carte?.laser ? 0.9 : 0.5)); if (F.laser === false || F.jus < 12 || F.hp <= 0 || !alim(F, "laser")) return;
   const dim = monde(F.d), l = flying.filter((m) => m.plane === "drone" && m.entity && m.phase !== "crash" && m.dim.id === F.d && hostile(F, m) && !discret(m, F) && flat(m.pos, F) < 72); const pris = new Set(); if (F.lourd !== false) lourd(F, dim, pris); if (!l.length) return;
-  for (const b of bases) { if (b.lot !== F.id || b.k !== "ciws" || jammed(b) || F.jus < 6 || pris.has(b)) continue; const g = top(b, 1.9), m = l.filter((o) => !pris.has(o) && len(sub(o.pos, g)) < 68).sort((x, y) => len(sub(x.pos, g)) - len(sub(y.pos, g)))[0]; if (!m || quiet(() => dim.getBlockFromRay(g, norm(sub(m.pos, g)), { maxDistance: Math.max(1, len(sub(m.pos, g)) - 1.5), includePassableBlocks: false }))) continue;
+  for (const b of bases) { if (b.lot !== F.id || b.k !== "ciws" || jammed(b) || F.jus < 6 || pris.has(b)) continue; const g = top(b, 1.9), m = l.filter((o) => !pris.has(o) && len(sub(o.pos, g)) < 68).sort((x, y) => len(sub(x.pos, g)) - len(sub(y.pos, g)))[0]; if (!m || quiet(() => rayBloc(dim, g, norm(sub(m.pos, g)), { maxDistance: Math.max(1, len(sub(m.pos, g)) - 1.5), includePassableBlocks: false }))) continue;
     pris.add(m); aim(b, m.pos, true); faisceau(dim, g, m.pos, 0.55, 0, 7); sound(dim, "brouille", g, 1.6, 1.8); fx(dim, "etincelles", m.pos, { direction: { x: rnd(1), y: 0.4, z: rnd(1) } }); fx(dim, "lueur", m.pos, { taille: 1.4 }); m.hp -= 14; F.jus -= 5; if (m.hp <= 0) shoot(m, "laser"); }
 }
 
@@ -119,7 +120,7 @@ export function laser(F, L, now) {
 function lourd(F, dim, pris) {
   if (F.jus < 22) return; const l = flying.filter((m) => !m.plane && !(m.obus && !m.gros) && !m.M?.hs && m.phase === "vol" && !m.far && m.dim.id === F.d && hostile(F, m) && flat(m.to, F) < PLANS[F.t].R + 20 && len(sub(m.pos, F)) < 92 && m.pos.y > F.y + 3); let n = 0;
   for (const m of l.sort((x, y) => (y.cuit ?? 0) - (x.cuit ?? 0) || len(sub(x.pos, F)) - len(sub(y.pos, F)))) {
-    if (n > 1 || F.jus < 12) return; const b = bases.filter((o) => o.lot === F.id && o.k === "ciws" && !jammed(o) && !pris.has(o)).sort((x, y) => len(sub(top(x), m.pos)) - len(sub(top(y), m.pos)))[0]; if (!b) return; const g = top(b, 1.9), d = len(sub(m.pos, g)); if (quiet(() => dim.getBlockFromRay(g, norm(sub(m.pos, g)), { maxDistance: Math.max(1, d - 1.5), includePassableBlocks: false }))) continue;
+    if (n > 1 || F.jus < 12) return; const b = bases.filter((o) => o.lot === F.id && o.k === "ciws" && !jammed(o) && !pris.has(o)).sort((x, y) => len(sub(top(x), m.pos)) - len(sub(top(y), m.pos)))[0]; if (!b) return; const g = top(b, 1.9), d = len(sub(m.pos, g)); if (quiet(() => rayBloc(dim, g, norm(sub(m.pos, g)), { maxDistance: Math.max(1, d - 1.5), includePassableBlocks: false }))) continue;
     n++; pris.add(b); F.jus -= m.rocket ? 2.5 : 4; m.cuit = (m.cuit ?? 0) + 1; m.tient ??= (m.rocket ? 3 : 8) + Math.random() * (m.rocket ? 3 : 7); faisceau(dim, g, m.pos, 0.75, 0, 7); sound(dim, "brouille", g, 1.8, 1.2); fx(dim, "etincelles", m.pos, { direction: { x: rnd(1), y: 0.4, z: rnd(1) } }); fx(dim, "lueur", m.pos, { taille: 1.8 }); signal(F, 4); if (m.cuit >= m.tient) shoot(m, "laser");
   }
 }
@@ -139,7 +140,7 @@ boucle(() => { for (const I of [...pilotes.values()]) { try { voler(I); } catch 
 function voler(I) {
   const p = I.p; if (!p.isValid || (quiet(() => p.getComponent("minecraft:health")?.currentValue) ?? 1) <= 0) return rendre(p); const t = ++I.age, v = p.getViewDirection(), l = flying.filter((m) => m.phase !== "crash" && m.pos && m.dim.id === I.dim.id && (!friend(I.F.o, m.oid) || hostile(I.F, m)) && !m.far && !m.cam).map((m) => ({ m, d: len(sub(m.pos, I.pos)) })).sort((a, b) => a.d - b.d);
   I.speed = Math.min(3.1, I.speed + 0.07); let but = t < 12 ? norm(add(mul(v, 0.35), { x: 0, y: 1, z: 0 })) : v; const pres = l.find((o) => o.d < 70 && dotn(v, sub(o.m.pos, I.pos)) > 0.975); if (pres && t > 12) but = norm(add(mul(v, 0.55), mul(norm(sub(add(pres.m.pos, mul(pres.m.vel, pres.d / I.speed)), I.pos)), 0.45))); // un peu d'aide quand on vise presque juste
-  I.dir = norm(add(mul(I.dir, 0.72), mul(but, 0.28))); const pas = mul(I.dir, I.speed), mur = t > 10 ? quiet(() => I.dim.getBlockFromRay(I.pos, I.dir, { maxDistance: I.speed + 0.5, includePassableBlocks: false })) : undefined, de = I.pos; I.pos = add(I.pos, pas); I.vel = pas;
+  I.dir = norm(add(mul(I.dir, 0.72), mul(but, 0.28))); const pas = mul(I.dir, I.speed), mur = t > 10 ? quiet(() => rayBloc(I.dim, I.pos, I.dir, { maxDistance: I.speed + 0.5, includePassableBlocks: false })) : undefined, de = I.pos; I.pos = add(I.pos, pas); I.vel = pas;
   const cible = l.find((o) => segment(de, I.pos, o.m.pos) < o.m.size + 2.6 || o.d < 4.5); if (cible) { const n = label(cible.m).toLowerCase(); if (cible.m.v === 13 && !cible.m.plane) { cible.m.cracks ??= new Set(); cible.m.cracks.add("m" + t); if (cible.m.cracks.size >= 2) shoot(cible.m, "joueur"); } else { cible.m.hp = 0; shoot(cible.m, "joueur"); } boum(I); own(p, "elimine"); if (jeu.b?.st[p.id]) jeu.b.st[p.id].pil = (jeu.b.st[p.id].pil ?? 0) + 1; return rendre(p, (EN ? `§a§lHIT §r§7${n} destroyed in flight` : `§a§lTOUCHÉ §r§7${n} détruit en vol`)); }
   const saut = quiet(() => p.inputInfo.getButtonState(InputButton.Jump)) === ButtonState.Pressed; if (saut && !I.jump && t > 14) { boum(I); return rendre(p, (EN ? "§6Interceptor destroyed" : "§6Intercepteur détruit")); } I.jump = saut; if (mur || t > 260 || I.pos.y > 316) { boum(I); return rendre(p, mur ? (EN ? "§cHit the terrain" : "§cPercuté le terrain") : (EN ? "§cOut of fuel" : "§cPlus de carburant")); } if (veutSortir(I, p, 14)) { boum(I); return rendre(p, (EN ? "§7Interceptor abandoned" : "§7Intercepteur abandonné")); }
   quiet(() => { I.e.clearVelocity(); I.e.teleport(I.pos); }); viser(I.e, I.dir, undefined); fx(I.dim, "flamme", sub(I.pos, I.dir), { direction: mul(I.dir, -1) }); if (t % 3 === 0) trainer(/** @type {any} */ (I), "trainee_fine", 5, 0.5);

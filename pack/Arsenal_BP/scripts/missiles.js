@@ -1,3 +1,5 @@
+import { camion, duo, mono } from "./gabarits.js";
+import { rayBloc } from "./rayons.js";
 import { garderMonde, lireMonde } from "./memoire.js";
 import { boucles, noter } from "./erreurs.js";
 import { EN, bilingue } from "./langue.js";
@@ -6,7 +8,7 @@ import { stepObus } from "./artillerie.js";
 import { puissance } from "./courant.js";
 import { defcon } from "./defcon.js";
 import { world, system, ItemStack, EntityDamageCause, CommandPermissionLevel, CustomCommandParamType, CustomCommandStatus, EquipmentSlot } from "@minecraft/server";
-import { ActionFormData } from "@minecraft/server-ui";
+import { ActionFormData } from "./ecrans.js";
 import { gens, add, sub, mul, len, norm, rnd, quiet, fx, sound, own, report, shake, hud, state, creative, countAmmo, takeAmmo, giveItem, ask, explode, cloud, follow, live, dropBomb, destruction, souffler, stun, wear, worn, maskOn, held, world_, setWorld, IGNORE, viser, monde } from "./main.js";
 
 import { menuOf, stepRocket, volley, FULL } from "./appui.js";
@@ -28,6 +30,8 @@ import { achever, trainer } from "./trainee.js";
 import { allume, bouche, genre, gronder, lacher, nuage, preparer, profil } from "./depart.js";
 import { trace } from "./terrain.js";
 import { fortOf } from "./forts.js";
+import { tir } from "./pays.js";
+import { interditNucleaire } from "./conseil.js";
 import { marche, SALLE } from "./etages.js";
 import { poste } from "./equipage.js";
 import { hostile } from "./hostile.js";
@@ -69,11 +73,16 @@ const MISSILES$ = () => ([null,
   { id: "arsenal:m_brahmos",    n: "BrahMos",         c: "§9", t: 3, range: 4000,  gap: 0, dca: 0.25, q: 2, vit: 1.9, type: "arsenal:brahmos", go: "hs_fouet", ras: true, esquive: true, d: (EN ? "Three times the speed of sound, hugging the ground: seen very late" : "Trois fois la vitesse du son, au ras du sol : vu très tard") },
   { id: "arsenal:m_dark_eagle", n: "Dark Eagle",      c: "§8", t: 3, range: 10000, gap: 0, dca: 0.2, q: 3, vit: 2.4, hs: true, type: "arsenal:dark_eagle", go: "hs_depart", sirene: true, glisse: true, precis: true, d: (EN ? "Hypersonic and precise: knocks out the targeted machine for 25 s (silo)" : "Hypersonique et précis : éteint l'équipement visé 25 s (silo)") },
   { id: "arsenal:m_m51",        n: "M51",             c: "§1", t: 3, range: 12000, gap: 0, dca: 0.26, q: 4, vit: 1.5, type: "arsenal:m51", go: "hs_depart", sirene: true, geant: true, d: (EN ? "Six warheads packed onto the same floor (silo)" : "Six ogives serrées sur le même étage (silo)") },
+  { id: "arsenal:m_yars",       n: "Yars",            c: "§2", t: 3, range: 14000, gap: 0, dca: 0.22, q: 4, vit: 1.6, type: "arsenal:yars", go: "hs_depart", sirene: true, geant: true, esquive: true, d: (EN ? "Four warheads that spread over a base, behind six decoys (silo or Yars truck)" : "Quatre ogives qui s'écartent sur toute une base, derrière six leurres (silo ou camion Yars)") },
+  { id: "arsenal:m_kalibr",     n: "Kalibr",          c: "§f", t: 3, range: 6000,  gap: 0, dca: 0.28, q: 2, vit: 1.0, type: "arsenal:kalibr", furtif: true, ras: true, d: (EN ? "Cruises quietly just above the ground, then its last stage bolts at three times the speed" : "Croise sans bruit au ras du sol, puis son dernier étage bondit à trois fois la vitesse") },
+  { id: "arsenal:m_nsm",        n: "NSM",             c: "§7", t: 3, range: 2500,  gap: 0, dca: 0.2, q: 1, vit: 1.15, type: "arsenal:nsm", furtif: true, ras: true, esquive: true, d: (EN ? "Small, stealthy and agile: it dodges, and hits the machine it was aimed at" : "Petit, furtif et agile : il esquive, et frappe la machine qu'il vise") },
+  { id: "arsenal:m_tomahawk",   n: "Tomahawk",        c: "§9", t: 3, range: 9000,  gap: 0, dca: 0.34, q: 2, vit: 0.95, type: "arsenal:tomahawk", sirene: true, ras: true, d: (EN ? "Very long range; drops a trail of bomblets on its way in, then strikes" : "Très longue portée ; sème un chapelet de bombes en arrivant, puis frappe") },
+  { id: "arsenal:m_bourevestnik", n: (EN ? "Burevestnik" : "Bourevestnik"), c: "§6", t: 3, range: 30000, gap: 1, dca: 0.36, q: 4, vit: 0.9, type: "arsenal:bourevestnik", sirene: true, ras: true, d: (EN ? "Nuclear engine, no range limit: it goes around, and contaminates the place it hits" : "Moteur nucléaire, aucune limite de portée : il contourne, et contamine l'endroit qu'il touche") },
 ]);
 export let MISSILES = MISSILES$(); bilingue(MISSILES$, () => MISSILES, (v) => { MISSILES = v; });
 const RADAR_ID = "arsenal:radar", LAUNCHER = "arsenal:lanceur", DCA = "arsenal:dca", SAM = "arsenal:intercepteur", MARKER = "arsenal:designateur";
 const ALONE = 260, LINKED = 600, EMP_TIME = 1800;
-const KINDS = { ...Object.fromEntries(Object.keys(ART).map((k) => [k, "art"])), "arsenal:table_holo": "cc", "arsenal:camion_zircon": "lm", "arsenal:camion_lourd": "lm", "arsenal:silo": "lm", "arsenal:centre": "cc", "arsenal:ciws": "ciws", "arsenal:lrm": "lrm", [LAUNCHER]: "lm", [DCA]: "dca", [RADAR_ID]: "radar" };
+const KINDS = { ...Object.fromEntries(Object.keys(ART).map((k) => [k, "art"])), "arsenal:table_holo": "cc", "arsenal:camion_zircon": "lm", "arsenal:camion_lourd": "lm", "arsenal:camion_yars": "lm", "arsenal:camion_iskander": "lm", "arsenal:camion_conteneur": "lm", "arsenal:silo": "lm", "arsenal:centre": "cc", "arsenal:ciws": "ciws", "arsenal:lrm": "lrm", [LAUNCHER]: "lm", [DCA]: "dca", [RADAR_ID]: "radar" };
 const FACE = { x: 0, y: 1, z: 0 };
 
 // ===================== REGISTRE =====================
@@ -84,7 +93,7 @@ let aEcrire = false; const save = () => { if (aEcrire) return; aEcrire = true; s
 const recall = () => JSON.parse(lireMonde("arsenal:batteries") ?? "[]");
 const blockAt = (b) => quiet(() => monde(b.d).getBlock({ x: b.x, y: b.y, z: b.z }));
 const top = (b, h = 1) => ({ x: b.x + 0.5, y: b.y + h + (b.pit ? lift(b) : 0), z: b.z + 0.5 });
-const nuclear = () => world_("nucleaire") !== false;
+const nuclear = () => world_("nucleaire") !== false && !interditNucleaire();
 const jammed = (b) => (b.emp ?? 0) > Date.now();
 function register(block, player, kind) {
   const l = block.location, d = block.dimension.id;
@@ -95,7 +104,7 @@ function register(block, player, kind) {
 /** Nouvelle batterie : réglages préférés du joueur ; en créatif, elle arrive chargée et ne se vide pas */
 function outfit(b, p) {
   Object.assign(b, quiet(() => JSON.parse(String(p.getDynamicProperty("arsenal:modele_" + b.k) ?? "{}"))) ?? {});
-  if (creative(p) && b.k !== "radar" && b.k !== "cc") { b.inf = true; if (b.k === "lm") { b.m = b.last = first(b); if (b.g === "cam2") b.r2 = 1; } else b.n = FULL[b.k]; }
+  if (creative(p) && b.k !== "radar" && b.k !== "cc") { b.inf = true; if (b.k === "lm") { b.m = b.last = first(b); if (duo(b)) b.r2 = 1; } else b.n = FULL[b.k]; }
 }
 /** Pose une batterie par le menu : même effet qu'à la main */
 export function install(block, p, lot, id, o = p.id, on = p.name) { const b = register(block, p, KINDS[id]); Object.assign(b, { lot, o, on }); save(); mount(b, true); sound(block.dimension, "etabli_poser", top(b), 1.5); return b; }
@@ -111,7 +120,7 @@ function topUp() {
     if (t === undefined) { pause.set(b, system.currentTick + 110); continue; } // le temps que le mât revienne
     if (system.currentTick < t) continue;
     pause.delete(b);
-    if (b.k === "lm") { const v = first(b); if (MISSILES[v].t === 4 && !nuclear()) continue; b.m = v; if (b.g === "cam2") b.r2 = 1; setVisual(b, v); charge(b); } else { const n = b.n; b.n = FULL[b.k]; charge(b, n); }
+    if (b.k === "lm") { const v = first(b); if (MISSILES[v].t === 4 && !nuclear()) continue; b.m = v; if (duo(b)) b.r2 = 1; setVisual(b, v); charge(b); } else { const n = b.n; b.n = FULL[b.k]; charge(b, n); }
     save();
   }
 }
@@ -135,7 +144,7 @@ function direct(p, b) {
   if (b.k === "lm" && v === ZIRCON && second(p, b)) return true;
   if (b.k === "lm" && v > 0 && !suits(b, v)) { own(p, "etabli_erreur"); hud(p, [16, 17, 19, 20].includes(v) ? (EN ? "§cThis missile is too big: it is fired from a silo" : "§cCe missile est trop gros : il se tire depuis un silo") : v === ZIRCON ? (EN ? "§cThe Zircon is fired from its twin-tube truck" : "§cLe Zircon se tire depuis son camion à deux tubes") : v === NOISETIER ? (EN ? "§cThe Hazel is fired from its heavy truck or a silo" : "§cLe Noisetier se tire depuis son camion géant ou un silo") : (EN ? "§cThis launcher does not take this missile" : "§cCe lanceur ne prend pas ce missile"), 70); return true; }
   if (b.k === "lm" && v > 0 && !b.busy && b.m !== v) {
-    if (v === 8 && !nuclear()) { hud(p, (EN ? "§cNuclear missile forbidden in this world" : "§cMissile nucléaire interdit dans ce monde"), 50); return true; }
+    if ((v === 8 || v === 25) && !nuclear()) { hud(p, (EN ? "§cNuclear missile forbidden in this world" : "§cMissile nucléaire interdit dans ce monde"), 50); return true; }
     if (compte_(p, b)) { vouloir(p, b, v); return true; }
     arm(p, b, v); hud(p, (EN ? `§aLoaded: ${MISSILES[v].c}${MISSILES[v].n}` : `§aChargé : ${MISSILES[v].c}${MISSILES[v].n}`), 50); return true;
   }
@@ -171,7 +180,7 @@ const compte_ = (p, b) => !!jeu.b && !!b.lot && jeu.b.eq.some((/** @type {any} *
 
 /** Un camion fait sa vraie taille : on prévient si un mur ou un arbre le traverse */
 function degage(b) {
-  const dim = monde(b.d), F = fiche(b), L = b.g === "cam2" ? 6 : 8; let n = 0;
+  const dim = monde(b.d), F = fiche(b), L = duo(b) ? 6 : 8; let n = 0;
   for (let a = F ? -Math.floor(F.ar) : -L; a <= (F ? Math.floor(F.av) : L); a += 2) for (const c of [-1, 1]) for (const h of [1, 2]) { const w = surCamion(b, a, c, h), k = quiet(() => dim.getBlock({ x: Math.floor(w.x), y: Math.floor(w.y), z: Math.floor(w.z) })); if (k && !k.isAir && !k.isLiquid && !/grass|fern|flower|snow_layer|bush|vine|petals|litter|carpet/.test(k.typeId)) n++; }
   return n < 2;
 }
@@ -179,11 +188,11 @@ function degage(b) {
 world.afterEvents.playerSwingStart.subscribe(({ player: p, swingSource }) => {
   if (String(swingSource) === "UseItem" || !bases.some(grand) || system.currentTick < (state(p).menu ?? 0)) return;
   if (quiet(() => p.getComponent("minecraft:equippable")?.getEquipment(EquipmentSlot.Mainhand))) return;
-  const e = p.getHeadLocation(), v = p.getViewDirection(), mur = quiet(() => p.dimension.getBlockFromRay(e, v, { maxDistance: 6, includePassableBlocks: false })), max = mur ? len(sub(add(mur.block.location, mur.faceLocation), e)) : 6; if (mur && KINDS[mur.block.typeId]) return;
+  const e = p.getHeadLocation(), v = p.getViewDirection(), mur = quiet(() => rayBloc(p.dimension, e, v, { maxDistance: 6, includePassableBlocks: false })), max = mur ? len(sub(add(mur.block.location, mur.faceLocation), e)) : 6; if (mur && KINDS[mur.block.typeId]) return;
   for (let s = 0.6; s <= max; s += 0.4) { const w = add(e, mul(v, s)), l = { x: Math.floor(w.x), z: Math.floor(w.z) }, b = bases.find((o) => o.d === p.dimension.id && grand(o) && w.y > o.y + 0.3 && w.y < o.y + 3.6 && sousCamion(o, l, -0.6)); if (b) { const k = blockAt(b); if (k) openBase(p, k, b.k).catch(() => { state(p).menu = 0; }); return; } }
 });
 world.afterEvents.playerPlaceBlock.subscribe(({ player, block }) => {
-  if (KINDS[block.typeId]) { const b = register(block, player, KINDS[block.typeId]); mount(b, true); if (jeu.b && b.k === "art") b.bat = 1; if (grand(b) && !degage(b)) system.runTimeout(() => hud(player, (EN ? `§6Life-size ${b.k === "art" ? "Piece" : "Truck"}: clear ${b.g === "cam2" ? "13 blocks by 3" : b.g === "cam1" ? "18 blocks by 4" : `${Math.ceil(fiche(b).av + fiche(b).ar)} blocks by ${Math.ceil(fiche(b).la * 2)}`} along its axis` : `§6${b.k === "art" ? "Pièce" : "Camion"} à taille réelle : dégage ${b.g === "cam2" ? "13 blocs sur 3" : b.g === "cam1" ? "18 blocs sur 4" : `${Math.ceil(fiche(b).av + fiche(b).ar)} blocs sur ${Math.ceil(fiche(b).la * 2)}`} dans son axe`), 100), 40); if (bases.some((o) => o !== b && o.d === b.d && Math.abs(o.y - b.y) < 3 && Math.max(Math.abs(o.x - b.x), Math.abs(o.z - b.z)) < 3)) system.runTimeout(() => hud(player, (EN ? "§6Too tight: leave at least 2 free blocks between two batteries" : "§6Trop serré : laisse au moins 2 blocs libres entre deux batteries"), 80), 45); sound(block.dimension, "etabli_poser", top(block.location), 1.5); hud(player, block.typeId === "arsenal:centre" ? (EN ? "§aCommand center installed §8- link your batteries to it with cables" : "§aCentre de commande installé §8- relie-lui tes batteries avec des câbles") : block.typeId === RADAR_ID ? (EN ? "§aRadar online §8- range 1500 blocks" : "§aRadar en service §8- portée 1500 blocs") : (EN ? "§aBattery installed §8- use it to set it up" : "§aBatterie installée §8- utilise-la pour la configurer"), 50); }
+  if (KINDS[block.typeId]) { const b = register(block, player, KINDS[block.typeId]); mount(b, true); if (jeu.b && b.k === "art") b.bat = 1; if (grand(b) && !degage(b)) system.runTimeout(() => hud(player, (EN ? `§6Life-size ${b.k === "art" ? "Piece" : "Truck"}: clear ${duo(b) ? "13 blocks by 3" : mono(b) ? "18 blocks by 4" : `${Math.ceil(fiche(b).av + fiche(b).ar)} blocks by ${Math.ceil(fiche(b).la * 2)}`} along its axis` : `§6${b.k === "art" ? "Pièce" : "Camion"} à taille réelle : dégage ${duo(b) ? "13 blocs sur 3" : mono(b) ? "18 blocs sur 4" : `${Math.ceil(fiche(b).av + fiche(b).ar)} blocs sur ${Math.ceil(fiche(b).la * 2)}`} dans son axe`), 100), 40); if (bases.some((o) => o !== b && o.d === b.d && Math.abs(o.y - b.y) < 3 && Math.max(Math.abs(o.x - b.x), Math.abs(o.z - b.z)) < 3)) system.runTimeout(() => hud(player, (EN ? "§6Too tight: leave at least 2 free blocks between two batteries" : "§6Trop serré : laisse au moins 2 blocs libres entre deux batteries"), 80), 45); sound(block.dimension, "etabli_poser", top(block.location), 1.5); hud(player, block.typeId === "arsenal:centre" ? (EN ? "§aCommand center installed §8- link your batteries to it with cables" : "§aCentre de commande installé §8- relie-lui tes batteries avec des câbles") : block.typeId === RADAR_ID ? (EN ? "§aRadar online §8- range 1500 blocks" : "§aRadar en service §8- portée 1500 blocs") : (EN ? "§aBattery installed §8- use it to set it up" : "§aBatterie installée §8- utilise-la pour la configurer"), 50); }
 });
 /** Le modèle dépasse du bloc : à main nue, cliquer juste à côté du socle ouvre aussi le menu */
 world.beforeEvents.playerInteractWithBlock.subscribe((ev) => {
@@ -224,7 +233,7 @@ async function openBase(p, block, kind) {
 async function launcherMenu(p, b) {
   const M = MISSILES[b.m], open_ = b.cx !== undefined && !b.busy, mine = bases.filter((o) => o.k === "lm" && confrere(o.o, b.o) && o.d === b.d && o.m), dist = b.cx === undefined ? 0 : flat({ x: b.cx, z: b.cz }, b);
   const reach = rangeOf(b), far = M && dist > reach;
-  const form = new ActionFormData().title(b.name || { cam1: (EN ? "Heavy Launcher Truck" : "Camion-lanceur géant"), cam2: (EN ? "Twin-Tube Launcher Truck" : "Camion-lanceur à deux tubes"), silo: (EN ? "Launch Silo" : "Silo de lancement") }[b.g] || (EN ? "Missile Battery" : "Batterie de missiles")).body(
+  const form = new ActionFormData().title(b.name || { cam1: (EN ? "Heavy Launcher Truck" : "Camion-lanceur géant"), cam2: (EN ? "Twin-Tube Launcher Truck" : "Camion-lanceur à deux tubes"), cam3: (EN ? "Yars Mobile Launcher" : "Lanceur mobile Yars"), cam4: (EN ? "Iskander-M Launcher" : "Lanceur Iskander-M"), cam5: (EN ? "Container Truck" : "Camion au conteneur"), silo: (EN ? "Launch Silo" : "Silo de lancement") }[b.g] || (EN ? "Missile Battery" : "Batterie de missiles")).body(
     (EN ? `§7Missile: ${M ? `${M.c}${M.n} §8(tier ${M.t})` : "§8none"}
 §7Target: ${coords(b)}
 ${b.cx === undefined ? "" : `§7Distance: ${far ? "§c" : "§f"}${Math.round(dist)} blocks${M ? ` §8/ ${reach}` : ""}
@@ -235,7 +244,7 @@ ${b.cx === undefined ? "" : `§7Distance: ${far ? "§c" : "§f"}${Math.round(dis
   if (M && b.cx !== undefined && !far && !jammed(b)) { put((EN ? "§l§4LAUNCH" : "§l§4LANCER"), icon(M.id), () => fire(p, b)); if (M.hs && open_) put((EN ? "§4Launch and follow\n§8onboard camera" : "§4Lancer et suivre\n§8caméra embarquée"), ICON + "jumelles", () => { b.eye = true; return fire(p, b); }); }
   if (b.m === 11 && nuclear()) put((EN ? `Warhead: ${b.nk ? "§4nuclear" : "standard"}
 §8${b.nk ? "tap to go back to the standard warhead" : creative(p) ? "tap to switch to nuclear" : "uses a nuclear missile"}` : `Tête : ${b.nk ? "§4nucléaire" : "classique"}\n§8${b.nk ? "toucher pour remettre la tête classique" : creative(p) ? "toucher pour passer en nucléaire" : "utilise un missile nucléaire"}`), ICON + "m_nucleaire", () => { swapHead(p, b); return launcherMenu(p, b); });
-  if (b.g === "cam2") put((EN ? `Second tube: ${b.r2 ? "§2loaded" : "§4empty"}
+  if (duo(b)) put((EN ? `Second tube: ${b.r2 ? "§2loaded" : "§4empty"}
 §8${b.r2 ? "ready right after the first" : "tap to load a Zircon"}` : `Second tube : ${b.r2 ? "§2chargé" : "§4vide"}\n§8${b.r2 ? "prêt juste après le premier" : "toucher pour charger un Zircon"}`), ICON + "m_zircon", () => { if (!b.r2 && b.m && stock(p, MISSILES[ZIRCON].id)) second(p, b); else own(p, b.r2 ? "clic" : "etabli_erreur"); return launcherMenu(p, b); });
   put(M ? (EN ? "Change missile" : "Changer de missile") : (EN ? "Load a missile" : "Charger un missile"), ICON + "m_explosif", () => loadMenu(p, b));
   put((EN ? `Choose the target
@@ -332,10 +341,10 @@ export function launch(b, p, delay) {
   const wait = loading(b);
   if (wait) { delay += wait; quiet(() => p.isValid && hud(p, (EN ? "§6Loading, launch right after" : "§6Chargement en cours, mise à feu juste après"), 50)); }
   const nk = !!b.nk && nuclear(), eye = !!b.eye;
-  if (b.g) delay = Math.max(delay, b.g.startsWith("cam") ? 116 : 72);
+  if (b.g) delay = Math.max(delay, camion(b) ? 116 : 72);
   b.last = v; b.busy = true; b.go = v; b.gk = b.nk ? 1 : 0; b.m = 0; b.eye = false; b.nk = 0; save();
   const vise = b.vise, tra = b.tra, og = b.og, faux = b.faux ? 1 : 0; b.vise = b.tra = b.og = undefined; b.faux = 0;
-  const oid = b.o, cm = fit(p, b.cm ?? 0), still = () => bases.includes(b) && (!blockAt(b) || KINDS[blockAt(b)?.typeId ?? ""] === "lm");
+  if (!faux) { tir.suite(b.o, v, b.d, b.cx, b.cz); tir.objectif(b.o); } const oid = b.o, cm = fit(p, b.cm ?? 0), still = () => bases.includes(b) && (!blockAt(b) || KINDS[blockAt(b)?.typeId ?? ""] === "lm");
   if (delay >= 100) { for (let k = Math.floor(delay / 20); k > 3; k--) system.runTimeout(() => { if (still()) { sound(dim, "klaxon", top(b), 2.4, 0.85); quiet(() => p.isValid && hud(p, (EN ? `§6Launch in ${k}...` : `§6Mise à feu dans ${k}...`), 18)); } }, delay - k * 20); }
   for (let k = 0; k < 3; k++) system.runTimeout(() => { if (!still()) return; sound(dim, "klaxon", top(b), 3, 0.95); quiet(() => p.isValid && hud(p, (EN ? `§cLaunch in ${3 - k}...` : `§cMise à feu dans ${3 - k}...`), 18)); }, delay - 60 + k * 20);
   const route = { x: b.cx + 0.5, y: 0, z: b.cz + 0.5 }, lane = corridor(dim, top(b), route); // le terrain sous la trajectoire se charge pendant le compte à rebours
@@ -349,11 +358,11 @@ export function launch(b, p, delay) {
     const s = partOf(b);
     setPart(s, "missile", 0); setPart(s, "etat", 3);
     const from = bouche(b), foot = top(b, 0.5);
-    system.runTimeout(() => { setPart(partOf(b), "etat", 0); if (b.g === "cam2") setPart(partOf(b), "caps", b.r2 ? 2 : b.m ? 1 : 0); }, 76); // le mât revient
-    if (b.g === "cam2" && b.r2) { b.r2 = 0; b.m = v; save(); }
+    system.runTimeout(() => { setPart(partOf(b), "etat", 0); if (duo(b)) setPart(partOf(b), "caps", b.r2 ? 2 : b.m ? 1 : 0); }, 76); // le mât revient
+    if (duo(b) && b.r2) { b.r2 = 0; b.m = v; save(); }
     const dist = flat(to, from);
     flying.push({ v, M, dim, owner: p, oid, on: quiet(() => p.name) ?? "", to, from, pos: from, vel: { x: 0, y: 0.05, z: 0 }, dir: FACE, phase: "montee", age: 0, dist, speed: 0.05, k: cfg(b, "charge") / 100, fuse: cfg(b, "fusee"), lane, nk, entity: visual(dim, M.type ?? "arsenal:balistique", from, M.type ? undefined : v, FACE), area: undefined, chased: {}, known: {}, ...cm, vise, og, ...(faux ? { faux: true, blank: true, vise: undefined } : {}) });
-    const shot = flying[flying.length - 1], FO = b.lot ? fortOf(b) : undefined; if (og) shot.k *= 1.5; if (FO?.carte?.ogives) shot.k *= 1.15; if (FO?.carte?.leurre) shot.net_ = true; profil(shot, b); plan(shot, v === 11 || v === 13 || v === 17 ? 2 : tra ?? cfg(b, "arc")); openArea(shot); if (eye) ride(p, shot);
+    const shot = flying[flying.length - 1], FO = b.lot ? fortOf(b) : undefined; if (og) shot.k *= 1.5; if (FO?.carte?.ogives) shot.k *= 1.15; if (FO?.carte?.leurre) shot.net_ = true; profil(shot, b); plan(shot, v === 11 || v === 13 || v === 17 || v === 21 ? 2 : v === 25 ? 4 : tra ?? cfg(b, "arc")); openArea(shot); if (eye) ride(p, shot);
     if (faux) for (const s of [-1, 1]) system.runTimeout(() => { const o = { ...shot, to: { x: to.x + s * 9 + rnd(4), y: undefined, z: to.z - s * 7 + rnd(4) }, pos: from, u: undefined, dir: FACE, vel: { x: 0, y: 0.05, z: 0 }, phase: "montee", age: 0, speed: 0.05, lane: undefined, area: undefined, chased: {}, known: {}, tirs: undefined, ignore: undefined, tp: undefined, gel: undefined, side: s, entity: visual(dim, M.type ?? "arsenal:balistique", from, M.type ? undefined : v, FACE) }; plan(o, [1, 2, 4][1 + s]); flying.push(o); openArea(o); report(dim, foot, "missile_depart", "missile_loin", 1.2, 260); }, 14 + s * 6); // trois leurres par rampe
     if (b.left > 0) { b.left--; system.runTimeout(() => { if (!still() || b.m || !restock(b, M.id, 1)) return; b.m = v; save(); setVisual(b, v); charge(b); system.runTimeout(() => { if (still()) launch(b, p, 60); }, 74); }, 110); }
     quiet(() => p.isValid && hud(p, (EN ? `${M.c}${M.n} §7on its way, impact in about §f${Math.round(flight(dist, M, b) / 20)} s` : `${M.c}${M.n} §7en route, impact dans environ §f${Math.round(flight(dist, M, b) / 20)} s`), 80));
@@ -362,7 +371,7 @@ export function launch(b, p, delay) {
 /** Zones chargées à distance, partagées entre les missiles d'une même salve */
 let areas = [];
 function openArea(m) {
-  const r = m.r ?? (m.M.t === 4 || m.nk ? 48 : (m.v === 13 || m.v === 17 || m.v === 20) && !m.plane ? 40 : 32), x = Math.floor(m.to.x), z = Math.floor(m.to.z);
+  const r = m.r ?? (m.M.t === 4 || m.nk ? 48 : (m.v === 13 || m.v === 17 || m.v === 20 || m.v === 21) && !m.plane ? 40 : 32), x = Math.floor(m.to.x), z = Math.floor(m.to.z);
   let a = areas.find((o) => o.d === m.dim.id && o.r >= r && Math.abs(o.x - x) < 14 && Math.abs(o.z - z) < 14);
   if (!a) {
     a = { id: "ars_" + serial++, d: m.dim.id, x, z, r, users: 0 }; areas.push(a);
@@ -413,7 +422,7 @@ function strikeAt(m, at) {
 }
 function stepWarhead(m) {
   m.speed = Math.min(3.2, m.speed + 0.012); m.vel = mul(m.dir, m.speed);
-  const left = len(sub(m.to, m.pos)), hit = quiet(() => m.dim.getBlockFromRay(m.pos, m.dir, { maxDistance: m.speed, includePassableBlocks: false, includeLiquidBlocks: !!m.libre }));
+  const left = len(sub(m.to, m.pos)), hit = quiet(() => rayBloc(m.dim, m.pos, m.dir, { maxDistance: m.speed, includePassableBlocks: false, includeLiquidBlocks: !!m.libre }));
   if (hit) { drop(m.entity); strikeAt(m, add(add(hit.block.location, hit.faceLocation), mul(m.dir, -0.4))); closeArea(m, 340); return false; }
   m.pos = add(m.pos, m.vel); if (m.libre || left <= m.speed) { m.libre = (m.libre ?? 0) + 1; plonger(m); if (perdu(m)) { drop(m.entity); closeArea(m, 1); return false; } } trail(m, 0.6); follow(m); // rien au point prévu : elle continue jusqu'au sol
   return true;
@@ -430,7 +439,7 @@ function alarm(m) {
 
 // ===================== IMPACTS =====================
 const boom = (m, at, power, radius, dmg, size, fire = false) => { const k = m.k ?? 1; explode(m.dim, at, { power: Math.min(18, power * k), radius: radius * k, dmg: dmg * k, fire, size: size * Math.sqrt(k), snd: "explosion" }, m.owner); };
-const ground = (m, x, z, y) => { const h = quiet(() => m.dim.getBlockFromRay({ x, y: y + 14, z }, { x: 0, y: -1, z: 0 }, { maxDistance: 80, includePassableBlocks: false })); return h ? { x, y: h.block.location.y + 1, z } : undefined; };
+const ground = (m, x, z, y) => { const h = quiet(() => rayBloc(m.dim, { x, y: y + 14, z }, { x: 0, y: -1, z: 0 }, { maxDistance: 80, includePassableBlocks: false })); return h ? { x, y: h.block.location.y + 1, z } : undefined; };
 /** Ogive à têtes multiples : cinq missiles indépendants, que la DCA doit traiter un par un */
 function burst(m) {
   m.burst = true;
@@ -551,7 +560,7 @@ let lastOrders = new Map();
 const locks = new Map();
 export const lockName = (b) => { const m = locks.get(b); return m && flying.includes(m) ? (m.plane ? m.M.n : (EN ? m.M.n : "Missile ") + (EN ? " missile" : m.M.n.toLowerCase())) : ""; };
 /** Danger : 3 nucléaire, 2 grosse charge, 1 le reste */
-const danger = (m) => (m.v === 13 && !m.plane ? 5 : m.M.hs ? 4 : m.v === 8 && !m.plane ? 3 : (m.v === 9 || (m.v === 17 || m.v === 20) && !m.warhead) && !m.plane ? 3 : m.rocket || m.faux && m.warhead ? 1 : m.v === 7 || m.v > 13 || m.M.heavy ? 2 : 1);
+const danger = (m) => (m.v === 13 && !m.plane ? 5 : m.M.hs ? 4 : m.v === 8 && !m.plane ? 3 : (m.v === 9 || (m.v === 17 || m.v === 20 || m.v === 21) && !m.warhead) && !m.plane ? 3 : m.rocket || m.faux && m.warhead ? 1 : m.v === 7 || m.v > 13 || m.M.heavy ? 2 : 1);
 const rush = (m) => (m.plane && m.rem < -15 ? 30 : eta(m)); // un avion qui repart n'est plus urgent
 /** Répartition : chaque batterie prend la menace la moins couverte, en commençant par les plus urgentes.
     Un intercepteur déjà en route compte comme une couverture : la batterie passe à la suite, et revient seulement s'il rate. */
@@ -615,7 +624,7 @@ function defend(now) {
     const dim = monde(b.d), net = linked(b), m = orders.get(b), O = orders_.get(b), goal = m && (O ? (m.phase === "vol" || m.phase === "chute") && m.dim.id === b.d && len(sub(m.pos, from)) < reachOf(b) : target(b, from, m)) ? m : undefined;
     let mob;
     if (!m && b.air) {
-      if (now % 10 === 0) prey.set(b, (jeu.b ? [] : quiet(() => dim.getEntities({ location: from, maxDistance: 110, families: [dim.id === "minecraft:the_end" ? "dragon" : "monster"] })) ?? []).filter((e) => FLYERS.includes(e.typeId)).find((e) => e.location.y > b.y + 3 && !sams.some((s) => s.mob?.id === e.id) && ![...prey].some(([o, x]) => o !== b && x?.id === e.id) && !quiet(() => dim.getBlockFromRay(from, norm(sub(e.location, from)), { maxDistance: Math.max(1, len(sub(e.location, from)) - 2), includePassableBlocks: false }))));
+      if (now % 10 === 0) prey.set(b, (jeu.b ? [] : quiet(() => dim.getEntities({ location: from, maxDistance: 110, families: [dim.id === "minecraft:the_end" ? "dragon" : "monster"] })) ?? []).filter((e) => FLYERS.includes(e.typeId)).find((e) => e.location.y > b.y + 3 && !sams.some((s) => s.mob?.id === e.id) && ![...prey].some(([o, x]) => o !== b && x?.id === e.id) && !quiet(() => rayBloc(dim, from, norm(sub(e.location, from)), { maxDistance: Math.max(1, len(sub(e.location, from)) - 2), includePassableBlocks: false }))));
       mob = prey.get(b);
       if (mob && (!mob.isValid || sams.some((s) => s.mob?.id === mob.id))) { prey.delete(b); mob = undefined; }
     } else prey.delete(b);
@@ -701,7 +710,7 @@ function regard(dim, eye, v, de, a) {
     const w = add(eye, mul(v, s)); if (w.y < -64 || w.y > 320) return { ciel: true };
     const n = Math.min(16.2, a - s + 0.2), b = add(w, mul(v, n));
     if (!quiet(() => dim.getBlock({ x: Math.floor(w.x), y: 64, z: Math.floor(w.z) })) || !quiet(() => dim.getBlock({ x: Math.floor(b.x), y: 64, z: Math.floor(b.z) }))) return { bord: s };
-    const hit = quiet(() => dim.getBlockFromRay(w, v, { maxDistance: n, includePassableBlocks: false })); if (hit) return { hit };
+    const hit = quiet(() => rayBloc(dim, w, v, { maxDistance: n, includePassableBlocks: false })); if (hit) return { hit };
   }
   return { ciel: true };
 }
@@ -782,7 +791,7 @@ function remember() {
 boucle(() => {
   if (jeu.b?.pause) return; // pause de l'arbitre : tout reste suspendu en l'air
   const now = system.currentTick;
-  flying = flying.filter((m) => { try { if (!Number.isFinite(m.pos.x + m.pos.y + m.pos.z)) { noter(new Error("position perdue"), "missile " + m.v); drop(m.entity); retirer(m); return false; } if (abrite(m)) { retirer(m); return false; } const down = m.phase === "crash" && !m.obus, on = down ? fall(m) : m.obus ? stepObus(m) : m.fpv ? stepFpv(m) : m.rocket ? stepRocket(m) : m.plane ? stepPlane(m) : stepMissile(m); if (on && m.entity && (down || m.plane)) follow(m); return on; } catch (e) { noter(e); drop(m.entity); closeArea(m, 1); return false; } });
+  flying = flying.filter((m) => { try { if (!Number.isFinite(m.pos.x + m.pos.y + m.pos.z)) { noter(new Error("position perdue"), "missile " + m.v); drop(m.entity); retirer(m); return false; } if (m.habite) return m.pas(); if (abrite(m)) { retirer(m); return false; } const down = m.phase === "crash" && !m.obus, on = down ? fall(m) : m.obus ? stepObus(m) : m.fpv ? stepFpv(m) : m.rocket ? stepRocket(m) : m.plane ? stepPlane(m) : stepMissile(m); if (on && m.entity && (down || m.plane)) follow(m); return on; } catch (e) { noter(e); drop(m.entity); closeArea(m, 1); return false; } });
   sams = sams.filter((s) => { try { return stepSam(s); } catch (e) { noter(e); drop(s.entity); return false; } });
   decoys = decoys.filter((o) => { try { return stepDecoy(o); } catch (e) { noter(e); return false; } });
   defend(now); record();
@@ -798,11 +807,11 @@ boucle(() => {
   }
 }, 1);
 system.beforeEvents.startup.subscribe(({ customCommandRegistry: reg, blockComponentRegistry: blocks }) => {
-  for (const [name, kind] of [...Object.keys(ART).map((k) => [k, "art"]), ["arsenal:centre", "cc"], ["arsenal:table_holo", "cc"], ["arsenal:camion_zircon", "lm"], ["arsenal:camion_lourd", "lm"], ["arsenal:silo", "lm"], ["arsenal:lanceur", "lm"], ["arsenal:dca", "dca"], ["arsenal:radar", "radar"], ["arsenal:ciws", "ciws"], ["arsenal:lrm", "lrm"]]) blocks.registerCustomComponent(name, { onPlayerInteract({ player, block }) { if (player && system.currentTick >= state(player).menu) openBase(player, block, kind).catch(() => { state(player).menu = 0; }); } });
+  for (const [name, kind] of [...Object.keys(ART).map((k) => [k, "art"]), ["arsenal:centre", "cc"], ["arsenal:table_holo", "cc"], ["arsenal:camion_zircon", "lm"], ["arsenal:camion_lourd", "lm"], ["arsenal:camion_yars", "lm"], ["arsenal:camion_iskander", "lm"], ["arsenal:camion_conteneur", "lm"], ["arsenal:silo", "lm"], ["arsenal:lanceur", "lm"], ["arsenal:dca", "dca"], ["arsenal:radar", "radar"], ["arsenal:ciws", "ciws"], ["arsenal:lrm", "lrm"]]) blocks.registerCustomComponent(name, { onPlayerInteract({ player, block }) { if (player && system.currentTick >= state(player).menu) openBase(player, block, kind).catch(() => { state(player).menu = 0; }); } });
   reg.registerCommand({ name: "arsenal:kit_missiles", description: "Gives radar, batteries, air defense, aircraft and every missile / Donne radar, batteries, DCA, avions et tous les missiles", permissionLevel: CommandPermissionLevel.GameDirectors }, (origin) => {
     const p = /** @type {any} */ (origin.sourceEntity);
     if (p?.typeId !== "minecraft:player") return { status: CustomCommandStatus.Failure };
-    system.run(() => { for (const [id, n] of [[RADAR, 1], ["arsenal:centre", 1], [CABLE, 64], [TABLET, 1], [LAUNCHER, 4], ["arsenal:camion_zircon", 1], ["arsenal:camion_lourd", 1], ["arsenal:silo", 1], ["arsenal:avion_porteur", 4], [DCA, 2], ["arsenal:ciws", 2], ["arsenal:lrm", 1], ...Object.keys(ART).map((k) => [k, 1]), ["arsenal:obus_artillerie", 64], ["arsenal:roquette_sol", 48], ["arsenal:balle_lourde", 128], [SAM, 32], [MARKER, 1], ["arsenal:nuee_drones", 4], ["arsenal:leurres", 16], ["arsenal:brouilleur", 8], ...Object.values(PLANES).map((P) => [P.id, 4]), ...MISSILES.filter((M) => M).map((M) => [M.id, 8]), ["arsenal:masque", 1], ["arsenal:jumelles", 1]]) giveItem(p, id, n); });
+    system.run(() => { for (const [id, n] of [[RADAR, 1], ["arsenal:centre", 1], [CABLE, 64], [TABLET, 1], [LAUNCHER, 4], ["arsenal:camion_zircon", 1], ["arsenal:camion_lourd", 1], ["arsenal:camion_yars", 1], ["arsenal:camion_iskander", 1], ["arsenal:camion_conteneur", 1], ["arsenal:silo", 1], ["arsenal:avion_porteur", 4], [DCA, 2], ["arsenal:ciws", 2], ["arsenal:lrm", 1], ...Object.keys(ART).map((k) => [k, 1]), ["arsenal:obus_artillerie", 64], ["arsenal:roquette_sol", 48], ["arsenal:balle_lourde", 128], [SAM, 32], [MARKER, 1], ["arsenal:nuee_drones", 4], ["arsenal:leurres", 16], ["arsenal:brouilleur", 8], ...Object.values(PLANES).map((P) => [P.id, 4]), ...MISSILES.filter((M) => M).map((M) => [M.id, 8]), ["arsenal:masque", 1], ["arsenal:jumelles", 1]]) giveItem(p, id, n); });
     return { status: CustomCommandStatus.Success };
   });
   reg.registerCommand({ name: "arsenal:nucleaire", description: "Allows or forbids the nuclear missile / Autorise ou interdit le missile nucléaire", permissionLevel: CommandPermissionLevel.GameDirectors, mandatoryParameters: [{ name: "actif", type: CustomCommandParamType.Boolean }] }, (_o, on) => {

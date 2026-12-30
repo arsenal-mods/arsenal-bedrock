@@ -1,3 +1,4 @@
+import { rayBloc } from "./rayons.js";
 import { boucles } from "./erreurs.js";
 import { EN } from "./langue.js";
 import { world, system } from "@minecraft/server";
@@ -85,7 +86,7 @@ function jet(p, s) {
     const reste = Number(quiet(() => p.getDynamicProperty("arsenal:ext")) ?? CHARGE); if (reste <= 0 && !illimite(p)) { if (k++ % 10 === 0) { own(p, "clic"); hud(p, (EN ? "§6Extinguisher empty §8- it refills by itself in a base, near water" : "§6Extincteur vide §8- il se remplit seul dans une base, près de l'eau"), 30); } return; }
     if (!illimite(p)) quiet(() => p.setDynamicProperty("arsenal:ext", reste - 1)); const e = p.getHeadLocation(), v = p.getViewDirection(), dim = p.dimension, d = { x: e.x + v.x * 0.7, y: e.y - 0.35 + v.y * 0.7, z: e.z + v.z * 0.7 };
     for (let q = 0; q < 3; q++) fx(dim, q ? "purge" : "souffle", d, { direction: { x: v.x + rnd(0.24), y: v.y + rnd(0.2), z: v.z + rnd(0.24) } }); if (k % 7 === 0) sound(dim, "gaz", d, 0.9, 1.5); if (++k % 5) return;
-    const hit = quiet(() => dim.getBlockFromRay(e, v, { maxDistance: 8, includePassableBlocks: true })), c = hit ? hit.block.location : { x: Math.floor(e.x + v.x * 6), y: Math.floor(e.y + v.y * 6), z: Math.floor(e.z + v.z * 6) }; let n = 0;
+    const hit = quiet(() => rayBloc(dim, e, v, { maxDistance: 8, includePassableBlocks: true })), c = hit ? hit.block.location : { x: Math.floor(e.x + v.x * 6), y: Math.floor(e.y + v.y * 6), z: Math.floor(e.z + v.z * 6) }; let n = 0;
     for (let x = -2; x <= 2; x++) for (let y = -1; y <= 1; y++) for (let z = -2; z <= 2; z++) quiet(() => { const b = dim.getBlock({ x: c.x + x, y: c.y + y, z: c.z + z }); if (b?.typeId === "minecraft:fire") { b.setType("minecraft:air"); n++; } });
     for (const q of quiet(() => dim.getEntities({ location: c, maxDistance: 3 })) ?? []) quiet(() => q.extinguishFire(false));
     const F = fortEn(dim.id, p.location), i = F ? zoneDe(F, p.location) : -1, o = F && i >= 0 ? F.feu?.[i] : undefined; if (!o) { if (n) hud(p, (EN ? "§bFlames out" : "§bFlammes éteintes"), 15); return; }

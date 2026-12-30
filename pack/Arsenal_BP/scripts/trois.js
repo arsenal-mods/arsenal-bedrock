@@ -2,7 +2,7 @@ import { boucles } from "./erreurs.js";
 import { EN, bilingue } from "./langue.js";
 import { routine } from "./ligne.js";
 import { world, system, GameMode } from "@minecraft/server";
-import { ActionFormData } from "@minecraft/server-ui";
+import { ActionFormData } from "./ecrans.js";
 import { add, ask, explode, fx, gens, giveKit, hud, len, live, mul, norm, own, quiet, report, rnd, sound, state, sub, monde } from "./main.js";
 import { COUL, equipeDe, jeu, palier, regles } from "./equipes.js";
 import { drop, flat, flying, icon, visual } from "./missiles.js";

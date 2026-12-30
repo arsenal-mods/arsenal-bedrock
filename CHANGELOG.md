@@ -2,6 +2,91 @@
 
 Les versions de test d'avant la v40 ne sont pas détaillées.
 
+## v72
+- Machines à taille réelle : la raffinerie et la foreuse font neuf blocs de haut. Elles sont solides, leur emprise se dessine au sol avant la pose, et le terrain s'aplanit tout seul. Les anciennes rentrent au coffre du pays.
+- Vedette : elle se pose bien sur l'eau. Le mod reconnaît maintenant l'eau partout où il en a besoin.
+- Présentation, crédits et licence mis à jour.
+
+## v71
+- Machines : elles restaient invisibles. Leurs entités sont refaites sur le modèle de la pompe.
+- Vedette rapide : quatre places, canon lourd à l'avant. Elle se pose sur l'eau, déjauge et dérape dans les virages.
+- Bulldozer blindé : il tourne sur place, et sa lame ouvre un passage de cinq blocs de large et quatre de haut. Il respecte les terres des autres pays.
+- Outil de chantier, en créatif : copier, coller, tourner, remplir, vider et annuler.
+- Jeep, hélicoptère et machines repeints : usure, rivets, coulures, reflets du métal et du verre, lampes qui éclairent en Vibrant Visuals.
+- Menus : tuiles de chiffres, vraies jauges, en-têtes en relief, coffre sur deux colonnes, garage et machines refaits.
+
+## v70
+- Jeep et hélicoptère : conduite entièrement refaite. Le freinage du sol et de l'air est mesuré et compensé, la caméra suit le véhicule.
+- Jeep : avancer, freiner, reculer et braquer au stick, comme une voiture. Elle monte seule les marches d'un ou deux blocs.
+- Hélicoptère : le stick avance, recule et tourne, même sur place. RT monte, LT descend, tout lâcher le laisse sur place.
+- La gâchette gauche ne peut plus rester bloquée et freiner ou faire descendre le véhicule sans raison.
+- Le message « Les objets impossibles à déplacer… » n'apparaît plus.
+- Le calcul du mouvement est adapté de Yasuflatland Ride (licence MIT, voir CREDITS.md).
+
+## v69
+- Hélicoptère : nouvelle conduite avec inclinaison, élan et vol stationnaire. À la manette, RT monte, LT descend, RB tire, LB change d'arme. Au clavier, Espace monte et le clic droit maintenu descend.
+- Jeep : elle va où on pousse le stick, braque, prend de l'élan, glisse, grimpe les blocs et s'abîme contre les murs. LT freine et recule, saut pour le frein à main, LB pour le klaxon.
+- La conduite simple, celle du jeu, reste disponible dans « Mes options ».
+
+## v68
+- Véhicules corrigés : la jeep et l'hélicoptère s'affichaient avec leur petit modèle tenu en main. Ils ont leur vraie taille, 30 % de plus, des sièges bien placés et des vitres transparentes. Monter ne tire plus tout seul, et on descend à côté.
+- Cinq machines à poser sur les terres du pays : foreuse, génératrice, raffinerie, presse à munitions, quai d'export. Elles remplissent les réserves, le coffre et la banque, et font monter le pays.
+- Inventaire créatif : missiles rangés par famille, lanceurs et camions regroupés, plus aucun objet hors de son groupe.
+
+## v67
+- Deux véhicules pilotables à quatre places : jeep armée et hélicoptère armé (canon, roquettes, carburant, réparation, peinture). La défense aérienne ennemie peut abattre l'hélicoptère.
+- Quatre peintures pour les quinze armes, à choisir à l'établi : désert, forêt, arctique, or.
+- Camps ennemis à piller dans le monde, et événements : largage, convoi en panne, zone à tenir. L'hôte peut les couper.
+- Pays : sept onglets au lieu de quinze, page Missions avec guide fléché, classement de la semaine récompensé.
+- Assaut gagné : un quart des réserves du vaincu, en plus de l'argent et des terres.
+- Premiers pas en cinq étapes, et un guide de neuf pages à la place de l'ancien manuel.
+
+## v66
+- Menus redessinés : écran sombre, onglets à gauche, cartes et icônes, pour tout le mod. `/arsenal:menus` revient aux menus du jeu.
+- Industrie : gisements de pétrole, de métal et de titane, puits avec leur pompe animée et destructible, usine qui fabrique carburant, munitions et missiles.
+- Objectifs du jour, hôtel des ventes entre joueurs, Conseil des nations (embargo, interdiction du nucléaire, trêve), vente de terres entre pays.
+- Carte : vue des ressources.
+- Trois camions lance-missiles : Iskander-M à toit ouvrant, camion au conteneur, Yars sur seize roues.
+- Cinq missiles : Yars, Kalibr, NSM, Tomahawk, Bourevestnik.
+
+## v65
+- Carte : le cadre glisse d'une case à l'autre, chaque terre prise ou rendue s'anime, l'ouverture se rapproche en douceur.
+- Carte : les missiles de votre camp s'y voient en direct, avec leur traînée et leur cible. Les assauts en cours clignotent.
+- C4 : il s'écrase légèrement en se collant, et son voyant fait un double éclat.
+- Grenades : elles tournent moins vite en ralentissant, puis se balancent avant de s'immobiliser.
+
+## v64
+- Grenades et C4 : ils ne traversent plus le sol ni les murs. Minecraft arrondit la portée de ses détections au bloc entier, et tout ce qui avançait de moins d'un bloc par instant passait à travers.
+- Même correction pour tous les projectiles, débris et engins du mod : ils touchent ce qu'ils devaient toucher.
+
+## v63
+- Grenades et C4 : ils ne partent plus à l'intérieur d'un bloc quand on est collé à un mur, et ne restent plus coincés dedans. Une charge dont le mur est détruit retombe et se recolle.
+- Carte : sauter ouvre la fiche de la case (revendiquer 3 x 3 ou 5 x 5, accès, pays, diplomatie). Trois vues : terrain, pays, relations. Relief et rivages plus lisibles, noms plus grands, pays affaiblis rayés.
+- Pays : grades et permissions réglables, accès donné à un joueur ou à un pays sur une seule case, pays ouverts, invitation directe d'un joueur, devise, points de voyage.
+- Argent : comptes, banque de pays, marché, taxes et salaires par grade, taxe des colonies.
+- Niveau de pays calculé, MMR, classements, journal, historique des assauts et des missiles.
+- Assauts : premier à 100 points, soutien des pays alliés, réparations versées par le perdant.
+- Commande `/f` (map, claim, home, warp, invite, join...), messages `/ff` au pays et `/fa` aux alliés. Le pays s'affiche devant le nom des joueurs.
+
+## v62
+- Carte des pays repensée : couleurs sombres, plein écran, sans boutons.
+- On choisit les chunks un par un, au clavier, au stick ou à la souris. Frapper revendique ou rend ; garder sauter enfoncé revendique en se déplaçant.
+- La luminosité de la carte se règle dans « Mes options ».
+
+## v61
+- Carte des pays entièrement refaite : un grand écran avec le vrai terrain et son relief, les pays en couleur, leurs frontières et leurs noms, les bases, les capitales et les joueurs du pays.
+- On la pilote au regard : on clique pour revendiquer, rendre ou centrer, et la molette change l'échelle.
+- Le terrain se découvre autour des joueurs et reste enregistré avec le monde.
+
+## v60
+- Le menu du pays s'ouvre en tapant `/pays`, en s'accroupissant trois fois rapidement (à couper dans « Mes options ») ou avec le Registre du pays.
+- Un message l'explique à l'arrivée dans le monde tant qu'on n'a pas de pays, et le registre est offert une fois à chaque joueur.
+- Le registre a son propre groupe, le premier, dans l'inventaire créatif.
+
+## v59
+- Registre du pays : un objet à tenir en main. On l'utilise pour ouvrir le menu du pays, accroupi pour la carte. Fabrication : livre, lingot d'or et papier.
+- Fonder un pays se fait en une étape : la faction est créée avec lui.
+
 ## v58
 - Territoires : un pays revendique des chunks avec `/arsenal:carte`, ou en marchant. Chez un autre pays, on ne casse, ne pose et n'ouvre rien, et les explosions épargnent les blocs.
 - Carte des territoires dans un menu : on déplace un curseur, on revendique, on rend, et on peut afficher les frontières au sol.

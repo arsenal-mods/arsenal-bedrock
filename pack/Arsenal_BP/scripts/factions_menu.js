@@ -1,6 +1,6 @@
 import { EN } from "./langue.js";
 import { system } from "@minecraft/server";
-import { ActionFormData, ModalFormData } from "@minecraft/server-ui";
+import { ActionFormData, ModalFormData } from "./ecrans.js";
 import { gens, quiet, own, hud, state, ask } from "./main.js";
 import { tousForts } from "./forts.js";
 import * as FA from "./factions.js";
@@ -95,7 +95,7 @@ async function inviterMenu(p, F, back) {
   const l = libres.map((q) => [q.name, F.inv.includes(q.id) ? (EN ? "invited, tap to cancel" : "invité, toucher pour annuler") : (EN ? "tap to invite" : "toucher pour inviter"), () => {
     if (F.chef !== p.id) return;
     if (F.inv.includes(q.id)) FA.refuser(F, q.id);
-    else if (FA.inviter(F, q.id) && q.isValid) { dire(q, (EN ? `${p.name} invites you to ` : `${p.name} t'invite dans `) + FA.nomColore(F) + (EN ? "§f. Accept it with §a/arsenal:faction" : "§f. Accepte avec §a/arsenal:faction")); own(q, "menu_ok"); hud(q, (EN ? "§6Faction invitation: §f/arsenal:faction" : "§6Invitation de faction : §f/arsenal:faction"), 80); }
+    else if (FA.inviter(F, q.id) && q.isValid) { dire(q, (EN ? `${p.name} invites you to ` : `${p.name} t'invite dans `) + FA.nomColore(F) + (EN ? "§f. Accept it with §a/faction" : "§f. Accepte avec §a/faction")); own(q, "menu_ok"); hud(q, (EN ? "§6Faction invitation: §f/faction" : "§6Invitation de faction : §f/faction"), 80); }
     return inviterMenu(p, F, back);
   }]);
   return boutons(p, EN ? "Invite" : "Inviter", libres.length ? (EN ? "§7Connected players without a faction." : "§7Joueurs connectés sans faction.") : (EN ? "§7No player available: they must be connected and not in another faction." : "§7Aucun joueur disponible : il doit être connecté et sans faction."), l, back);

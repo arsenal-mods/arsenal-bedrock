@@ -2,7 +2,7 @@ import { boucles } from "./erreurs.js";
 import { EN, bilingue } from "./langue.js";
 import { PIECES } from "./pieces.js";
 import { world, system, CommandPermissionLevel, CustomCommandStatus, GameMode, InputPermissionCategory } from "@minecraft/server";
-import { ActionFormData, ModalFormData } from "@minecraft/server-ui";
+import { ActionFormData, ModalFormData } from "./ecrans.js";
 import { ask, countAmmo, giveItem, creative, gens, giveKit, held, hud, own, quiet, state, monde } from "./main.js";
 import { COUL, equipeDe, jeu, palier } from "./equipes.js";
 import { bases, save as saveBases } from "./missiles.js";

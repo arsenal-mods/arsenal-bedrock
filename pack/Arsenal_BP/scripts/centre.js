@@ -7,7 +7,7 @@ import { assautMenu } from "./assaut.js";
 import { tour } from "./etages.js";
 import { confrere, enGuerre, jeu } from "./equipes.js";
 import { world, system } from "@minecraft/server";
-import { ActionFormData } from "@minecraft/server-ui";
+import { ActionFormData } from "./ecrans.js";
 import { gens, quiet, own, sound, hud, creative, ask, monde } from "./main.js";
 import { MISSILES, bases, blockAt, dcaMenu, flat, guiding, icon, launcherMenu, lockName, jammed, launch, nuclear, rangeOf, save, top } from "./missiles.js";
 import { command, friend, pickTarget, swarmMenu, airMenu } from "./radar.js";

@@ -3,7 +3,7 @@ import { EN, bilingue } from "./langue.js";
 import { grand } from "./calme.js";
 import { world, system } from "@minecraft/server";
 import { ask, countAmmo, creative, fx, gens, hud, own, quiet, rnd, sound, state, takeAmmo } from "./main.js";
-import { ActionFormData } from "@minecraft/server-ui";
+import { ActionFormData } from "./ecrans.js";
 import { flat } from "./missiles.js";
 import { friend } from "./radar.js";
 import { fortEn, neuf, pt, salle, sauverForts, tousForts, vie } from "./forts.js";

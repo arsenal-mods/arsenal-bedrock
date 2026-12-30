@@ -1,10 +1,11 @@
+import { rayBloc, rayEntites } from "./rayons.js";
 import { garderMonde, lireMonde } from "./memoire.js";
 import { boucles, noter } from "./erreurs.js";
 import { EN, bilingue } from "./langue.js";
 import { ART } from "./pieces.js";
 import { calme, laisse } from "./calme.js";
 import { world, system, ItemStack, GameMode, EntityDamageCause, EntitySwingSource, MolangVariableMap, EasingType, EquipmentSlot, InputMode, CommandPermissionLevel, CustomCommandParamType, CustomCommandStatus } from "@minecraft/server";
-import { ActionFormData } from "@minecraft/server-ui";
+import { ActionFormData } from "./ecrans.js";
 import "./missiles.js";
 import { trainer } from "./trainee.js";
 import { balleReseau } from "./reseaux.js";
@@ -31,6 +32,11 @@ import "./aide.js";
 import "./face.js";
 import "./essai.js";
 import "./retouches.js";
+import "./vehicules.js";
+import "./aventure.js";
+import "./mini_usines.js";
+import "./chantier.js";
+import "./pas.js";
 import { SLOTS, CRAFTS, NAMES, EXPO } from "./donnees.js";
 import { RECHARGE } from "./recharges.js";
 const boucle = boucles("main");
@@ -90,7 +96,7 @@ const FLIGHT = {
 export const KIT = [...Object.keys(GUNS).map((id) => [id, 1]), ...Object.keys(CLIPS).map((id) => [id, 1]),
   ["arsenal:balle_9mm", 64], ["arsenal:balle_556", 64], ["arsenal:balle_lourde", 64], ["arsenal:cartouche", 48],
   ["arsenal:balle_sniper", 20], ["arsenal:roquette", 8], ["arsenal:missile", 8], ["arsenal:grenade_40mm", 24], ["arsenal:balle_127", 20], ["arsenal:obus_mortier", 16], ["arsenal:carburant", 64], ["minecraft:redstone", 64]];
-export const KIT_GEAR = [["arsenal:manuel", 1], ["arsenal:drone_fpv", 8], ["arsenal:trousse", 8], ["arsenal:mine", 16], ["arsenal:grenade_fumigene", 16], ["arsenal:grenade_incendiaire", 16], ["arsenal:vision", 1], ["arsenal:grenade", 16], ["arsenal:grenade_flash", 16], ["arsenal:grenade_lacrymo", 16], ["arsenal:grenade_toxique", 16], ["arsenal:c4", 16], ["arsenal:detonateur", 1],
+export const KIT_GEAR = [["arsenal:manuel", 1], ["arsenal:registre_pays", 1], ["arsenal:drone_fpv", 8], ["arsenal:trousse", 8], ["arsenal:mine", 16], ["arsenal:grenade_fumigene", 16], ["arsenal:grenade_incendiaire", 16], ["arsenal:vision", 1], ["arsenal:grenade", 16], ["arsenal:grenade_flash", 16], ["arsenal:grenade_lacrymo", 16], ["arsenal:grenade_toxique", 16], ["arsenal:c4", 16], ["arsenal:detonateur", 1],
   ["arsenal:gilet", 1], ["arsenal:gilet_lourd", 1], ["arsenal:masque", 1], ["arsenal:jumelles", 1], ["arsenal:etabli", 1], ["arsenal:piece", 64]];
 
 // Icônes du HUD (police glyph_E4)
@@ -99,7 +105,7 @@ const ICON = { "arsenal:balle_9mm": "\uE400", "arsenal:balle_556": "\uE401", "ar
 const I_MAG = "\uE408", I_SKULL = "\uE409", I_LOCK = "\uE40A", I_C4 = "\uE40B";
 
 const FLYING = [...Object.values(FLIGHT).map((f) => f.type), "arsenal:bombe_vol", "arsenal:debris"];
-export const IGNORE = ["arsenal:temoin", "arsenal:consigne", ...Object.keys(ART).map((k) => k.replace("arsenal:", "arsenal:piece_")), "arsenal:obus_art", "arsenal:roquette_art", "arsenal:filet_haut", "arsenal:canon_tnt", "arsenal:obus_tnt", "arsenal:gyrophare", "arsenal:deflagration", "arsenal:holo_base", "arsenal:holo_petite", "arsenal:panneau_eau", "arsenal:panneau_def", "arsenal:panneau_dc", "arsenal:bandeau", "arsenal:brahmos", "arsenal:dark_eagle", "arsenal:m51", "arsenal:ecran_vif", "arsenal:cadre_vif", "arsenal:petits_ecrans", "arsenal:etat_vif", "arsenal:radar_vif", "arsenal:table_vif", "arsenal:scalp", "arsenal:iskander", "arsenal:avangard", "arsenal:sarmat", "arsenal:bombe_mop", "arsenal:intercepteur_haut", "arsenal:furtif", "arsenal:cabine", "arsenal:porte_blindee", "arsenal:soudeur", "arsenal:plateforme", "arsenal:module_pose", "arsenal:organe", "arsenal:borne_tp", "arsenal:barriere", "arsenal:canon_em", "arsenal:satellite", "arsenal:marteau", "arsenal:charge", "arsenal:voile", "arsenal:faisceau", "arsenal:espace", "arsenal:planete", "arsenal:porte_zircon", "arsenal:porte_lourd", "arsenal:silo", "arsenal:trappe", "arsenal:mat_brouilleur", "arsenal:leurre", "arsenal:leurre_radar", "arsenal:dague", "arsenal:zircon", "arsenal:noisetier", "arsenal:ogive", "arsenal:porteur", "arsenal:centre_tour", "arsenal:guidage_pose", "arsenal:cable_pose", "minecraft:item", "minecraft:xp_orb", "arsenal:expo", "arsenal:ecran_radar", "arsenal:ecran_pix", "arsenal:ecran_cadre", "arsenal:ecran_etat", "arsenal:radar_mural", "arsenal:holo", "arsenal:holo_vif", "arsenal:bouclier", "arsenal:rayon", "arsenal:table_tac", "arsenal:reacteur", "arsenal:relais", "arsenal:largage", "arsenal:sonde", "arsenal:camera_mat", "arsenal:drone_cam", "arsenal:antenne", "arsenal:rampe", "arsenal:tourelle", "arsenal:c4_colle", "arsenal:balistique", "arsenal:bombe_lourde", "arsenal:gatling_tour", "arsenal:lrm_tour", "arsenal:mine_posee", "arsenal:fpv", "arsenal:roquette_sol_vol", ...FLYING];
+export const IGNORE = ["arsenal:temoin", "arsenal:ecran_carte", "arsenal:consigne", ...Object.keys(ART).map((k) => k.replace("arsenal:", "arsenal:piece_")), "arsenal:obus_art", "arsenal:roquette_art", "arsenal:filet_haut", "arsenal:canon_tnt", "arsenal:obus_tnt", "arsenal:gyrophare", "arsenal:deflagration", "arsenal:holo_base", "arsenal:holo_petite", "arsenal:panneau_eau", "arsenal:panneau_def", "arsenal:panneau_dc", "arsenal:bandeau", "arsenal:brahmos", "arsenal:dark_eagle", "arsenal:m51", "arsenal:ecran_vif", "arsenal:cadre_vif", "arsenal:petits_ecrans", "arsenal:etat_vif", "arsenal:radar_vif", "arsenal:table_vif", "arsenal:scalp", "arsenal:iskander", "arsenal:avangard", "arsenal:sarmat", "arsenal:bombe_mop", "arsenal:intercepteur_haut", "arsenal:furtif", "arsenal:cabine", "arsenal:porte_blindee", "arsenal:soudeur", "arsenal:plateforme", "arsenal:module_pose", "arsenal:organe", "arsenal:borne_tp", "arsenal:barriere", "arsenal:canon_em", "arsenal:satellite", "arsenal:marteau", "arsenal:charge", "arsenal:voile", "arsenal:faisceau", "arsenal:espace", "arsenal:planete", "arsenal:porte_zircon", "arsenal:porte_lourd", "arsenal:silo", "arsenal:trappe", "arsenal:mat_brouilleur", "arsenal:leurre", "arsenal:leurre_radar", "arsenal:dague", "arsenal:zircon", "arsenal:noisetier", "arsenal:ogive", "arsenal:porteur", "arsenal:centre_tour", "arsenal:guidage_pose", "arsenal:cable_pose", "minecraft:item", "minecraft:xp_orb", "arsenal:expo", "arsenal:ecran_radar", "arsenal:ecran_pix", "arsenal:ecran_cadre", "arsenal:ecran_etat", "arsenal:radar_mural", "arsenal:holo", "arsenal:holo_vif", "arsenal:bouclier", "arsenal:rayon", "arsenal:table_tac", "arsenal:reacteur", "arsenal:relais", "arsenal:largage", "arsenal:sonde", "arsenal:camera_mat", "arsenal:drone_cam", "arsenal:antenne", "arsenal:rampe", "arsenal:tourelle", "arsenal:c4_colle", "arsenal:balistique", "arsenal:bombe_lourde", "arsenal:gatling_tour", "arsenal:lrm_tour", "arsenal:mine_posee", "arsenal:fpv", "arsenal:roquette_sol_vol", ...FLYING];
 const SCOPE_SNIPER = "\uE4F0", SCOPE_X4 = "\uE4F1", MASK_VIEW = "\uE4F2", BINO_VIEW = "\uE4F3", FPV_VIEW = "\uE4F4", HEAT_VIEW = "\uE4F5", CAM_VIEW = "\uE4F6", GUN_VIEW = "\uE4F7";
 const AIR = "minecraft:air";
 
@@ -107,7 +113,10 @@ const AIR = "minecraft:air";
 /** Options de chaque joueur. head : titre de rubrique */
 const OPT$ = () => ({
   vol: { head: (EN ? "Sound" : "Son"), n: (EN ? "Arsenal volume (%)" : "Volume de l'Arsenal (%)"), max: 150, v: 100 },
+  menus: { head: (EN ? "Menus" : "Menus"), n: (EN ? "Arsenal menu style (off: the game's own menus)" : "Menus au style de l'Arsenal (non : les menus du jeu)"), v: true },
+  accpays: { head: (EN ? "Shortcuts" : "Raccourcis"), n: (EN ? "Sneak 3 times quickly: open my country" : "S'accroupir 3 fois vite : ouvrir mon pays"), v: true },
   recul: { head: (EN ? "Comfort" : "Confort"), n: (EN ? "Recoil of my weapons (%)" : "Recul de mes armes (%)"), max: 150, v: 100 },
+  conduite: { head: (EN ? "Vehicles" : "Véhicules"), n: (EN ? "Driving" : "Conduite"), list: [(EN ? "Full: weight, drift, triggers" : "Complète : poids, élan, gâchettes"), (EN ? "Simple: the game's own, goes where you look" : "Simple : celle du jeu, va où tu regardes")], v: 0 },
   plans: { n: (EN ? "Two-second camera shot on my big hits" : "Plan caméra de deux secondes sur mes gros coups"), v: true },
   secousse: { n: (EN ? "Screen shake (%)" : "Secousses de l'écran (%)"), max: 150, v: 100 },
   vite: { n: (EN ? "Short reloads (30% faster)" : "Rechargements courts (30 % plus rapides)"), v: false },
@@ -115,6 +124,7 @@ const OPT$ = () => ({
   hud: { head: (EN ? "Display" : "Affichage"), n: (EN ? "Ammo on screen" : "Munitions à l'écran"), v: true },
   statut: { n: (EN ? "Battery status when I look at it" : "État d'une batterie quand je la regarde"), v: true },
   souris: { n: (EN ? "Cursor speed on the radar screen (%)" : "Vitesse du curseur sur l'écran radar (%)"), max: 250, v: 100 },
+  carte: { n: (EN ? "Brightness of the country map (%)" : "Luminosité de la carte des pays (%)"), max: 200, v: 100 },
   libre: { head: (EN ? "In creative" : "En créatif"), n: (EN ? "Reloading" : "Rechargement"), list: [(EN ? "Never" : "Jamais"), (EN ? "Launchers only" : "Lanceurs seulement"), (EN ? "Always, like in survival" : "Toujours, comme en survie")], v: 1 },
 });
 export let OPT = OPT$(); bilingue(OPT$, () => OPT, (v) => { OPT = v; });
@@ -126,6 +136,8 @@ const WORLD$ = () => ({
   souffle: { n: (EN ? "Explosion power (%)" : "Puissance des explosions (%)"), min: 20, max: 200, v: 100 },
   recul: { n: (EN ? "Global recoil (%)" : "Recul général (%)"), max: 300, v: 100 },
   defense: { n: (EN ? "Air defense difficulty" : "Difficulté de la défense aérienne"), list: [(EN ? "Easy: air defense hits almost everything" : "Facile : la DCA touche presque tout"), (EN ? "Normal" : "Normale"), (EN ? "Realistic: radar horizon, limited guidance, misses" : "Réaliste : horizon radar, guidage limité, ratés")], v: 2 },
+  camps: { n: (EN ? "Enemy camps to raid in the world" : "Camps ennemis à piller dans le monde"), v: true },
+  evenements: { n: (EN ? "Events (supply drop, convoy, zone to hold)" : "Événements (largage, convoi, zone à tenir)"), list: [(EN ? "Never" : "Jamais"), (EN ? "Rare: about every hour" : "Rares : toutes les heures environ"), (EN ? "Normal: about every half hour" : "Normaux : toutes les demi-heures environ")], v: 2 },
   loin: { n: (EN ? "Long-range cameras (the player becomes a spectator while watching)" : "Caméras à longue distance (le joueur devient spectateur le temps de regarder)"), v: true },
   effets: { n: (EN ? "Particle amount (%), lower it if the game lags" : "Quantité de particules (%), à baisser si ça rame"), min: 20, max: 100, v: 100 },
   secours: { n: (EN ? "Fallback motion (if tubes and turrets stay frozen)" : "Mouvements de secours (si tubes et tourelles restent figés)"), v: false },
@@ -250,13 +262,14 @@ const MODULES$ = () => ({
   a: { label: (EN ? "Accessory" : "Accessoire"), icon: "acc", list: [null, { n: (EN ? "Vertical grip" : "Poignée verticale"), d: (EN ? "Recoil -30%, spread -15%, reload +10%" : "Recul -30 %, dispersion -15 %, rechargement +10 %"), p: 6 }, { n: "Laser", d: (EN ? "Hip fire twice as accurate, but the red dot can be seen" : "Tir à la hanche deux fois plus précis, mais le point rouge se voit"), p: 8 }] },
   m: { label: (EN ? "Magazine" : "Chargeur"), icon: "cha", list: [null, { n: (EN ? "Extended" : "Grande capacité"), d: (EN ? "+50% ammo, reload +25%" : "+50 % de munitions, rechargement +25 %"), p: 10 }, { n: (EN ? "Quick magazine" : "Chargeur rapide"), d: (EN ? "Reload 30% shorter, 10% fewer rounds" : "Rechargement 30 % plus court, 10 % de balles en moins"), p: 8 }] },
   b: { label: (EN ? "Ammo" : "Munition"), icon: "mun", list: [null, { n: (EN ? "Armor-piercing" : "Perforante"), d: (EN ? "Goes through bodies and thin walls, half as affected by vests, damage -10%" : "Traverse corps et murs fins, moitié moins arrêtée par les gilets, dégâts -10 %"), p: 6 }, { n: (EN ? "Incendiary" : "Incendiaire"), d: (EN ? "Sets targets and scenery on fire" : "Enflamme les cibles et le décor"), p: 6 }, { n: "Explosive", d: (EN ? "Small explosion on each impact, damage -30%" : "Petite explosion à chaque impact, dégâts -30 %"), p: 12 }, { n: (EN ? "High power" : "Haute puissance"), d: (EN ? "Damage +30%, recoil +40%" : "Dégâts +30 %, recul +40 %"), p: 10 }] },
+  p: { label: (EN ? "Paint" : "Peinture"), icon: "pei", list: [null, { n: (EN ? "Desert" : "Désert"), d: (EN ? "changes nothing but the look" : "ne change que l'allure"), p: 2 }, { n: (EN ? "Forest" : "Forêt"), d: (EN ? "changes nothing but the look" : "ne change que l'allure"), p: 2 }, { n: (EN ? "Arctic" : "Arctique"), d: (EN ? "changes nothing but the look" : "ne change que l'allure"), p: 2 }, { n: (EN ? "Gold" : "Or"), d: (EN ? "to be seen from afar" : "pour qu'on te voie de loin"), p: 12 }] },
 });
 export let MODULES = MODULES$(); bilingue(MODULES$, () => MODULES, (v) => { MODULES = v; });
 const RARITY$ = () => ([{ n: (EN ? "Common" : "Commune"), c: "§f", k: 1 }, { n: (EN ? "Uncommon" : "Atypique"), c: "§a", k: 1.08, p: 8, x: ["minecraft:iron_ingot", 8] }, { n: "Rare", c: "§9", k: 1.17, p: 14, x: ["minecraft:gold_ingot", 8] },
   { n: (EN ? "Epic" : "Épique"), c: "§d", k: 1.27, p: 22, x: ["minecraft:diamond", 4] }, { n: (EN ? "Legendary" : "Légendaire"), c: "§6", k: 1.4, p: 32, x: ["minecraft:netherite_scrap", 2] }]);
 export let RARITY = RARITY$(); bilingue(RARITY$, () => RARITY, (v) => { RARITY = v; });
-const NO_MODS = { o: 0, c: 0, a: 0, m: 0, b: 0, r: 0 };
-export const parseMods = (txt) => { const v = { ...NO_MODS }; for (const [, k, n] of String(txt ?? "").matchAll(/([ocambr])(\d)/g)) v[k] = Number(n); return v; };
+const NO_MODS = { o: 0, c: 0, a: 0, m: 0, b: 0, r: 0, p: 0 };
+export const parseMods = (txt) => { const v = { ...NO_MODS }; for (const [, k, n] of String(txt ?? "").matchAll(/([ocambrp])(\d)/g)) v[k] = Number(n); return v; };
 const writeMods = (m) => Object.entries(m).map(([k, v]) => k + v).join("");
 export function tune(id, m) {
   const g = { ...GUNS[id] }, k = RARITY[m.r].k;
@@ -594,6 +607,17 @@ function bullet(p, g, dir, tracer) {
   }
   if (alive) bullets.push(b);
 }
+/** Une balle tirée d'ailleurs que de la main : affût de véhicule. sauf : ceux qu'elle ne peut pas toucher */
+export function tirDe(p, g, from, dir, sauf, trace) {
+  const d = spreadDir(dir, g.spread), b = { owner: p, g, dim: p.dimension, pos: from, vel: mul(d, g.speed), power: 1, left: g.range, pierce: 1, hit: new Set(sauf), bounce: 1, heard: new Set(sauf) }, alive = quiet(() => stepBullet(b));
+  if (trace) { const to = b.end ?? add(from, mul(d, g.speed)), L = len(sub(to, from)); if (L > 3) fx(b.dim, "tracante", from, { direction: d, vitesse: 160, duree: Math.min((alive ? g.range * 0.6 : L) / 160, 0.6) }); }
+  fx(b.dim, "fumee_canon", from, { direction: d }); if (alive) bullets.push(b);
+}
+/** Une roquette de panier : même engin que le lance-roquettes */
+export function roquetteDe(p, from, dir) {
+  const F = FLIGHT.rocket, dim = p.dimension, entity = quiet(() => dim.spawnEntity(F.type, from)); if (entity) { live.add(entity.id); viser(entity, dir, undefined); }
+  shots.push({ ...F, kind: "rocket", entity, dim, pos: from, dir, vel: mul(dir, F.speed), owner: p, age: 0, target: undefined, boost: 1, ammo: 0 }); for (let i = 0; i < 3; i++) fx(dim, "souffle", add(from, mul(dir, -1.4)), { direction: mul(dir, -1) });
+}
 function impact(b, hit, point, dir) {
   const type = hit.block.typeId, n = NORMAL[hit.face], normal = { x: n[0], y: n[1], z: n[2] }, at = add(point, mul(normal, 0.03));
   fx(b.dim, "impact", at, { direction: normal, couleur: dust(type) });
@@ -613,11 +637,11 @@ function pop(b, at) {
 function stepBullet(b) {
   const g = b.g, dim = b.dim, step = Math.min(len(b.vel), b.left), dir = norm(b.vel);
   if (step <= 0.01 || b.power < 0.15) return false;
-  const hit = dim.getBlockFromRay(b.pos, dir, { maxDistance: step, includePassableBlocks: false, includeLiquidBlocks: true });
+  const hit = rayBloc(dim, b.pos, dir, { maxDistance: step, includePassableBlocks: false, includeLiquidBlocks: true });
   const point = hit && add(hit.block.location, hit.faceLocation), reach = point ? len(sub(point, b.pos)) : step;
   if (hitAir(dim, b.pos, mul(dir, reach), g.dmg * b.power * (g.heavy ? 1.6 : 1), b.owner, g.levels ? 0.6 : 0)) { b.end = add(b.pos, mul(dir, reach)); return false; }
   if (g.heavy && graze(dim, b.pos, dir, reach, b.owner)) { b.end = add(b.pos, mul(dir, reach)); return false; }
-  const targets = dim.getEntitiesFromRay(b.pos, dir, { maxDistance: Math.max(0.1, reach), excludeTypes: IGNORE })
+  const targets = rayEntites(dim, b.pos, dir, { maxDistance: Math.max(0.1, reach), excludeTypes: IGNORE })
     .filter((h) => !b.hit.has(h.entity.id) && h.entity.getComponent("minecraft:health")).sort((x, y) => x.distance - y.distance);
   for (const h of targets) {
     const e = h.entity, at = add(b.pos, mul(dir, h.distance)), headY = e.getHeadLocation().y, footY = e.location.y;
@@ -729,7 +753,7 @@ function release(p, s) {
 }
 function trigger(p, id) {
   const g = G(p, id), s = state(p), now = system.currentTick;
-  if (now < s.menu) return;
+  if (now < s.menu || /** @type {any} */ (s).veh) return; // le pilote a les mains prises
   s.n = 0;
   if (s.reload || now < s.next && g.semi) return;
   if (magOf(p, id) <= 0) { startReload(p, id); return; }
@@ -774,23 +798,50 @@ function fireLoop(p, s, now) {
 }
 
 // ===================== EXPLOSIONS =====================
+/** Point de départ d'un objet lancé : devant le mur si on y est collé, jamais dedans */
+function depart(dim, tete, dir, d) {
+  const h = quiet(() => rayBloc(dim, tete, dir, { maxDistance: d + 0.2, includePassableBlocks: false }));
+  return add(tete, mul(dir, h ? Math.max(0, len(sub(add(h.block.location, h.faceLocation), tete)) - 0.2) : d));
+}
+const COTES = [{ x: 1, y: 0, z: 0 }, { x: -1, y: 0, z: 0 }, { x: 0, y: 0, z: 1 }, { x: 0, y: 0, z: -1 }], EPAIS = 0.13;
+const SORTIES = [[0, 1, 0], [1, 0, 0], [-1, 0, 0], [0, 0, 1], [0, 0, -1], [0, -1, 0]], MOU = /grass$|fern|flower|bush|sapling|mushroom$|vine|torch|rail|carpet|_plant|dandelion|poppy|tulip|orchid|roots|sprouts|wheat|web|redstone_wire|button|sign|kelp|dripleaf|fungus/;
+/** Ce point est-il dans la matière ? Le jeu ne dit pas si un bloc est solide : on part de l'air d'à côté et on regarde si une surface sépare de ce point.
+ * Une dalle, une barrière ou de l'herbe ne remplissent donc pas toute leur case */
+function plein(dim, q) {
+  const b = quiet(() => dim.getBlock(q)); if (!b || b.isAir || b.isLiquid) return false; const c = b.location;
+  for (const [x, y, z] of SORTIES) {
+    const v = quiet(() => dim.getBlock({ x: c.x + x, y: c.y + y, z: c.z + z })); if (!v || !(v.isAir || v.isLiquid || MOU.test(v.typeId))) continue;
+    const bord = x ? (x > 0 ? c.x + 1 - q.x : q.x - c.x) : y ? (y > 0 ? c.y + 1 - q.y : q.y - c.y) : z > 0 ? c.z + 1 - q.z : q.z - c.z, d = bord + 0.3;
+    return !!quiet(() => rayBloc(dim, { x: q.x + x * d, y: q.y + y * d, z: q.z + z * d }, { x: -x, y: -y, z: -z }, { maxDistance: d + 0.02, includePassableBlocks: false })); // à fleur de surface, c'est déjà dedans
+  }
+  return !MOU.test(b.typeId);
+}
+/** Une grenade a une épaisseur : on l'écarte des murs, et si un coin l'a avalée elle revient au dernier endroit libre */
+function ecarter(o) {
+  if (plein(o.dim, o.pos)) { if (o.libre) { o.pos = { ...o.libre }; o.vel = { x: o.vel.x * -0.3, y: Math.min(0, o.vel.y), z: o.vel.z * -0.3 }; } return; }
+  if (o.rest) return;
+  for (const c of COTES) {
+    const h = quiet(() => rayBloc(o.dim, o.pos, c, { maxDistance: EPAIS, includePassableBlocks: false })); if (!h) continue;
+    const k = c.x ? "x" : "z", mur = h.block.location[k] + h.faceLocation[k]; o.pos = { ...o.pos, [k]: mur - c[k] * EPAIS }; if (o.vel[k] * c[k] > 0) o.vel = { ...o.vel, [k]: o.vel[k] * -0.4 };
+  }
+  if (!plein(o.dim, o.pos)) o.libre = { ...o.pos };
+}
 /** Remonte un projectile qui se retrouverait dans un bloc */
 function unstick(o) {
   // dalles, chemins, neige, terre labourée : on cherche la vraie surface juste au-dessus
-  const up = quiet(() => o.dim.getBlock({ x: o.pos.x, y: o.pos.y + 0.55, z: o.pos.z })), g = up?.isAir ? quiet(() => o.dim.getBlockFromRay({ x: o.pos.x, y: o.pos.y + 0.55, z: o.pos.z }, { x: 0, y: -1, z: 0 }, { maxDistance: 0.7, includePassableBlocks: false })) : undefined;
+  const up = quiet(() => o.dim.getBlock({ x: o.pos.x, y: o.pos.y + 0.55, z: o.pos.z })), g = up?.isAir ? quiet(() => rayBloc(o.dim, { x: o.pos.x, y: o.pos.y + 0.55, z: o.pos.z }, { x: 0, y: -1, z: 0 }, { maxDistance: 0.7, includePassableBlocks: false })) : undefined;
   if (g) { const y = g.block.location.y + g.faceLocation.y; if (y > o.pos.y - 0.1) {
     o.pos = { x: o.pos.x, y: y + 0.13, z: o.pos.z };
     if (o.vel.y < -0.13) { sound(o.dim, "rebond", o.pos, Math.min(1, len(o.vel))); o.vel = { x: o.vel.x * 0.62, y: o.vel.y * -0.42, z: o.vel.z * 0.62 }; } // elle rebondit
     else if (o.vel.y <= 0) { o.vel = { x: o.vel.x * 0.84, y: 0, z: o.vel.z * 0.84 }; if (Math.hypot(o.vel.x, o.vel.z) < 0.06) { o.vel = { x: 0, y: 0, z: 0 }; o.rest = true; } } // elle roule, puis s'arrête
   } }
-  const b = quiet(() => o.dim.getBlock(o.pos));
-  if (!b || b.isAir || b.isLiquid || !b.isSolid) return;
+  if (!plein(o.dim, o.pos)) return; const b = quiet(() => o.dim.getBlock(o.pos)); if (!b) return;
   for (let k = 1; k <= 3; k++) {
-    const h = quiet(() => o.dim.getBlockFromRay(add(o.pos, { x: 0, y: k, z: 0 }), { x: 0, y: -1, z: 0 }, { maxDistance: k + 0.5, includePassableBlocks: false }));
+    const h = quiet(() => rayBloc(o.dim, add(o.pos, { x: 0, y: k, z: 0 }), { x: 0, y: -1, z: 0 }, { maxDistance: k + 0.5, includePassableBlocks: false }));
     if (h && h.block.location.y + h.faceLocation.y > o.pos.y) { o.pos = { x: o.pos.x, y: h.block.location.y + h.faceLocation.y + 0.16, z: o.pos.z }; o.vel = { x: o.vel.x * 0.5, y: 0, z: o.vel.z * 0.5 }; return; }
   }
 }
-const covered = (dim, pos, o) => { const to = sub(o.getHeadLocation(), pos), d = len(to); return d > 0.8 && !!quiet(() => dim.getBlockFromRay(pos, norm(to), { maxDistance: d - 0.4, includePassableBlocks: false })); };
+const covered = (dim, pos, o) => { const to = sub(o.getHeadLocation(), pos), d = len(to); return d > 0.8 && !!quiet(() => rayBloc(dim, pos, norm(to), { maxDistance: d - 0.4, includePassableBlocks: false })); };
 /** Oreilles qui sifflent : sons étouffés, sifflement, battements de cœur, jambes lourdes */
 function stun(p, force, flash) {
   if (force < 0.12 || p.getGameMode() === GameMode.Spectator) return;
@@ -823,7 +874,7 @@ function slam(dim, pos, force, reach) {
   }
 }
 function flashbang(dim, ground, owner) {
-  const up = quiet(() => dim.getBlockFromRay(ground, { x: 0, y: 1, z: 0 }, { maxDistance: 1.1, includePassableBlocks: false })), pos = add(ground, { x: 0, y: up ? 0.25 : 0.9, z: 0 }); // elle claque au-dessus du sol
+  const up = quiet(() => rayBloc(dim, ground, { x: 0, y: 1, z: 0 }, { maxDistance: 1.1, includePassableBlocks: false })), pos = add(ground, { x: 0, y: up ? 0.25 : 0.9, z: 0 }); // elle claque au-dessus du sol
   fx(dim, "exp_flash", pos, { taille: 2.2 }); fx(dim, "exp_etincelles", pos, { taille: 0.8 }); fx(dim, "exp_fumee", pos, { taille: 0.35 });
   report(dim, pos, "aveuglante", "explosion_loin", 1.6, 200);
   for (const o of gens()) {
@@ -865,7 +916,7 @@ export function explode(dim, pos, kind, owner, boost = 1) {
   for (const e of quiet(() => dim.getEntities({ location: pos, maxDistance: K.radius, excludeTypes: IGNORE })) ?? []) {
     if (!e.getComponent("minecraft:health") || allied(src, e)) continue;
     const to = sub(add(e.location, { x: 0, y: 0.9, z: 0 }), pos), d = len(to);
-    if (d > 0.9 && quiet(() => dim.getBlockFromRay(pos, norm(to), { maxDistance: d - 0.4, includePassableBlocks: false }))) continue; // à couvert
+    if (d > 0.9 && quiet(() => rayBloc(dim, pos, norm(to), { maxDistance: d - 0.4, includePassableBlocks: false }))) continue; // à couvert
     const f = Math.max(0, 1 - d / (K.radius + 1)), push = norm({ x: to.x, y: 0, z: to.z });
     const player = src?.typeId === "minecraft:player" && src.id !== e.id ? src : undefined;
     const hit = shielded(e, K.dmg * f * boost, "souffle");
@@ -899,7 +950,7 @@ function stepComet(c) {
   c.vel = { x: c.vel.x * 0.985, y: c.vel.y - 0.045, z: c.vel.z * 0.985 }; c.pos = add(c.pos, c.vel);
   fx(c.dim, "comete", c.pos); if (c.age % 2 === 0) fx(c.dim, "sillage_noir", c.pos, { taille: 0.13 });
   if (++c.age > 60) return false;
-  if (c.vel.y < 0 && quiet(() => c.dim.getBlock(c.pos)?.isSolid)) { fx(c.dim, "etincelles", c.pos, { direction: { x: 0, y: 1, z: 0 } }); return false; }
+  if (c.vel.y < 0 && plein(c.dim, c.pos)) { fx(c.dim, "etincelles", c.pos, { direction: { x: 0, y: 1, z: 0 } }); return false; }
   return true;
 }
 
@@ -909,11 +960,10 @@ let shots = [];
 const live = new Set();
 function launch(p, kind, dir, view) {
   const dim = p.dimension, F = FLIGHT[kind], hand = !!F.bounce;
-  const near = hand && quiet(() => dim.getBlockFromRay(p.getHeadLocation(), dir, { maxDistance: 0.7, includePassableBlocks: false })), room = near ? Math.max(0, len(sub(add(near.block.location, near.faceLocation), p.getHeadLocation())) - 0.2) : 0.5; // collé à un mur, elle part devant le mur et pas dedans
-  const pos = hand ? add(p.getHeadLocation(), mul(dir, room)) : add(p.getHeadLocation(), mul(dir, 0.9));
+  const pos = hand ? depart(dim, p.getHeadLocation(), dir, 0.5) : add(p.getHeadLocation(), mul(dir, 0.9)); // collé à un mur, elle part devant le mur et pas dedans
   const entity = quiet(() => dim.spawnEntity(F.type, pos));
   if (entity) { live.add(entity.id); if (!hand) viser(entity, dir, undefined); }
-  const o = { ...F, kind, entity, dim, pos, dir, vel: mul(dir, F.speed), owner: p, age: 0, target: undefined, boost: hand ? 1 : state(p).g?.boost ?? 1, ammo: hand ? 0 : state(p).g?.mods.b ?? 0 };
+  const o = { ...F, kind, entity, dim, pos, libre: hand ? { ...p.getHeadLocation() } : undefined, dir, vel: mul(dir, F.speed), owner: p, age: 0, target: undefined, boost: hand ? 1 : state(p).g?.boost ?? 1, ammo: hand ? 0 : state(p).g?.mods.b ?? 0 };
   if (hand) o.vel = add(o.vel, mul(p.getVelocity(), 0.6));
   if (kind === "missile") {
     const s = state(p);
@@ -921,7 +971,7 @@ function launch(p, kind, dir, view) {
     s.lock = null;
   }
   if (kind === "gl" && p.isSneaking) { // éclatement programmé : un peu après la distance visée
-    const eye = p.getHeadLocation(), h = quiet(() => dim.getBlockFromRay(eye, view, { maxDistance: 110, includePassableBlocks: false })), d = h ? len(sub(add(h.block.location, h.faceLocation), eye)) : 0;
+    const eye = p.getHeadLocation(), h = quiet(() => rayBloc(dim, eye, view, { maxDistance: 110, includePassableBlocks: false })), d = h ? len(sub(add(h.block.location, h.faceLocation), eye)) : 0;
     if (d > 8) {
       const to = add(add(eye, mul(view, d + 1.4)), { x: 0, y: 0.9, z: 0 }), gap = sub(to, o.pos), T = Math.max(4, Math.round(Math.hypot(gap.x, gap.z) / 1.75)), reach = (1 - 0.995 ** T) / 0.005; // l'arme relève le tir toute seule
       o.vel = { x: gap.x / reach, y: gap.y / T + (o.gravity * (T + 1)) / 2, z: gap.z / reach }; o.life = T; hud(p, (EN ? `§bAirburst set: §f${Math.round(d)} m` : `§bÉclatement programmé : §f${Math.round(d)} m`), 25); }
@@ -995,11 +1045,11 @@ function stepShot(o) {
   else if (!o.rest) o.vel = { x: o.vel.x * 0.995, y: o.vel.y - o.gravity, z: o.vel.z * 0.995 };
   const step = len(o.vel);
   if (step > 0.001 && !o.rest) {
-    const d = norm(o.vel), hit = o.dim.getBlockFromRay(o.pos, d, { maxDistance: step + (o.bounce ? 0.12 : 0), includePassableBlocks: false });
+    const d = norm(o.vel), hit = rayBloc(o.dim, o.pos, d, { maxDistance: step + (o.bounce ? 0.12 : 0), includePassableBlocks: false });
     const at = hit && add(hit.block.location, hit.faceLocation);
     if (!o.bounce) {
       if (!o.calm && hitAir(o.dim, o.pos, o.vel, 120, o.owner, 1.2)) return detonate(o, o.pos);
-      const first = o.dim.getEntitiesFromRay(o.pos, d, { maxDistance: Math.max(0.1, at ? len(sub(at, o.pos)) : step), excludeTypes: IGNORE })
+      const first = rayEntites(o.dim, o.pos, d, { maxDistance: Math.max(0.1, at ? len(sub(at, o.pos)) : step), excludeTypes: IGNORE })
         .filter((h) => h.entity.id !== quiet(() => o.owner?.id)).sort((a, b) => a.distance - b.distance)[0];
       if (first) return detonate(o, add(o.pos, mul(d, Math.max(0, first.distance - 0.2))));
       if (at) return detonate(o, add(at, mul(d, -0.3)));
@@ -1012,12 +1062,12 @@ function stepShot(o) {
       if (fast > 0.18) sound(o.dim, "rebond", o.pos, Math.min(1, fast));
     } else {
       // une grenade qui touche quelqu'un retombe à ses pieds
-      const qui = !o.tape && Math.hypot(o.vel.x, o.vel.z) > 0.2 ? o.dim.getEntitiesFromRay(o.pos, d, { maxDistance: step, excludeTypes: IGNORE }).find((h) => h.entity.id !== quiet(() => o.owner?.id)) : undefined;
+      const qui = !o.tape && Math.hypot(o.vel.x, o.vel.z) > 0.2 ? rayEntites(o.dim, o.pos, d, { maxDistance: step, excludeTypes: IGNORE }).find((h) => h.entity.id !== quiet(() => o.owner?.id)) : undefined;
       if (qui) { o.tape = 1; o.pos = add(o.pos, mul(d, Math.max(0, qui.distance - 0.15))); o.vel = { x: o.vel.x * -0.14, y: Math.min(0, o.vel.y * 0.3), z: o.vel.z * -0.14 }; sound(o.dim, "rebond", o.pos, 0.6); } else o.pos = add(o.pos, o.vel);
     }
   }
-  if (o.rest && o.age % 4 === 0 && !quiet(() => o.dim.getBlockFromRay(o.pos, { x: 0, y: -1, z: 0 }, { maxDistance: 0.3 + (o.haut ?? 0), includePassableBlocks: false }))) { o.rest = false; o.haut = 0; }
-  if (o.bounce && !o.pose) unstick(o);
+  if (o.rest && o.age % 4 === 0 && !quiet(() => rayBloc(o.dim, o.pos, { x: 0, y: -1, z: 0 }, { maxDistance: 0.3 + (o.haut ?? 0), includePassableBlocks: false }))) { o.rest = false; o.haut = 0; }
+  if (o.bounce && !o.pose) { ecarter(o); unstick(o); const v = Math.hypot(o.vel.x, o.vel.z) < 0.22 && Math.abs(o.vel.y) < 0.12 ? 2 : 1; if (!o.rest && o.sol !== v) { o.sol = v; quiet(() => o.entity?.setProperty("arsenal:vol", v)); } } // elle ralentit : elle tourne moins vite
   follow(o);
   if (o.accel) {
     fx(o.dim, "flamme", sub(o.pos, mul(norm(o.vel), 0.7)), { direction: mul(norm(o.vel), -1) });
@@ -1093,7 +1143,7 @@ function useC4(p) {
     if (!p.isValid || held(p)?.typeId !== "arsenal:c4") return;
     consume(p, "arsenal:c4"); sound(p.dimension, "lancer", p.location, 1);
     const v = p.getViewDirection();
-    hurl({ dim: p.dimension, owner: p, oid: p.id, pos: add(p.getHeadLocation(), mul(v, 0.5)), vel: add(mul(norm(add(v, { x: 0, y: 0.1, z: 0 })), 0.95), mul(p.getVelocity(), 0.6)) });
+    hurl({ dim: p.dimension, owner: p, oid: p.id, pos: depart(p.dimension, p.getHeadLocation(), v, 0.5), vel: add(mul(norm(add(v, { x: 0, y: 0.1, z: 0 })), 0.95), mul(p.getVelocity(), 0.6)) });
   }, 5);
 }
 /** Charges en l'air */
@@ -1106,9 +1156,9 @@ function hurl(o) {
 function stepToss(o) {
   if (++o.age > 200 || o.pos.y < -70) { if (o.entity) { live.delete(o.entity.id); quiet(() => o.entity.remove()); } return false; }
   o.vel = { x: o.vel.x * 0.99, y: o.vel.y - 0.05, z: o.vel.z * 0.99 };
-  const step = len(o.vel), d = norm(o.vel), hit = o.dim.getBlockFromRay(o.pos, d, { maxDistance: step + 0.05, includePassableBlocks: false });
+  const step = len(o.vel), d = norm(o.vel), hit = rayBloc(o.dim, o.pos, d, { maxDistance: step + 0.05, includePassableBlocks: false });
   const reach = hit ? len(sub(add(hit.block.location, hit.faceLocation), o.pos)) : step;
-  const body = o.dim.getEntitiesFromRay(o.pos, d, { maxDistance: Math.max(0.1, reach), excludeTypes: IGNORE }).filter((h) => (o.age > 6 || h.entity.id !== o.oid) && h.entity.getComponent("minecraft:health")).sort((a, b) => a.distance - b.distance)[0];
+  const body = rayEntites(o.dim, o.pos, d, { maxDistance: Math.max(0.1, reach), excludeTypes: IGNORE }).filter((h) => (o.age > 6 || h.entity.id !== o.oid) && h.entity.getComponent("minecraft:health")).sort((a, b) => a.distance - b.distance)[0];
   if (!hit && !body) { o.pos = add(o.pos, o.vel); quiet(() => { o.entity?.clearVelocity(); o.entity?.teleport(o.pos, { keepVelocity: false }); }); return true; }
   const n = hit && !body ? NORMAL[hit.face] : [0, 1, 0], at = body ? add(o.pos, mul(d, body.distance)) : add(add(hit.block.location, hit.faceLocation), { x: n[0] * 0.075, y: n[1] * 0.075, z: n[2] * 0.075 });
   /** @type {any} */
@@ -1120,9 +1170,19 @@ function stepToss(o) {
   sound(o.dim, "tube_mis", at, 1.1, 1.2);
   system.runTimeout(() => { sound(o.dim, "armer", center(c), 1); fx(o.dim, "voyant", center(c)); }, 5);
   const total = charges.filter((x) => x.o === o.oid && !x.fired).length;
-  quiet(() => o.owner?.isValid && hud(o.owner, (EN ? `§f${I_C4} §aCharges placed: ${total} §8- sneak + detonator: only the one you aim at` : `§f${I_C4} §a${total} charge${total > 1 ? "s" : ""} collée${total > 1 ? "s" : ""} §8- accroupi + détonateur : seulement celle que tu vises`), 45));
+  quiet(() => o.owner?.isValid && !o.muet && hud(o.owner, (EN ? `§f${I_C4} §aCharges placed: ${total} §8- sneak + detonator: only the one you aim at` : `§f${I_C4} §a${total} charge${total > 1 ? "s" : ""} collée${total > 1 ? "s" : ""} §8- accroupi + détonateur : seulement celle que tu vises`), 45));
   return false;
 }
+/** Le bloc qui portait une charge a disparu, ou un bloc a été posé dessus : elle se décolle au lieu de flotter ou de rester prise dedans */
+boucle(() => {
+  for (const c of [...charges]) {
+    if (c.fired || c.on || !NORMAL[c.f]) continue; const dim = monde(c.dim), q = center(c), n = NORMAL[c.f], v = { x: -n[0], y: -n[1], z: -n[2] }; if (!quiet(() => dim.getBlock(q))) continue;
+    // on regarde le bloc qui la porte, sans rayon : tant qu'il est là, elle ne bouge pas
+    const pris = plein(dim, q), mur = quiet(() => dim.getBlock(add(q, mul(v, 0.3)))); if (!pris && (!mur || !(mur.isAir || mur.isLiquid))) continue;
+    let at = q; if (pris) { const libre = [n, [0, 1, 0], [1, 0, 0], [-1, 0, 0], [0, 0, 1], [0, 0, -1]].map(([x, y, z]) => ({ x: Math.floor(q.x) + 0.5 + x, y: Math.floor(q.y) + 0.3 + y, z: Math.floor(q.z) + 0.5 + z })).find((o) => !plein(dim, o)); if (!libre) continue; at = libre; }
+    charges = charges.filter((x) => x !== c); dropPack(c); hurl({ dim, owner: gens().find((p) => p.id === c.o), oid: c.o, pos: at, vel: { x: 0, y: -0.05, z: 0 }, muet: true });
+  }
+}, 10);
 function blowCharge(c, delay) {
   c.fired = true;
   system.runTimeout(() => {
@@ -1198,9 +1258,9 @@ function optics(p, s, levels, now) {
   const cle = s.bino ? "bino" : s.pose, M = (s.crans ??= {}); if (!s.optic) { s.lv = M[cle] ?? (s.bino ? 0 : s.g?.cran ?? 0); s.cran = s.bino ? undefined : quiet(() => p.selectedSlotIndex); }
   s.lv = (((s.lv ?? 0) % levels.length) + levels.length) % levels.length; M[cle] = s.lv;
   const mag = levels[s.lv], eye = p.getHeadLocation(), v = p.getViewDirection(), max = Math.max(220, s.g?.levels ? s.g.range : 0);
-  const b = quiet(() => p.dimension.getBlockFromRay(eye, v, { maxDistance: max, includePassableBlocks: false }));
+  const b = quiet(() => rayBloc(p.dimension, eye, v, { maxDistance: max, includePassableBlocks: false }));
   let d = b ? len(sub(add(b.block.location, b.faceLocation), eye)) : 0, name = "";
-  const mur = d, e = quiet(() => p.dimension.getEntitiesFromRay(eye, v, { maxDistance: d || max, excludeTypes: IGNORE }))?.filter((h) => h.entity.id !== p.id).sort((a, c) => a.distance - c.distance)[0];
+  const mur = d, e = quiet(() => rayEntites(p.dimension, eye, v, { maxDistance: d || max, excludeTypes: IGNORE }))?.filter((h) => h.entity.id !== p.id).sort((a, c) => a.distance - c.distance)[0];
   if (e) { d = e.distance; name = e.entity.typeId; }
   s.range = d; s.seen = name; s.aimed = e?.entity;
   if (!s.optic || s.shownMag !== mag) { quiet(() => p.camera.setFov({ fov: 30, easeOptions: { easeTime: 0.12, easeType: EasingType.OutQuad } })); s.shownMag = mag; }
@@ -1229,7 +1289,7 @@ function outfit(p, s, now) {
   if (VESTS[chest]?.lourd && now % 40 < 5) quiet(() => p.addEffect("slowness", 60, { amplifier: 0, showParticles: false }));
   if (s.masked && now >= (s.breath ?? 0)) { s.breath = now + 72; own(p, "respiration", 0.45); }
 }
-const SLOT_ANIM = { o: "opt", c: "can", a: "acc", m: "cha", r: "rar" };
+const SLOT_ANIM = { o: "opt", c: "can", a: "acc", m: "cha", r: "rar", p: "peau" };
 function posture(p, s, id, now) {
   const g = s.g;
   const name = GUNS[id] ? short(id) : "";
@@ -1259,7 +1319,7 @@ function posture(p, s, id, now) {
     if (scope) { if (scope !== MASK_VIEW && scope !== HEAT_VIEW && scope !== FPV_VIEW && scope !== CAM_VIEW && scope !== GUN_VIEW) own(p, "clic", 0.4, 1.5); system.runTimeout(show, 2); } else show();
   }
   if (g?.mods.a === 2 && !s.reload && now % 2 === 0) quiet(() => {
-    const eye = p.getHeadLocation(), v = p.getViewDirection(), hit = p.dimension.getBlockFromRay(eye, v, { maxDistance: 48, includePassableBlocks: false });
+    const eye = p.getHeadLocation(), v = p.getViewDirection(), hit = rayBloc(p.dimension, eye, v, { maxDistance: 48, includePassableBlocks: false });
     if (hit) { const n = NORMAL[hit.face]; fx(p.dimension, "point_laser", add(add(hit.block.location, hit.faceLocation), { x: n[0] * 0.03, y: n[1] * 0.03, z: n[2] * 0.03 })); }
   });
   if (id !== "arsenal:lance_missiles" || !p.isSneaking || s.reload) { s.lock = null; return; }
@@ -1269,7 +1329,7 @@ function posture(p, s, id, now) {
   for (const e of quiet(() => p.dimension.getEntities({ location: p.location, maxDistance: 140, excludeTypes: IGNORE })) ?? []) {
     if (e.id === p.id || (!isAir(e) && (!e.getComponent("minecraft:health") || len(sub(e.location, p.location)) > 96))) continue;
     const to = sub(add(e.location, { x: 0, y: 0.9, z: 0 }), eye), d = dot(norm(to), view);
-    if (d > score && !smoky(p.dimension, eye, e.location) && !quiet(() => p.dimension.getBlockFromRay(eye, norm(to), { maxDistance: Math.max(0.1, len(to) - 0.6), includePassableBlocks: false }))) { best = e; score = d; }
+    if (d > score && !smoky(p.dimension, eye, e.location) && !quiet(() => rayBloc(p.dimension, eye, norm(to), { maxDistance: Math.max(0.1, len(to) - 0.6), includePassableBlocks: false }))) { best = e; score = d; }
   }
   if (!best) { s.lock = null; return; }
   if (s.lock?.entity.id !== best.id) s.lock = { entity: best, since: now, ready: false };
@@ -1316,6 +1376,8 @@ const agir = (p) => { /** @type {any} */ (state(p)).agit = system.currentTick; }
 world.afterEvents.itemUse.subscribe(({ source }) => { if (source?.typeId === "minecraft:player") quiet(() => agir(source)); });
 world.afterEvents.playerInteractWithBlock.subscribe(({ player }) => quiet(() => agir(player)));
 
+/** Une peinture se choisit sur l'arme elle-même */
+const iconeMod = (id, k, i) => (k === "p" ? `textures/items/arsenal/peau/${short(id)}_${i}` : `${ICONS}mod_${MODULES[k].icon}_${i}`);
 async function bench(p, at, front) {
   const item = held(p), id = item?.typeId ?? "", gun = GUNS[id] ? id : "";
   const form = new ActionFormData().title((EN ? "Gunsmith's Bench" : "Établi d'armurier")), acts = [];
@@ -1326,10 +1388,10 @@ async function bench(p, at, front) {
 ${sheet(id, tune(id, m))}
 
 §7Weapon parts: §f${creative(p) ? "unlimited" : countAmmo(p, PIECE)}` : `${R.c}§l${NAMES[id]}§r ${R.c}${R.n}\n\n${sheet(id, tune(id, m))}\n\n§7Pièces d'arme : §f${creative(p) ? "illimitées" : countAmmo(p, PIECE)}`));
-    for (const k of ["b", "o", "c", "a", "m"]) {
+    for (const k of ["b", "o", "c", "a", "m", "p"]) {
       if (!SLOTS[id][k]?.length) continue;
       const cur = MODULES[k].list[m[k]];
-      form.button((EN ? `${MODULES[k].label}\n§8${cur ? cur.n : "empty slot"}` : `${MODULES[k].label}\n§8${cur ? cur.n : "emplacement libre"}`), `${ICONS}mod_${MODULES[k].icon}_${m[k] || SLOTS[id][k][0]}`);
+      form.button((EN ? `${MODULES[k].label}\n§8${cur ? cur.n : "empty slot"}` : `${MODULES[k].label}\n§8${cur ? cur.n : "emplacement libre"}`), iconeMod(id, k, m[k] || SLOTS[id][k][0]));
       acts.push(() => pickModule(p, at, front, id, k));
     }
     if (m.r < 4) { const N = RARITY[m.r + 1]; form.button((EN ? `Upgrade: ${N.n}
@@ -1362,7 +1424,7 @@ async function pickModule(p, at, front, id, k) {
   const m = parseMods(item.getDynamicProperty("mods")), M = MODULES[k], choices = SLOTS[id][k];
   const form = new ActionFormData().title(M.label).body((EN ? `§7${NAMES[id]}
 §8The replaced module gives back half of its parts.` : `§7${NAMES[id]}\n§8Le module remplacé rend la moitié de ses pièces.`));
-  for (const i of choices) { const x = M.list[i], on = m[k] === i; form.button((EN ? `${x.n}${on ? " §2(fitted)" : ""}\n§8${on ? x.d : x.d + " - "}${on ? "" : price(p, [[PIECE, x.p]])}` : `${x.n}${on ? " §2(monté)" : ""}\n§8${on ? x.d : x.d + " - "}${on ? "" : price(p, [[PIECE, x.p]])}`), `${ICONS}mod_${M.icon}_${i}`); }
+  for (const i of choices) { const x = M.list[i], on = m[k] === i; form.button((EN ? `${x.n}${on ? " §2(fitted)" : ""}\n§8${on ? x.d : x.d + " - "}${on ? "" : price(p, [[PIECE, x.p]])}` : `${x.n}${on ? " §2(monté)" : ""}\n§8${on ? x.d : x.d + " - "}${on ? "" : price(p, [[PIECE, x.p]])}`), iconeMod(id, k, i)); }
   if (m[k]) form.button((EN ? "Remove the module" : "Retirer le module"), "textures/ui/cancel");
   form.button((EN ? "Back" : "Retour"), "textures/ui/arrow_left");
   const pick = await ask(p, form);
@@ -1473,6 +1535,7 @@ world.afterEvents.playerSwingStart.subscribe(({ player, heldItemStack, swingSour
   const id = heldItemStack?.typeId, st = /** @type {any} */ (state(player));
   const C_ = st.console ?? st.vue ?? st.tourelle; if (C_) { if (swingSource !== EntitySwingSource.UseItem) C_.press = true; return; }
   if (st.fpv) { if (swingSource !== EntitySwingSource.UseItem) { if (st.fpv.cam) st.fpv.rentre = true; else detonateFpv(player); } return; }
+  if (st.veh) { if (swingSource === EntitySwingSource.Attack || swingSource === EntitySwingSource.Mine) { if (st.veh.v.V.air && !st.veh.v.simple && quiet(() => player.inputInfo.lastInputModeUsed) === InputMode.Gamepad) st.veh.haut = true; else st.veh.clic = true; } return; }
   if (st.bino) return; if (st.optic) { if (system.currentTick >= (st.zoomAt ?? 0)) { st.zoomAt = system.currentTick + 5; nextZoom(player, st); } return; }
   if (id && GUNS[id] && (swingSource === EntitySwingSource.Attack || swingSource === EntitySwingSource.Mine)) startReload(player, id);
 });

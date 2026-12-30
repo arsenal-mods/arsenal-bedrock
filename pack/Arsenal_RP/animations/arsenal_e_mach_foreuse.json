@@ -1,0 +1,1 @@
+{"format_version":"1.8.0","animations":{"animation.arsenal.entite.mach_foreuse":{"loop":true,"bones":{"rot":{"rotation":["0.0","v.a*4.0","0.0"]},"mobile":{"position":["0.0","(math.sin(v.a)-1.0)*2.6*v.w","0.0"]},"racine":{"position":["0.0","-1.68","0.0"]}}}}}

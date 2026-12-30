@@ -1,3 +1,4 @@
+import { rayBloc } from "./rayons.js";
 import { boucles } from "./erreurs.js";
 import { EN } from "./langue.js";
 import { world, system, MolangVariableMap } from "@minecraft/server";
@@ -26,7 +27,7 @@ boucle(() => {
     // la lunette d'un tireur brille pour celui qu'il vise
     if (s.optic && !absent(p)) for (const q of J) { if (q === p || q.dimension.id !== p.dimension.id || friend(p.id, q.id)) continue; const d = sub(q.getHeadLocation(), eye), L = len(d); if (L > 22 && L < 220 && dot(norm(d), v) > 0.985) eclat(q, add(eye, mul(v, 0.6)), "lueur", 0.7); }
     // point laser : le module d'arme et le désignateur se voient
-    if ((s.g?.mods?.a === 2 && !s.optic) || id === "arsenal:designateur") { const h = p.dimension.getBlockFromRay(eye, v, { maxDistance: id === "arsenal:designateur" ? 90 : 34, includePassableBlocks: false }); if (h) fx(p.dimension, "voyant", add(add(h.block.location, h.faceLocation), mul(v, -0.06))); }
+    if ((s.g?.mods?.a === 2 && !s.optic) || id === "arsenal:designateur") { const h = rayBloc(p.dimension, eye, v, { maxDistance: id === "arsenal:designateur" ? 90 : 34, includePassableBlocks: false }); if (h) fx(p.dimension, "voyant", add(add(h.block.location, h.faceLocation), mul(v, -0.06))); }
     if (id === "arsenal:detonateur" && now % 20 < 5) { const n = chargesDe(p); hud(p, n ? (EN ? `§fCharges placed: ${n} §8- sneak: only the one you aim at` : `§f${n} charge${n > 1 ? "s" : ""} posée${n > 1 ? "s" : ""} §8- accroupi : seulement celle que tu vises`) : (EN ? "§7No charge placed" : "§7Aucune charge posée"), 24); }
     // désamorcer une charge ennemie avec l'outil
     if (id === "arsenal:outil" && now % 10 < 5) { const c = chercherC4(p, 3.2); if (c) { s.desam = (s.desam ?? 0) + 1; sound(p.dimension, "etabli_visser", p.location, 0.9); hud(p, (EN ? `§6Defusing ${"■".repeat(Math.min(6, s.desam))}§8${"□".repeat(Math.max(0, 6 - s.desam))}` : `§6Désamorçage ${"■".repeat(Math.min(6, s.desam))}§8${"□".repeat(Math.max(0, 6 - s.desam))}`), 14); if (s.desam >= 6) { s.desam = 0; c(); own(p, "menu_ok"); hud(p, (EN ? "§aCharge defused" : "§aCharge désamorcée"), 50); } } else s.desam = 0; }

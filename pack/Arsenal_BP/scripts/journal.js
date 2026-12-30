@@ -1,7 +1,7 @@
 import { garderMonde, lireMonde } from "./memoire.js";
 import { EN, bilingue } from "./langue.js";
 import { world, system } from "@minecraft/server";
-import { ActionFormData } from "@minecraft/server-ui";
+import { ActionFormData } from "./ecrans.js";
 import { gens, quiet, own, hud, state, ask } from "./main.js";
 import { bases, flying, flat, icon, jammed } from "./missiles.js";
 import { friend, eta, linked } from "./radar.js";

@@ -1,7 +1,7 @@
 import { boucles } from "./erreurs.js";
 import { EN, bilingue } from "./langue.js";
 import { world, system, EntitySwingSource, ItemStack } from "@minecraft/server";
-import { ActionFormData, ModalFormData } from "@minecraft/server-ui";
+import { ActionFormData, ModalFormData } from "./ecrans.js";
 import { ask, creative, gens, hud, own, quiet, state } from "./main.js";
 import { NAMES } from "./donnees.js";
 import { icon } from "./missiles.js";

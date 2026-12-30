@@ -1,3 +1,4 @@
+import { duo } from "./gabarits.js";
 import { boucles } from "./erreurs.js";
 import { ART } from "./pieces.js";
 import { world, system } from "@minecraft/server";
@@ -10,7 +11,7 @@ const boucle = boucles("machines");
 
 // ===================== PARTIES MOBILES =====================
 // Le bloc est le socle ; ce qui bouge (rampe, tourelle, antenne) est une entité posée dessus, recréée si elle manque.
-const RIG = /** @type {Record<string, any>} */ ({ ...Object.fromEntries(Object.entries(ART).map(([k, v]) => [v, { type: k.replace("arsenal:", "arsenal:piece_"), h: 0 }])), table: { type: "arsenal:table_tac", h: 0 }, cam2: { type: "arsenal:porte_zircon", h: 0 }, cam1: { type: "arsenal:porte_lourd", h: 0 }, silo: { type: "arsenal:silo", h: 0 } });
+const RIG = /** @type {Record<string, any>} */ ({ ...Object.fromEntries(Object.entries(ART).map(([k, v]) => [v, { type: k.replace("arsenal:", "arsenal:piece_"), h: 0 }])), table: { type: "arsenal:table_tac", h: 0 }, cam2: { type: "arsenal:porte_zircon", h: 0 }, cam1: { type: "arsenal:porte_lourd", h: 0 }, cam3: { type: "arsenal:porte_yars", h: 0 }, cam4: { type: "arsenal:porte_iskander", h: 0 }, cam5: { type: "arsenal:porte_conteneur", h: 0 }, silo: { type: "arsenal:silo", h: 0 } });
 export const PARTS = { cc: { type: "arsenal:centre_tour", h: 0 }, ciws: { type: "arsenal:gatling_tour", h: 0 }, lrm: { type: "arsenal:lrm_tour", h: 0 }, lm: { type: "arsenal:rampe", h: 0 }, dca: { type: "arsenal:tourelle", h: 0 }, radar: { type: "arsenal:antenne", h: 0 } };
 const kit = (b) => RIG[b.g] ?? PARTS[b.k];
 // ---- monte-charge : une machine de base souterraine vit au fond de son puits et monte à la surface
@@ -55,7 +56,7 @@ export function mount(b, fresh = false) {
   if (b.pit) put(s, "cache", lift(b) === 0 && !b.busy && !gens().some((p) => p.dimension.id === b.d && Math.abs(p.location.y - b.y) < 9 && flat(p.location, b) < 24) ? 1 : 0); // au fond de son puits, sans témoin : pas dessinée
   put(s, "hs", jammed(b) ? 1 : 0); if (b.k === "art") { put(s, "alerte", jammed(b) ? 0 : b.busy ? 2 : b.n ? 1 : 0); return s; } put(s, "design", b.ds ?? 0); put(s, "livree", b.lv ?? 0);
   put(s, "alerte", jammed(b) ? 0 : b.busy || alert(b) || s.v.tir === 1 && b.k === "ciws" ? 2 : b.k === "radar" || b.k === "cc" || (b.k === "lm" ? b.m : b.n && !b.hold) ? 1 : 0);
-  if (b.k === "lm" && !b.busy) { put(s, "missile", b.m); if (system.currentTick > (b.shut ?? 0)) { put(s, "etat", 0); if (b.g === "cam2") put(s, "caps", b.m ? (b.r2 ? 2 : 1) : 0); } }
+  if (b.k === "lm" && !b.busy) { put(s, "missile", b.m); if (system.currentTick > (b.shut ?? 0)) { put(s, "etat", 0); if (duo(b)) put(s, "caps", b.m ? (b.r2 ? 2 : 1) : 0); } }
   if (b.k === "dca" || b.k === "lrm") put(s, "tubes", shown(b));
   return s;
 }

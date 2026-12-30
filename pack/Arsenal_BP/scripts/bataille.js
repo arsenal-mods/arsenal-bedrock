@@ -2,7 +2,7 @@ import { garderMonde, lireMonde } from "./memoire.js";
 import { boucles, noter } from "./erreurs.js";
 import { EN, bilingue } from "./langue.js";
 import { world, system, EasingType, GameMode, DisplaySlotId, ObjectiveSortOrder, WeatherType, LocationWaypoint, WaypointTexture, ItemStack, EquipmentSlot } from "@minecraft/server";
-import { ActionFormData, ModalFormData } from "@minecraft/server-ui";
+import { ActionFormData, ModalFormData } from "./ecrans.js";
 import { gens, add, quiet, fx, sound, own, report, hud, state, ask, live, creative, countAmmo, explode, giveKit, imposer, illimite, shake, rnd, GUNS, CLIPS, world_, monde } from "./main.js";
 import { bases, flat, flying, jammed, icon, save as saveBases, stopAll, tell, visual, drop } from "./missiles.js";
 import { friend, sendPlane, sendSwarm } from "./radar.js";

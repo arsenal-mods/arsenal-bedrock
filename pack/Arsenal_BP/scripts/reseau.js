@@ -1,3 +1,4 @@
+import { rayBloc } from "./rayons.js";
 import { garderMonde, lireMonde } from "./memoire.js";
 import { boucles } from "./erreurs.js";
 import { EN, bilingue } from "./langue.js";
@@ -169,7 +170,7 @@ function hook(b, to) {
   return { x: b.x + 0.5 + u.x * r, y: b.y + h, z: b.z + 0.5 + u.z * r };
 }
 /** Hauteur au-dessus du sol, pour savoir jusqu'où pend un bout coupé */
-const garde = (dim, q) => { const h = quiet(() => dim.getBlockFromRay({ x: q.x, y: q.y, z: q.z }, { x: 0, y: -1, z: 0 }, { maxDistance: 14, includePassableBlocks: false })); return h ? Math.max(0.2, q.y - h.block.location.y - h.faceLocation.y) : 1.2; };
+const garde = (dim, q) => { const h = quiet(() => rayBloc(dim, { x: q.x, y: q.y, z: q.z }, { x: 0, y: -1, z: 0 }, { maxDistance: 14, includePassableBlocks: false })); return h ? Math.max(0.2, q.y - h.block.location.y - h.faceLocation.y) : 1.2; };
 function montrer() {
   const now = system.currentTick;
   for (const c of cables) {

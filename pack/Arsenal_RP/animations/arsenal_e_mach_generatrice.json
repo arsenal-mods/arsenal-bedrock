@@ -1,0 +1,1 @@
+{"format_version":"1.8.0","animations":{"animation.arsenal.entite.mach_generatrice":{"loop":true,"bones":{"rot":{"rotation":["0.0","0.0","v.a*6.0"]},"fixe":{"position":["0.0","math.sin(q.life_time*1300.0)*0.05*v.w","0.0"]},"racine":{"position":["0.0","-1.6","0.0"]}}}}}

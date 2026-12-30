@@ -1,5 +1,5 @@
 import { EN, bilingue } from "./langue.js";
-import { ActionFormData } from "@minecraft/server-ui";
+import { ActionFormData } from "./ecrans.js";
 import { gens, quiet, own, hud, state, ask } from "./main.js";
 import { flat, icon, bases } from "./missiles.js";
 import { friend } from "./radar.js";

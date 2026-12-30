@@ -1,3 +1,4 @@
+import { rayBloc } from "./rayons.js";
 import { boucles } from "./erreurs.js";
 import { EN } from "./langue.js";
 import { world, system, EntityDamageCause } from "@minecraft/server";
@@ -79,7 +80,7 @@ export function parachuter(p, t) {
 boucle(() => {
   const now = system.currentTick; for (const C of [...colis]) quiet(() => (jeu.b ? jeu.b.phase === "combat" && !jeu.b.pause && vieColis(C, now) : retirer(C))); quiet(() => vieOgive(now));
   for (const [id, S] of sauts) { const p = S.p, k = now - S.t, fin = () => { sauts.delete(id); if (S.e) { live.delete(S.e.id); quiet(() => S.e.remove()); } quiet(() => { p.addEffect("slow_falling", 24, { showParticles: false }); p.addEffect("resistance", 30, { amplifier: 4, showParticles: false }); }); }; // la voile se détache une fois au sol, jamais avant if (!p.isValid || (quiet(() => p.getComponent("minecraft:health")?.currentValue) ?? 0) <= 0) { fin(); continue; }
-    const h = quiet(() => p.dimension.getBlockFromRay(p.location, { x: 0, y: -1, z: 0 }, { maxDistance: 120, includePassableBlocks: false, includeLiquidBlocks: true })), haut = h ? p.location.y - h.block.location.y - 1 : 120; if (k > 12 && (p.isOnGround || haut < 0.4 || p.isInWater)) { fin(); sound(p.dimension, "impact_terre", p.location, 1.4); continue; }
+    const h = quiet(() => rayBloc(p.dimension, p.location, { x: 0, y: -1, z: 0 }, { maxDistance: 120, includePassableBlocks: false, includeLiquidBlocks: true })), haut = h ? p.location.y - h.block.location.y - 1 : 120; if (k > 12 && (p.isOnGround || haut < 0.4 || p.isInWater)) { fin(); sound(p.dimension, "impact_terre", p.location, 1.4); continue; }
     if (!S.e && (haut < 58 || k > 50)) { S.e = quiet(() => p.dimension.spawnEntity("arsenal:voile", p.location)); if (S.e) live.add(S.e.id); sound(p.dimension, "souffle", p.location, 1.6, 0.8); } if (S.e) { quiet(() => S.e.teleport(p.location, { rotation: { x: 0, y: p.getRotation().y } })); if (k % 10 === 0) quiet(() => p.addEffect("slow_falling", 20, { showParticles: false })); } else if (k % 5 === 0) fx(p.dimension, "vapeur", add(p.location, { x: 0, y: 2, z: 0 }), { direction: { x: 0, y: 1, z: 0 } }); if (k > 900) fin(); }
 }, 1);
 world.afterEvents.entityDie.subscribe(({ deadEntity }) => { if (ogive?.p && ogive.p.id === deadEntity.id) lacherOgive(); });

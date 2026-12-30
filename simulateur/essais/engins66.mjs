@@ -1,0 +1,17 @@
+// Les trois nouveaux camions et les cinq nouveaux missiles : poser, charger, dresser, tirer, toucher.
+const {world,system,S,Player,ItemStack,log,run,MI,MA,HY}=await import('./tete.mjs');const im=n=>import('./src/'+n+'.js');const M=await im('main'),GA=await im('gabarits');
+let mal=0,nb=0;const v=(t,ok,d='')=>{nb++;log(ok?'ok ':'NON',t,ok?'':d);if(!ok)mal++};
+const p=new Player('Alex',{x:.5,y:S.ground(0,0)+1,z:.5});S.connect(p);await run(60);p.mode='Creative';
+const pose=(id,x,z)=>{const y=S.ground(x,z);S.set(x,y,z,id);const b=world.getDimension('minecraft:overworld').getBlock({x,y,z});world.afterEvents.playerPlaceBlock.emit({player:p,block:b,dimension:b.dimension});return MI.bases.find(q=>q.x===x&&q.z===z&&q.y===y)};
+const G=(e,k)=>e.getProperty('arsenal:'+k);
+const tir=async(B,n,tx,tz)=>{B.m=n;Object.assign(B,{cx:tx,cz:tz,cy:undefined,exact:true});const t0=S.trous??0,ex=[];const f=e=>ex.push(e);world.afterEvents.explosion?.subscribe?.(f);MI.launch(B,p,60);let m,haut=0,min=1e9,extra=0,vus=new Set(),lev=0;const e=MA.partOf(B)?.e;for(let t=0;t<1600;t++){await run(1);if(e?.isValid&&e.pro!==undefined||e)lev=Math.max(lev,Number(M.quiet(()=>G(e,'p_lev'))??0));for(const q of MI.flying){if(q.v===n&&!q.warhead){m=q;haut=Math.max(haut,q.pos.y);if(q.u>.45&&q.u<.75)min=Math.min(min,q.pos.y)}if(q.warhead)vus.add(q)}if(m&&!MI.flying.some(q=>q.v===n)&&++extra>30)break}const d=m?Math.hypot(m.pos.x-tx,m.pos.z-tz):999;return{m,haut,min,ogives:vus.size,lev,d}};
+let x=20;for(const [id,g,def,deux] of [['camion_iskander','cam4',15,true],['camion_conteneur','cam5',22,true],['camion_yars','cam3',21,false]]){
+ const B=pose('arsenal:'+id,x,20);await run(100);v(id+' : posé et chargé',B?.g===g&&B.m===def&&(!deux||B.r2===1),JSON.stringify(B));const e=MA.partOf(B)?.e;v(id+' : son modèle',e?.typeId==='arsenal:porte_'+id.slice(7),e?.typeId);
+ const r=await tir(B,def,x+20,420);v(id+' : tube dressé, tir au but',r.m&&r.lev>85&&r.d<(g==='cam3'?70:30),JSON.stringify({lev:r.lev,d:r.d,haut:r.haut}));if(deux)v(id+' : second tube prêt',B.m===def&&!B.r2);await run(500);v(id+' : tube recouché',G(e,'p_lev')<2,G(e,'p_lev'));x+=40;
+}
+const R=pose('arsenal:lanceur',20,-20),Z=pose('arsenal:silo',44,-20);await run(100);v('la rampe accepte Kalibr, NSM, Tomahawk',[22,23,24].every(n=>HY.suits(R,n))&&!HY.suits(R,21)&&!HY.suits(R,25));v('le silo accepte tout sauf le Zircon',[21,22,23,24,25].every(n=>HY.suits(Z,n)));v('chaque camion a ses missiles',HY.suits({g:'cam4'},15)&&!HY.suits({g:'cam4'},22)&&HY.suits({g:'cam5'},18)&&!HY.suits({g:'cam1'},21));
+const C=MI.bases.find(b=>b.g==='cam5');for(const [n,t] of [[22,'Kalibr'],[23,'NSM'],[24,'Tomahawk'],[25,'Bourevestnik']]){C.busy=false;C.r2=0;const r=await tir(C,n,60,420);v(t+' : vole bas et touche',r.m&&r.d<30&&r.min<S.ground(60,300)+32,JSON.stringify({d:r.d,min:r.min,sol:S.ground(60,300)}));if(n===22)v('Kalibr : bond final',r.m.bond===true);if(n===24)v('Tomahawk : chapelet de bombes',r.m.seme>=4,r.m.seme);await run(400)}
+const Y=MI.bases.find(b=>b.g==='cam3');Y.busy=false;{const r=await tir(Y,21,100,520);v('Yars : quatre ogives et six leurres',r.ogives===10,r.ogives);await run(400)}
+MI.bases.length;const im2=await im('conseil');void im2;await run(200);
+const err=[...S.errs].filter(q=>!/Unloaded|zone absente|not valid JSON|InvalidEntity|trop de chunks/.test(q[0]));v('aucune erreur',!err.length&&!S.bads.size,JSON.stringify([...err,...S.bads]).slice(0,1200));
+log('BILAN',(nb-mal)+'/'+nb);process.exit(0);

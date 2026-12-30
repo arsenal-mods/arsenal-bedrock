@@ -1,7 +1,7 @@
 import { system, world } from "@minecraft/server";
 import { EN } from "./langue.js";
 import { garderMonde, lireMonde } from "./memoire.js";
-import { apresPays, habitants, interdit, paysDe, paysNo, recherche } from "./pays.js";
+import { apresPays, habitants, oterAcces, interdit, paysDe, paysNo, recherche } from "./pays.js";
 import { amisP, coloniesDe, lien } from "./diplomatie.js";
 import { tousForts } from "./forts.js";
 import { PLANS } from "./plans.js";
@@ -69,13 +69,18 @@ export function refusClaim(P, cx, cz) {
   if (basesSur(cx, cz).some((F) => { const B = paysDe(F.o); return B !== P && !(Q && B === Q); })) return "base";
   return "";
 }
-export function prendre(P, cx, cz) { const non = refusClaim(P, cx, cz); if (non) return non; carte.set(cx + "," + cz, P.i); change(); return ""; }
-export function rendre(P, cx, cz) { const k = cx + "," + cz; if (carte.get(k) !== P.i) return false; carte.delete(k); change(); return true; }
+/** Branché par objectifs.js @type {{ suite: (P: any) => void }} */
+export const pris = { suite: () => {} };
+export function prendre(P, cx, cz) { const non = refusClaim(P, cx, cz); if (non) return non; const Q = proprioCase(cx, cz); if (Q) oterAcces(Q, cx + "," + cz); carte.set(cx + "," + cz, P.i); change(); pris.suite(P); return ""; }
+export function rendre(P, cx, cz) { const k = cx + "," + cz; if (carte.get(k) !== P.i) return false; carte.delete(k); oterAcces(P, k); if (P.vt) delete P.vt[k]; change(); return true; }
+/** Une case change de main par accord : pas de condition de puissance pour celui qui la cède */
+export function ceder(A, B, cx, cz) { const k = cx + "," + cz; if (carte.get(k) !== A.i) return false; oterAcces(A, k); carte.set(k, B.i); change(); return true; }
+export const voisin = (P, cx, cz) => touche(P.i, cx, cz);
 /** Après un assaut : n chunks du bord, les plus proches de la zone, changent de pays */
 export function annexer(A, B, n, cx, cz) {
   const l = []; for (let k = 0; k < n; k++) {
     const q = claimsDe(B.i).map((s) => s.split(",").map(Number)).filter(([x, z]) => bord(x, z)).sort((u, v) => Math.hypot(u[0] - cx, u[1] - cz) - Math.hypot(v[0] - cx, v[1] - cz))[0]; if (!q) break;
-    carte.set(q.join(","), A.i); l.push(q);
+    oterAcces(B, q.join(",")); carte.set(q.join(","), A.i); l.push(q);
   }
   change(); return l;
 }

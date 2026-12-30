@@ -5,7 +5,7 @@ import { fortEn } from "./forts.js";
 // L'ardoise renforcée du toit et des planchers résiste à toutes les explosions du jeu.
 // Seuls les engins perforants ou très puissants l'ouvrent : ici, le rayon du trou selon l'engin.
 const X = "minecraft:reinforced_deepslate";
-const PERCE = /** @type {Record<string, number>} */ ({ 5: 3.4, 7: 3.6, 8: 9, 9: 3, 11: 3.4, 12: 4, 13: 2.6, 14: 3.2, 15: 3.4, 16: 4.8, 17: 2.4, 18: 3.6, 19: 4.4, 20: 2.6, 30: 6, orb: 5.5 });
+const PERCE = /** @type {Record<string, number>} */ ({ 5: 3.4, 7: 3.6, 8: 9, 9: 3, 11: 3.4, 12: 4, 13: 2.6, 14: 3.2, 15: 3.4, 16: 4.8, 17: 2.4, 18: 3.6, 19: 4.4, 20: 2.6, 21: 2.8, 22: 3.4, 23: 3, 24: 2.8, 25: 3.6, 30: 6, orb: 5.5 });
 /** Rayon ouvert par cet engin, 0 s'il ne perce pas ; une ogive lourde perce toujours */
 export const perforant = (type, m) => PERCE[type] ?? (m?.og ? 3 : m?.perce ?? 0);
 /** Ouvre le blindage autour d'un impact */

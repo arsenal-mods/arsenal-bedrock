@@ -1,6 +1,7 @@
+import { rayBloc } from "./rayons.js";
 import { EN } from "./langue.js";
 import { system } from "@minecraft/server";
-import { ActionFormData, ModalFormData } from "@minecraft/server-ui";
+import { ActionFormData, ModalFormData } from "./ecrans.js";
 import { quiet, own, hud, state, creative, ask } from "./main.js";
 import { icon, flat } from "./missiles.js";
 
@@ -52,6 +53,6 @@ export async function targets(p) {
 /** Point regardé, en créatif seulement : en survie, c'est le rôle du désignateur */
 export function looked(p) {
   if (!creative(p)) return undefined;
-  const h = quiet(() => p.dimension.getBlockFromRay(p.getHeadLocation(), p.getViewDirection(), { maxDistance: 300, includePassableBlocks: false }));
+  const h = quiet(() => rayBloc(p.dimension, p.getHeadLocation(), p.getViewDirection(), { maxDistance: 300, includePassableBlocks: false }));
   return h && { cx: h.block.location.x, cy: h.block.location.y + 1, cz: h.block.location.z, exact: true };
 }

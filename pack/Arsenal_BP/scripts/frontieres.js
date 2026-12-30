@@ -2,7 +2,7 @@ import { EN } from "./langue.js";
 import { system, world } from "@minecraft/server";
 import { creative, gens, hud, own, quiet, state } from "./main.js";
 import { nomColore } from "./factions.js";
-import { cadre, paysDe, recherche } from "./pays.js";
+import { accesDe, paysDe, peut, recherche } from "./pays.js";
 import { amisP, enGuerreP, lien } from "./diplomatie.js";
 import { admins, champLibre, cleDe, enPartie, MONDE, prendre, proprio } from "./territoire.js";
 import { attaque, ouvert } from "./assaut_pays.js";
@@ -14,9 +14,10 @@ import { boucles } from "./erreurs.js";
 const boucle = boucles("frontieres");
 const PORTE = /door|gate|button|lever/, COFFRE = /chest|barrel|shulker|hopper|furnace|smoker|dispenser|dropper|brewing|jukebox|lectern|shelf|crafter|pot$|beacon|composter|cauldron/, TOUCHE = /repeater|comparator|daylight|noteblock|sign|bed$|cake|candle|campfire|anvil|vault|bell|frame/;
 /** 0 rien, 1 portes, 2 portes et coffres, 3 tout */
-function droit(p, l, d) {
+export function droit(p, l, d) {
   if (d !== MONDE) return 3; const P = proprio(l.x, l.z); if (!P) return 3; if (admins.has(p.id) || enPartie(p.id) || champLibre(d)) return 3;
-  const M = paysDe(p.id); if (M === P || (M && ouvert(M.i, P.i))) return 3; return M && amisP(M.i, P.i) ? (P.al ?? 1) : 0;
+  const M = paysDe(p.id), A = accesDe(P, cleDe(l.x, l.z)); if (A && (A.j?.includes(p.id) || (M && A.p?.includes(M.i)))) return 3; // accès donné sur cette case
+  if (M && M !== P && ouvert(M.i, P.i)) return 3; if (M === P) return peut(P, p.id, "batir") ? 3 : peut(P, p.id, "coffres") ? 2 : 1; return M && amisP(M.i, P.i) ? (P.al ?? 1) : 0;
 }
 function refus(p, l) { const s = /** @type {any} */ (state(p)), now = system.currentTick; if (now < (s.terre ?? 0)) return; s.terre = now + 25; system.run(() => { if (!p.isValid) return; const P = proprio(l.x, l.z); own(p, "etabli_erreur", 0.5); hud(p, (EN ? "§cProtected land: " : "§cTerre protégée : ") + (P ? nomColore(P) : ""), 40); }); }
 world.beforeEvents.playerBreakBlock.subscribe((ev) => { const l = ev.block.location; if (droit(ev.player, l, ev.block.dimension.id) < 3) { ev.cancel = true; refus(ev.player, { ...l }); } });
@@ -56,12 +57,12 @@ boucle(() => {
   for (const p of gens()) {
     if (absent(p) || enPartie(p.id)) continue; const c = p.dimension.id === MONDE ? cleDe(p.location.x, p.location.z) : "", v = ou.get(p.id); if (v?.c === c) continue;
     const M = paysDe(p.id); let gagne = false;
-    if (c && marcheurs.has(p.id)) { if (!M || !cadre(M, p.id)) marcheurs.delete(p.id); else { const [x, z] = c.split(",").map(Number), non = prendre(M, x, z); if (!non) gagne = true; else if (non !== "deja") { hud(p, (EN ? "§cNot claimed: " : "§cPas revendiqué : ") + RAISON(non), 50); if (non === "puissance") marcheurs.delete(p.id); } } }
+    if (c && marcheurs.has(p.id)) { if (!M || !peut(M, p.id, "claim")) marcheurs.delete(p.id); else { const [x, z] = c.split(",").map(Number), non = prendre(M, x, z); if (!non) gagne = true; else if (non !== "deja") { hud(p, (EN ? "§cNot claimed: " : "§cPas revendiqué : ") + RAISON(non), 50); if (non === "puissance") marcheurs.delete(p.id); } } }
     const P = c ? proprio(p.location.x, p.location.z) : undefined, i = P?.i ?? 0; ou.set(p.id, { c, i });
     if (gagne) { own(p, "menu_ok", 0.6); hud(p, (EN ? "§aClaimed for " : "§aRevendiqué pour ") + nomColore(M), 30); continue; }
     if (!v || v.i === i) continue;
     const r = P && M && P !== M ? (enGuerreP(M.i, P.i) ? (EN ? "§cat war" : "§cen guerre") : amisP(M.i, P.i) ? (EN ? "§afriendly" : "§aami") : lien(M.i, P.i)?.t === "treve" ? (EN ? "§etruce" : "§etrêve") : (EN ? "§7neutral" : "§7neutre")) : "";
-    hud(p, P ? nomColore(P) + (r ? " §8- " + r : "") : (EN ? "§7Free land" : "§7Terre libre"), 40);
+    hud(p, P ? nomColore(P) + (r ? " §8- " + r : "") + (P.de && P !== M ? "\n§7" + P.de : "") : (EN ? "§7Free land" : "§7Terre libre"), 40);
   }
 }, 10);
 boucle(() => { for (const p of gens()) { const M = paysDe(p.id), n = M ? recherche(M, "ter") : 0; if (n && !creative(p) && p.dimension.id === MONDE && !enPartie(p.id) && proprio(p.location.x, p.location.z) === M) quiet(() => p.addEffect("haste", 120, { amplifier: n - 1, showParticles: false })); } }, 80);

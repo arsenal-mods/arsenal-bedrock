@@ -17,9 +17,37 @@ Libres (CC0 1.0), sauf mention CC BY 4.0. Les sons CC BY ont été modifiés.
 
 Le son du missile Zircon et ceux de l'artillerie sont fabriqués par calcul. Pour le Zircon, le timbre a été réglé en mesurant le son d'une vidéo ; aucun extrait de cette vidéo n'est repris.
 
+## Conduite des véhicules
+
+Le calcul du mouvement (`pack/Arsenal_BP/scripts/conduite.js`) est adapté de [Yasuflatland Ride](https://github.com/yasuflatland-lf/yasuflatland-ride-minecraft), sous licence MIT :
+
+```
+MIT License
+
+Copyright (c) 2026 Yasuyuki Takeo
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
 ## Reste du mod
 
-Le mixage, les modèles, les textures et le code sont originaux.
+Le mixage, les modèles, les textures et le reste du code sont originaux.
 
 ## Version Java
 

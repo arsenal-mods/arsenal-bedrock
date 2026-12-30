@@ -10,7 +10,7 @@ Arsenal is an alternative to NationsGlory for Minecraft Bedrock, as an add-on: c
 
 <p align="center"><a href="../../releases"><b>Download for Bedrock</b></a> &nbsp;·&nbsp; <a href="java/README.en.md"><b>Java version</b></a> &nbsp;·&nbsp; <a href="#install-and-play">Install</a></p>
 
-> **New in v58: countries, territory and wars.** Back up your world before installing it, and [report](../../issues/new/choose) anything that goes wrong. A Rust version is coming soon.
+> **New in v72: vehicles you drive, an industry, an economy and redesigned menus.** Back up your world before installing it, and [report](../../issues/new/choose) anything that goes wrong. The full list is in the [changelog](CHANGELOG.md) (in French).
 
 ## A country, its land, its wars
 
@@ -23,8 +23,29 @@ The idea comes from nation servers such as NationsGlory. Here it all fits in an 
 - **Diplomacy**: alliances, truces, colonies, declared wars and negotiated peace.
 - **Assaults**: hold a zone on the enemy's land, then one on yours. If the attacker wins, it takes land.
 - **Research** in five fields, paid from the country chest.
+- **Council of nations**: countries vote on embargoes, or on banning nuclear weapons.
 
-There is no currency and no market. Countries are brand new and only exist on Bedrock for now, so keep a backup of your world.
+Countries only exist on Bedrock for now.
+
+![The menus: the country, its missions, a vehicle in the garage, a machine](docs/images/menus-en.jpg)
+
+## An industry and an economy
+
+![Drill, refinery, ammo press, generator and export dock](docs/images/machines.jpg)
+
+Oil, metal and titanium lie underground. Drill wells, then place life-size machines on your land: drill, refinery, ammo press, generator, export dock. They fill the country's reserves, chest and bank, and the factory turns them into ammo and missiles.
+
+Everyone has an account. Sell your crops, list items in the auction house, and let the president set taxes and wages. Three missions a day, enemy camps to raid and a weekly ranking keep you busy between wars.
+
+## Take the wheel
+
+![Helicopter, jeep, bulldozer and assault boat](docs/images/vehicules.jpg)
+
+- Armed **jeep** and **helicopter**, four seats each. Air defense can shoot the helicopter down.
+- **Fast assault boat**, with a heavy gun at the bow.
+- **Armoured bulldozer**: its blade clears a path five blocks wide.
+
+They work with a controller or a keyboard. They burn fuel, take damage, and can be repaired and repainted.
 
 ## Place one module and the ground opens
 
@@ -81,7 +102,7 @@ There are also seventeen artillery pieces, planes, drone swarms and an FPV drone
 
 ![A TNT Wars fortress](docs/images/java-tnt-wars.jpg)
 
-The animations were filmed in the Bedrock version, on PC, with graphics at maximum. The construction one is sped up. The still pictures come from the Java version, which has the same models and textures. For the cutaway, the ground in front of the base was removed.
+The animations were filmed in the Bedrock version, on PC, with graphics at maximum. The construction one is sped up. The still pictures come from the Java version, which has the same models and textures. For the cutaway, the ground in front of the base was removed. Vehicles, machines and menus are images computed from the mod's own files.
 
 ## Install and play
 
@@ -132,7 +153,7 @@ On a dedicated server, also put the new version number in `world_behavior_packs.
 
 ## Credits
 
-Some sounds come from free recordings, all listed in [CREDITS.md](CREDITS.md).
+Some sounds come from free recordings, and the vehicle handling is adapted from Yasuflatland Ride (MIT licence). Everything is listed in [CREDITS.md](CREDITS.md).
 
 NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.
 

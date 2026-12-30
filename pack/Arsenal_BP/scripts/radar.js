@@ -1,3 +1,4 @@
+import { rayBloc } from "./rayons.js";
 import { garderMonde, lireMonde } from "./memoire.js";
 import { boucles, noter } from "./erreurs.js";
 import { EN, bilingue } from "./langue.js";
@@ -6,7 +7,7 @@ import { fiche } from "./pieces.js";
 import { reperer } from "./artillerie.js";
 import { world, system, EntityDamageCause, EntitySwingSource } from "@minecraft/server";
 import { illimite } from "./main.js";
-import { ActionFormData } from "@minecraft/server-ui";
+import { ActionFormData } from "./ecrans.js";
 import { gens, add, sub, mul, len, norm, rnd, quiet, fx, sound, own, report, shake, hud, state, creative, countAmmo, takeAmmo, ask, destruction, souffler, held, follow, world_, IGNORE } from "./main.js";
 import { CM, fit, MISSILES, bases, flying, addFlying, save, jammed, flat, top, launcherMenu, dcaMenu, salvo, nuclear, visual, drop, tell, openArea, closeArea, ready, ground, icon, impact, split } from "./missiles.js";
 import { menuOf } from "./appui.js";
@@ -393,7 +394,7 @@ export function stepPlane(m) {
   if (m.dive) {
     const d = sub(m.to, m.pos), l = len(d); m.speed = Math.min(1.6, len(m.vel) + 0.04);
     if (m.libre || l < m.speed) { m.libre = (m.libre ?? 0) + 1; m.dir = norm(m.vel); plonger(m); } else m.vel = mul(norm(d), m.speed); // plus rien au point visé : il continue de tomber
-    const hit = quiet(() => m.dim.getBlockFromRay(m.pos, norm(m.vel), { maxDistance: len(m.vel), includePassableBlocks: false, includeLiquidBlocks: !!m.libre }));
+    const hit = quiet(() => rayBloc(m.dim, m.pos, norm(m.vel), { maxDistance: len(m.vel), includePassableBlocks: false, includeLiquidBlocks: !!m.libre }));
     if (m.libre && perdu(m)) { drop(m.entity); closeArea(m, 1); closeLane(m); return false; }
     if (hit) { m.pos = add(add(hit.block.location, hit.faceLocation), mul(norm(m.vel), -0.3)); drop(m.entity); closeArea(m, 200); closeLane(m); impact(m, m.pos); scatter(m, add(m.pos, { x: 0, y: 0.6, z: 0 }), { x: m.vel.x * -0.2, y: 0.5, z: m.vel.z * -0.2 }, 1); return false; }
     return true;
@@ -425,7 +426,7 @@ function steer(m) {
   m.vy = (m.vy ?? 0) + (vy - (m.vy ?? 0)) * 0.12;
   m.vel = { x: m.dir.x * m.M.speed, y: m.vy, z: m.dir.z * m.M.speed };
   if (!m.M.low || m.ghost) return;
-  if (m.age % 4 === 0) { const h = quiet(() => m.dim.getBlockFromRay(add(m.pos, { x: m.dir.x * 10, y: 40, z: m.dir.z * 10 }), { x: 0, y: -1, z: 0 }, { maxDistance: 90, includePassableBlocks: false })); m.floor = h ? h.block.location.y + 14 : undefined; }
+  if (m.age % 4 === 0) { const h = quiet(() => rayBloc(m.dim, add(m.pos, { x: m.dir.x * 10, y: 40, z: m.dir.z * 10 }), { x: 0, y: -1, z: 0 }, { maxDistance: 90, includePassableBlocks: false })); m.floor = h ? h.block.location.y + 14 : undefined; }
   m.vel.y = Math.max(-0.5, Math.min(0.6, (Math.max(m.base, m.floor ?? -99) - m.pos.y) * 0.1)); // suit le relief
   if (m.wave !== undefined) { const w = Math.sin(m.age * 0.16 + m.wave) * 0.34; m.vel = { x: m.vel.x - m.dir.z * w, y: m.vel.y + Math.cos(m.age * 0.21 + m.wave) * 0.1, z: m.vel.z + m.dir.x * w }; }
 }
@@ -440,7 +441,7 @@ function release(m) {
 }
 function stepBomb(o) {
   o.age++; o.vel.y -= o.G;
-  const s = len(o.vel), hit = quiet(() => o.dim.getBlockFromRay(o.pos, norm(o.vel), { maxDistance: s, includePassableBlocks: false }));
+  const s = len(o.vel), hit = quiet(() => rayBloc(o.dim, o.pos, norm(o.vel), { maxDistance: s, includePassableBlocks: false }));
   if (o.v === 4 && o.pos.y - o.to.y < 30) { drop(o.entity); split(o); return false; }
   if (!hit && o.pos.y < -80) { drop(o.entity); return false; }
   if (hit) { drop(o.entity); const at = add(hit.block.location, hit.faceLocation); tell(o.dim, at, 60, (q, d) => shake(q, 1.4 * (1 - d / 70), 1.2, "positional")); impact(o, add(at, { x: 0, y: 0.3, z: 0 })); return false; }
@@ -483,7 +484,7 @@ export function hitAir(dim, from, d, dmg, shooter, margin = 0) {
   if (!flying.length) return false;
   const l = len(d), u = l > 0.001 ? mul(d, 1 / l) : d;
   for (const m of flying) {
-    if (!m.entity || m.phase === "crash" || m.dim.id !== dim.id) continue;
+    if (!m.entity || m.phase === "crash" || m.dim.id !== dim.id || (m.habite && m.dedans(shooter?.id))) continue;
     const t = sub(m.pos, from), k = Math.max(0, Math.min(l, t.x * u.x + t.y * u.y + t.z * u.z));
     if (len(sub(t, mul(u, k))) > (m.size ?? 1.5) + margin) continue;
     fx(dim, "etincelles", m.pos, { direction: mul(u, -1) });
@@ -495,13 +496,13 @@ export function hitAir(dim, from, d, dmg, shooter, margin = 0) {
   return false;
 }
 export function blastAir(dim, pos, radius, dmg, shooter) {
-  for (const m of flying) if (m.plane && m.entity && m.phase !== "crash" && !(m.wave !== undefined && (shooter?.id ?? FOE) === m.oid) && m.dim.id === dim.id && len(sub(m.pos, pos)) < radius * 0.7 + m.size) { m.hp -= dmg * 2; if (m.hp <= 0) { shoot(m, "joueur"); if (shooter?.typeId === "minecraft:player") hud(shooter, (EN ? `§a${m.M.n} shot down!` : `§a${m.M.n} abattu !`), 60); } }
+  for (const m of flying) if (m.plane && !(m.habite && m.dedans(shooter?.id)) && m.entity && m.phase !== "crash" && !(m.wave !== undefined && (shooter?.id ?? FOE) === m.oid) && m.dim.id === dim.id && len(sub(m.pos, pos)) < radius * 0.7 + m.size) { m.hp -= dmg * 2; if (m.hp <= 0) { shoot(m, "joueur"); if (shooter?.typeId === "minecraft:player") hud(shooter, (EN ? `§a${m.M.n} shot down!` : `§a${m.M.n} abattu !`), 60); } }
 }
 export const isAir = (e) => e.typeId === "arsenal:fpv" || e.typeId === "arsenal:drone_cam" || Object.values(PLANES).some((P) => P.type === e.typeId);
 /** Touché : l'appareil ou le missile tombe en flammes et s'écrase */
 /** @param {any} m @param {string} [by] */
 export function shoot(m, by) {
-  if (m.phase === "crash") return;
+  if (m.phase === "crash") return; if (m.habite) { m.abattu(by); return; }
   killed(m, by); if (by === "joueur") remonterVers(m);
   if (m.plane) news(m, (EN ? `§cYour ${m.M.n.toLowerCase()} was shot down` : `§cTon ${m.M.n.toLowerCase()} a été abattu`));
   strikeDown(m);

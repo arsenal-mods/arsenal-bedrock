@@ -12,11 +12,18 @@
 | Construction des bases | `forts.js`, `plans.js`, `soudure.js`, `blindage.js` |
 | Vie de la base | `courant.js`, `eau.js`, `air.js`, `feu.js`, `reseaux.js`, `reacteur.js`, `fusion.js`, `cyber.js`, `defcon.js` |
 | Écrans et caméras | `mur.js`, `postes.js`, `cameras.js`, `corps.js` |
+| Pays, territoires, diplomatie | `pays.js`, `territoire.js`, `frontieres.js`, `diplomatie.js`, `assaut_pays.js`, `conseil.js`, `niveau.js` |
+| Industrie et économie | `industrie.js`, `mini_usines.js`, `machines_taille.js`, `banque.js`, `ventes.js`, `objectifs.js`, `semaine.js` |
+| Véhicules | `vehicules.js`, `conduite.js` |
+| Menus | `ecrans.js`, `ecrans_pays.js`, `*_menu.js`, et `ui/server_form.json` fabriqué par `fabrication/menus66.py` |
+| Outil de chantier | `chantier.js` |
 | Batailles | `bataille.js`, `equipes.js`, `operateur.js`, `pupitre.js`, `scenarios.js`, `partie.js` |
 | Campagne et prise de base | `campagne.js`, `missions.js`, `chefs.js`, `troupes.js`, `prise.js`, `infiltration.js`, `fil.js`, `calme.js` |
 
 Règles à connaître :
 
+- `machines_taille.js` est généré par `fabrication/neuf72.py`.
+- Un objet qui a un attachable et une entité ne doivent jamais porter le même identifiant : le jeu mélangerait leurs modèles.
 - `plans.js` est généré par `fabrication/gen_plans.py`. Ne le modifiez pas à la main.
 - Dans une animation d'entité, une variable Molang ne doit jamais être relue d'une image à l'autre : le modèle resterait figé.
 - Un code qui change une propriété d'un objet posé doit appeler `reveil(e)`, sinon l'affichage peut avoir une seconde de retard.

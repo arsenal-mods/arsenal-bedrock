@@ -1,9 +1,10 @@
+import { rayBloc } from "./rayons.js";
 import { garderMonde, lireMonde } from "./memoire.js";
 import { boucles, noter } from "./erreurs.js";
 import { EN, bilingue } from "./langue.js";
 import { world, system, EasingType, InputButton, ButtonState } from "@minecraft/server";
 import { illimite, monde } from "./main.js";
-import { ActionFormData } from "@minecraft/server-ui";
+import { ActionFormData } from "./ecrans.js";
 import { gens, add, sub, mul, len, norm, quiet, fx, sound, own, hud, state, ask, creative, takeAmmo, world_ } from "./main.js";
 import { bases, flat, flying, icon, visual, drop } from "./missiles.js";
 import { friend, label, pickTarget } from "./radar.js";
@@ -61,7 +62,7 @@ export function* image(cam, w, h, fov = 62) {
     const v = (1 - (2 * (y + 0.5)) / h) * k * (h / w) * 1.02;
     for (let x = 0; x < w; x++) {
       const u = ((2 * (x + 0.5)) / w - 1) * k, d = norm({ x: F.x + R.x * u + U.x * v, y: F.y + R.y * u + U.y * v, z: F.z + R.z * u + U.z * v });
-      const hit = quiet(() => dim.getBlockFromRay(pos, d, { maxDistance: far, includePassableBlocks: false, includeLiquidBlocks: true })), i = y * w + x;
+      const hit = quiet(() => rayBloc(dim, pos, d, { maxDistance: far, includePassableBlocks: false, includeLiquidBlocks: true })), i = y * w + x;
       if (!hit) { prof[i] = 999; lum[i] = 0; }
       else { const b = hit.block, l = b.location; prof[i] = Math.hypot(l.x + 0.5 - pos.x, l.y + 0.5 - pos.y, l.z + 0.5 - pos.z); lum[i] = ton(quiet(() => b.typeId) ?? "") * (FACES[hit.face] ?? 0.5) * (1 - Math.min(0.55, prof[i] / 190)); }
       yield;
@@ -89,7 +90,7 @@ function project(cam, at, w, h, k) {
 }
 /** Joueurs, créatures et engins devant la caméra, sans obstacle */
 export function vivants(cam, far = 110) {
-  const dim = monde(cam.d), l = [], see = (at) => { const t = sub(at, cam.pos), d = len(t); return !quiet(() => dim.getBlockFromRay(cam.pos, norm(t), { maxDistance: Math.max(0.2, d - 1), includePassableBlocks: false })) && !smoky(dim, cam.pos, at); };
+  const dim = monde(cam.d), l = [], see = (at) => { const t = sub(at, cam.pos), d = len(t); return !quiet(() => rayBloc(dim, cam.pos, norm(t), { maxDistance: Math.max(0.2, d - 1), includePassableBlocks: false })) && !smoky(dim, cam.pos, at); };
   for (const p of gens()) { if (p.dimension.id !== cam.d || absent(p) || /spectator/i.test(String(quiet(() => p.getGameMode())))) continue; const at = add(p.location, { x: 0, y: 1, z: 0 }); if (len(sub(at, cam.pos)) < far && see(at)) l.push({ at, r: 1, haut: true, p, foe: !friend(cam.o, p.id), n: p.name }); }
   for (const e of (quiet(() => dim.getEntities({ location: cam.pos, maxDistance: Math.min(far, 64), families: ["mob"], excludeFamilies: ["arsenal"] })) ?? []).slice(0, 14)) { const at = quiet(() => add(e.location, { x: 0, y: 0.8, z: 0 })); if (at && see(at)) l.push({ at, r: 1, e, mob: true, n: e.typeId.replace(/^.*:/, "").replace(/_/g, " ") }); }
   for (const m of flying) if (m.dim.id === cam.d && m.phase !== "crash" && m.entity && m.pos && len(sub(m.pos, cam.pos)) < far * 2) l.push({ at: m.pos, r: 2.4, m, foe: m.oid !== cam.o && !friend(cam.o, m.oid), n: label(m) });
@@ -137,7 +138,7 @@ export function fermer(p, why) {
   own(p, "clic", 0.6); hud(p, why ?? " ", why ? 60 : 1);
 }
 function pointe(V) { // point regardé, à 300 blocs au plus
-  const c = V.cam, d = dirOf(c.yaw, c.pitch), dim = monde(c.d), h = quiet(() => dim.getBlockFromRay(c.pos, d, { maxDistance: 300, includePassableBlocks: false }));
+  const c = V.cam, d = dirOf(c.yaw, c.pitch), dim = monde(c.d), h = quiet(() => rayBloc(dim, c.pos, d, { maxDistance: 300, includePassableBlocks: false }));
   return h && { x: h.block.location.x, y: h.block.location.y + 1, z: h.block.location.z };
 }
 /** Marque le point regardé pour toute l'équipe */

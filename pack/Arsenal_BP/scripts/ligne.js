@@ -1,7 +1,8 @@
+import { rayBloc } from "./rayons.js";
 import { boucles, noter } from "./erreurs.js";
 import { EN, bilingue } from "./langue.js";
 import { world, system, EntityDamageCause } from "@minecraft/server";
-import { ModalFormData } from "@minecraft/server-ui";
+import { ModalFormData } from "./ecrans.js";
 import { add, explode, fx, gens, hud, len, live, norm, own, quiet, report, rnd, sound, state, sub, surExplosion, monde } from "./main.js";
 import { COUL, enLigne, equipeDe, jeu, regles } from "./equipes.js";
 import { drop, flat, visual } from "./missiles.js";
@@ -124,7 +125,7 @@ function tenirGardes(B, dim, w) {
   gardes = gardes.filter((g) => !g.fini); for (const g of gardes) { if (g.pv <= 0) { if (--g.reste <= 0) finGarde(g); continue; } const d = 3.4 + g.k * 1.6, v = B.tr.v[B.tr.b], q = { x: w.x + v.uz * (g.k ? d : -d) - v.ux * (4 + g.k * 6), z: w.z - v.ux * (g.k ? d : -d) - v.uz * (4 + g.k * 6) }, h = hauteur(dim, q.x, q.z) ?? w.y; g.w = { x: q.x, y: h, z: q.z };
     const J = gens().filter((p) => p.dimension.id === B.d && vivant(p) && equipeDe(p.id) && equipeDe(p.id).c !== g.c), but = J.map((p) => ({ p, d: len(sub(p.location, g.w)) })).sort((a, b) => a.d - b.d)[0]; if (!but || but.d > 80) { if (g.e) { drop(g.e); g.e = undefined; } continue; }
     if (!g.e?.isValid) { g.e = visual(dim, "arsenal:escorte", g.w); quiet(() => { g.e?.setProperty("arsenal:equipe", g.c); g.e && (g.e.nameTag = (EN ? `${COUL[g.c].c}Train guard` : `${COUL[g.c].c}Garde du train`)); }); } g.but = but.d < 34 ? but.p : undefined;
-    if (g.but && (++g.n) % 2 === 0) { const a = add(g.w, { x: 0, y: 1.45, z: 0 }), b = add(g.but.location, { x: 0, y: 1.1, z: 0 }), D = len(sub(b, a)), u = norm(sub(b, a)); if (!quiet(() => dim.getBlockFromRay(a, u, { maxDistance: Math.max(0.5, D - 0.6), includePassableBlocks: false }))) { const P = g.but, juste = Math.random() < [0.28, 0.42, 0.55][B.opts.ia ?? 1] * (P.isSneaking ? 0.7 : 1) * (D > 20 ? 0.7 : 1); quiet(() => g.e?.setProperty("arsenal:tir", (g.n >> 1) % 8)); for (let i = 0; i < 3; i++) system.runTimeout(() => quiet(() => { fx(dim, "tracante", a, { direction: norm(add(u, { x: rnd(0.03), y: rnd(0.02), z: rnd(0.03) })), vitesse: 160, duree: D / 160 }); }), i * 2); sound(dim, "assaut", a, 3, 1); if (juste) quiet(() => P.applyDamage(3, { cause: EntityDamageCause.entityAttack, damagingEntity: g.e })); } }
+    if (g.but && (++g.n) % 2 === 0) { const a = add(g.w, { x: 0, y: 1.45, z: 0 }), b = add(g.but.location, { x: 0, y: 1.1, z: 0 }), D = len(sub(b, a)), u = norm(sub(b, a)); if (!quiet(() => rayBloc(dim, a, u, { maxDistance: Math.max(0.5, D - 0.6), includePassableBlocks: false }))) { const P = g.but, juste = Math.random() < [0.28, 0.42, 0.55][B.opts.ia ?? 1] * (P.isSneaking ? 0.7 : 1) * (D > 20 ? 0.7 : 1); quiet(() => g.e?.setProperty("arsenal:tir", (g.n >> 1) % 8)); for (let i = 0; i < 3; i++) system.runTimeout(() => quiet(() => { fx(dim, "tracante", a, { direction: norm(add(u, { x: rnd(0.03), y: rnd(0.02), z: rnd(0.03) })), vitesse: 160, duree: D / 160 }); }), i * 2); sound(dim, "assaut", a, 3, 1); if (juste) quiet(() => P.applyDamage(3, { cause: EntityDamageCause.entityAttack, damagingEntity: g.e })); } }
   }
 }
 const finGarde = (g) => { g.fini = true; if (g.e) drop(g.e); g.e = undefined; };

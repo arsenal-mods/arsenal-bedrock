@@ -1,3 +1,4 @@
+import { rayBloc } from "./rayons.js";
 import { boucles } from "./erreurs.js";
 import { EN, bilingue } from "./langue.js";
 import { blindage } from "./chefs.js";
@@ -5,7 +6,7 @@ import { coeurPris } from "./prise.js";
 import { soufflerFilets } from "./filets.js";
 import { world, system } from "@minecraft/server";
 import { arracherPetit } from "./breche.js";
-import { ActionFormData } from "@minecraft/server-ui";
+import { ActionFormData } from "./ecrans.js";
 import { gens, quiet, fx, sound, own, hud, state, ask, shake, creative, norm, rnd, held, takeAmmo, countAmmo, monde } from "./main.js";
 import { bases, flat, icon, jammed, save as saveBases, top } from "./missiles.js";
 import { friend } from "./radar.js";
@@ -33,7 +34,7 @@ export const PV = 1000;
 const ENERGIE$ = () => ([{ n: (EN ? "Balanced" : "Équilibrée"), d: (EN ? "nothing in particular" : "rien de particulier"), i: "centre" }, { n: (EN ? "Defense" : "Défense"), d: (EN ? "more accurate Gatlings, each air defense guides one more shot" : "Gatling plus précises, chaque DCA guide un tir de plus"), i: "dca" }, { n: "Radar", d: (EN ? "sees further and lower on the horizon" : "voit plus loin et plus bas sur l'horizon"), i: "radar" }, { n: (EN ? "Repair" : "Réparation"), d: (EN ? "walls and reactor repaired three times faster" : "murs et réacteur réparés trois fois plus vite"), i: "outil" }, { n: (EN ? "Shield" : "Bouclier"), d: (EN ? "longer, and ready much sooner" : "plus long, et prêt bien plus tôt"), i: "emetteur" }]);
 export let ENERGIE = ENERGIE$(); bilingue(ENERGIE$, () => ENERGIE, (v) => { ENERGIE = v; });
 /** Dégâts au réacteur d'un impact en surface, par type d'ogive */
-const CHOC = { 1: 46, 2: 24, 3: 10, 4: 28, 5: 80, 6: 0, 7: 62, 8: 330, 9: 62, 10: 20, 11: 80, 12: 88, 13: 120, 14: 95, 15: 120, 16: 160, 17: 33, 18: 100, 19: 118, 20: 40, 30: 238, r: 5, orb: 150 };
+const CHOC = { 1: 46, 2: 24, 3: 10, 4: 28, 5: 80, 6: 0, 7: 62, 8: 330, 9: 62, 10: 20, 11: 80, 12: 88, 13: 120, 14: 95, 15: 120, 16: 160, 17: 33, 18: 100, 19: 118, 20: 40, 21: 46, 22: 104, 23: 74, 24: 84, 25: 118, 30: 238, r: 5, orb: 150 };
 /** @type {((F: any, n: number, qui: string | undefined, quoi: string) => void)[]} */
 export const quandBlesse = [];
 const pc = (F, x, y, z) => { const c = PLANS[F.t].co ?? [0, 0, 0]; return pt(F, x + c[0], y + c[1], z + c[2]); };
@@ -179,7 +180,7 @@ world.afterEvents.itemUse.subscribe(({ source: p, itemStack }) => {
   const s = /** @type {any} */ (state(p)), now = system.currentTick;
   if (now < s.menu || now < (s.outil ?? 0)) return;
   s.outil = now + 9;
-  const dim = p.dimension, eye = p.getHeadLocation(), v = p.getViewDirection(), hit = quiet(() => dim.getBlockFromRay(eye, v, { maxDistance: 5, includePassableBlocks: false })), at = hit ? { x: hit.block.location.x + hit.faceLocation.x, y: hit.block.location.y + hit.faceLocation.y, z: hit.block.location.z + hit.faceLocation.z } : { x: eye.x + v.x * 2, y: eye.y + v.y * 2, z: eye.z + v.z * 2 };
+  const dim = p.dimension, eye = p.getHeadLocation(), v = p.getViewDirection(), hit = quiet(() => rayBloc(dim, eye, v, { maxDistance: 5, includePassableBlocks: false })), at = hit ? { x: hit.block.location.x + hit.faceLocation.x, y: hit.block.location.y + hit.faceLocation.y, z: hit.block.location.z + hit.faceLocation.z } : { x: eye.x + v.x * 2, y: eye.y + v.y * 2, z: eye.z + v.z * 2 };
   const spark = () => { travailler(p, at, v); sound(dim, "etabli_visser", at, 1.2, 1 + Math.min(0.4, ((s.effort = (s.effort ?? 0) + 1) - 1) * 0.05)); };
   const F = fortEn(dim.id, p.location), mine = F && friend(F.o, p.id);
   if (F && !mine) { if (tour(F) && debrancher(p, F, spark, now)) return; if (tour(F) && saboter(p, F, at, spark, now)) return; if (arracherPetit(p, F, now, spark)) return; return pirater(p, F, at, spark, now); }
